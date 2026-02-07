@@ -1,30 +1,41 @@
+/* =========================
+   Base typography tweaks
+   ========================= */
 .page__content,
 .page__content p,
 .page__content li {
   text-align: justify !important;
 }
 
-
+/* =========================
+   Quick links buttons
+   ========================= */
 .quick-links .btn:hover {
   background-color: #5c1620;
   border-color: #5c1620;
   text-decoration: none;
 }
 
-/* Navigation bar */
+/* =========================
+   Navigation bar typography
+   ========================= */
 .masthead,
 .masthead__menu-item {
   font-family: "Inter", sans-serif;
   font-weight: 500;
 }
 
-/* Sidebar (profile) */
+/* =========================
+   Sidebar (profile) typography
+   ========================= */
 .author__content,
 .author__bio {
   font-family: "Inter", sans-serif;
 }
 
-/* Links */
+/* =========================
+   Links
+   ========================= */
 a {
   text-decoration: none;
 }
@@ -32,12 +43,79 @@ a:hover {
   text-decoration: underline;
 }
 
-@keyframes badgePulse {
-  0%   { box-shadow: 0 0 0 0 rgba(99,231,255,0.55); }
-  70%  { box-shadow: 0 0 0 10px rgba(99,231,255,0.00); }
-  100% { box-shadow: 0 0 0 0 rgba(99,231,255,0.00); }
+/* =========================
+   News badges (pill)
+   ========================= */
+.news-badge {
+  display: inline-block;
+  padding: 0.15em 0.55em;
+  margin-right: 0.45em;
+  border-radius: 999px;
+  font-size: 0.85em;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #eaffff;
+  background: rgba(99, 231, 255, 0.25);
+  border: 1px solid rgba(99, 231, 255, 0.5);
+  vertical-align: middle;
+  white-space: nowrap;
 }
 
-.news-badge.pulse{
+/* Subtle hover to feel clickable (optional) */
+.news-badge:hover {
+  filter: brightness(1.08);
+}
+
+/* Pulse animation (for "new" items) */
+@keyframes badgePulse {
+  0%   { box-shadow: 0 0 0 0 rgba(99, 231, 255, 0.55); }
+  70%  { box-shadow: 0 0 0 10px rgba(99, 231, 255, 0.00); }
+  100% { box-shadow: 0 0 0 0 rgba(99, 231, 255, 0.00); }
+}
+
+.news-badge.pulse {
   animation: badgePulse 1.8s ease-out infinite;
+}
+
+/* Respect reduced-motion accessibility preference */
+@media (prefers-reduced-motion: reduce) {
+  .news-badge.pulse {
+    animation: none;
+  }
+}
+
+/* =========================
+   <details> (Older news) styling
+   ========================= */
+details {
+  margin-top: 0.6rem;
+}
+
+details > summary {
+  cursor: pointer;
+  user-select: none;
+  color: inherit;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+/* Make summary look slightly "link-like" on hover */
+details > summary:hover {
+  text-decoration: underline;
+}
+
+/* Small spacing inside details */
+details[open] {
+  margin-bottom: 0.2rem;
+}
+
+/* =========================
+   Optional: nicer spacing for News list
+   (works well with Markdown bullets)
+   ========================= */
+.page__content ul {
+  margin-top: 0.4rem;
+}
+.page__content ul li {
+  margin-bottom: 0.35rem;
 }
