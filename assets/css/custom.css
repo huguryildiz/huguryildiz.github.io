@@ -353,41 +353,24 @@ details[open] { margin-bottom: 0.2rem; }
 }
 
 /* =========================================================
-   15b) Mobile Navigation - Hide CV link, keep toggle visible
+   15b) Mobile Navigation - Simplified approach
    ========================================================= */
 @media screen and (max-width: 768px) {
-  /* Hide CV link on mobile - it will be in hamburger menu */
-  .masthead__menu-item a[href$="/cv/"],
-  .masthead__menu-item a[href*="/cv"] {
+  /* Hide items with mobile-hide class (like CV link) */
+  .visible-links .mobile-hide {
     display: none !important;
   }
   
-  /* Reorder navigation items: toggle left, hamburger right */
-  .masthead__inner-wrap {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+  /* Ensure toggle button is visible and positioned correctly */
+  #theme-toggle {
+    display: inline-block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
   }
   
-  .greedy-nav {
-    display: flex;
-    align-items: center;
-    order: 2;
-  }
-  
-  .greedy-nav .visible-links {
-    order: 1;
-  }
-  
+  /* Add spacing for better layout */
   .greedy-nav button {
-    order: 3;
-    margin-left: auto;
-  }
-  
-  /* Toggle button positioning */
-  .dark-toggle {
-    order: 2;
-    margin-right: 1rem !important;
+    margin-left: 1rem !important;
   }
 }
 
