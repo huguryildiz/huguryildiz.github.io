@@ -1,8 +1,8 @@
 {
-  "updated": "2026-11-28T11:29:39Z",
+  "updated": "2026-11-29T11:41:14Z",
   "range": {
     "start": "2026-02-05",
-    "end": "2026-11-28"
+    "end": "2026-11-29"
   },
   "window_order": [
     "today",
@@ -16,79 +16,42 @@
   "windows": {
     "today": {
       "label": "Today",
-      "start": "2026-11-28",
-      "end": "2026-11-28",
-      "pageviews": 0,
-      "pages_total": 0,
-      "pages": [],
-      "events_total": 0,
-      "events": [],
-      "hourly": [
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      "countries_total": 0,
-      "countries": [],
-      "referrers_total": 0,
-      "referrers": [],
-      "browsers_total": 0,
-      "browsers": [],
-      "systems_total": 0,
-      "systems": [],
-      "sizes_total": 0,
-      "sizes": [],
-      "languages_total": 0,
-      "languages": [],
-      "regions_total": 0,
-      "regions": [],
-      "regions_unmatched": []
-    },
-    "yesterday": {
-      "label": "Yesterday",
-      "start": "2026-11-27",
-      "end": "2026-11-27",
-      "pageviews": 5,
-      "pages_total": 3,
+      "start": "2026-11-29",
+      "end": "2026-11-29",
+      "pageviews": 6,
+      "pages_total": 5,
       "pages": [
-        {
-          "path": "/writing/claude-watermark-academic-misconduct",
-          "title": "Would you fail a student based on a Claude watermark alone? | Huseyin Ugur Yildiz",
-          "path_id": 106047814,
-          "event": false,
-          "count": 3,
-          "refs": [
-            {
-              "name": "Google",
-              "count": 3
-            }
-          ]
-        },
         {
           "path": "/writing/iclr-2027-submission-volume-peer-review",
           "title": "ICLR 2027 registrations and the peer-review workload | Huseyin Ugur Yildiz",
           "path_id": 116031638,
+          "event": false,
+          "count": 2,
+          "refs": [
+            {
+              "name": "Google",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "path": "/writing/submission-caps-ieee-twc-iclr-arxiv",
+          "title": "IEEE TWC, ICLR and arXiv now all cap submission volume | Huseyin Ugur Yildiz",
+          "path_id": 116297660,
+          "event": false,
+          "count": 1
+        },
+        {
+          "path": "/writing/asd-ste100-controlled-english-for-llms",
+          "title": "Andrej Karpathy on LLMs and ASD-STE100 controlled English | Huseyin Ugur Yildiz",
+          "path_id": 110726689,
+          "event": false,
+          "count": 1
+        },
+        {
+          "path": "/writing/arxivisual-interactive-research-papers",
+          "title": "arXivisual: interactive visual explanations for research papers | Huseyin Ugur Yildiz",
+          "path_id": 106826525,
           "event": false,
           "count": 1,
           "refs": [
@@ -99,11 +62,17 @@
           ]
         },
         {
-          "path": "/404.html",
-          "title": "Page Not Found Huseyin Ugur Yildiz",
-          "path_id": 80992097,
+          "path": "/writing/claude-watermark-academic-misconduct",
+          "title": "Would you fail a student based on a Claude watermark alone? | Huseyin Ugur Yildiz",
+          "path_id": 106047814,
           "event": false,
-          "count": 1
+          "count": 1,
+          "refs": [
+            {
+              "name": "Google",
+              "count": 1
+            }
+          ]
         }
       ],
       "events_total": 0,
@@ -115,7 +84,14 @@
         0,
         0,
         0,
+        2,
         0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
         1,
         0,
         0,
@@ -125,25 +101,13 @@
         0,
         0,
         0,
-        0,
-        0,
-        0,
-        1,
-        0,
-        1,
-        1,
-        1
+        0
       ],
-      "countries_total": 3,
+      "countries_total": 2,
       "countries": [
         {
-          "code": "AU",
-          "name": "Australia",
-          "count": 1
-        },
-        {
-          "code": "DK",
-          "name": "Denmark",
+          "code": "JP",
+          "name": "Japan",
           "count": 1
         },
         {
@@ -156,32 +120,28 @@
       "referrers": [
         {
           "name": "Google",
-          "count": 3
+          "count": 1
         }
       ],
       "browsers_total": 2,
       "browsers": [
         {
-          "name": "Safari",
-          "count": 2
+          "name": "Chrome",
+          "count": 1
         },
         {
-          "name": "Firefox",
+          "name": "Safari",
           "count": 1
         }
       ],
-      "systems_total": 3,
+      "systems_total": 2,
       "systems": [
         {
           "name": "iOS",
           "count": 1
         },
         {
-          "name": "macOS",
-          "count": 1
-        },
-        {
-          "name": "Windows",
+          "name": "Linux",
           "count": 1
         }
       ],
@@ -191,31 +151,130 @@
       "languages": [
         {
           "name": "English",
-          "count": 2
+          "count": 1
         },
         {
-          "name": "Danish",
+          "name": "Japanese",
           "count": 1
         }
       ],
-      "regions_total": 3,
+      "regions_total": 2,
       "regions": [
         {
-          "name": "New South Wales",
-          "country": "Australia",
-          "country_code": "AU",
+          "name": "Kanagawa",
+          "country": "Japan",
+          "country_code": "JP",
           "code": null,
           "count": 1
         },
         {
-          "name": "Central Jutland",
-          "country": "Denmark",
-          "country_code": "DK",
+          "name": "Oregon",
+          "country": "United States",
+          "country_code": "US",
           "code": null,
           "count": 1
+        }
+      ],
+      "regions_unmatched": []
+    },
+    "yesterday": {
+      "label": "Yesterday",
+      "start": "2026-11-28",
+      "end": "2026-11-28",
+      "pageviews": 2,
+      "pages_total": 2,
+      "pages": [
+        {
+          "path": "/writing/arxivisual-interactive-research-papers",
+          "title": "arXivisual: interactive visual explanations for research papers | Huseyin Ugur Yildiz",
+          "path_id": 106826525,
+          "event": false,
+          "count": 1,
+          "refs": [
+            {
+              "name": "Google",
+              "count": 1
+            }
+          ]
         },
         {
-          "name": "Texas",
+          "path": "/",
+          "title": "Home | Huseyin Ugur Yildiz",
+          "path_id": 80749188,
+          "event": false,
+          "count": 1
+        }
+      ],
+      "events_total": 0,
+      "events": [],
+      "hourly": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "countries_total": 1,
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States",
+          "count": 1
+        }
+      ],
+      "referrers_total": 1,
+      "referrers": [
+        {
+          "name": "Google",
+          "count": 1
+        }
+      ],
+      "browsers_total": 1,
+      "browsers": [
+        {
+          "name": "Chrome",
+          "count": 1
+        }
+      ],
+      "systems_total": 1,
+      "systems": [
+        {
+          "name": "macOS",
+          "count": 1
+        }
+      ],
+      "sizes_total": 0,
+      "sizes": [],
+      "languages_total": 1,
+      "languages": [
+        {
+          "name": "English",
+          "count": 1
+        }
+      ],
+      "regions_total": 1,
+      "regions": [
+        {
+          "name": "North Carolina",
           "country": "United States",
           "country_code": "US",
           "code": null,
@@ -226,42 +285,21 @@
     },
     "7d": {
       "label": "Last 7 days",
-      "start": "2026-11-22",
-      "end": "2026-11-28",
+      "start": "2026-11-23",
+      "end": "2026-11-29",
       "pageviews": 53,
-      "pages_total": 17,
+      "pages_total": 18,
       "pages": [
         {
           "path": "/writing/iclr-2027-submission-volume-peer-review",
           "title": "ICLR 2027 registrations and the peer-review workload | Huseyin Ugur Yildiz",
           "path_id": 116031638,
           "event": false,
-          "count": 10,
+          "count": 9,
           "refs": [
             {
               "name": "Google",
-              "count": 9
-            }
-          ]
-        },
-        {
-          "path": "/",
-          "title": "Home | Huseyin Ugur Yildiz",
-          "path_id": 80749188,
-          "event": false,
-          "count": 8,
-          "refs": [
-            {
-              "name": "www.linkedin.com",
-              "count": 2
-            },
-            {
-              "name": "Google",
-              "count": 1
-            },
-            {
-              "name": "signals-and-systems.huguryildiz.com",
-              "count": 1
+              "count": 8
             }
           ]
         },
@@ -270,11 +308,32 @@
           "title": "Would you fail a student based on a Claude watermark alone? | Huseyin Ugur Yildiz",
           "path_id": 106047814,
           "event": false,
-          "count": 6,
+          "count": 7,
           "refs": [
             {
               "name": "Google",
-              "count": 5
+              "count": 6
+            }
+          ]
+        },
+        {
+          "path": "/",
+          "title": "Home | Huseyin Ugur Yildiz",
+          "path_id": 80749188,
+          "event": false,
+          "count": 7,
+          "refs": [
+            {
+              "name": "Google",
+              "count": 1
+            },
+            {
+              "name": "www.linkedin.com",
+              "count": 1
+            },
+            {
+              "name": "signals-and-systems.huguryildiz.com",
+              "count": 1
             }
           ]
         },
@@ -287,7 +346,7 @@
           "refs": [
             {
               "name": "Google",
-              "count": 3
+              "count": 4
             }
           ]
         },
@@ -354,9 +413,16 @@
           "count": 1
         },
         {
-          "path": "/writing/chatgpt-pro-research-workflow",
-          "title": "Where ChatGPT Pro reasoning fits in a research workflow | Huseyin Ugur Yildiz",
-          "path_id": 113231349,
+          "path": "/writing/submission-caps-ieee-twc-iclr-arxiv",
+          "title": "IEEE TWC, ICLR and arXiv now all cap submission volume | Huseyin Ugur Yildiz",
+          "path_id": 116297660,
+          "event": false,
+          "count": 1
+        },
+        {
+          "path": "/writing/asd-ste100-controlled-english-for-llms",
+          "title": "Andrej Karpathy on LLMs and ASD-STE100 controlled English | Huseyin Ugur Yildiz",
+          "path_id": 110726689,
           "event": false,
           "count": 1
         },
@@ -392,32 +458,32 @@
       "events_total": 0,
       "events": [],
       "hourly": [
-        2,
+        3,
         0,
         1,
         1,
         4,
         1,
-        0,
-        3,
+        2,
+        2,
         2,
         1,
         3,
         1,
-        1,
-        1,
+        2,
+        2,
         1,
         2,
         3,
-        3,
+        1,
         2,
         5,
-        3,
+        2,
         1,
-        7,
+        6,
         5
       ],
-      "countries_total": 8,
+      "countries_total": 7,
       "countries": [
         {
           "code": "CZ",
@@ -450,13 +516,8 @@
           "count": 1
         },
         {
-          "code": "KR",
-          "name": "South Korea",
-          "count": 1
-        },
-        {
-          "code": "SG",
-          "name": "Singapore",
+          "code": "JP",
+          "name": "Japan",
           "count": 1
         }
       ],
@@ -464,14 +525,14 @@
       "referrers": [
         {
           "name": "Google",
-          "count": 9
+          "count": 8
         }
       ],
       "browsers_total": 2,
       "browsers": [
         {
           "name": "Chrome",
-          "count": 8
+          "count": 7
         },
         {
           "name": "Safari",
@@ -485,12 +546,12 @@
           "count": 3
         },
         {
-          "name": "macOS",
+          "name": "Windows",
           "count": 3
         },
         {
-          "name": "Windows",
-          "count": 3
+          "name": "macOS",
+          "count": 2
         },
         {
           "name": "iOS",
@@ -503,10 +564,10 @@
       "languages": [
         {
           "name": "English",
-          "count": 7
+          "count": 6
         },
         {
-          "name": "Korean",
+          "name": "Japanese",
           "count": 1
         },
         {
@@ -528,14 +589,14 @@
           "count": 2
         },
         {
-          "name": "Georgia",
+          "name": "Illinois",
           "country": "United States",
           "country_code": "US",
           "code": null,
           "count": 1
         },
         {
-          "name": "Illinois",
+          "name": "Oregon",
           "country": "United States",
           "country_code": "US",
           "code": null,
@@ -560,17 +621,17 @@
     },
     "30d": {
       "label": "Last 30 days",
-      "start": "2026-10-30",
-      "end": "2026-11-28",
-      "pageviews": 294,
-      "pages_total": 31,
+      "start": "2026-10-31",
+      "end": "2026-11-29",
+      "pageviews": 286,
+      "pages_total": 32,
       "pages": [
         {
           "path": "/writing/iclr-2027-submission-volume-peer-review",
           "title": "ICLR 2027 registrations and the peer-review workload | Huseyin Ugur Yildiz",
           "path_id": 116031638,
           "event": false,
-          "count": 50,
+          "count": 51,
           "refs": [
             {
               "name": "Google",
@@ -594,15 +655,15 @@
               "count": 7
             },
             {
-              "name": "signals-and-systems.huguryildiz.com",
-              "count": 3
-            },
-            {
               "name": "scholar.google.com",
               "count": 2
             },
             {
               "name": "huguryildiz.com/writing/arxivisual-interactive-research-papers",
+              "count": 2
+            },
+            {
+              "name": "signals-and-systems.huguryildiz.com",
               "count": 2
             }
           ]
@@ -612,15 +673,15 @@
           "title": "arXivisual: interactive visual explanations for research papers | Huseyin Ugur Yildiz",
           "path_id": 106826525,
           "event": false,
-          "count": 31,
+          "count": 32,
           "refs": [
             {
               "name": "Google",
-              "count": 26
+              "count": 28
             },
             {
               "name": "www.bing.com",
-              "count": 2
+              "count": 1
             }
           ]
         },
@@ -629,11 +690,11 @@
           "title": "Publications | Huseyin Ugur Yildiz",
           "path_id": 80750273,
           "event": false,
-          "count": 18,
+          "count": 17,
           "refs": [
             {
               "name": "huguryildiz.com/research",
-              "count": 5
+              "count": 4
             },
             {
               "name": "huguryildiz.com",
@@ -658,62 +719,62 @@
           "title": "Still uploading your .tex files to Overleaf’s servers? | Huseyin Ugur Yildiz",
           "path_id": 98713527,
           "event": false,
-          "count": 15,
+          "count": 14,
           "refs": [
             {
               "name": "Google",
-              "count": 10
+              "count": 9
             }
           ]
-        },
-        {
-          "path": "/writing",
-          "title": "Writing | Huseyin Ugur Yildiz",
-          "path_id": 96360100,
-          "event": false,
-          "count": 13
-        },
-        {
-          "path": "/research",
-          "title": "Research | Huseyin Ugur Yildiz",
-          "path_id": 80750374,
-          "event": false,
-          "count": 13
-        },
-        {
-          "path": "/cv",
-          "title": "Curriculum Vitae | Huseyin Ugur Yildiz",
-          "path_id": 80749912,
-          "event": false,
-          "count": 13
-        },
-        {
-          "path": "/students",
-          "title": "Students | Huseyin Ugur Yildiz",
-          "path_id": 80840367,
-          "event": false,
-          "count": 12
-        },
-        {
-          "path": "/teaching",
-          "title": "Huseyin Ugur Yildiz",
-          "path_id": 80750338,
-          "event": false,
-          "count": 12
-        },
-        {
-          "path": "/writing/openai-math-release-citations-withdrawals",
-          "title": "OpenAI’s 722 mathematics manuscripts: citations, withdrawals, and proof dependencies | Huseyin Ugur Yildiz",
-          "path_id": 112277958,
-          "event": false,
-          "count": 11
         },
         {
           "path": "/writing/claude-watermark-academic-misconduct",
           "title": "Would you fail a student based on a Claude watermark alone? | Huseyin Ugur Yildiz",
           "path_id": 106047814,
           "event": false,
+          "count": 12
+        },
+        {
+          "path": "/writing",
+          "title": "Writing | Huseyin Ugur Yildiz",
+          "path_id": 96360100,
+          "event": false,
+          "count": 12
+        },
+        {
+          "path": "/cv",
+          "title": "Curriculum Vitae | Huseyin Ugur Yildiz",
+          "path_id": 80749912,
+          "event": false,
+          "count": 12
+        },
+        {
+          "path": "/students",
+          "title": "Students | Huseyin Ugur Yildiz",
+          "path_id": 80840367,
+          "event": false,
           "count": 11
+        },
+        {
+          "path": "/research",
+          "title": "Research | Huseyin Ugur Yildiz",
+          "path_id": 80750374,
+          "event": false,
+          "count": 11
+        },
+        {
+          "path": "/writing/openai-math-release-citations-withdrawals",
+          "title": "OpenAI’s 722 mathematics manuscripts: citations, withdrawals, and proof dependencies | Huseyin Ugur Yildiz",
+          "path_id": 112277958,
+          "event": false,
+          "count": 10
+        },
+        {
+          "path": "/teaching",
+          "title": "Huseyin Ugur Yildiz",
+          "path_id": 80750338,
+          "event": false,
+          "count": 9
         },
         {
           "path": "/writing/chatgpt-pro-research-workflow",
@@ -727,14 +788,14 @@
           "title": "Service | Huseyin Ugur Yildiz",
           "path_id": 80843167,
           "event": false,
-          "count": 8
+          "count": 7
         },
         {
           "path": "/software",
           "title": "Software – Hüseyin Uğur Yıldız | Huseyin Ugur Yildiz",
           "path_id": 109093284,
           "event": false,
-          "count": 7
+          "count": 6
         },
         {
           "path": "/writing/can-llms-jump-scientific-discovery",
@@ -763,6 +824,13 @@
           "path_id": 96633631,
           "event": false,
           "count": 3
+        },
+        {
+          "path": "/writing/submission-caps-ieee-twc-iclr-arxiv",
+          "title": "IEEE TWC, ICLR and arXiv now all cap submission volume | Huseyin Ugur Yildiz",
+          "path_id": 116297660,
+          "event": false,
+          "count": 2
         },
         {
           "path": "/stats",
@@ -800,16 +868,16 @@
           "count": 1
         },
         {
-          "path": "/writing/submission-caps-ieee-twc-iclr-arxiv",
-          "title": "IEEE TWC, ICLR and arXiv now all cap submission volume | Huseyin Ugur Yildiz",
-          "path_id": 116297660,
+          "path": "/writing/google-antigravity-science-program",
+          "title": "Selected for the Google Antigravity science program | Huseyin Ugur Yildiz",
+          "path_id": 115424872,
           "event": false,
           "count": 1
         },
         {
-          "path": "/writing/google-antigravity-science-program",
-          "title": "Selected for the Google Antigravity science program | Huseyin Ugur Yildiz",
-          "path_id": 115424872,
+          "path": "/writing/asd-ste100-controlled-english-for-llms",
+          "title": "Andrej Karpathy on LLMs and ASD-STE100 controlled English | Huseyin Ugur Yildiz",
+          "path_id": 110726689,
           "event": false,
           "count": 1
         },
@@ -860,37 +928,37 @@
         }
       ],
       "hourly": [
-        8,
-        16,
+        9,
+        7,
         11,
         7,
         24,
         20,
-        4,
-        8,
+        6,
+        7,
         9,
         7,
         15,
-        15,
-        5,
+        16,
+        6,
         10,
-        15,
+        14,
         12,
-        20,
+        21,
         13,
         9,
         24,
-        10,
         9,
-        11,
+        8,
+        10,
         12
       ],
-      "countries_total": 17,
+      "countries_total": 18,
       "countries": [
         {
           "code": "US",
           "name": "United States",
-          "count": 19
+          "count": 20
         },
         {
           "code": "KR",
@@ -915,11 +983,6 @@
         {
           "code": "NL",
           "name": "Netherlands",
-          "count": 2
-        },
-        {
-          "code": "VN",
-          "name": "Vietnam",
           "count": 2
         },
         {
@@ -958,6 +1021,11 @@
           "count": 1
         },
         {
+          "code": "JP",
+          "name": "Japan",
+          "count": 1
+        },
+        {
           "code": "SE",
           "name": "Sweden",
           "count": 1
@@ -970,6 +1038,11 @@
         {
           "code": "TR",
           "name": "Turkey",
+          "count": 1
+        },
+        {
+          "code": "VN",
+          "name": "Vietnam",
           "count": 1
         }
       ],
@@ -988,7 +1061,7 @@
         },
         {
           "name": "Safari",
-          "count": 9
+          "count": 10
         },
         {
           "name": "Firefox",
@@ -1002,16 +1075,16 @@
           "count": 17
         },
         {
-          "name": "Windows",
+          "name": "Linux",
           "count": 13
         },
         {
-          "name": "Linux",
+          "name": "Windows",
           "count": 12
         },
         {
           "name": "iOS",
-          "count": 6
+          "count": 7
         },
         {
           "name": "Android",
@@ -1020,7 +1093,7 @@
       ],
       "sizes_total": 0,
       "sizes": [],
-      "languages_total": 7,
+      "languages_total": 8,
       "languages": [
         {
           "name": "English",
@@ -1043,6 +1116,10 @@
           "count": 1
         },
         {
+          "name": "Japanese",
+          "count": 1
+        },
+        {
           "name": "Portuguese",
           "count": 1
         },
@@ -1059,6 +1136,13 @@
           "country_code": "US",
           "code": null,
           "count": 5
+        },
+        {
+          "name": "Oregon",
+          "country": "United States",
+          "country_code": "US",
+          "code": null,
+          "count": 3
         },
         {
           "name": "Gyeonggi-do",
@@ -1083,13 +1167,6 @@
         },
         {
           "name": "New York",
-          "country": "United States",
-          "country_code": "US",
-          "code": null,
-          "count": 2
-        },
-        {
-          "name": "Oregon",
           "country": "United States",
           "country_code": "US",
           "code": null,
@@ -1142,9 +1219,9 @@
     },
     "90d": {
       "label": "Last 90 days",
-      "start": "2026-08-31",
-      "end": "2026-11-28",
-      "pageviews": 677,
+      "start": "2026-09-01",
+      "end": "2026-11-29",
+      "pageviews": 679,
       "pages_total": 34,
       "pages": [
         {
@@ -1152,11 +1229,11 @@
           "title": "Home | Huseyin Ugur Yildiz",
           "path_id": 80749188,
           "event": false,
-          "count": 157,
+          "count": 154,
           "refs": [
             {
               "name": "Google",
-              "count": 27
+              "count": 25
             },
             {
               "name": "www.linkedin.com",
@@ -1181,11 +1258,11 @@
           "title": "arXivisual: interactive visual explanations for research papers | Huseyin Ugur Yildiz",
           "path_id": 106826525,
           "event": false,
-          "count": 69,
+          "count": 71,
           "refs": [
             {
               "name": "Google",
-              "count": 61
+              "count": 63
             },
             {
               "name": "www.bing.com",
@@ -1202,11 +1279,11 @@
           "title": "ICLR 2027 registrations and the peer-review workload | Huseyin Ugur Yildiz",
           "path_id": 116031638,
           "event": false,
-          "count": 52,
+          "count": 54,
           "refs": [
             {
               "name": "Google",
-              "count": 45
+              "count": 46
             }
           ]
         },
@@ -1215,7 +1292,7 @@
           "title": "Huseyin Ugur Yildiz",
           "path_id": 80750338,
           "event": false,
-          "count": 48,
+          "count": 47,
           "refs": [
             {
               "name": "Google",
@@ -1223,7 +1300,7 @@
             },
             {
               "name": "huguryildiz.com",
-              "count": 9
+              "count": 8
             },
             {
               "name": "huguryildiz.com/writing",
@@ -1287,7 +1364,7 @@
           "title": "Research | Huseyin Ugur Yildiz",
           "path_id": 80750374,
           "event": false,
-          "count": 31
+          "count": 30
         },
         {
           "path": "/writing/local-first-latex-workflow",
@@ -1329,7 +1406,7 @@
           "title": "Would you fail a student based on a Claude watermark alone? | Huseyin Ugur Yildiz",
           "path_id": 106047814,
           "event": false,
-          "count": 13
+          "count": 14
         },
         {
           "path": "/writing/can-llms-jump-scientific-discovery",
@@ -1374,6 +1451,13 @@
           "count": 6
         },
         {
+          "path": "/writing/asd-ste100-controlled-english-for-llms",
+          "title": "Andrej Karpathy on LLMs and ASD-STE100 controlled English | Huseyin Ugur Yildiz",
+          "path_id": 110726689,
+          "event": false,
+          "count": 5
+        },
+        {
           "path": "/writing/ai-layoff-trap",
           "title": "The AI Layoff Trap | Huseyin Ugur Yildiz",
           "path_id": 110093766,
@@ -1388,11 +1472,11 @@
           "count": 5
         },
         {
-          "path": "/writing/asd-ste100-controlled-english-for-llms",
-          "title": "Andrej Karpathy on LLMs and ASD-STE100 controlled English | Huseyin Ugur Yildiz",
-          "path_id": 110726689,
+          "path": "/writing/submission-caps-ieee-twc-iclr-arxiv",
+          "title": "IEEE TWC, ICLR and arXiv now all cap submission volume | Huseyin Ugur Yildiz",
+          "path_id": 116297660,
           "event": false,
-          "count": 4
+          "count": 3
         },
         {
           "path": "/writing/second-brain-for-ai-assisted-work",
@@ -1407,13 +1491,6 @@
           "path_id": 106190485,
           "event": false,
           "count": 3
-        },
-        {
-          "path": "/writing/submission-caps-ieee-twc-iclr-arxiv",
-          "title": "IEEE TWC, ICLR and arXiv now all cap submission volume | Huseyin Ugur Yildiz",
-          "path_id": 116297660,
-          "event": false,
-          "count": 2
         },
         {
           "path": "/writing/google-antigravity-science-program",
@@ -1504,24 +1581,24 @@
         }
       ],
       "hourly": [
-        19,
+        20,
         29,
         19,
-        15,
+        13,
         36,
         25,
-        14,
+        16,
         14,
         26,
         21,
         37,
-        31,
-        21,
-        34,
-        28,
-        42,
-        35,
+        32,
+        22,
+        33,
         29,
+        42,
+        36,
+        27,
         35,
         36,
         28,
@@ -1529,17 +1606,17 @@
         25,
         36
       ],
-      "countries_total": 21,
+      "countries_total": 20,
       "countries": [
         {
           "code": "TR",
           "name": "Turkey",
-          "count": 73
+          "count": 72
         },
         {
           "code": "US",
           "name": "United States",
-          "count": 40
+          "count": 39
         },
         {
           "code": "GB",
@@ -1627,11 +1704,6 @@
           "count": 1
         },
         {
-          "code": "PL",
-          "name": "Poland",
-          "count": 1
-        },
-        {
           "code": "TH",
           "name": "Thailand",
           "count": 1
@@ -1641,7 +1713,7 @@
       "referrers": [
         {
           "name": "Google",
-          "count": 27
+          "count": 25
         },
         {
           "name": "www.linkedin.com",
@@ -1688,7 +1760,7 @@
       "browsers": [
         {
           "name": "Chrome",
-          "count": 97
+          "count": 94
         },
         {
           "name": "Safari",
@@ -1703,7 +1775,7 @@
       "systems": [
         {
           "name": "Windows",
-          "count": 58
+          "count": 56
         },
         {
           "name": "iOS",
@@ -1711,7 +1783,7 @@
         },
         {
           "name": "macOS",
-          "count": 28
+          "count": 27
         },
         {
           "name": "Android",
@@ -1728,7 +1800,7 @@
       ],
       "sizes_total": 0,
       "sizes": [],
-      "languages_total": 11,
+      "languages_total": 9,
       "languages": [
         {
           "name": "English",
@@ -1747,10 +1819,6 @@
           "count": 4
         },
         {
-          "name": "(unknown)",
-          "count": 2
-        },
-        {
           "name": "Chinese",
           "count": 2
         },
@@ -1760,10 +1828,6 @@
         },
         {
           "name": "Kazakh",
-          "count": 1
-        },
-        {
-          "name": "Polish",
           "count": 1
         },
         {
@@ -1799,18 +1863,25 @@
           "count": 7
         },
         {
-          "name": "New York",
-          "country": "United States",
-          "country_code": "US",
-          "code": null,
-          "count": 6
-        },
-        {
           "name": "Georgia",
           "country": "United States",
           "country_code": "US",
           "code": null,
           "count": 5
+        },
+        {
+          "name": "New York",
+          "country": "United States",
+          "country_code": "US",
+          "code": null,
+          "count": 5
+        },
+        {
+          "name": "Virginia",
+          "country": "United States",
+          "country_code": "US",
+          "code": null,
+          "count": 4
         },
         {
           "name": "California",
@@ -1827,24 +1898,10 @@
           "count": 3
         },
         {
-          "name": "Virginia",
-          "country": "United States",
-          "country_code": "US",
-          "code": null,
-          "count": 3
-        },
-        {
           "name": "İzmir",
           "country": "Turkey",
           "country_code": "TR",
           "code": "35",
-          "count": 2
-        },
-        {
-          "name": "Florida",
-          "country": "United States",
-          "country_code": "US",
-          "code": null,
           "count": 2
         },
         {
@@ -1858,6 +1915,13 @@
           "name": "North Carolina",
           "country": "United States",
           "country_code": "US",
+          "code": null,
+          "count": 2
+        },
+        {
+          "name": "Karnataka",
+          "country": "India",
+          "country_code": "IN",
           "code": null,
           "count": 2
         },
@@ -1880,9 +1944,9 @@
     },
     "12m": {
       "label": "Last 12 months",
-      "start": "2025-11-29",
-      "end": "2026-11-28",
-      "pageviews": 1725,
+      "start": "2025-11-30",
+      "end": "2026-11-29",
+      "pageviews": 1733,
       "pages_total": 42,
       "pages": [
         {
@@ -1890,7 +1954,7 @@
           "title": "Home | Huseyin Ugur Yildiz",
           "path_id": 80749188,
           "event": false,
-          "count": 568,
+          "count": 569,
           "refs": [
             {
               "name": "Google",
@@ -2049,14 +2113,14 @@
           "title": "arXivisual: interactive visual explanations for research papers | Huseyin Ugur Yildiz",
           "path_id": 106826525,
           "event": false,
-          "count": 69
+          "count": 71
         },
         {
           "path": "/writing/iclr-2027-submission-volume-peer-review",
           "title": "ICLR 2027 registrations and the peer-review workload | Huseyin Ugur Yildiz",
           "path_id": 116031638,
           "event": false,
-          "count": 52
+          "count": 54
         },
         {
           "path": "/writing/openai-math-release-citations-withdrawals",
@@ -2094,6 +2158,13 @@
           "count": 14
         },
         {
+          "path": "/writing/claude-watermark-academic-misconduct",
+          "title": "Would you fail a student based on a Claude watermark alone? | Huseyin Ugur Yildiz",
+          "path_id": 106047814,
+          "event": false,
+          "count": 14
+        },
+        {
           "path": "/writing/can-llms-jump-scientific-discovery",
           "title": "Can LLMs really not jump, or are we defining the jump incorrectly? | Huseyin Ugur Yildiz",
           "path_id": 104195821,
@@ -2106,13 +2177,6 @@
           "path_id": 80840351,
           "event": false,
           "count": 14
-        },
-        {
-          "path": "/writing/claude-watermark-academic-misconduct",
-          "title": "Would you fail a student based on a Claude watermark alone? | Huseyin Ugur Yildiz",
-          "path_id": 106047814,
-          "event": false,
-          "count": 13
         },
         {
           "path": "/writing/chatgpt-pro-research-workflow",
@@ -2150,6 +2214,13 @@
           "count": 7
         },
         {
+          "path": "/writing/asd-ste100-controlled-english-for-llms",
+          "title": "Andrej Karpathy on LLMs and ASD-STE100 controlled English | Huseyin Ugur Yildiz",
+          "path_id": 110726689,
+          "event": false,
+          "count": 5
+        },
+        {
           "path": "/writing/ai-layoff-trap",
           "title": "The AI Layoff Trap | Huseyin Ugur Yildiz",
           "path_id": 110093766,
@@ -2162,13 +2233,6 @@
           "path_id": 96451161,
           "event": false,
           "count": 5
-        },
-        {
-          "path": "/writing/asd-ste100-controlled-english-for-llms",
-          "title": "Andrej Karpathy on LLMs and ASD-STE100 controlled English | Huseyin Ugur Yildiz",
-          "path_id": 110726689,
-          "event": false,
-          "count": 4
         },
         {
           "path": "/writing/ai-second-brain-can-remember-everything-and-still-be-wrong",
@@ -2199,6 +2263,13 @@
           "count": 4
         },
         {
+          "path": "/writing/submission-caps-ieee-twc-iclr-arxiv",
+          "title": "IEEE TWC, ICLR and arXiv now all cap submission volume | Huseyin Ugur Yildiz",
+          "path_id": 116297660,
+          "event": false,
+          "count": 3
+        },
+        {
           "path": "/writing/second-brain-for-ai-assisted-work",
           "title": "A second brain for AI-assisted work does not require Obsidian | Huseyin Ugur Yildiz",
           "path_id": 109489555,
@@ -2211,13 +2282,6 @@
           "path_id": 106190485,
           "event": false,
           "count": 3
-        },
-        {
-          "path": "/writing/submission-caps-ieee-twc-iclr-arxiv",
-          "title": "IEEE TWC, ICLR and arXiv now all cap submission volume | Huseyin Ugur Yildiz",
-          "path_id": 116297660,
-          "event": false,
-          "count": 2
         },
         {
           "path": "/writing/google-antigravity-science-program",
@@ -2336,23 +2400,23 @@
         }
       ],
       "hourly": [
-        54,
+        55,
         84,
         76,
         66,
         67,
         36,
-        18,
+        20,
         32,
         35,
         45,
         62,
-        83,
-        56,
-        97,
-        102,
+        84,
+        57,
+        98,
+        103,
         107,
-        110,
+        111,
         71,
         112,
         88,
@@ -2371,7 +2435,7 @@
         {
           "code": "US",
           "name": "United States",
-          "count": 96
+          "count": 97
         },
         {
           "code": "GB",
@@ -2630,7 +2694,7 @@
       "browsers": [
         {
           "name": "Chrome",
-          "count": 351
+          "count": 352
         },
         {
           "name": "Safari",
@@ -2653,7 +2717,7 @@
         },
         {
           "name": "Windows",
-          "count": 161
+          "count": 162
         },
         {
           "name": "macOS",
@@ -2682,7 +2746,7 @@
         },
         {
           "name": "English",
-          "count": 144
+          "count": 145
         },
         {
           "name": "Turkish",
@@ -2777,14 +2841,14 @@
           "count": 8
         },
         {
-          "name": "New York",
+          "name": "Virginia",
           "country": "United States",
           "country_code": "US",
           "code": null,
-          "count": 7
+          "count": 8
         },
         {
-          "name": "Virginia",
+          "name": "New York",
           "country": "United States",
           "country_code": "US",
           "code": null,
@@ -2838,8 +2902,8 @@
     "all": {
       "label": "All time",
       "start": "2019-01-01",
-      "end": "2026-11-28",
-      "pageviews": 1725,
+      "end": "2026-11-29",
+      "pageviews": 1733,
       "pages_total": 42,
       "pages": [
         {
@@ -2847,7 +2911,7 @@
           "title": "Home | Huseyin Ugur Yildiz",
           "path_id": 80749188,
           "event": false,
-          "count": 568,
+          "count": 569,
           "refs": [
             {
               "name": "Google",
@@ -3006,14 +3070,14 @@
           "title": "arXivisual: interactive visual explanations for research papers | Huseyin Ugur Yildiz",
           "path_id": 106826525,
           "event": false,
-          "count": 69
+          "count": 71
         },
         {
           "path": "/writing/iclr-2027-submission-volume-peer-review",
           "title": "ICLR 2027 registrations and the peer-review workload | Huseyin Ugur Yildiz",
           "path_id": 116031638,
           "event": false,
-          "count": 52
+          "count": 54
         },
         {
           "path": "/writing/openai-math-release-citations-withdrawals",
@@ -3051,6 +3115,13 @@
           "count": 14
         },
         {
+          "path": "/writing/claude-watermark-academic-misconduct",
+          "title": "Would you fail a student based on a Claude watermark alone? | Huseyin Ugur Yildiz",
+          "path_id": 106047814,
+          "event": false,
+          "count": 14
+        },
+        {
           "path": "/writing/can-llms-jump-scientific-discovery",
           "title": "Can LLMs really not jump, or are we defining the jump incorrectly? | Huseyin Ugur Yildiz",
           "path_id": 104195821,
@@ -3063,13 +3134,6 @@
           "path_id": 80840351,
           "event": false,
           "count": 14
-        },
-        {
-          "path": "/writing/claude-watermark-academic-misconduct",
-          "title": "Would you fail a student based on a Claude watermark alone? | Huseyin Ugur Yildiz",
-          "path_id": 106047814,
-          "event": false,
-          "count": 13
         },
         {
           "path": "/writing/chatgpt-pro-research-workflow",
@@ -3107,6 +3171,13 @@
           "count": 7
         },
         {
+          "path": "/writing/asd-ste100-controlled-english-for-llms",
+          "title": "Andrej Karpathy on LLMs and ASD-STE100 controlled English | Huseyin Ugur Yildiz",
+          "path_id": 110726689,
+          "event": false,
+          "count": 5
+        },
+        {
           "path": "/writing/ai-layoff-trap",
           "title": "The AI Layoff Trap | Huseyin Ugur Yildiz",
           "path_id": 110093766,
@@ -3119,13 +3190,6 @@
           "path_id": 96451161,
           "event": false,
           "count": 5
-        },
-        {
-          "path": "/writing/asd-ste100-controlled-english-for-llms",
-          "title": "Andrej Karpathy on LLMs and ASD-STE100 controlled English | Huseyin Ugur Yildiz",
-          "path_id": 110726689,
-          "event": false,
-          "count": 4
         },
         {
           "path": "/writing/ai-second-brain-can-remember-everything-and-still-be-wrong",
@@ -3156,6 +3220,13 @@
           "count": 4
         },
         {
+          "path": "/writing/submission-caps-ieee-twc-iclr-arxiv",
+          "title": "IEEE TWC, ICLR and arXiv now all cap submission volume | Huseyin Ugur Yildiz",
+          "path_id": 116297660,
+          "event": false,
+          "count": 3
+        },
+        {
           "path": "/writing/second-brain-for-ai-assisted-work",
           "title": "A second brain for AI-assisted work does not require Obsidian | Huseyin Ugur Yildiz",
           "path_id": 109489555,
@@ -3168,13 +3239,6 @@
           "path_id": 106190485,
           "event": false,
           "count": 3
-        },
-        {
-          "path": "/writing/submission-caps-ieee-twc-iclr-arxiv",
-          "title": "IEEE TWC, ICLR and arXiv now all cap submission volume | Huseyin Ugur Yildiz",
-          "path_id": 116297660,
-          "event": false,
-          "count": 2
         },
         {
           "path": "/writing/google-antigravity-science-program",
@@ -3293,23 +3357,23 @@
         }
       ],
       "hourly": [
-        54,
+        55,
         84,
         76,
         66,
         67,
         36,
-        18,
+        20,
         32,
         35,
         45,
         62,
-        83,
-        56,
-        97,
-        102,
+        84,
+        57,
+        98,
+        103,
         107,
-        110,
+        111,
         71,
         112,
         88,
@@ -3328,7 +3392,7 @@
         {
           "code": "US",
           "name": "United States",
-          "count": 96
+          "count": 97
         },
         {
           "code": "GB",
@@ -3587,7 +3651,7 @@
       "browsers": [
         {
           "name": "Chrome",
-          "count": 351
+          "count": 352
         },
         {
           "name": "Safari",
@@ -3610,7 +3674,7 @@
         },
         {
           "name": "Windows",
-          "count": 161
+          "count": 162
         },
         {
           "name": "macOS",
@@ -3639,7 +3703,7 @@
         },
         {
           "name": "English",
-          "count": 144
+          "count": 145
         },
         {
           "name": "Turkish",
@@ -3734,14 +3798,14 @@
           "count": 8
         },
         {
-          "name": "New York",
+          "name": "Virginia",
           "country": "United States",
           "country_code": "US",
           "code": null,
-          "count": 7
+          "count": 8
         },
         {
-          "name": "Virginia",
+          "name": "New York",
           "country": "United States",
           "country_code": "US",
           "code": null,
@@ -4980,7 +5044,11 @@
     },
     {
       "date": "2026-11-28",
-      "views": 0
+      "views": 2
+    },
+    {
+      "date": "2026-11-29",
+      "views": 6
     }
   ],
   "daily_breakdowns": {
@@ -31816,8 +31884,122 @@
       ]
     },
     "2026-11-28": {
-      "pageviews": 0,
-      "pages": [],
+      "pageviews": 2,
+      "pages": [
+        {
+          "path": "/writing/arxivisual-interactive-research-papers",
+          "title": "arXivisual: interactive visual explanations for research papers | Huseyin Ugur Yildiz",
+          "path_id": 106826525,
+          "event": false,
+          "count": 1
+        },
+        {
+          "path": "/",
+          "title": "Home | Huseyin Ugur Yildiz",
+          "path_id": 80749188,
+          "event": false,
+          "count": 1
+        }
+      ],
+      "events": [],
+      "hourly": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States",
+          "count": 1
+        }
+      ],
+      "referrers": [
+        {
+          "name": "Google",
+          "count": 1
+        }
+      ],
+      "browsers": [
+        {
+          "name": "Chrome",
+          "count": 1
+        }
+      ],
+      "systems": [
+        {
+          "name": "macOS",
+          "count": 1
+        }
+      ],
+      "sizes": [],
+      "languages": [
+        {
+          "name": "English",
+          "count": 1
+        }
+      ]
+    },
+    "2026-11-29": {
+      "pageviews": 6,
+      "pages": [
+        {
+          "path": "/writing/iclr-2027-submission-volume-peer-review",
+          "title": "ICLR 2027 registrations and the peer-review workload | Huseyin Ugur Yildiz",
+          "path_id": 116031638,
+          "event": false,
+          "count": 2
+        },
+        {
+          "path": "/writing/submission-caps-ieee-twc-iclr-arxiv",
+          "title": "IEEE TWC, ICLR and arXiv now all cap submission volume | Huseyin Ugur Yildiz",
+          "path_id": 116297660,
+          "event": false,
+          "count": 1
+        },
+        {
+          "path": "/writing/asd-ste100-controlled-english-for-llms",
+          "title": "Andrej Karpathy on LLMs and ASD-STE100 controlled English | Huseyin Ugur Yildiz",
+          "path_id": 110726689,
+          "event": false,
+          "count": 1
+        },
+        {
+          "path": "/writing/arxivisual-interactive-research-papers",
+          "title": "arXivisual: interactive visual explanations for research papers | Huseyin Ugur Yildiz",
+          "path_id": 106826525,
+          "event": false,
+          "count": 1
+        },
+        {
+          "path": "/writing/claude-watermark-academic-misconduct",
+          "title": "Would you fail a student based on a Claude watermark alone? | Huseyin Ugur Yildiz",
+          "path_id": 106047814,
+          "event": false,
+          "count": 1
+        }
+      ],
       "events": [],
       "hourly": [
         0,
@@ -31826,15 +32008,15 @@
         0,
         0,
         0,
+        2,
         0,
         0,
         0,
         0,
-        0,
-        0,
-        0,
-        0,
-        0,
+        1,
+        1,
+        1,
+        1,
         0,
         0,
         0,
@@ -31845,19 +32027,62 @@
         0,
         0
       ],
-      "countries": [],
-      "referrers": [],
-      "browsers": [],
-      "systems": [],
+      "countries": [
+        {
+          "code": "JP",
+          "name": "Japan",
+          "count": 1
+        },
+        {
+          "code": "US",
+          "name": "United States",
+          "count": 1
+        }
+      ],
+      "referrers": [
+        {
+          "name": "Google",
+          "count": 1
+        }
+      ],
+      "browsers": [
+        {
+          "name": "Chrome",
+          "count": 1
+        },
+        {
+          "name": "Safari",
+          "count": 1
+        }
+      ],
+      "systems": [
+        {
+          "name": "iOS",
+          "count": 1
+        },
+        {
+          "name": "Linux",
+          "count": 1
+        }
+      ],
       "sizes": [],
-      "languages": []
+      "languages": [
+        {
+          "name": "English",
+          "count": 1
+        },
+        {
+          "name": "Japanese",
+          "count": 1
+        }
+      ]
     }
   },
   "page_series": [
     {
       "path": "/",
       "title": "Home | Huseyin Ugur Yildiz",
-      "count": 568,
+      "count": 569,
       "stats": [
         {
           "date": "2026-02-05",
@@ -33045,10 +33270,14 @@
         },
         {
           "date": "2026-11-28",
-          "views": 0
+          "views": 1
         },
         {
           "date": "2026-11-29",
+          "views": 0
+        },
+        {
+          "date": "2026-11-30",
           "views": 0
         }
       ]
@@ -34249,6 +34478,10 @@
         {
           "date": "2026-11-29",
           "views": 0
+        },
+        {
+          "date": "2026-11-30",
+          "views": 0
         }
       ]
     },
@@ -35448,6 +35681,10 @@
         {
           "date": "2026-11-29",
           "views": 0
+        },
+        {
+          "date": "2026-11-30",
+          "views": 0
         }
       ]
     },
@@ -35694,6 +35931,10 @@
         },
         {
           "date": "2026-11-29",
+          "views": 0
+        },
+        {
+          "date": "2026-11-30",
           "views": 0
         }
       ]
@@ -36217,6 +36458,10 @@
         },
         {
           "date": "2026-11-29",
+          "views": 0
+        },
+        {
+          "date": "2026-11-30",
           "views": 0
         }
       ]
@@ -37417,6 +37662,10 @@
         {
           "date": "2026-11-29",
           "views": 0
+        },
+        {
+          "date": "2026-11-30",
+          "views": 0
         }
       ]
     },
@@ -38612,6 +38861,10 @@
         {
           "date": "2026-11-29",
           "views": 0
+        },
+        {
+          "date": "2026-11-30",
+          "views": 0
         }
       ]
     },
@@ -39806,6 +40059,10 @@
         },
         {
           "date": "2026-11-29",
+          "views": 0
+        },
+        {
+          "date": "2026-11-30",
           "views": 0
         }
       ]
@@ -41006,13 +41263,17 @@
         {
           "date": "2026-11-29",
           "views": 0
+        },
+        {
+          "date": "2026-11-30",
+          "views": 0
         }
       ]
     }
   ],
   "site": {},
   "totals": {
-    "pageviews": 1725,
+    "pageviews": 1733,
     "visitors": null
   },
   "pages": [
@@ -41021,7 +41282,7 @@
       "title": "Home | Huseyin Ugur Yildiz",
       "path_id": 80749188,
       "event": false,
-      "count": 568,
+      "count": 569,
       "refs": [
         {
           "name": "Google",
@@ -41180,14 +41441,14 @@
       "title": "arXivisual: interactive visual explanations for research papers | Huseyin Ugur Yildiz",
       "path_id": 106826525,
       "event": false,
-      "count": 69
+      "count": 71
     },
     {
       "path": "/writing/iclr-2027-submission-volume-peer-review",
       "title": "ICLR 2027 registrations and the peer-review workload | Huseyin Ugur Yildiz",
       "path_id": 116031638,
       "event": false,
-      "count": 52
+      "count": 54
     },
     {
       "path": "/writing/openai-math-release-citations-withdrawals",
@@ -41225,6 +41486,13 @@
       "count": 14
     },
     {
+      "path": "/writing/claude-watermark-academic-misconduct",
+      "title": "Would you fail a student based on a Claude watermark alone? | Huseyin Ugur Yildiz",
+      "path_id": 106047814,
+      "event": false,
+      "count": 14
+    },
+    {
       "path": "/writing/can-llms-jump-scientific-discovery",
       "title": "Can LLMs really not jump, or are we defining the jump incorrectly? | Huseyin Ugur Yildiz",
       "path_id": 104195821,
@@ -41237,13 +41505,6 @@
       "path_id": 80840351,
       "event": false,
       "count": 14
-    },
-    {
-      "path": "/writing/claude-watermark-academic-misconduct",
-      "title": "Would you fail a student based on a Claude watermark alone? | Huseyin Ugur Yildiz",
-      "path_id": 106047814,
-      "event": false,
-      "count": 13
     },
     {
       "path": "/writing/chatgpt-pro-research-workflow",
@@ -41281,6 +41542,13 @@
       "count": 7
     },
     {
+      "path": "/writing/asd-ste100-controlled-english-for-llms",
+      "title": "Andrej Karpathy on LLMs and ASD-STE100 controlled English | Huseyin Ugur Yildiz",
+      "path_id": 110726689,
+      "event": false,
+      "count": 5
+    },
+    {
       "path": "/writing/ai-layoff-trap",
       "title": "The AI Layoff Trap | Huseyin Ugur Yildiz",
       "path_id": 110093766,
@@ -41293,13 +41561,6 @@
       "path_id": 96451161,
       "event": false,
       "count": 5
-    },
-    {
-      "path": "/writing/asd-ste100-controlled-english-for-llms",
-      "title": "Andrej Karpathy on LLMs and ASD-STE100 controlled English | Huseyin Ugur Yildiz",
-      "path_id": 110726689,
-      "event": false,
-      "count": 4
     },
     {
       "path": "/writing/ai-second-brain-can-remember-everything-and-still-be-wrong",
@@ -41330,6 +41591,13 @@
       "count": 4
     },
     {
+      "path": "/writing/submission-caps-ieee-twc-iclr-arxiv",
+      "title": "IEEE TWC, ICLR and arXiv now all cap submission volume | Huseyin Ugur Yildiz",
+      "path_id": 116297660,
+      "event": false,
+      "count": 3
+    },
+    {
       "path": "/writing/second-brain-for-ai-assisted-work",
       "title": "A second brain for AI-assisted work does not require Obsidian | Huseyin Ugur Yildiz",
       "path_id": 109489555,
@@ -41342,13 +41610,6 @@
       "path_id": 106190485,
       "event": false,
       "count": 3
-    },
-    {
-      "path": "/writing/submission-caps-ieee-twc-iclr-arxiv",
-      "title": "IEEE TWC, ICLR and arXiv now all cap submission volume | Huseyin Ugur Yildiz",
-      "path_id": 116297660,
-      "event": false,
-      "count": 2
     },
     {
       "path": "/writing/google-antigravity-science-program",
@@ -41430,7 +41691,7 @@
     {
       "code": "US",
       "name": "United States",
-      "count": 96
+      "count": 97
     },
     {
       "code": "GB",
@@ -41687,7 +41948,7 @@
   "browsers": [
     {
       "name": "Chrome",
-      "count": 351
+      "count": 352
     },
     {
       "name": "Safari",
@@ -41709,7 +41970,7 @@
     },
     {
       "name": "Windows",
-      "count": 161
+      "count": 162
     },
     {
       "name": "macOS",
