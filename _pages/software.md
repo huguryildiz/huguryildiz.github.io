@@ -44,7 +44,8 @@ permalink: /software/
     <div>
       <h3>Internet of Algae Lab — Interactive channel simulations</h3>
       <p>A browser-based teaching lab for four communication channels in photosynthetic molecular
-        networks: quorum sensing, airborne VOC, electrical, and bioluminescent optical signaling.</p>
+        networks: quorum sensing, airborne VOC, electrical, and bioluminescent optical signaling. Developed in collaboration with
+        <a href="https://algaentia.com" target="_blank" rel="noopener">Algaentia BioTech Labs</a>.</p>
       <div class="links">
         <a class="ext" href="https://internet-of-algae-lab.vercel.app" target="_blank" rel="noopener"><svg class="licon" aria-hidden="true"><use href="#i-globe"/></svg> internet-of-algae-lab.vercel.app</a>
         <a class="ext" href="https://github.com/huguryildiz/internet-of-algae-lab" target="_blank" rel="noopener"><svg class="licon" aria-hidden="true"><use href="#i-github"/></svg> GitHub repository</a>
