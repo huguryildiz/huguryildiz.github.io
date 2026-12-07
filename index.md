@@ -313,6 +313,7 @@ modified: 2026-09-09
   <p class="more" style="margin-top:.7rem;"><a href="/software/">All software →</a></p>
   <h2 class="sec" id="home-news"><svg class="hicon" aria-hidden="true"><use href="#i-bell"/></svg>News</h2>
   <ul class="newslist">
+    <li><time>Oct 2026</time><svg class="nicon" aria-hidden="true"><use href="#i-badge"/></svg><span><a href="/writing/ieee-iot-journal-associate-editor/">Joined the editorial board of <i>IEEE Internet of Things Journal</i> as an Associate Editor</a>.</span></li>
     <li><time>Dec 2025</time><svg class="nicon" aria-hidden="true"><use href="#i-cap"/></svg><span><a href="https://www.linkedin.com/in/%C3%A7a%C4%9Fla-tantur-karag%C3%BCl-b834b0b5/" target="_blank" rel="noopener">Çağla Tantur Karagül<span class="sr-only"> (external)</span></a> successfully defended her Ph.D. dissertation at TOBB University of Economics and Technology.</span></li>
     <li><time>Nov 2025</time><svg class="nicon" aria-hidden="true"><use href="#i-mic"/></svg><span>Conference paper presented at IEEE TELFOR 2025: “Non-uniform k-connectivity for energy-efficient and reliable underwater wireless sensor networks”.</span></li>
     <li><time>Oct 2025</time><svg class="nicon" aria-hidden="true"><use href="#i-book"/></svg><span>Journal paper published in <i>IEEE Internet of Things Journal</i>: “Mitigating energy cost of connection reliability in UWSNs through non-uniform k-connectivity”.</span></li>
