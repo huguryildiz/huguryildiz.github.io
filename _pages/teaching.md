@@ -21,7 +21,8 @@ modified: 2026-09-26
       <p>A third-year undergraduate course covering probability models, discrete and continuous
         random variables, joint and conditional distributions, correlation, covariance, and expectation.</p>
       <div class="links"><span class="tag">{{ course.terms_web }}</span>
-        <a class="ext" href="https://www.tedu.edu.tr/ee-304" target="_blank" rel="noopener"><svg class="licon" aria-hidden="true"><use href="#i-link"/></svg> Course catalog</a></div>
+        <a class="ext" href="https://www.tedu.edu.tr/ee-304" target="_blank" rel="noopener"><svg class="licon" aria-hidden="true"><use href="#i-link"/></svg> Course catalog</a>
+        <a class="ext" href="https://probability-and-random-variables.huguryildiz.com/" target="_blank" rel="noopener"><svg class="licon" aria-hidden="true"><use href="#i-globe"/></svg> Course website</a></div>
     </div>
   </article>
 
