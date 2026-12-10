@@ -1,8 +1,8 @@
 {
-  "updated": "2026-12-09T16:07:46Z",
+  "updated": "2026-12-10T17:52:38Z",
   "range": {
     "start": "2026-02-05",
-    "end": "2026-12-09"
+    "end": "2026-12-10"
   },
   "window_order": [
     "today",
@@ -16,11 +16,132 @@
   "windows": {
     "today": {
       "label": "Today",
+      "start": "2026-12-10",
+      "end": "2026-12-10",
+      "pageviews": 6,
+      "pages_total": 5,
+      "pages": [
+        {
+          "path": "/writing/ieee-twc-submission-cap",
+          "title": "An academic rate limiter: IEEE TWC now caps authors at 36 new manuscripts a year | Huseyin Ugur Yildiz",
+          "path_id": 96633631,
+          "event": false,
+          "count": 2
+        },
+        {
+          "path": "/writing/frontierphysics-ai-agents-physics-research",
+          "title": "Can AI agents do physics research end to end? FrontierPhysics says not yet | Huseyin Ugur Yildiz",
+          "path_id": 132527602,
+          "event": false,
+          "count": 1
+        },
+        {
+          "path": "/software",
+          "title": "Software – Hüseyin Uğur Yıldız | Huseyin Ugur Yildiz",
+          "path_id": 109093284,
+          "event": false,
+          "count": 1
+        },
+        {
+          "path": "/service",
+          "title": "Service | Huseyin Ugur Yildiz",
+          "path_id": 80843167,
+          "event": false,
+          "count": 1
+        },
+        {
+          "path": "/cv",
+          "title": "Curriculum Vitae | Huseyin Ugur Yildiz",
+          "path_id": 80749912,
+          "event": false,
+          "count": 1
+        }
+      ],
+      "events_total": 0,
+      "events": [],
+      "hourly": [
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "countries_total": 1,
+      "countries": [
+        {
+          "code": "SG",
+          "name": "Singapore",
+          "count": 2
+        }
+      ],
+      "referrers_total": 0,
+      "referrers": [],
+      "browsers_total": 1,
+      "browsers": [
+        {
+          "name": "Chrome",
+          "count": 2
+        }
+      ],
+      "systems_total": 1,
+      "systems": [
+        {
+          "name": "Windows",
+          "count": 2
+        }
+      ],
+      "sizes_total": 0,
+      "sizes": [],
+      "languages_total": 1,
+      "languages": [
+        {
+          "name": "English",
+          "count": 2
+        }
+      ],
+      "regions_total": 0,
+      "regions": [],
+      "regions_unmatched": []
+    },
+    "yesterday": {
+      "label": "Yesterday",
       "start": "2026-12-09",
       "end": "2026-12-09",
-      "pageviews": 9,
-      "pages_total": 8,
+      "pageviews": 12,
+      "pages_total": 9,
       "pages": [
+        {
+          "path": "/writing/claude-watermark-academic-misconduct",
+          "title": "Would you fail a student based on a Claude watermark alone? | Huseyin Ugur Yildiz",
+          "path_id": 106047814,
+          "event": false,
+          "count": 3,
+          "refs": [
+            {
+              "name": "Google",
+              "count": 3
+            }
+          ]
+        },
         {
           "path": "/writing/riemann-hypothesis-two-unverified-claims",
           "title": "Two claimed proofs of the Riemann Hypothesis, neither verified | Huseyin Ugur Yildiz",
@@ -55,16 +176,9 @@
           ]
         },
         {
-          "path": "/software",
-          "title": "Software – Hüseyin Uğur Yıldız | Huseyin Ugur Yildiz",
-          "path_id": 109093284,
-          "event": false,
-          "count": 1
-        },
-        {
-          "path": "/writing/claude-watermark-academic-misconduct",
-          "title": "Would you fail a student based on a Claude watermark alone? | Huseyin Ugur Yildiz",
-          "path_id": 106047814,
+          "path": "/writing/openai-math-release-citations-withdrawals",
+          "title": "OpenAI’s 722 mathematics manuscripts: citations, withdrawals, and proof dependencies | Huseyin Ugur Yildiz",
+          "path_id": 112277958,
           "event": false,
           "count": 1,
           "refs": [
@@ -73,6 +187,13 @@
               "count": 1
             }
           ]
+        },
+        {
+          "path": "/software",
+          "title": "Software – Hüseyin Uğur Yıldız | Huseyin Ugur Yildiz",
+          "path_id": 109093284,
+          "event": false,
+          "count": 1
         },
         {
           "path": "/students",
@@ -101,7 +222,7 @@
       "hourly": [
         0,
         0,
-        0,
+        1,
         1,
         0,
         0,
@@ -118,39 +239,56 @@
         1,
         0,
         2,
+        1,
         0,
         0,
-        0,
-        0,
+        1,
         0
       ],
       "countries_total": 2,
       "countries": [
         {
-          "code": "NL",
-          "name": "Netherlands",
+          "code": "US",
+          "name": "United States",
+          "count": 2
+        },
+        {
+          "code": "AU",
+          "name": "Australia",
+          "count": 1
+        }
+      ],
+      "referrers_total": 1,
+      "referrers": [
+        {
+          "name": "Google",
+          "count": 3
+        }
+      ],
+      "browsers_total": 2,
+      "browsers": [
+        {
+          "name": "Safari",
+          "count": 2
+        },
+        {
+          "name": "Chrome",
+          "count": 1
+        }
+      ],
+      "systems_total": 3,
+      "systems": [
+        {
+          "name": "Android",
           "count": 1
         },
         {
-          "code": "US",
-          "name": "United States",
+          "name": "iOS",
           "count": 1
-        }
-      ],
-      "referrers_total": 0,
-      "referrers": [],
-      "browsers_total": 1,
-      "browsers": [
-        {
-          "name": "Chrome",
-          "count": 2
-        }
-      ],
-      "systems_total": 1,
-      "systems": [
+        },
         {
           "name": "macOS",
-          "count": 2
+          "count": 1
         }
       ],
       "sizes_total": 0,
@@ -159,199 +297,29 @@
       "languages": [
         {
           "name": "English",
-          "count": 2
+          "count": 3
         }
       ],
-      "regions_total": 2,
+      "regions_total": 3,
       "regions": [
         {
-          "name": "Groningen",
-          "country": "Netherlands",
-          "country_code": "NL",
-          "code": null,
-          "count": 1
-        },
-        {
-          "name": "Oregon",
+          "name": "New York",
           "country": "United States",
           "country_code": "US",
           "code": null,
           "count": 1
-        }
-      ],
-      "regions_unmatched": []
-    },
-    "yesterday": {
-      "label": "Yesterday",
-      "start": "2026-12-08",
-      "end": "2026-12-08",
-      "pageviews": 9,
-      "pages_total": 8,
-      "pages": [
-        {
-          "path": "/writing/perplexity-as-ai-safety-threshold",
-          "title": "Perplexity as an AI safety threshold: a good thermometer, not yet a thermostat | Huseyin Ugur Yildiz",
-          "path_id": 130737928,
-          "event": false,
-          "count": 2,
-          "refs": [
-            {
-              "name": "Google",
-              "count": 1
-            },
-            {
-              "name": "ucs-widget.corp.google.com",
-              "count": 1
-            }
-          ]
         },
         {
-          "path": "/writing/frontierphysics-ai-agents-physics-research",
-          "title": "Can AI agents do physics research end to end? FrontierPhysics says not yet | Huseyin Ugur Yildiz",
-          "path_id": 132527602,
-          "event": false,
+          "name": "North Carolina",
+          "country": "United States",
+          "country_code": "US",
+          "code": null,
           "count": 1
         },
         {
-          "path": "/writing/openai-math-release-citations-withdrawals",
-          "title": "OpenAI’s 722 mathematics manuscripts: citations, withdrawals, and proof dependencies | Huseyin Ugur Yildiz",
-          "path_id": 112277958,
-          "event": false,
-          "count": 1,
-          "refs": [
-            {
-              "name": "Google",
-              "count": 1
-            }
-          ]
-        },
-        {
-          "path": "/writing/arxivisual-interactive-research-papers",
-          "title": "arXivisual: interactive visual explanations for research papers | Huseyin Ugur Yildiz",
-          "path_id": 106826525,
-          "event": false,
-          "count": 1,
-          "refs": [
-            {
-              "name": "Google",
-              "count": 1
-            }
-          ]
-        },
-        {
-          "path": "/writing/claude-watermark-academic-misconduct",
-          "title": "Would you fail a student based on a Claude watermark alone? | Huseyin Ugur Yildiz",
-          "path_id": 106047814,
-          "event": false,
-          "count": 1
-        },
-        {
-          "path": "/writing",
-          "title": "Writing | Huseyin Ugur Yildiz",
-          "path_id": 96360100,
-          "event": false,
-          "count": 1
-        },
-        {
-          "path": "/service",
-          "title": "Service | Huseyin Ugur Yildiz",
-          "path_id": 80843167,
-          "event": false,
-          "count": 1
-        },
-        {
-          "path": "/students",
-          "title": "Students | Huseyin Ugur Yildiz",
-          "path_id": 80840367,
-          "event": false,
-          "count": 1
-        }
-      ],
-      "events_total": 0,
-      "events": [],
-      "hourly": [
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        1,
-        1,
-        2,
-        0,
-        0,
-        0,
-        1,
-        1,
-        0,
-        1,
-        0
-      ],
-      "countries_total": 2,
-      "countries": [
-        {
-          "code": "GB",
-          "name": "United Kingdom",
-          "count": 1
-        },
-        {
-          "code": "SE",
-          "name": "Sweden",
-          "count": 1
-        }
-      ],
-      "referrers_total": 2,
-      "referrers": [
-        {
-          "name": "Google",
-          "count": 1
-        },
-        {
-          "name": "ucs-widget.corp.google.com",
-          "count": 1
-        }
-      ],
-      "browsers_total": 1,
-      "browsers": [
-        {
-          "name": "Chrome",
-          "count": 2
-        }
-      ],
-      "systems_total": 2,
-      "systems": [
-        {
-          "name": "Chrome OS",
-          "count": 1
-        },
-        {
-          "name": "macOS",
-          "count": 1
-        }
-      ],
-      "sizes_total": 0,
-      "sizes": [],
-      "languages_total": 1,
-      "languages": [
-        {
-          "name": "English",
-          "count": 2
-        }
-      ],
-      "regions_total": 1,
-      "regions": [
-        {
-          "name": "Stockholm County",
-          "country": "Sweden",
-          "country_code": "SE",
+          "name": "New South Wales",
+          "country": "Australia",
+          "country_code": "AU",
           "code": null,
           "count": 1
         }
@@ -360,51 +328,41 @@
     },
     "7d": {
       "label": "Last 7 days",
-      "start": "2026-12-03",
-      "end": "2026-12-09",
-      "pageviews": 86,
+      "start": "2026-12-04",
+      "end": "2026-12-10",
+      "pageviews": 81,
       "pages_total": 25,
       "pages": [
-        {
-          "path": "/writing/arxivisual-interactive-research-papers",
-          "title": "arXivisual: interactive visual explanations for research papers | Huseyin Ugur Yildiz",
-          "path_id": 106826525,
-          "event": false,
-          "count": 11,
-          "refs": [
-            {
-              "name": "Google",
-              "count": 11
-            }
-          ]
-        },
-        {
-          "path": "/writing/perplexity-as-ai-safety-threshold",
-          "title": "Perplexity as an AI safety threshold: a good thermometer, not yet a thermostat | Huseyin Ugur Yildiz",
-          "path_id": 130737928,
-          "event": false,
-          "count": 7,
-          "refs": [
-            {
-              "name": "Google",
-              "count": 3
-            },
-            {
-              "name": "ucs-widget.corp.google.com",
-              "count": 1
-            }
-          ]
-        },
         {
           "path": "/writing/claude-watermark-academic-misconduct",
           "title": "Would you fail a student based on a Claude watermark alone? | Huseyin Ugur Yildiz",
           "path_id": 106047814,
           "event": false,
-          "count": 7,
+          "count": 8,
           "refs": [
             {
               "name": "Google",
-              "count": 5
+              "count": 6
+            }
+          ]
+        },
+        {
+          "path": "/writing/frontierphysics-ai-agents-physics-research",
+          "title": "Can AI agents do physics research end to end? FrontierPhysics says not yet | Huseyin Ugur Yildiz",
+          "path_id": 132527602,
+          "event": false,
+          "count": 6
+        },
+        {
+          "path": "/writing/arxivisual-interactive-research-papers",
+          "title": "arXivisual: interactive visual explanations for research papers | Huseyin Ugur Yildiz",
+          "path_id": 106826525,
+          "event": false,
+          "count": 6,
+          "refs": [
+            {
+              "name": "Google",
+              "count": 6
             }
           ]
         },
@@ -426,18 +384,25 @@
           ]
         },
         {
-          "path": "/writing/frontierphysics-ai-agents-physics-research",
-          "title": "Can AI agents do physics research end to end? FrontierPhysics says not yet | Huseyin Ugur Yildiz",
-          "path_id": 132527602,
-          "event": false,
-          "count": 5
-        },
-        {
           "path": "/writing",
           "title": "Writing | Huseyin Ugur Yildiz",
           "path_id": 96360100,
           "event": false,
-          "count": 5
+          "count": 5,
+          "refs": [
+            {
+              "name": "huguryildiz.com/teaching",
+              "count": 1
+            },
+            {
+              "name": "huguryildiz.com/software",
+              "count": 1
+            },
+            {
+              "name": "huguryildiz.com/writing/ai-second-brain-can-remember-everything-and-still-be-wrong",
+              "count": 1
+            }
+          ]
         },
         {
           "path": "/teaching",
@@ -447,9 +412,9 @@
           "count": 5
         },
         {
-          "path": "/writing/iclr-2027-submission-volume-peer-review",
-          "title": "ICLR 2027 registrations and the peer-review workload | Huseyin Ugur Yildiz",
-          "path_id": 116031638,
+          "path": "/writing/openai-math-release-citations-withdrawals",
+          "title": "OpenAI’s 722 mathematics manuscripts: citations, withdrawals, and proof dependencies | Huseyin Ugur Yildiz",
+          "path_id": 112277958,
           "event": false,
           "count": 4
         },
@@ -468,6 +433,13 @@
           "count": 4
         },
         {
+          "path": "/writing/perplexity-as-ai-safety-threshold",
+          "title": "Perplexity as an AI safety threshold: a good thermometer, not yet a thermostat | Huseyin Ugur Yildiz",
+          "path_id": 130737928,
+          "event": false,
+          "count": 3
+        },
+        {
           "path": "/writing/riemann-hypothesis-two-unverified-claims",
           "title": "Two claimed proofs of the Riemann Hypothesis, neither verified | Huseyin Ugur Yildiz",
           "path_id": 127715865,
@@ -482,9 +454,16 @@
           "count": 3
         },
         {
-          "path": "/writing/openai-math-release-citations-withdrawals",
-          "title": "OpenAI’s 722 mathematics manuscripts: citations, withdrawals, and proof dependencies | Huseyin Ugur Yildiz",
-          "path_id": 112277958,
+          "path": "/software",
+          "title": "Software – Hüseyin Uğur Yıldız | Huseyin Ugur Yildiz",
+          "path_id": 109093284,
+          "event": false,
+          "count": 3
+        },
+        {
+          "path": "/service",
+          "title": "Service | Huseyin Ugur Yildiz",
+          "path_id": 80843167,
           "event": false,
           "count": 3
         },
@@ -503,9 +482,9 @@
           "count": 3
         },
         {
-          "path": "/software",
-          "title": "Software – Hüseyin Uğur Yıldız | Huseyin Ugur Yildiz",
-          "path_id": 109093284,
+          "path": "/writing/iclr-2027-submission-volume-peer-review",
+          "title": "ICLR 2027 registrations and the peer-review workload | Huseyin Ugur Yildiz",
+          "path_id": 116031638,
           "event": false,
           "count": 2
         },
@@ -517,18 +496,11 @@
           "count": 2
         },
         {
-          "path": "/service",
-          "title": "Service | Huseyin Ugur Yildiz",
-          "path_id": 80843167,
+          "path": "/writing/ieee-twc-submission-cap",
+          "title": "An academic rate limiter: IEEE TWC now caps authors at 36 new manuscripts a year | Huseyin Ugur Yildiz",
+          "path_id": 96633631,
           "event": false,
           "count": 2
-        },
-        {
-          "path": "/writing/google-antigravity-science-program",
-          "title": "Selected for the Google Antigravity science program | Huseyin Ugur Yildiz",
-          "path_id": 115424872,
-          "event": false,
-          "count": 1
         },
         {
           "path": "/writing/asd-ste100-controlled-english-for-llms",
@@ -578,40 +550,40 @@
       "hourly": [
         1,
         0,
-        16,
-        3,
+        15,
+        4,
         2,
         3,
         3,
-        0,
-        3,
-        4,
         1,
-        4,
-        1,
-        4,
-        9,
-        3,
-        3,
-        1,
-        5,
-        5,
-        3,
         2,
         3,
+        3,
+        2,
+        1,
+        4,
+        8,
+        2,
+        3,
+        1,
+        4,
+        6,
+        1,
+        1,
+        4,
         7
       ],
-      "countries_total": 8,
+      "countries_total": 4,
       "countries": [
         {
-          "code": "IN",
-          "name": "India",
-          "count": 3
+          "code": "US",
+          "name": "United States",
+          "count": 5
         },
         {
-          "code": "KR",
-          "name": "South Korea",
-          "count": 2
+          "code": "AU",
+          "name": "Australia",
+          "count": 1
         },
         {
           "code": "CA",
@@ -619,28 +591,8 @@
           "count": 1
         },
         {
-          "code": "FR",
-          "name": "France",
-          "count": 1
-        },
-        {
           "code": "GB",
           "name": "United Kingdom",
-          "count": 1
-        },
-        {
-          "code": "IR",
-          "name": "Iran",
-          "count": 1
-        },
-        {
-          "code": "PL",
-          "name": "Poland",
-          "count": 1
-        },
-        {
-          "code": "TW",
-          "name": "Taiwan",
           "count": 1
         }
       ],
@@ -648,80 +600,85 @@
       "referrers": [
         {
           "name": "Google",
-          "count": 11
+          "count": 6
         }
       ],
-      "browsers_total": 3,
+      "browsers_total": 2,
       "browsers": [
         {
-          "name": "Chrome",
-          "count": 9
-        },
-        {
-          "name": "Firefox",
-          "count": 1
-        },
-        {
           "name": "Safari",
-          "count": 1
+          "count": 5
+        },
+        {
+          "name": "Chrome",
+          "count": 3
         }
       ],
-      "systems_total": 4,
+      "systems_total": 3,
       "systems": [
         {
-          "name": "Windows",
-          "count": 6
+          "name": "iOS",
+          "count": 3
+        },
+        {
+          "name": "macOS",
+          "count": 3
         },
         {
           "name": "Android",
           "count": 2
-        },
-        {
-          "name": "macOS",
-          "count": 2
-        },
-        {
-          "name": "iOS",
-          "count": 1
         }
       ],
       "sizes_total": 0,
       "sizes": [],
-      "languages_total": 3,
+      "languages_total": 1,
       "languages": [
         {
           "name": "English",
           "count": 8
-        },
-        {
-          "name": "Korean",
-          "count": 2
-        },
-        {
-          "name": "French",
-          "count": 1
         }
       ],
-      "regions_total": 6,
+      "regions_total": 8,
       "regions": [
         {
-          "name": "Tamil Nadu",
-          "country": "India",
-          "country_code": "IN",
-          "code": null,
-          "count": 2
-        },
-        {
-          "name": "Incheon",
-          "country": "South Korea",
-          "country_code": "KR",
+          "name": "California",
+          "country": "United States",
+          "country_code": "US",
           "code": null,
           "count": 1
         },
         {
-          "name": "Seoul",
-          "country": "South Korea",
-          "country_code": "KR",
+          "name": "Florida",
+          "country": "United States",
+          "country_code": "US",
+          "code": null,
+          "count": 1
+        },
+        {
+          "name": "Illinois",
+          "country": "United States",
+          "country_code": "US",
+          "code": null,
+          "count": 1
+        },
+        {
+          "name": "New York",
+          "country": "United States",
+          "country_code": "US",
+          "code": null,
+          "count": 1
+        },
+        {
+          "name": "North Carolina",
+          "country": "United States",
+          "country_code": "US",
+          "code": null,
+          "count": 1
+        },
+        {
+          "name": "New South Wales",
+          "country": "Australia",
+          "country_code": "AU",
           "code": null,
           "count": 1
         },
@@ -733,14 +690,7 @@
           "count": 1
         },
         {
-          "name": "Île-de-France",
-          "country": "France",
-          "country_code": "FR",
-          "code": null,
-          "count": 1
-        },
-        {
-          "name": "England",
+          "name": "Scotland",
           "country": "United Kingdom",
           "country_code": "GB",
           "code": null,
@@ -751,9 +701,9 @@
     },
     "30d": {
       "label": "Last 30 days",
-      "start": "2026-11-10",
-      "end": "2026-12-09",
-      "pageviews": 295,
+      "start": "2026-11-11",
+      "end": "2026-12-10",
+      "pageviews": 296,
       "pages_total": 34,
       "pages": [
         {
@@ -761,11 +711,11 @@
           "title": "arXivisual: interactive visual explanations for research papers | Huseyin Ugur Yildiz",
           "path_id": 106826525,
           "event": false,
-          "count": 42,
+          "count": 41,
           "refs": [
             {
               "name": "Google",
-              "count": 38
+              "count": 37
             },
             {
               "name": "www.bing.com",
@@ -791,18 +741,18 @@
           "title": "Home | Huseyin Ugur Yildiz",
           "path_id": 80749188,
           "event": false,
-          "count": 35,
+          "count": 32,
           "refs": [
             {
               "name": "Google",
-              "count": 5
-            },
-            {
-              "name": "www.linkedin.com",
-              "count": 3
+              "count": 4
             },
             {
               "name": "com.linkedin.android",
+              "count": 2
+            },
+            {
+              "name": "www.linkedin.com",
               "count": 2
             },
             {
@@ -810,7 +760,7 @@
               "count": 1
             },
             {
-              "name": "localhost:8501",
+              "name": "scholar.google.co.za",
               "count": 1
             }
           ]
@@ -820,11 +770,11 @@
           "title": "Would you fail a student based on a Claude watermark alone? | Huseyin Ugur Yildiz",
           "path_id": 106047814,
           "event": false,
-          "count": 20,
+          "count": 21,
           "refs": [
             {
               "name": "Google",
-              "count": 16
+              "count": 17
             }
           ]
         },
@@ -879,25 +829,32 @@
           "count": 12
         },
         {
+          "path": "/cv",
+          "title": "Curriculum Vitae | Huseyin Ugur Yildiz",
+          "path_id": 80749912,
+          "event": false,
+          "count": 11
+        },
+        {
           "path": "/research",
           "title": "Research | Huseyin Ugur Yildiz",
           "path_id": 80750374,
           "event": false,
-          "count": 11
+          "count": 10
         },
         {
           "path": "/writing/local-first-latex-workflow",
           "title": "Still uploading your .tex files to Overleaf’s servers? | Huseyin Ugur Yildiz",
           "path_id": 98713527,
           "event": false,
-          "count": 10
+          "count": 9
         },
         {
-          "path": "/cv",
-          "title": "Curriculum Vitae | Huseyin Ugur Yildiz",
-          "path_id": 80749912,
+          "path": "/service",
+          "title": "Service | Huseyin Ugur Yildiz",
+          "path_id": 80843167,
           "event": false,
-          "count": 10
+          "count": 9
         },
         {
           "path": "/writing/perplexity-as-ai-safety-threshold",
@@ -907,16 +864,9 @@
           "count": 8
         },
         {
-          "path": "/writing/can-llms-jump-scientific-discovery",
-          "title": "Can LLMs really not jump, or are we defining the jump incorrectly? | Huseyin Ugur Yildiz",
-          "path_id": 104195821,
-          "event": false,
-          "count": 8
-        },
-        {
-          "path": "/service",
-          "title": "Service | Huseyin Ugur Yildiz",
-          "path_id": 80843167,
+          "path": "/writing/openai-math-release-citations-withdrawals",
+          "title": "OpenAI’s 722 mathematics manuscripts: citations, withdrawals, and proof dependencies | Huseyin Ugur Yildiz",
+          "path_id": 112277958,
           "event": false,
           "count": 8
         },
@@ -928,25 +878,25 @@
           "count": 7
         },
         {
-          "path": "/writing/openai-math-release-citations-withdrawals",
-          "title": "OpenAI’s 722 mathematics manuscripts: citations, withdrawals, and proof dependencies | Huseyin Ugur Yildiz",
-          "path_id": 112277958,
-          "event": false,
-          "count": 7
-        },
-        {
           "path": "/software",
           "title": "Software – Hüseyin Uğur Yıldız | Huseyin Ugur Yildiz",
           "path_id": 109093284,
           "event": false,
-          "count": 6
+          "count": 7
+        },
+        {
+          "path": "/writing/can-llms-jump-scientific-discovery",
+          "title": "Can LLMs really not jump, or are we defining the jump incorrectly? | Huseyin Ugur Yildiz",
+          "path_id": 104195821,
+          "event": false,
+          "count": 7
         },
         {
           "path": "/writing/frontierphysics-ai-agents-physics-research",
           "title": "Can AI agents do physics research end to end? FrontierPhysics says not yet | Huseyin Ugur Yildiz",
           "path_id": 132527602,
           "event": false,
-          "count": 5
+          "count": 6
         },
         {
           "path": "/writing/ai-layoff-trap",
@@ -973,6 +923,13 @@
           "path": "/writing/google-antigravity-science-program",
           "title": "Selected for the Google Antigravity science program | Huseyin Ugur Yildiz",
           "path_id": 115424872,
+          "event": false,
+          "count": 3
+        },
+        {
+          "path": "/writing/ieee-twc-submission-cap",
+          "title": "An academic rate limiter: IEEE TWC now caps authors at 36 new manuscripts a year | Huseyin Ugur Yildiz",
+          "path_id": 96633631,
           "event": false,
           "count": 3
         },
@@ -1040,13 +997,6 @@
           "count": 1
         },
         {
-          "path": "/writing/ieee-twc-submission-cap",
-          "title": "An academic rate limiter: IEEE TWC now caps authors at 36 new manuscripts a year | Huseyin Ugur Yildiz",
-          "path_id": 96633631,
-          "event": false,
-          "count": 1
-        },
-        {
           "path": "/writing/kairos-university-timetabling",
           "title": "A university timetable can look clean on paper and still break in operation | Huseyin Ugur Yildiz",
           "path_id": 96360102,
@@ -1074,27 +1024,27 @@
       "hourly": [
         12,
         5,
-        24,
-        5,
+        25,
+        7,
         25,
         14,
         13,
-        6,
+        7,
+        8,
         9,
         10,
-        9,
-        13,
+        12,
         3,
         8,
         22,
-        12,
+        10,
         10,
         8,
         14,
         17,
         12,
         11,
-        17,
+        18,
         16
       ],
       "countries_total": 19,
@@ -1102,7 +1052,7 @@
         {
           "code": "IN",
           "name": "India",
-          "count": 9
+          "count": 8
         },
         {
           "code": "CH",
@@ -1199,7 +1149,7 @@
       "referrers": [
         {
           "name": "Google",
-          "count": 38
+          "count": 37
         },
         {
           "name": "www.bing.com",
@@ -1210,7 +1160,7 @@
       "browsers": [
         {
           "name": "Chrome",
-          "count": 28
+          "count": 27
         },
         {
           "name": "Safari",
@@ -1225,7 +1175,7 @@
       "systems": [
         {
           "name": "Windows",
-          "count": 15
+          "count": 14
         },
         {
           "name": "iOS",
@@ -1250,7 +1200,7 @@
       "languages": [
         {
           "name": "English",
-          "count": 32
+          "count": 31
         },
         {
           "name": "Korean",
@@ -1288,7 +1238,7 @@
           "country": "India",
           "country_code": "IN",
           "code": null,
-          "count": 3
+          "count": 2
         },
         {
           "name": "Tamil Nadu",
@@ -1372,9 +1322,9 @@
     },
     "90d": {
       "label": "Last 90 days",
-      "start": "2026-09-11",
-      "end": "2026-12-09",
-      "pageviews": 739,
+      "start": "2026-09-12",
+      "end": "2026-12-10",
+      "pageviews": 744,
       "pages_total": 37,
       "pages": [
         {
@@ -1382,11 +1332,11 @@
           "title": "Home | Huseyin Ugur Yildiz",
           "path_id": 80749188,
           "event": false,
-          "count": 139,
+          "count": 136,
           "refs": [
             {
               "name": "Google",
-              "count": 21
+              "count": 20
             },
             {
               "name": "www.linkedin.com",
@@ -1470,40 +1420,36 @@
           ]
         },
         {
-          "path": "/publications",
-          "title": "Publications | Huseyin Ugur Yildiz",
-          "path_id": 80750273,
+          "path": "/writing/openai-math-release-citations-withdrawals",
+          "title": "OpenAI’s 722 mathematics manuscripts: citations, withdrawals, and proof dependencies | Huseyin Ugur Yildiz",
+          "path_id": 112277958,
           "event": false,
           "count": 40,
           "refs": [
             {
-              "name": "huguryildiz.com",
-              "count": 10
-            },
-            {
-              "name": "huguryildiz.com/research",
-              "count": 7
+              "name": "Google",
+              "count": 26
             },
             {
               "name": "huguryildiz.com/writing",
               "count": 2
             },
             {
-              "name": "huguryildiz.com/writing/arxivisual-interactive-research-papers",
-              "count": 2
+              "name": "gemini.google.com",
+              "count": 1
             },
             {
-              "name": "huguryildiz.com/service",
+              "name": "postcutoff.com",
               "count": 1
             }
           ]
         },
         {
-          "path": "/writing/openai-math-release-citations-withdrawals",
-          "title": "OpenAI’s 722 mathematics manuscripts: citations, withdrawals, and proof dependencies | Huseyin Ugur Yildiz",
-          "path_id": 112277958,
+          "path": "/publications",
+          "title": "Publications | Huseyin Ugur Yildiz",
+          "path_id": 80750273,
           "event": false,
-          "count": 39
+          "count": 40
         },
         {
           "path": "/students",
@@ -1538,28 +1484,28 @@
           "title": "Curriculum Vitae | Huseyin Ugur Yildiz",
           "path_id": 80749912,
           "event": false,
-          "count": 26
+          "count": 27
         },
         {
           "path": "/writing/claude-watermark-academic-misconduct",
           "title": "Would you fail a student based on a Claude watermark alone? | Huseyin Ugur Yildiz",
           "path_id": 106047814,
           "event": false,
-          "count": 21
+          "count": 23
         },
         {
           "path": "/service",
           "title": "Service | Huseyin Ugur Yildiz",
           "path_id": 80843167,
           "event": false,
-          "count": 18
+          "count": 19
         },
         {
           "path": "/software",
           "title": "Software – Hüseyin Uğur Yıldız | Huseyin Ugur Yildiz",
           "path_id": 109093284,
           "event": false,
-          "count": 17
+          "count": 18
         },
         {
           "path": "/writing/chatgpt-pro-research-workflow",
@@ -1597,6 +1543,13 @@
           "count": 8
         },
         {
+          "path": "/writing/frontierphysics-ai-agents-physics-research",
+          "title": "Can AI agents do physics research end to end? FrontierPhysics says not yet | Huseyin Ugur Yildiz",
+          "path_id": 132527602,
+          "event": false,
+          "count": 6
+        },
+        {
           "path": "/writing/asd-ste100-controlled-english-for-llms",
           "title": "Andrej Karpathy on LLMs and ASD-STE100 controlled English | Huseyin Ugur Yildiz",
           "path_id": 110726689,
@@ -1604,16 +1557,16 @@
           "count": 6
         },
         {
-          "path": "/writing/forced-euler-blowup-lean-verification",
-          "title": "What a Lean-verified forced Euler blow-up does — and does not — show | Huseyin Ugur Yildiz",
-          "path_id": 106131609,
+          "path": "/writing/ieee-twc-submission-cap",
+          "title": "An academic rate limiter: IEEE TWC now caps authors at 36 new manuscripts a year | Huseyin Ugur Yildiz",
+          "path_id": 96633631,
           "event": false,
           "count": 6
         },
         {
-          "path": "/writing/frontierphysics-ai-agents-physics-research",
-          "title": "Can AI agents do physics research end to end? FrontierPhysics says not yet | Huseyin Ugur Yildiz",
-          "path_id": 132527602,
+          "path": "/writing/forced-euler-blowup-lean-verification",
+          "title": "What a Lean-verified forced Euler blow-up does — and does not — show | Huseyin Ugur Yildiz",
+          "path_id": 106131609,
           "event": false,
           "count": 5
         },
@@ -1642,13 +1595,6 @@
           "path": "/writing/ai-second-brain-can-remember-everything-and-still-be-wrong",
           "title": "An AI second brain can remember everything and still be wrong | Huseyin Ugur Yildiz",
           "path_id": 99994300,
-          "event": false,
-          "count": 4
-        },
-        {
-          "path": "/writing/ieee-twc-submission-cap",
-          "title": "An academic rate limiter: IEEE TWC now caps authors at 36 new manuscripts a year | Huseyin Ugur Yildiz",
-          "path_id": 96633631,
           "event": false,
           "count": 4
         },
@@ -1750,24 +1696,24 @@
       "hourly": [
         20,
         32,
-        33,
-        16,
+        34,
+        18,
         37,
         28,
         22,
-        12,
-        28,
+        13,
+        29,
         22,
-        37,
-        33,
+        39,
+        32,
         21,
         36,
         36,
-        46,
+        44,
         36,
         27,
         36,
-        45,
+        46,
         28,
         39,
         31,
@@ -1778,7 +1724,7 @@
         {
           "code": "TR",
           "name": "Turkey",
-          "count": 55
+          "count": 52
         },
         {
           "code": "US",
@@ -1880,7 +1826,7 @@
       "referrers": [
         {
           "name": "Google",
-          "count": 21
+          "count": 20
         },
         {
           "name": "www.linkedin.com",
@@ -1927,22 +1873,22 @@
       "browsers": [
         {
           "name": "Chrome",
-          "count": 90
+          "count": 89
         },
         {
           "name": "Safari",
-          "count": 37
+          "count": 36
         },
         {
           "name": "Firefox",
-          "count": 9
+          "count": 8
         }
       ],
       "systems_total": 6,
       "systems": [
         {
           "name": "Windows",
-          "count": 55
+          "count": 54
         },
         {
           "name": "macOS",
@@ -1950,7 +1896,7 @@
         },
         {
           "name": "iOS",
-          "count": 25
+          "count": 24
         },
         {
           "name": "Linux",
@@ -1958,7 +1904,7 @@
         },
         {
           "name": "Android",
-          "count": 12
+          "count": 11
         },
         {
           "name": "Windows Phone",
@@ -1971,7 +1917,7 @@
       "languages": [
         {
           "name": "English",
-          "count": 91
+          "count": 88
         },
         {
           "name": "Turkish",
@@ -2013,14 +1959,14 @@
           "country": "Turkey",
           "country_code": "TR",
           "code": "06",
-          "count": 31
+          "count": 30
         },
         {
           "name": "İstanbul",
           "country": "Turkey",
           "country_code": "TR",
           "code": "34",
-          "count": 11
+          "count": 10
         },
         {
           "name": "California",
@@ -2097,9 +2043,9 @@
     },
     "12m": {
       "label": "Last 12 months",
-      "start": "2025-12-10",
-      "end": "2026-12-09",
-      "pageviews": 1861,
+      "start": "2025-12-11",
+      "end": "2026-12-10",
+      "pageviews": 1870,
       "pages_total": 44,
       "pages": [
         {
@@ -2165,7 +2111,7 @@
           "title": "Curriculum Vitae | Huseyin Ugur Yildiz",
           "path_id": 80749912,
           "event": false,
-          "count": 170,
+          "count": 171,
           "refs": [
             {
               "name": "Google",
@@ -2266,7 +2212,7 @@
           "title": "Service | Huseyin Ugur Yildiz",
           "path_id": 80843167,
           "event": false,
-          "count": 84
+          "count": 85
         },
         {
           "path": "/writing/iclr-2027-submission-volume-peer-review",
@@ -2276,18 +2222,18 @@
           "count": 60
         },
         {
+          "path": "/writing/openai-math-release-citations-withdrawals",
+          "title": "OpenAI’s 722 mathematics manuscripts: citations, withdrawals, and proof dependencies | Huseyin Ugur Yildiz",
+          "path_id": 112277958,
+          "event": false,
+          "count": 40
+        },
+        {
           "path": "/writing",
           "title": "Writing | Huseyin Ugur Yildiz",
           "path_id": 96360100,
           "event": false,
           "count": 40
-        },
-        {
-          "path": "/writing/openai-math-release-citations-withdrawals",
-          "title": "OpenAI’s 722 mathematics manuscripts: citations, withdrawals, and proof dependencies | Huseyin Ugur Yildiz",
-          "path_id": 112277958,
-          "event": false,
-          "count": 39
         },
         {
           "path": "/writing/local-first-latex-workflow",
@@ -2308,14 +2254,14 @@
           "title": "Would you fail a student based on a Claude watermark alone? | Huseyin Ugur Yildiz",
           "path_id": 106047814,
           "event": false,
-          "count": 22
+          "count": 24
         },
         {
           "path": "/software",
           "title": "Software – Hüseyin Uğur Yıldız | Huseyin Ugur Yildiz",
           "path_id": 109093284,
           "event": false,
-          "count": 17
+          "count": 18
         },
         {
           "path": "/writing/can-llms-jump-scientific-discovery",
@@ -2339,18 +2285,18 @@
           "count": 14
         },
         {
+          "path": "/writing/ieee-twc-submission-cap",
+          "title": "An academic rate limiter: IEEE TWC now caps authors at 36 new manuscripts a year | Huseyin Ugur Yildiz",
+          "path_id": 96633631,
+          "event": false,
+          "count": 12
+        },
+        {
           "path": "/stats",
           "title": "Site Stats | Huseyin Ugur Yildiz",
           "path_id": 95945764,
           "event": false,
           "count": 11
-        },
-        {
-          "path": "/writing/ieee-twc-submission-cap",
-          "title": "An academic rate limiter: IEEE TWC now caps authors at 36 new manuscripts a year | Huseyin Ugur Yildiz",
-          "path_id": 96633631,
-          "event": false,
-          "count": 10
         },
         {
           "path": "/writing/ai-layoff-trap",
@@ -2381,6 +2327,13 @@
           "count": 8
         },
         {
+          "path": "/writing/frontierphysics-ai-agents-physics-research",
+          "title": "Can AI agents do physics research end to end? FrontierPhysics says not yet | Huseyin Ugur Yildiz",
+          "path_id": 132527602,
+          "event": false,
+          "count": 6
+        },
+        {
           "path": "/writing/asd-ste100-controlled-english-for-llms",
           "title": "Andrej Karpathy on LLMs and ASD-STE100 controlled English | Huseyin Ugur Yildiz",
           "path_id": 110726689,
@@ -2393,13 +2346,6 @@
           "path_id": 99994300,
           "event": false,
           "count": 6
-        },
-        {
-          "path": "/writing/frontierphysics-ai-agents-physics-research",
-          "title": "Can AI agents do physics research end to end? FrontierPhysics says not yet | Huseyin Ugur Yildiz",
-          "path_id": 132527602,
-          "event": false,
-          "count": 5
         },
         {
           "path": "/writing/ai-assisted-proof-derivative-free-optimization",
@@ -2569,15 +2515,15 @@
       "hourly": [
         61,
         88,
-        92,
-        69,
+        93,
+        71,
         69,
         39,
         27,
-        32,
-        39,
+        33,
+        40,
         49,
-        63,
+        65,
         90,
         58,
         103,
@@ -2586,10 +2532,10 @@
         114,
         74,
         118,
-        98,
+        99,
         72,
         78,
-        95,
+        96,
         109
       ],
       "countries_total": 39,
@@ -3069,8 +3015,8 @@
     "all": {
       "label": "All time",
       "start": "2019-01-01",
-      "end": "2026-12-09",
-      "pageviews": 1861,
+      "end": "2026-12-10",
+      "pageviews": 1870,
       "pages_total": 44,
       "pages": [
         {
@@ -3136,7 +3082,7 @@
           "title": "Curriculum Vitae | Huseyin Ugur Yildiz",
           "path_id": 80749912,
           "event": false,
-          "count": 170,
+          "count": 171,
           "refs": [
             {
               "name": "Google",
@@ -3237,7 +3183,7 @@
           "title": "Service | Huseyin Ugur Yildiz",
           "path_id": 80843167,
           "event": false,
-          "count": 84
+          "count": 85
         },
         {
           "path": "/writing/iclr-2027-submission-volume-peer-review",
@@ -3247,18 +3193,18 @@
           "count": 60
         },
         {
+          "path": "/writing/openai-math-release-citations-withdrawals",
+          "title": "OpenAI’s 722 mathematics manuscripts: citations, withdrawals, and proof dependencies | Huseyin Ugur Yildiz",
+          "path_id": 112277958,
+          "event": false,
+          "count": 40
+        },
+        {
           "path": "/writing",
           "title": "Writing | Huseyin Ugur Yildiz",
           "path_id": 96360100,
           "event": false,
           "count": 40
-        },
-        {
-          "path": "/writing/openai-math-release-citations-withdrawals",
-          "title": "OpenAI’s 722 mathematics manuscripts: citations, withdrawals, and proof dependencies | Huseyin Ugur Yildiz",
-          "path_id": 112277958,
-          "event": false,
-          "count": 39
         },
         {
           "path": "/writing/local-first-latex-workflow",
@@ -3279,14 +3225,14 @@
           "title": "Would you fail a student based on a Claude watermark alone? | Huseyin Ugur Yildiz",
           "path_id": 106047814,
           "event": false,
-          "count": 22
+          "count": 24
         },
         {
           "path": "/software",
           "title": "Software – Hüseyin Uğur Yıldız | Huseyin Ugur Yildiz",
           "path_id": 109093284,
           "event": false,
-          "count": 17
+          "count": 18
         },
         {
           "path": "/writing/can-llms-jump-scientific-discovery",
@@ -3310,18 +3256,18 @@
           "count": 14
         },
         {
+          "path": "/writing/ieee-twc-submission-cap",
+          "title": "An academic rate limiter: IEEE TWC now caps authors at 36 new manuscripts a year | Huseyin Ugur Yildiz",
+          "path_id": 96633631,
+          "event": false,
+          "count": 12
+        },
+        {
           "path": "/stats",
           "title": "Site Stats | Huseyin Ugur Yildiz",
           "path_id": 95945764,
           "event": false,
           "count": 11
-        },
-        {
-          "path": "/writing/ieee-twc-submission-cap",
-          "title": "An academic rate limiter: IEEE TWC now caps authors at 36 new manuscripts a year | Huseyin Ugur Yildiz",
-          "path_id": 96633631,
-          "event": false,
-          "count": 10
         },
         {
           "path": "/writing/ai-layoff-trap",
@@ -3352,6 +3298,13 @@
           "count": 8
         },
         {
+          "path": "/writing/frontierphysics-ai-agents-physics-research",
+          "title": "Can AI agents do physics research end to end? FrontierPhysics says not yet | Huseyin Ugur Yildiz",
+          "path_id": 132527602,
+          "event": false,
+          "count": 6
+        },
+        {
           "path": "/writing/asd-ste100-controlled-english-for-llms",
           "title": "Andrej Karpathy on LLMs and ASD-STE100 controlled English | Huseyin Ugur Yildiz",
           "path_id": 110726689,
@@ -3364,13 +3317,6 @@
           "path_id": 99994300,
           "event": false,
           "count": 6
-        },
-        {
-          "path": "/writing/frontierphysics-ai-agents-physics-research",
-          "title": "Can AI agents do physics research end to end? FrontierPhysics says not yet | Huseyin Ugur Yildiz",
-          "path_id": 132527602,
-          "event": false,
-          "count": 5
         },
         {
           "path": "/writing/ai-assisted-proof-derivative-free-optimization",
@@ -3540,15 +3486,15 @@
       "hourly": [
         61,
         88,
-        92,
-        69,
+        93,
+        71,
         69,
         39,
         27,
-        32,
-        39,
+        33,
+        40,
         49,
-        63,
+        65,
         90,
         58,
         103,
@@ -3557,10 +3503,10 @@
         114,
         74,
         118,
-        98,
+        99,
         72,
         78,
-        95,
+        96,
         109
       ],
       "countries_total": 39,
@@ -5269,7 +5215,11 @@
     },
     {
       "date": "2026-12-09",
-      "views": 9
+      "views": 12
+    },
+    {
+      "date": "2026-12-10",
+      "views": 6
     }
   ],
   "daily_breakdowns": {
@@ -33590,8 +33540,15 @@
       ]
     },
     "2026-12-09": {
-      "pageviews": 9,
+      "pageviews": 12,
       "pages": [
+        {
+          "path": "/writing/claude-watermark-academic-misconduct",
+          "title": "Would you fail a student based on a Claude watermark alone? | Huseyin Ugur Yildiz",
+          "path_id": 106047814,
+          "event": false,
+          "count": 3
+        },
         {
           "path": "/writing/riemann-hypothesis-two-unverified-claims",
           "title": "Two claimed proofs of the Riemann Hypothesis, neither verified | Huseyin Ugur Yildiz",
@@ -33614,16 +33571,16 @@
           "count": 1
         },
         {
-          "path": "/software",
-          "title": "Software – Hüseyin Uğur Yıldız | Huseyin Ugur Yildiz",
-          "path_id": 109093284,
+          "path": "/writing/openai-math-release-citations-withdrawals",
+          "title": "OpenAI’s 722 mathematics manuscripts: citations, withdrawals, and proof dependencies | Huseyin Ugur Yildiz",
+          "path_id": 112277958,
           "event": false,
           "count": 1
         },
         {
-          "path": "/writing/claude-watermark-academic-misconduct",
-          "title": "Would you fail a student based on a Claude watermark alone? | Huseyin Ugur Yildiz",
-          "path_id": 106047814,
+          "path": "/software",
+          "title": "Software – Hüseyin Uğur Yıldız | Huseyin Ugur Yildiz",
+          "path_id": 109093284,
           "event": false,
           "count": 1
         },
@@ -33653,7 +33610,7 @@
       "hourly": [
         0,
         0,
-        0,
+        1,
         1,
         0,
         0,
@@ -33670,6 +33627,122 @@
         1,
         0,
         2,
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States",
+          "count": 2
+        },
+        {
+          "code": "AU",
+          "name": "Australia",
+          "count": 1
+        }
+      ],
+      "referrers": [
+        {
+          "name": "Google",
+          "count": 3
+        }
+      ],
+      "browsers": [
+        {
+          "name": "Safari",
+          "count": 2
+        },
+        {
+          "name": "Chrome",
+          "count": 1
+        }
+      ],
+      "systems": [
+        {
+          "name": "Android",
+          "count": 1
+        },
+        {
+          "name": "iOS",
+          "count": 1
+        },
+        {
+          "name": "macOS",
+          "count": 1
+        }
+      ],
+      "sizes": [],
+      "languages": [
+        {
+          "name": "English",
+          "count": 3
+        }
+      ]
+    },
+    "2026-12-10": {
+      "pageviews": 6,
+      "pages": [
+        {
+          "path": "/writing/ieee-twc-submission-cap",
+          "title": "An academic rate limiter: IEEE TWC now caps authors at 36 new manuscripts a year | Huseyin Ugur Yildiz",
+          "path_id": 96633631,
+          "event": false,
+          "count": 2
+        },
+        {
+          "path": "/writing/frontierphysics-ai-agents-physics-research",
+          "title": "Can AI agents do physics research end to end? FrontierPhysics says not yet | Huseyin Ugur Yildiz",
+          "path_id": 132527602,
+          "event": false,
+          "count": 1
+        },
+        {
+          "path": "/software",
+          "title": "Software – Hüseyin Uğur Yıldız | Huseyin Ugur Yildiz",
+          "path_id": 109093284,
+          "event": false,
+          "count": 1
+        },
+        {
+          "path": "/service",
+          "title": "Service | Huseyin Ugur Yildiz",
+          "path_id": 80843167,
+          "event": false,
+          "count": 1
+        },
+        {
+          "path": "/cv",
+          "title": "Curriculum Vitae | Huseyin Ugur Yildiz",
+          "path_id": 80749912,
+          "event": false,
+          "count": 1
+        }
+      ],
+      "events": [],
+      "hourly": [
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
         0,
         0,
         0,
@@ -33678,14 +33751,9 @@
       ],
       "countries": [
         {
-          "code": "NL",
-          "name": "Netherlands",
-          "count": 1
-        },
-        {
-          "code": "US",
-          "name": "United States",
-          "count": 1
+          "code": "SG",
+          "name": "Singapore",
+          "count": 2
         }
       ],
       "referrers": [],
@@ -33697,7 +33765,7 @@
       ],
       "systems": [
         {
-          "name": "macOS",
+          "name": "Windows",
           "count": 2
         }
       ],
@@ -34951,6 +35019,10 @@
         {
           "date": "2026-12-10",
           "views": 0
+        },
+        {
+          "date": "2026-12-11",
+          "views": 0
         }
       ]
     },
@@ -36193,6 +36265,10 @@
         },
         {
           "date": "2026-12-10",
+          "views": 0
+        },
+        {
+          "date": "2026-12-11",
           "views": 0
         }
       ]
@@ -37437,13 +37513,17 @@
         {
           "date": "2026-12-10",
           "views": 0
+        },
+        {
+          "date": "2026-12-11",
+          "views": 0
         }
       ]
     },
     {
       "path": "/software",
       "title": "Software – Hüseyin Uğur Yıldız | Huseyin Ugur Yildiz",
-      "count": 17,
+      "count": 18,
       "stats": [
         {
           "date": "2026-10-01",
@@ -37727,6 +37807,10 @@
         },
         {
           "date": "2026-12-10",
+          "views": 1
+        },
+        {
+          "date": "2026-12-11",
           "views": 0
         }
       ]
@@ -38294,6 +38378,10 @@
         },
         {
           "date": "2026-12-10",
+          "views": 0
+        },
+        {
+          "date": "2026-12-11",
           "views": 0
         }
       ]
@@ -39537,6 +39625,10 @@
         },
         {
           "date": "2026-12-10",
+          "views": 0
+        },
+        {
+          "date": "2026-12-11",
           "views": 0
         }
       ]
@@ -40777,13 +40869,17 @@
         {
           "date": "2026-12-10",
           "views": 0
+        },
+        {
+          "date": "2026-12-11",
+          "views": 0
         }
       ]
     },
     {
       "path": "/service",
       "title": "Service | Huseyin Ugur Yildiz",
-      "count": 84,
+      "count": 85,
       "stats": [
         {
           "date": "2026-02-06",
@@ -42015,6 +42111,10 @@
         },
         {
           "date": "2026-12-10",
+          "views": 1
+        },
+        {
+          "date": "2026-12-11",
           "views": 0
         }
       ]
@@ -42022,7 +42122,7 @@
     {
       "path": "/cv",
       "title": "Curriculum Vitae | Huseyin Ugur Yildiz",
-      "count": 170,
+      "count": 171,
       "stats": [
         {
           "date": "2026-02-05",
@@ -43258,6 +43358,10 @@
         },
         {
           "date": "2026-12-10",
+          "views": 1
+        },
+        {
+          "date": "2026-12-11",
           "views": 0
         }
       ]
@@ -43265,7 +43369,7 @@
   ],
   "site": {},
   "totals": {
-    "pageviews": 1861,
+    "pageviews": 1870,
     "visitors": null
   },
   "pages": [
@@ -43332,7 +43436,7 @@
       "title": "Curriculum Vitae | Huseyin Ugur Yildiz",
       "path_id": 80749912,
       "event": false,
-      "count": 170,
+      "count": 171,
       "refs": [
         {
           "name": "Google",
@@ -43433,7 +43537,7 @@
       "title": "Service | Huseyin Ugur Yildiz",
       "path_id": 80843167,
       "event": false,
-      "count": 84
+      "count": 85
     },
     {
       "path": "/writing/iclr-2027-submission-volume-peer-review",
@@ -43443,18 +43547,18 @@
       "count": 60
     },
     {
+      "path": "/writing/openai-math-release-citations-withdrawals",
+      "title": "OpenAI’s 722 mathematics manuscripts: citations, withdrawals, and proof dependencies | Huseyin Ugur Yildiz",
+      "path_id": 112277958,
+      "event": false,
+      "count": 40
+    },
+    {
       "path": "/writing",
       "title": "Writing | Huseyin Ugur Yildiz",
       "path_id": 96360100,
       "event": false,
       "count": 40
-    },
-    {
-      "path": "/writing/openai-math-release-citations-withdrawals",
-      "title": "OpenAI’s 722 mathematics manuscripts: citations, withdrawals, and proof dependencies | Huseyin Ugur Yildiz",
-      "path_id": 112277958,
-      "event": false,
-      "count": 39
     },
     {
       "path": "/writing/local-first-latex-workflow",
@@ -43475,14 +43579,14 @@
       "title": "Would you fail a student based on a Claude watermark alone? | Huseyin Ugur Yildiz",
       "path_id": 106047814,
       "event": false,
-      "count": 22
+      "count": 24
     },
     {
       "path": "/software",
       "title": "Software – Hüseyin Uğur Yıldız | Huseyin Ugur Yildiz",
       "path_id": 109093284,
       "event": false,
-      "count": 17
+      "count": 18
     },
     {
       "path": "/writing/can-llms-jump-scientific-discovery",
@@ -43506,18 +43610,18 @@
       "count": 14
     },
     {
+      "path": "/writing/ieee-twc-submission-cap",
+      "title": "An academic rate limiter: IEEE TWC now caps authors at 36 new manuscripts a year | Huseyin Ugur Yildiz",
+      "path_id": 96633631,
+      "event": false,
+      "count": 12
+    },
+    {
       "path": "/stats",
       "title": "Site Stats | Huseyin Ugur Yildiz",
       "path_id": 95945764,
       "event": false,
       "count": 11
-    },
-    {
-      "path": "/writing/ieee-twc-submission-cap",
-      "title": "An academic rate limiter: IEEE TWC now caps authors at 36 new manuscripts a year | Huseyin Ugur Yildiz",
-      "path_id": 96633631,
-      "event": false,
-      "count": 10
     },
     {
       "path": "/writing/ai-layoff-trap",
@@ -43548,6 +43652,13 @@
       "count": 8
     },
     {
+      "path": "/writing/frontierphysics-ai-agents-physics-research",
+      "title": "Can AI agents do physics research end to end? FrontierPhysics says not yet | Huseyin Ugur Yildiz",
+      "path_id": 132527602,
+      "event": false,
+      "count": 6
+    },
+    {
       "path": "/writing/asd-ste100-controlled-english-for-llms",
       "title": "Andrej Karpathy on LLMs and ASD-STE100 controlled English | Huseyin Ugur Yildiz",
       "path_id": 110726689,
@@ -43560,13 +43671,6 @@
       "path_id": 99994300,
       "event": false,
       "count": 6
-    },
-    {
-      "path": "/writing/frontierphysics-ai-agents-physics-research",
-      "title": "Can AI agents do physics research end to end? FrontierPhysics says not yet | Huseyin Ugur Yildiz",
-      "path_id": 132527602,
-      "event": false,
-      "count": 5
     },
     {
       "path": "/writing/ai-assisted-proof-derivative-free-optimization",
