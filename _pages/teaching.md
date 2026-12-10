@@ -148,10 +148,6 @@ modified: 2026-09-26
     </div>
   </article>
 
-  <p style="margin-top:1.6rem;">Course materials, including lecture notes and supplementary
-    resources, are available through the
-    <a class="ext" href="https://lms.tedu.edu.tr/" target="_blank" rel="noopener"><i class="ai ai-moodle" aria-hidden="true"></i> TEDU LMS</a>.</p>
-
   <h2 class="sec"><svg class="hicon" aria-hidden="true"><use href="#i-bulb"/></svg>Teaching philosophy and pedagogical approach</h2>
   <div class="teaching-philosophy-layout">
     <div class="teaching-philosophy-copy">
