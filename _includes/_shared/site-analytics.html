@@ -15,3 +15,21 @@ gtag('js',new Date());gtag('config','G-FPSF7J6F4C',{'anonymize_ip':true});
 
 <!-- GoatCounter -->
 <script data-goatcounter="https://huguryildiz.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+
+<!-- Outbound link clicks: one GoatCounter event and one GA4 event per click on a link to another host -->
+<script>
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[href]');
+  if(!a||a.hasAttribute('data-goatcounter-click'))return; /* skip non-links and links GoatCounter already counts */
+  var u;try{u=new URL(a.href,location.href);}catch(err){return;}
+  if(!/^https?:$/.test(u.protocol)||u.hostname===location.hostname)return; /* external http(s) links only */
+  var target=u.hostname+u.pathname;
+  var label=(a.textContent||'').replace(/\s+/g,' ').trim();
+  if(window.goatcounter&&window.goatcounter.count){
+    window.goatcounter.count({path:'outbound/'+target,title:label+' ('+location.pathname+')',event:true});
+  }
+  if(typeof gtag==='function'){
+    gtag('event','outbound_link',{link_url:u.href,link_domain:u.hostname,link_text:label,page_path:location.pathname,transport_type:'beacon'});
+  }
+},true);
+</script>

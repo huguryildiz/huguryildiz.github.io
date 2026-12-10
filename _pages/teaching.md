@@ -85,7 +85,8 @@ modified: 2026-09-26
         including linear, integer, mixed-integer programming, network flows, and wireless network
         applications.</p>
       <div class="links"><span class="tag">{{ course.terms_web }}</span>
-        <a class="ext" href="https://www.tedu.edu.tr/ee-512" target="_blank" rel="noopener"><svg class="licon" aria-hidden="true"><use href="#i-link"/></svg> Course catalog</a></div>
+        <a class="ext" href="https://www.tedu.edu.tr/ee-512" target="_blank" rel="noopener"><svg class="licon" aria-hidden="true"><use href="#i-link"/></svg> Course catalog</a>
+        <a class="ext" href="https://optimization-for-communication-networks.huguryildiz.com/" target="_blank" rel="noopener"><svg class="licon" aria-hidden="true"><use href="#i-globe"/></svg> Course website</a></div>
     </div>
   </article>
 
