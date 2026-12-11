@@ -1,0 +1,455 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Author: Huseyin Ugur Yildiz
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% GENERATED — do not edit main.tex by hand. Edit data/cv.yml and
+% data/publications.yml, then regenerate with scripts/render_cv_tex.py.
+
+\documentclass[letterpaper,11pt]{article}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{enumitem}
+% Lists: small, even space above and below
+\setlist[itemize]{topsep=2pt, partopsep=0pt}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+% Document properties: without these the PDF reaches a jury or a funding panel with an
+% empty Title/Author, so a reader's file manager and PDF viewer label it by filename.
+\hypersetup{
+  pdftitle={Curriculum Vitae --- {{ cv.person.name_ascii }}},
+  pdfauthor={{ '{' }}{{ cv.person.name_ascii }}},
+  pdfsubject={Academic curriculum vitae: appointments, education, publications, teaching, supervision and service},
+  pdfkeywords={{ '{' }}{{ research_areas_tex }}},
+  pdfcreator={{ '{' }}pdflatex (generated from repository data, not hand-edited)},
+  pdflang={en}
+}
+\usepackage{ragged2e}
+\usepackage{bold-extra}
+\usepackage[english]{babel}
+\usepackage{fontawesome5}
+\pagenumbering{arabic}
+\usepackage{lastpage}
+\usepackage{comment}
+\usepackage{needspace}
+\usepackage{etoolbox}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+
+%----------FONT OPTIONS----------
+% sans-serif
+% \usepackage[sfdefault]{FiraSans}
+% \usepackage[sfdefault]{roboto}
+% \usepackage[sfdefault]{noto-sans}
+% \usepackage[default]{sourcesanspro}
+
+% serif
+% \usepackage{CormorantGaramond}
+% \usepackage{charter}
+
+\pagestyle{fancy}
+\fancyhf{} % clear all header and footer fields
+\fancyfoot[L]{\small \today}
+\fancyfoot[C]{\small Huseyin Ugur Yildiz}
+\fancyfoot[R]{\small \thepage/\pageref{LastPage}}
+\setlength{\footskip}{28pt}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Adjust margins
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.6in}
+\addtolength{\textheight}{1in}
+\setlength{\headwidth}{\textwidth}
+
+%\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Sections formatting: never leave a heading alone at a page bottom
+\pretocmd{\section}{\Needspace{5\baselineskip}}{}{}
+\titleformat{\section}{
+  \vspace{-4pt}\Large\bf\scshape 
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+% Ensure that generate pdf is machine readable/ATS parsable
+\input{glyphtounicode}
+\pdfgentounicode=1
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%----------CV STARTS HERE------------
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{document}
+
+\begin{center}
+{\huge \scshape \textbf{{ '{' }}{{ cv.person.name_ascii }}, Ph.D.}} \\ \vspace{5pt}
+
+{\scshape \small Associate Professor of Electrical Engineering | IEEE Senior Member | Operations Research \\ · Network Optimization · ML/RL | Wireless, Underwater \& Aerial Networks} \\ \vspace{5pt}
+
+
+%{\scshape \small Operations Research Scientist | Expert in MILP, Heuristics, Network Flow | Ph.D. in Electrical Engineering | IEEE Senior Member
+%} \\ \vspace{5pt}
+
+%{\scshape \small Researcher with 10+ Years of Experience Applying Operations Research Techniques to Terrestrial and Underwater Acoustic Wireless Sensor Networks, IEEE Senior Member
+%} \\ \vspace{5pt}
+
+\small \raisebox{-0.1\height}\faPhone~{{ cv.person.phone }}~\textbar~
+\href{mailto:{{ cv.person.email }}}{\raisebox{-0.2\height}\faEnvelope~\underline{{ '{' }}{{ cv.person.email }}}} ~\textbar~
+\href{https://www.linkedin.com/in/{{ cv.person.linkedin }}/}{\raisebox{-0.2\height}\faLinkedinIn~\underline{{ '{' }}{{ cv.person.linkedin }}}} ~\textbar~
+\href{https://www.{{ cv.person.website }}/}{\raisebox{-0.2\height}\faGlobeAmericas~\underline{{ '{' }}{{ cv.person.website }}}} ~\textbar~
+\href{{ '{' }}{{ cv.person.location_maps_url }}}{\raisebox{-0.2\height}{\faMapMarker*}~{{ cv.person.location }}}
+%\faOrcid~\href{https://orcid.org/0000-0002-1556-2634}{0000-0002-1556-2634} ~\textbar~
+%\faResearchgate~\href{https://www.researchgate.net/profile/Huseyin-Yildiz-3}{ResearchGate}
+
+\end{center}
+\vspace{-5pt}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%-----------SUMMARY--------------------
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{\faUser~Summary}
+\justify
+{{ tex(cv.summary_tex) }}
+\begin{comment}
+\begin{itemize}[leftmargin=*]
+\setlength\itemsep{-0.25em}
+\item \noindent Ph.D. in Electrical and Electronics Engineering, specializing in operations research for wireless sensor networks.
+\item \noindent 10+ years of experience in optimizing terrestrial and underwater acoustic wireless sensor networks.
+\item \noindent 6+ years of teaching experience in courses such as signal processing, probability, and communication systems.
+\item \noindent 5+ years of industry experience in network design, operations, and security.
+\item \noindent Author of 20+ journal articles (14 in IEEE), 10+ conference papers, with over 20 first-author contributions. 
+\item \noindent IEEE Senior Member ($<$ 10\% of the total IEEE membership achieves this grade).
+%\item \noindent Experience with presenting, briefing, or communicating analytical research material in industry or academia.
+\end{itemize}
+
+\end{comment}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%-----------EXPERIENCE-------------------
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{\faIndustry~Professional Experience}
+\justify
+
+\noindent \textbf{\href{{ '{' }}{{ cv.appointments[0].org_url }}}{{ '{' }}{{ esc(cv.appointments[0].org) }}}} \hfill {{ '{' }}{{ esc(cv.appointments[0].location) }}} \\
+\noindent {Associate Professor of Electrical and Electronics Engineering{% if cv.appointments[0].roles[0].note %} ({{ esc(cv.appointments[0].roles[0].note) }}){% endif %}} \hfill {03/2021 -- Present} \\
+\noindent {Chair of the Electrical and Electronics Engineering Department} \hfill {07/2021 -- 07/2024} \\
+\noindent {Assistant Professor of Electrical and Electronics Engineering} \hfill {09/2016 -- 03/2021} \\
+\vspace{-10pt}
+\begin{itemize}[leftmargin=*]
+\setlength\itemsep{-0.25em}
+{% for b in cv.appointments[0].bullets_tex %}
+\item \noindent {{ tex(b | replace('[theses_supervised_count]', (cv.theses_supervised | length | string))) }}
+{% endfor %}
+\end{itemize}
+\vspace{4pt}
+
+\noindent \textbf{\href{{ '{' }}{{ cv.appointments[1].org_url }}}{{ '{' }}{{ esc(cv.appointments[1].org) }}}} \hfill {{ '{' }}{{ esc(cv.appointments[1].location) }}} \\
+\noindent {Avionics Design Engineer, Unmanned Aerial Vehicles} \hfill {12/2015 -- 08/2016} \\
+\vspace{-10pt}
+\begin{itemize}[leftmargin=*]
+\setlength\itemsep{-0.25em}
+{% for b in cv.appointments[1].bullets_tex %}
+\item \noindent {{ tex(b) }}
+{% endfor %}
+\end{itemize}
+\vspace{4pt}
+
+\noindent \textbf{\href{{ '{' }}{{ cv.appointments[2].org_url }}}{{ '{' }}{{ esc(cv.appointments[2].org) }}}} \hfill {{ '{' }}{{ esc(cv.appointments[2].location) }}} \\
+\noindent {Senior Network Engineer, Deep Packet Inspection} \hfill {12/2010 -- 11/2015} \\
+\vspace{-10pt}
+\begin{itemize}[leftmargin=*]
+\setlength\itemsep{-0.25em}
+{% for b in cv.appointments[2].bullets_tex %}
+\item \noindent {{ tex(b) }}
+{% endfor %}
+\end{itemize}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%-----------EDUCATION--------------------
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{\faGraduationCap~Education}
+\justify
+
+\noindent \textbf{\href{https://www.etu.edu.tr/en}{TOBB University of Economics and Technology (ETU)}} \hfill {{ '{' }}{{ esc(cv.education[0].location) }}} \\
+\noindent {Ph.D., Electrical and Electronics Engineering} \hfill  {01/2014 -- 04/2016} \\
+\noindent \emph{Dissertation Title:} \href{{ '{' }}{{ journals_by_id['J3'].doi }}}{\underline{{ '{' }}{{ tex(journals_by_id['J3'].title) }}}} \\
+%\noindent \emph{Doctoral Advisor:} Prof. Bulent Tavli\\
+
+\vspace{-2pt}
+
+\Needspace{4\baselineskip}
+\noindent \textbf{\href{https://www.etu.edu.tr/en}{TOBB University of Economics and Technology}} \hfill {{ '{' }}{{ esc(cv.education[1].location) }}} \\
+\noindent {M.Sc., Electrical and Electronics Engineering} \hfill {09/2011 -- 09/2013} \\
+\noindent \emph{Thesis Title:} \href{{ '{' }}{{ journals_by_id['J4'].doi }}}{\underline{{ '{' }}{{ esc(cv.theses_own[1].title_tex) }}}} \\
+%\noindent \emph{Advisor:} Prof. Bulent Tavli, \emph{Co-Advisor:} Prof. Kemal Bicakci \\
+
+\vspace{-2pt}
+
+\Needspace{4\baselineskip}
+\noindent \textbf{\href{https://w3.bilkent.edu.tr/bilkent/}{Bilkent University}} \hfill {{ '{' }}{{ esc(cv.education[2].location) }}} \\
+\noindent {B.Sc., Electrical and Electronics Engineering} \hfill {08/2005 -- 08/2009}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%-----------TECHNICAL SKILLS-------------------
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{\faCogs~Technical Skills}
+\justify
+
+\begin{itemize}[leftmargin=*]
+\setlength\itemsep{-0.25em}
+{% for s in technical_skills %}
+\item \noindent \textbf{ {{- s.label_tex -}} :} {{ s.text_tex }}
+{% endfor %}
+\end{itemize}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%-----------SELECTED RESEARCH SOFTWARE---
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{\faCodeBranch~Selected Research Software}
+\justify
+
+\begin{itemize}[leftmargin=*]
+\setlength\itemsep{-0.25em}
+{% for project in cv.selected_research_software %}
+\item \noindent \textbf{\href{{ '{' }}{{ project.url }}}{\underline{{ '{' }}{{ esc(project.title) }}}}} --- {{ tex(project.detail_tex) }}
+{% endfor %}
+\end{itemize}
+\vspace{-5pt}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%-----------CERTIFICATES-------------------
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{\faTrophy~Certificates}
+\justify
+
+\begin{itemize}[leftmargin=*]
+\setlength\itemsep{-0.25em}
+{% for c in cv.certificates %}
+\item \noindent \textbf{{ '{' }}{{ esc(c.title) }}}, {{ esc(c.org | replace(" (Coursera)", "")) }} -- Coursera, {{ c.year }} (\href{{ '{' }}{{ c.url }}}{\underline{Credential}})
+{% endfor %}
+\end{itemize}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%-----------AWARDS-------------------
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{\faMedal~Honors \& Awards}
+\justify
+
+{% for h in cv.honors %}
+\noindent [{{ h.id }}] {{ tex(h.detail_tex) }}
+{% if not loop.last %}
+\vspace{5pt}
+
+{% endif %}
+{% endfor %}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%-----------RESEARCH INTERESTS-----------
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{\faMicroscope~Research Areas}
+\justify
+
+{{ research_areas_tex }}.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%-----------PUBLICATIONS-------------------
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{\faBookOpen~Publications}
+\justify
+
+\subsection*{(1) \underline{Journal Articles:}}
+
+{% for p in journals %}
+\noindent [J{{ p.num }}] {{ p.authors_tex }} ({{ p.date_tex }}). {{ p.title_tex }}. \emph{{ '{' }}{{ p.venue_tex }}, {{ p.vol_tex }}\nocorr}{{ p.detail_rest_tex }}.\par{% if not loop.last %}\vspace{5pt}{% endif %}
+{% endfor %}
+\vspace{-4pt}
+\subsection*{(2) \underline{Editorial:}}
+
+{% for p in editorials %}
+\noindent [E{{ p.num }}] {{ p.authors_tex }} ({{ p.date_tex }}). {{ p.title_tex }}. \emph{{ '{' }}{{ p.venue_tex }}, {{ p.vol_tex }}\nocorr}{{ p.detail_rest_tex }}.
+{% endfor %}
+\vspace{-4pt}
+\subsection*{(3) \underline{Conference Proceedings:}}
+
+{% for p in confints %}
+\noindent [C{{ p.num }}] {{ p.authors_tex }} ({{ p.date_tex }}). {{ p.title_tex }}. In \emph{{ '{' }}{{ p.venue_tex }}} ({{ p.pages_tex }}). {{ p.publisher_tex }}.\par{% if not loop.last %}\vspace{5pt}{% endif %}
+{% endfor %}
+\vspace{-4pt}
+\subsection*{(4) \underline{Conference Proceedings (in Turkish):}}
+
+{% for p in confnats %}
+\noindent [CT{{ p.num }}] {{ p.authors_tex }} ({{ p.date_tex }}). {{ p.title_tex }}. In \emph{{ '{' }}{{ p.venue_tex }}} ({{ p.pages_tex }}). {{ p.publisher_tex }}.\par{% if not loop.last %}\vspace{5pt}{% endif %}
+{% endfor %}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%-----------CITATIONS-------------------
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{\faChartBar~Citations}
+\justify
+\noindent $\bullet$ Total \href{{ '{' }}{{ scholar.profile_url }}}{\underline{Google Scholar}} Citations: {{ scholar.citations_display }},
+\noindent $\bullet$ \textbf{h-index:} {{ scholar.h_index }},
+\noindent $\bullet$ \textbf{i10-index:} {{ scholar.i10_index }}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%-----------SERVICES-------------------
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{\faSuitcase~Professional Activities and Service}
+\justify
+
+\subsection*{(1) \underline{Editorial Board:}}
+\begin{itemize}[leftmargin=*]
+\setlength\itemsep{-0.25em}
+{% for e in cv.service.editorial %}
+\item \noindent \textbf{ {{- esc(e.role) -}} }, \textit{ {{- esc(e.journal) -}} } ({{ esc(e.publisher) }}, {{ esc(e.period) }}){% if e.special_issue %}, Special Issue on ``{{ esc(e.special_issue) }}''{% endif %}.
+{% endfor %}
+\end{itemize}
+
+\vspace{-4pt}
+\subsection*{(2) \underline{Technical Program Committee Member:}}
+\begin{itemize}[leftmargin=*]
+\setlength\itemsep{-0.25em}
+{% for t in cv.service.tpc %}
+\item \noindent {{ esc(t) }}{% if not loop.last %},{% else %}.{% endif %}
+
+{% endfor %}
+\end{itemize}
+
+\subsection*{(3) \underline{Reviewer:}}
+{% for r in cv.service.reviewing %}
+$\bullet$ {{ esc(r) }}{% if not loop.last %}, {% else %}.{% endif %}
+{% endfor %}
+
+\vspace{-4pt}
+\subsection*{(4) \underline{Session Chair:}}
+
+\begin{itemize}[leftmargin=*]
+\setlength\itemsep{-0.25em}
+{% for c in cv.service.chairing %}
+\item \noindent ``{{ esc(c.session) }}'' -- {{ esc(c.venue) }}{% if not loop.last %},{% else %}.{% endif %}
+
+{% endfor %}
+\end{itemize}
+
+\vspace{-4pt}
+\subsection*{(5) \underline{Institutional Service:}}
+\begin{itemize}[leftmargin=*]
+\setlength\itemsep{-0.25em}
+{% for i in cv.service.institutional %}
+\item \noindent {{ esc(i.role) }}, {{ esc(i.org) }} ({{ esc(i.period) }}).
+{% endfor %}
+\end{itemize}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%-----------COURSES TAUGHT----------------
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{\faChalkboardTeacher~Courses Taught}
+\justify
+\subsection*{(1) \underline{TED University:}}
+\begin{itemize}[leftmargin=*]
+\setlength\itemsep{-0.25em}
+{% for c in cv.courses %}
+\item \noindent {{ esc(c.code) }} -- {{ esc(c.name) }} ({{ esc(c.terms) }}).
+{% endfor %}
+\end{itemize}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%-----------TALKS-------------------
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{\faUsers~Seminars and Invited Talks}
+\justify
+
+{% for t in cv.talks %}
+\noindent \textbf{Yildiz, H. U.} ({{ t.date_tex }}). \emph{{ '{' }}{{ tex(t.title_tex) if t.title_tex else sentence_case(esc(t.title)) }}} [{{ esc(t.kind) }}]. {{ esc(t.venue) }}.{% if t.host %} Hosted by {{ esc(host_initials(t.host)) }}.{% endif %}
+
+{% if not loop.last %}
+\vspace{5pt}
+
+{% endif %}
+{% endfor %}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%-------THESES SUPERVISED-*--------------
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{\faUserGraduate~Theses Supervised}
+\justify
+
+{% for t in cv.theses_supervised %}
+\noindent [{{ t.id }}] {{ esc(t.student) }} ({{ esc(t.status | lower) if t.status else t.year }}). \textit{{ '{' }}{{ esc(t.title) }}} ({{ esc(t.kind) }}). {{ esc(t.org) }}, {{ esc(t.location) }}.
+
+{% if not loop.last %}
+\vspace{5pt}
+
+{% endif %}
+{% endfor %}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%-----------LANGUAGES----------------
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{\faLanguage~Languages}
+\justify
+
+{% for l in cv.languages %}
+\noindent $\bullet$ \textbf{{ '{' }}{{ esc(l.name) }}:} {{ tex(l.level_tex) }}.
+{% endfor %}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%-----------ORGANIZATIONS----------------
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{\faNetworkWired~Professional Memberships}
+\justify
+
+\begin{itemize}[leftmargin=*]
+\setlength\itemsep{-0.25em}
+\item \noindent {% for m in cv.service.memberships %}{{ esc(m.name) }} ({{ esc(m.period) }}){% if not loop.last %}, {% endif %}{% endfor %}.
+\end{itemize}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%-----------BIOGRAPHY--------------------
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%\vspace{-10pt}
+%\section{\faEnvira~Biographical Sketch}
+%\justify
+
+%Huseyin Ugur Yildiz received his B.Sc. degree from Bilkent University, Ankara, Turkey, in 2009; M.Sc. and Ph.D. degrees from TOBB University of Economics and Technology, Ankara, in 2013 and 2016, all in electrical and electronics engineering, respectively. He worked for Turk Telekom (in 2010-2015) and Turkish Aerospace Industries (in 2015-2016), Ankara, where he designed the network architectures of Safer Internet Service and the ANKA unmanned aerial vehicle. He is currently an associate professor of the electrical and electronics engineering department at TED University, Ankara, Turkey. His research focuses on modeling and solving mathematical optimization problems for wireless ad hoc \& sensor networks, underwater acoustic networks, and smart grids. He is a senior member of the IEEE.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%-----------REFERENCES----------------
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{comment}
+\section{\faAddressCard[regular]~References}
+\justify
+\begin{itemize}[leftmargin=*]
+\setlength\itemsep{-0.25em}
+\item \noindent 
+\textbf{Bulent Tavli} $\vert$
+Professor of Electrical and Electronics Engineering $\vert$
+TOBB University of Economics and Technology $\vert$
+\faMapMarker* Sogutozu Caddesi No:43, 06560, Ankara, Turkey $\vert$
+\faPhone +90 (312) 292 40 74 $\vert$
+\faEnvelope~ \href{mailto:btavli@etu.edu.tr}{\underline{btavli@etu.edu.tr}}.
+
+\item \noindent 
+\textbf{Vehbi Cagri Gungor} $\vert$
+Professor of Computer Engineering $\vert$
+Abdullah Gul University $\vert$
+\faMapMarker* Sumer Kampusu, 38080 Kayseri, Turkey $\vert$
+\faPhone +90 (352) 224 88 00  $\vert$
+\faEnvelope~ \href{mailto:cagri.gungor@agu.edu.tr}{\underline{cagri.gungor@agu.edu.tr}}.
+
+\item \noindent
+\textbf{Halim Yanikomeroglu} $\vert$
+Professor of Systems and Computer Engineering $\vert$
+Carleton University $\vert$
+\faMapMarker* 1125 Colonel By Dr, Ottawa, ON, Canada $\vert$
+\faPhone +1 (613) 520-5734 $\vert$
+\faEnvelope~\href{mailto:halim@sce.carleton.ca}{\underline{halim@sce.carleton.ca}}.
+\end{itemize}
+\end{comment}
+%\vspace{20pt}
+%\noindent Last updated on \today.
+
+\end{document}

@@ -3,7 +3,7 @@ set -euo pipefail
 
 script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 repo_root="$(cd "${script_dir}/.." && pwd)"
-output_path="${1:-${repo_root}/files/Yildiz_HuseyinUgur_CV.pdf}"
+output_path="${1:-${repo_root}/public/files/Yildiz_HuseyinUgur_CV.pdf}"
 
 if [[ "${output_path}" != /* ]]; then
   output_path="$(pwd)/${output_path}"

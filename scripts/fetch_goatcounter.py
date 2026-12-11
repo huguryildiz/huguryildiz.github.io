@@ -1,4 +1,4 @@
-"""Fetch aggregated GoatCounter statistics into _data/site_stats.json.
+"""Fetch aggregated GoatCounter statistics into data/metrics/site_stats.json.
 
 The /stats/ report lets a reader switch between preset and arbitrary date
 ranges. Presets are queried directly, while ``daily_breakdowns`` stores one
@@ -84,7 +84,7 @@ UNCAPPED = {key for key, _ in DIMENSIONS}
 REGION_COUNTRIES = 5
 
 # Turkish provinces, keyed by the licence-plate number that doubles as the
-# ISO 3166-2:TR suffix (TR-34) and as the `data-code` on assets/maps/turkey.svg.
+# ISO 3166-2:TR suffix (TR-34) and as the `data-code` on public/assets/maps/turkey.svg.
 # GoatCounter resolves regions through MaxMind GeoLite2, which returns the
 # transliterated ISO name ("Istanbul", "Sanliurfa"); province_key() folds those
 # onto the Turkish spellings below, so the map and the ranked list can share one
@@ -518,7 +518,7 @@ def pageview_breakdown_mismatches(block):
 
 def load_daily_cache():
     try:
-        with open("_data/site_stats.json", encoding="utf-8") as f:
+        with open("data/metrics/site_stats.json", encoding="utf-8") as f:
             old = json.load(f)
     except (OSError, ValueError):
         return {}
@@ -746,8 +746,8 @@ def main():
                 print(f"[WARN] preset totals still disagree with daily blocks {mismatches}; "
                       "affected ranges will be unavailable in the report")
 
-    os.makedirs("_data", exist_ok=True)
-    with open("_data/site_stats.json", "w", encoding="utf-8") as f:
+    os.makedirs("data/metrics", exist_ok=True)
+    with open("data/metrics/site_stats.json", "w", encoding="utf-8") as f:
         json.dump(out, f, indent=2, ensure_ascii=False)
 
     for key in out["window_order"]:
@@ -759,7 +759,7 @@ def main():
     print(f"[OK] tracked since {tracked_since}, {len(timeseries)} days of series")
     print(f"[OK] daily detail for {len(daily_breakdowns)}/{expected_days} tracked days")
     print(f"[OK] per-page series for {len(out['page_series'])} pages; site meta: {out['site'] or 'unavailable'}")
-    print("[OK] Saved _data/site_stats.json")
+    print("[OK] Saved data/metrics/site_stats.json")
 
 
 if __name__ == "__main__":

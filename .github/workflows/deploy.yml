@@ -39,20 +39,18 @@ jobs:
           # Astro needs Node 22.23.4 or newer
           node-version: '24'
           cache: npm
-          cache-dependency-path: astro/package-lock.json
+          cache-dependency-path: package-lock.json
       - name: Setup Pages
         uses: actions/configure-pages@v6
       - name: Stamp build date
         # The footer's "Last updated" date and the pages' last-modified meta read this file
         run: |
           commit_date="$(git show -s --format=%cI "${GITHUB_SHA}")"
-          printf 'updated_at: "%s"\n' "${commit_date}" > _data/site_build.yml
+          printf 'updated_at: "%s"\n' "${commit_date}" > data/site_build.yml
       - name: Install site dependencies
-        working-directory: astro
         run: npm ci
       - name: Build with Astro
-        # Outputs to astro/dist
-        working-directory: astro
+        # Outputs to dist
         run: npx astro build
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -60,25 +58,29 @@ jobs:
           python-version: '3.12'
       - name: Install CV renderer dependencies
         run: pip install --quiet jinja2 pyyaml
-      - name: Render main.tex from _data/cv.yml
-        run: python scripts/render_cv_tex.py --out main.tex
+      - name: Render main.tex from data/cv.yml
+        # The build folder is untracked; create it before rendering
+        run: |
+          mkdir -p cv/build
+          python scripts/render_cv_tex.py --out cv/build/main.tex
       - name: Compile CV PDF
         # https://github.com/xu-cheng/latex-action/releases/tag/v3
         uses: xu-cheng/latex-action@e2f99d4b3685b0da93f97e1b86ad8fab81105098
         with:
+          working_directory: cv/build
           root_file: main.tex
           latexmk_use_xelatex: false
       - name: Place CV artifacts into the built site
         run: |
-          test -s main.pdf || { echo "PDF üretilmedi veya boş"; exit 1; }
-          test -s main.tex || { echo "main.tex üretilmedi veya boş"; exit 1; }
-          mkdir -p astro/dist/files
-          cp main.pdf astro/dist/files/Yildiz_HuseyinUgur_CV.pdf
-          cp main.tex astro/dist/files/Yildiz_HuseyinUgur_CV.tex
+          test -s cv/build/main.pdf || { echo "PDF üretilmedi veya boş"; exit 1; }
+          test -s cv/build/main.tex || { echo "main.tex üretilmedi veya boş"; exit 1; }
+          mkdir -p dist/files
+          cp cv/build/main.pdf dist/files/Yildiz_HuseyinUgur_CV.pdf
+          cp cv/build/main.tex dist/files/Yildiz_HuseyinUgur_CV.tex
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:
-          path: astro/dist
+          path: dist
 
   # Deployment job
   deploy:

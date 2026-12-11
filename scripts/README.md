@@ -1,7 +1,7 @@
 # scripts/
 
 Maintenance utilities. **Not part of the site build** — the Astro build publishes only its
-pages and what `astro/public/` links in, so nothing here is published.
+pages and what is under `public/`, so nothing here is published.
 
 These paths are referenced by name from `.github/workflows/`, so do not move or rename
 the files without updating the workflows in the same change.
@@ -10,10 +10,10 @@ the files without updating the workflows in the same change.
 
 | Script | Trigger | Writes | Requires |
 | --- | --- | --- | --- |
-| `fetch_scholar.py` | `.github/workflows/update-scholar.yml` — weekly, Mondays at 01:30 UTC, plus manual dispatch | `_data/scholar_metrics.json` | `SERPAPI_KEY`, `SCHOLAR_AUTHOR_ID` (repo secrets); Python `requests` |
-| `fetch_goatcounter.py` | `.github/workflows/update-goatcounter.yml` — daily at 03:00 UTC, plus manual dispatch | `_data/site_stats.json` | `GOATCOUNTER_API_TOKEN` (repo secret); Python `requests` |
-| `render_cv_tex.py` | `.github/workflows/deploy.yml` — every push to `main`, daily at 04:17 UTC, plus manual dispatch | `main.tex`, compiled to `astro/dist/files/Yildiz_HuseyinUgur_CV.pdf` | PyYAML, Jinja2; `pdflatex` (`xu-cheng/latex-action`) |
-| `build_cv_pdf.sh` | local, explicit | `files/Yildiz_HuseyinUgur_CV.pdf` (or the path passed as its first argument) | The same renderer and data as production; PyYAML, Jinja2, `latexmk` |
+| `fetch_scholar.py` | `.github/workflows/update-scholar.yml` — weekly, Mondays at 01:30 UTC, plus manual dispatch | `data/metrics/scholar_metrics.json` | `SERPAPI_KEY`, `SCHOLAR_AUTHOR_ID` (repo secrets); Python `requests` |
+| `fetch_goatcounter.py` | `.github/workflows/update-goatcounter.yml` — daily at 03:00 UTC, plus manual dispatch | `data/metrics/site_stats.json` | `GOATCOUNTER_API_TOKEN` (repo secret); Python `requests` |
+| `render_cv_tex.py` | `.github/workflows/deploy.yml` — every push to `main`, daily at 04:17 UTC, plus manual dispatch | `cv/build/main.tex`, compiled to `dist/files/Yildiz_HuseyinUgur_CV.pdf` | PyYAML, Jinja2; `pdflatex` (`xu-cheng/latex-action`) |
+| `build_cv_pdf.sh` | local, explicit | `public/files/Yildiz_HuseyinUgur_CV.pdf` (or the path passed as its first argument) | The same renderer and data as production; PyYAML, Jinja2, `latexmk` |
 
 Both workflows commit only when the snapshot actually changed, and **neither tags the commit
 with a CI-skip marker** — each refresh is meant to trigger a Pages rebuild. The pages state
@@ -84,7 +84,7 @@ export starting just after the last hit already archived, and writes it as a new
 named for the hit-id span it covers. Files are never rewritten and the cursor lives in
 `analytics-archive/goatcounter/state.json`; a run whose export does not advance the cursor
 aborts rather than duplicating rows. `analytics-archive/` is never published (the build
-publishes only what `astro/public/` links in), and it is deliberately outside `_data/`,
+publishes only what is under `public/`), and it is deliberately outside `data/`,
 which the build reads.
 
 Run it when you want a durable checkpoint of the underlying hits — the aggregates the site
@@ -94,9 +94,9 @@ renders only exist for as long as GoatCounter keeps them, and only in the shapes
 
 | Script | Trigger | Writes | Requires |
 | --- | --- | --- | --- |
-| `fetch_openalex.py` | `.github/workflows/update-openalex.yml` — **no schedule**; run by hand from the Actions tab | `_data/openalex_metrics.json` | `OPENALEX_AUTHOR_ID` (repo secret); `OPENALEX_MAILTO` optional; Python `requests` |
+| `fetch_openalex.py` | `.github/workflows/update-openalex.yml` — **no schedule**; run by hand from the Actions tab | `data/metrics/openalex_metrics.json` | `OPENALEX_AUTHOR_ID` (repo secret); `OPENALEX_MAILTO` optional; Python `requests` |
 
-The site's bibliometrics come from Google Scholar. `_data/openalex_metrics.json` is kept as
+The site's bibliometrics come from Google Scholar. `data/metrics/openalex_metrics.json` is kept as
 a second source in case the Scholar path has to be abandoned, but no page parses it and
 nothing refreshes it automatically. Google Scholar and OpenAlex legitimately disagree —
 Scholar indexes more venue types, so its counts run higher. Never present a value from one
@@ -127,7 +127,7 @@ through SerpApi's `google_scholar_author` endpoint:
 - Any SerpApi error, an unexpected table shape, or an all-zero result aborts with a non-zero
   exit and leaves the committed snapshot untouched, so a failed refresh is visible in Actions
   rather than silently publishing zeros.
-- `_data/scholar_metrics.json` carries `citations_display` (a pre-formatted `1,075`), and
+- `data/metrics/scholar_metrics.json` carries `citations_display` (a pre-formatted `1,075`), and
   pages render that field, not `citations`.
 - `citations_per_year` mirrors `cited_by.graph`, the histogram Scholar draws on the profile —
   a sliding window of roughly the last decade whose final year is still accruing, so its years
@@ -138,32 +138,32 @@ through SerpApi's `google_scholar_author` endpoint:
 
 ## `render_cv_tex.py` notes
 
-Renders `cv-latex/cv.tex.j2` against `_data/cv.yml` + `_data/publications.yml` to produce
-`main.tex`, the LaTeX source of the downloadable PDF CV (invoked with `--out`, since the CI
-job needs it at the repo root). `cv-latex/cv.tex.j2` is not linked into `astro/public/`, so it
-never becomes a public URL. `main.tex` is compiled to PDF with
+Renders `cv/cv.tex.j2` against `data/cv.yml` + `data/publications.yml` to produce
+`main.tex`, the LaTeX source of the downloadable PDF CV (by default `cv/build/main.tex`, which
+CI also uses; the folder is created if missing and is not tracked). `cv/cv.tex.j2` is not
+under `public/`, so it never becomes a public URL. `main.tex` is compiled to PDF with
 `pdflatex` (two passes, for `\pageref{LastPage}`; `xu-cheng/latex-action` runs `latexmk` in
 CI) and is never committed. The local PDF preview is tracked but generated only through
 `build_cv_pdf.sh`; the deployed PDF remains a build output. `deploy.yml` runs the renderer
-after the Astro build step and before the artifact upload, since Astro rebuilds `astro/dist/`
-from scratch; a `test -s main.pdf` guard fails the job if the compile produced a missing or
+after the Astro build step and before the artifact upload, since Astro rebuilds `dist/`
+from scratch; a `test -s cv/build/main.pdf` guard fails the job if the compile produced a missing or
 empty file, so a broken LaTeX template fails the build rather than publishing a broken or
 stale PDF.
 
 Publication numbering (`J24`, `C13`, `CT5`, `E1`, …) is computed at render time, per type, in
-descending year order; it is never stored in `_data/publications.yml`. Tests:
+descending year order; it is never stored in `data/publications.yml`. Tests:
 `python3 -m unittest scripts/test_render_cv_tex` (stdlib only, no network, no LaTeX
 toolchain required — it only covers the pure text-transform helpers).
 
 Two publication fields exist only for this script, not for the website: `month` on
 `confint`/`confnat`/`editorial` records (the LaTeX citation format includes the month;
-the Publications page does not) and `title_tex`/`org_tex`-style overrides in `_data/cv.yml`
+the Publications page does not) and `title_tex`/`org_tex`-style overrides in `data/cv.yml`
 wherever the PDF's citation-style text diverges from the web copy (see the `DIVERGED`
 comments next to those fields). Requires PyYAML, Jinja2.
 
 ### Local and production PDF parity
 
-Do not edit `files/Yildiz_HuseyinUgur_CV.pdf` in a PDF application. Refresh the local
+Do not edit `public/files/Yildiz_HuseyinUgur_CV.pdf` in a PDF application. Refresh the local
 downloadable artifact with:
 
 ```bash
@@ -219,7 +219,7 @@ Do not claim PDF/UA or screen-reader conformance until every acceptance check be
 
 These are **not** a synchronization pipeline. Their target, `_data/cv.json`, is neither
 tracked nor rendered by any page, and neither script feeds the CV page or the downloadable
-PDF — both of those render from `_data/cv.yml` and `_data/publications.yml` via
+PDF — both of those render from `data/cv.yml` and `data/publications.yml` via
 `render_cv_tex.py` above. Run the converter only when JSON Resume output is explicitly
 requested, and review the result rather than assuming the parser preserved the hand-authored
 CV.
@@ -230,11 +230,11 @@ Requires PyYAML in addition to `requests`.
 
 | Script | Purpose | Status |
 | --- | --- | --- |
-| `convert_pubs_to_yaml.py` | Parsed the old `var PUBS = [...]` JS array literal in the former `_pages/publications.md` into `_data/publications.yml` | Ran once; do not re-run |
+| `convert_pubs_to_yaml.py` | Parsed the old `var PUBS = [...]` JS array literal in the former `_pages/publications.md` into `_data/publications.yml` (now `data/publications.yml`) | Ran once; do not re-run |
 
-`_data/publications.yml` is now the hand-maintained source for publication records;
-`astro/src/pages/publications.astro` renders it. Re-running
+`data/publications.yml` is now the hand-maintained source for publication records;
+`src/pages/publications.astro` renders it. Re-running
 this script would overwrite any manual edits made to the YAML since the conversion — add or
-edit publication records directly in `_data/publications.yml` instead.
+edit publication records directly in `data/publications.yml` instead.
 
 Requires PyYAML.

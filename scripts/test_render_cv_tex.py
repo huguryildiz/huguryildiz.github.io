@@ -111,7 +111,7 @@ class TestTexText(unittest.TestCase):
 
 class TestScholarMetrics(unittest.TestCase):
     """Bibliyometrik hiçbir sayı şablona elle yazılmamalı: PDF CV ile web CV
-    aynı `_data/scholar_metrics.json` anlık görüntüsünü göstermek zorunda."""
+    aynı `data/metrics/scholar_metrics.json` anlık görüntüsünü göstermek zorunda."""
 
     def test_citation_section_interpolates_every_number(self):
         body = TEMPLATE.read_text(encoding="utf-8")

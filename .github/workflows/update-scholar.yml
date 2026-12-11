@@ -37,7 +37,7 @@ jobs:
           git config user.name  "huguryildiz"
           git config user.email "103906958+huguryildiz@users.noreply.github.com"
           git pull --rebase --autostash
-          git add _data/scholar_metrics.json
+          git add data/metrics/scholar_metrics.json
           # The commit message deliberately carries no CI-skip tag: the pages state that
           # the metrics are refreshed weekly, so this commit has to trigger a Pages
           # rebuild — otherwise the snapshot advances in the repository while the live

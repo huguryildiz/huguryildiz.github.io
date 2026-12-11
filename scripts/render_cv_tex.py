@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""_data/cv.yml + _data/publications.yml + _data/scholar_metrics.json -> main.tex
+"""data/cv.yml + data/publications.yml + data/metrics/scholar_metrics.json -> main.tex
 
-GENERATED FILE: main.tex is not edited by hand. Source: _data/cv.yml,
-_data/publications.yml and _data/scholar_metrics.json. Regenerate with:
+GENERATED FILE: main.tex is not edited by hand. Source: data/cv.yml,
+data/publications.yml and data/metrics/scholar_metrics.json. Regenerate with:
 
-    python3 scripts/render_cv_tex.py --out main.tex
+    python3 scripts/render_cv_tex.py --out cv/build/main.tex
 """
 import argparse
 import json
@@ -16,10 +16,10 @@ import yaml
 from jinja2 import Environment, FileSystemLoader
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-TEMPLATE_DIR = REPO_ROOT / "cv-latex"
-CV_YML = REPO_ROOT / "_data" / "cv.yml"
-PUBLICATIONS_YML = REPO_ROOT / "_data" / "publications.yml"
-SCHOLAR_JSON = REPO_ROOT / "_data" / "scholar_metrics.json"
+TEMPLATE_DIR = REPO_ROOT / "cv"
+CV_YML = REPO_ROOT / "data" / "cv.yml"
+PUBLICATIONS_YML = REPO_ROOT / "data" / "publications.yml"
+SCHOLAR_JSON = REPO_ROOT / "data" / "metrics" / "scholar_metrics.json"
 
 # The PDF's citation section must quote the same snapshot the web pages quote.
 # Anything missing here is a hard failure rather than a silently omitted number:
@@ -143,7 +143,7 @@ def numbered_by_type(pubs, pub_type, prefix):
     """Verilen type için yıla göre azalan sırada [PREFIX<n>] numaralarını hesaplar.
     En yeni kayıt en yüksek numarayı alır (örn. 24 kayıttan en yeni [J24]).
 
-    Numaralama, _data/publications.yml içindeki kayıtların ZATEN azalan yıl
+    Numaralama, data/publications.yml içindeki kayıtların ZATEN azalan yıl
     sırasında olduğunu varsayar (dosya konumuna göre numaralandırır, yılı
     yeniden sıralamaz). Bu varsayım bozulursa -- örn. sıra dışı bir kayıt
     eklenirse -- sessizce yanlış numaralandırmak yerine burada yüksek sesle
@@ -151,7 +151,7 @@ def numbered_by_type(pubs, pub_type, prefix):
     items = [p for p in pubs if p["type"] == pub_type]
     for a, b in zip(items, items[1:]):
         assert a["year"] >= b["year"], (
-            f"_data/publications.yml: {prefix} entries must stay in descending-year "
+            f"data/publications.yml: {prefix} entries must stay in descending-year "
             f"order (numbering assumes file order == year order); found year "
             f"{a['year']} immediately before year {b['year']}"
         )
@@ -262,12 +262,14 @@ def render(cv: dict, pubs: list, scholar: dict, out_path: Path) -> None:
     )
     template = env.get_template("cv.tex.j2")
     ctx = build_context(cv, pubs, scholar)
+    # Create the output folder (cv/build/ is not tracked) before writing
+    out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(template.render(**ctx), encoding="utf-8")
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Render main.tex from _data/cv.yml + _data/publications.yml")
-    parser.add_argument("--out", type=Path, default=REPO_ROOT / "main.tex")
+    parser = argparse.ArgumentParser(description="Render main.tex from data/cv.yml + data/publications.yml")
+    parser.add_argument("--out", type=Path, default=REPO_ROOT / "cv" / "build" / "main.tex")
     args = parser.parse_args()
     cv, pubs = load_data()
     render(cv, pubs, load_scholar(), args.out)

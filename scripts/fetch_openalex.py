@@ -40,7 +40,7 @@ metrics = {
     # venue türü indeksliyor). Depoyu inceleyen biri iki farklı atıf sayısı
     # gördüğünde hangisinin canlı olduğunu buradan anlasın.
     "_status": ("dormant fallback — no page renders this file; the live figures come from "
-                "_data/scholar_metrics.json. Kept so the site has a second bibliometric "
+                "data/metrics/scholar_metrics.json. Kept so the site has a second bibliometric "
                 "source if the SerpApi/Scholar path ever has to be abandoned. Never present "
                 "an OpenAlex value under Google Scholar's name: the two count different "
                 "venue types and legitimately disagree."),
@@ -52,9 +52,9 @@ metrics = {
     "display_name": name,
 }
 
-os.makedirs("_data", exist_ok=True)
-with open("_data/openalex_metrics.json", "w", encoding="utf-8") as f:
+os.makedirs("data/metrics", exist_ok=True)
+with open("data/metrics/openalex_metrics.json", "w", encoding="utf-8") as f:
     json.dump(metrics, f, indent=2)
 
-print("[OK] Saved _data/openalex_metrics.json")
+print("[OK] Saved data/metrics/openalex_metrics.json")
 print(json.dumps(metrics, indent=2))

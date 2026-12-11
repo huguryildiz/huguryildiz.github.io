@@ -13,8 +13,8 @@ the account's retention change, the site move to another counter, or a
 breakdown be wanted that GoatCounter does not compute, the raw rows are still
 here to derive it from.
 
-The archive is not linked into `astro/public/`, so it never becomes a public
-URL, and it lives outside `_data/` so the site build does not read it.
+The archive is not linked into `public/`, so it never becomes a public
+URL, and it lives outside `data/` so the site build does not read it.
 
 Requires GOATCOUNTER_API_TOKEN. Not wired to a workflow — run it when you want
 a checkpoint, then inspect and commit the diff.

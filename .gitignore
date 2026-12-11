@@ -9,7 +9,6 @@ Gemfile.lock
 .bundle/
 /vendor/
 node_modules/
-package-lock.json
 
 # Docker
 .docker/
@@ -29,7 +28,7 @@ package-lock.json
 .playwright-cli/
 
 # Agent instructions (personal agent state and agent contracts stay local).
-# The Astro build never publishes them: only astro/public/ links reach the site.
+# The Astro build never publishes them: only files under public/ reach the site.
 .claude/
 CLAUDE.md
 AGENTS.md
@@ -49,11 +48,14 @@ scripts/__pycache__/
 # Local design artifacts
 design-artifacts/
 
-# Generated CV artifacts. main.tex is produced from _data/cv.yml by
-# scripts/render_cv_tex.py at build time and compiled to PDF; neither is a
-# source file.
-/main.tex
-/main.pdf
-/main.aux
-/main.log
-/main.out
+# Generated CV artifacts. main.tex is produced from data/cv.yml by
+# scripts/render_cv_tex.py at build time and compiled to PDF in cv/build/;
+# neither is a source file.
+/cv/build/
+
+# Astro build output and cache
+/dist/
+/.astro/
+
+# Build date the deploy workflow stamps before building
+/data/site_build.yml

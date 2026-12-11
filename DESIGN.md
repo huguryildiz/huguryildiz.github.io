@@ -124,7 +124,7 @@ The current enhancement adds a short native scroll sequence to the existing ocea
 - Map-like imagery, existing subtle animation, and semantic scientific overlays.
 - A continuous dark ocean opening in both page themes.
 
-This document records the current source, not the superseded redesign studies. Source locations are `assets/css/redesign.css`, `_layouts/academic.html`, `index.md`, `_includes/hero-uwsn.html`, `assets/js/observatory-scroll.js`, and `assets/js/topographic-bg.js`. Read the complete CSS cascade, including the appended scroll enhancement. `.impeccable.md` records scope; `PRODUCT.md` governs simulation semantics.
+This document records the current source, not the superseded redesign studies. Source locations are `public/assets/css/redesign.css`, `src/layouts/Academic.astro`, `src/pages/index.astro`, `src/fragments/hero-uwsn.html`, `public/assets/js/observatory-scroll.js`, and `public/assets/js/topographic-bg.js`. Read the complete CSS cascade, including the appended scroll enhancement. `.impeccable.md` records scope; `PRODUCT.md` governs simulation semantics.
 
 ## Colors
 
@@ -142,7 +142,7 @@ The layout ships with a dark default and restores the saved `hy-theme` preferenc
 
 ## Typography
 
-STIX Two Text and Source Sans 3 are self-hosted under `assets/fonts/`, including Latin Extended coverage. The existing monospace stack (`ui-monospace`, SF Mono, Menlo, Consolas) supports technical readouts and compact instrument labels.
+STIX Two Text and Source Sans 3 are self-hosted under `public/assets/fonts/`, including Latin Extended coverage. The existing monospace stack (`ui-monospace`, SF Mono, Menlo, Consolas) supports technical readouts and compact instrument labels.
 
 Frontmatter `display` describes the homepage identity; `headline` describes ordinary page titles. Both use semibold serif text. Section headings use a compact responsive scale (`clamp(1.22rem,2.4vw,1.42rem)`) and weight (600), with a rule, icon, and optional count. Preserve the displayed Turkish characters; the homepage name wraps naturally.
 

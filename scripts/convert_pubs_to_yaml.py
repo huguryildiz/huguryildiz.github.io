@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Tek seferlik: _pages/publications.md içindeki `var PUBS = [...]` JS dizisini
-_data/publications.yml dosyasına çevirir. HTML <b>...</b> vurgusu nötr **...** olur,
+data/publications.yml dosyasına çevirir. HTML <b>...</b> vurgusu nötr **...** olur,
 DRIVE("id") çağrıları çözülmüş Google Drive URL'sine indirgenir."""
 import json
 import re
@@ -9,7 +9,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 SRC = REPO / "_pages" / "publications.md"
-DST = REPO / "_data" / "publications.yml"
+DST = REPO / "data" / "publications.yml"
 
 
 def extract_array(text: str) -> str:

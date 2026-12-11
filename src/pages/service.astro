@@ -1,0 +1,58 @@
+---
+// Professional service page, rendered from data/cv.yml
+import Academic from '../layouts/Academic.astro';
+import { readData } from '../lib/site';
+
+// Same YAML the CV PDF reads
+const cv = readData('cv.yml');
+const s = cv.service;
+---
+<Academic
+  title="Professional Service – Hüseyin Uğur Yıldız"
+  description="Professional service of Hüseyin Uğur Yıldız — technical program committees, chairing, peer review, memberships, institutional service, and invited talks.">
+<div class="shell">
+  <header class="pagehead"><h1 id="service-h1">Service</h1></header>
+
+  <h2 class="sec"><svg class="hicon" aria-hidden="true"><use href="#i-clipboard"/></svg>Technical program committee service</h2>
+  <ul class="dotlist">
+    {s.tpc.map((t: string) => <li>{t}</li>)}
+  </ul>
+
+  <h2 class="sec"><svg class="hicon" aria-hidden="true"><use href="#i-users"/></svg>Conference chair &amp; moderation roles</h2>
+  <ul class="dotlist">
+    {s.chairing.map((c: any) => <li><i>{c.session}</i>, {c.venue}</li>)}
+  </ul>
+
+  <h2 class="sec"><svg class="hicon" aria-hidden="true"><use href="#i-pen"/></svg>Editorial service</h2>
+  <ul class="dotlist">
+    {s.editorial.map((e: any) => <li><b>{e.role}</b>, <i>{e.journal}</i> ({e.publisher}, {e.period}){e.special_issue && `, Special Issue on “${e.special_issue}”`}{e.scope && ` — ${e.scope}`}</li>)}
+  </ul>
+
+  <h2 class="sec"><svg class="hicon" aria-hidden="true"><use href="#i-check"/></svg>Peer-review service</h2>
+  <ul class="dotlist collist">
+    {s.reviewing.map((r: string) => <li>{r}</li>)}
+  </ul>
+
+  <h2 class="sec"><svg class="hicon" aria-hidden="true"><use href="#i-badge"/></svg>Professional memberships</h2>
+  <ul class="dotlist">
+    {s.memberships.map((m: any) => <li>{m.name} ({m.period})</li>)}
+  </ul>
+
+  <h2 class="sec"><svg class="hicon" aria-hidden="true"><use href="#i-landmark"/></svg>Academic and institutional service</h2>
+  <ul class="dotlist">
+    {s.institutional.map((i: any) => <li>{i.role}, {i.org} ({i.period})</li>)}
+  </ul>
+
+  <h2 class="sec"><svg class="hicon" aria-hidden="true"><use href="#i-mic"/></svg>Invited talks &amp; research seminars</h2>
+  {cv.talks.map((t: any) => (
+  <div class="cvrow">
+    <div class="when tnum">{t.date_web}</div>
+    <div class="what">
+      <div class="t">{t.title}</div>
+      <div class="d">{t.venue}{t.host && ` — host: ${t.host}`}</div>
+      {t.slides && <div class="links"><a class="ext" href={t.slides} target="_blank" rel="noopener"><svg class="licon" aria-hidden="true"><use href="#i-slides"/></svg> Slides</a></div>}
+    </div>
+  </div>
+  ))}
+</div>
+</Academic>

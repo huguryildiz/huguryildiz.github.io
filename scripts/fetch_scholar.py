@@ -106,9 +106,9 @@ metrics = {
 if per_year:
     metrics["citations_per_year"] = per_year
 
-os.makedirs("_data", exist_ok=True)
-with open("_data/scholar_metrics.json", "w", encoding="utf-8") as f:
+os.makedirs("data/metrics", exist_ok=True)
+with open("data/metrics/scholar_metrics.json", "w", encoding="utf-8") as f:
     json.dump(metrics, f, indent=2)
 
-print("[OK] Saved _data/scholar_metrics.json")
+print("[OK] Saved data/metrics/scholar_metrics.json")
 print(json.dumps(metrics, indent=2))
