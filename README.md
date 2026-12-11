@@ -16,224 +16,188 @@ Publications, research, software, writing, teaching, supervision, service, and a
 
 ---
 
-Source code and scholarly content for [huguryildiz.com](https://huguryildiz.com),
-the academic website of Hüseyin Uğur Yıldız. The site presents publications,
-the research program, research software, teaching, graduate supervision,
-professional service, and a web and PDF curriculum vitae. It also keeps a
-writing section for notes and announcements and publishes an aggregated,
-privacy-conscious site-reach report.
-
-The website is generated with Astro (from `astro/`) and deployed to GitHub Pages
-from the `main` branch. It uses no theme: every page renders through a single
-custom academic interface.
+This repository holds the source and the scholarly content of
+[huguryildiz.com](https://huguryildiz.com), the academic website of Hüseyin Uğur Yıldız.
+The site is built with [Astro](https://astro.build) and published on GitHub Pages from the
+`main` branch. It uses no theme: every page goes through one hand-written layout and one
+stylesheet.
 
 ## Site sections
 
-| Section | Content |
+| Section | What it shows |
 | --- | --- |
-| [Home](https://huguryildiz.com/) | Academic profile, research focus, news, and an interactive ocean observatory simulation |
-| [Research](https://huguryildiz.com/research/) | Research program, interactive research map, and key research topics |
-| [Publications](https://huguryildiz.com/publications/) | Publication catalogue with type, year, and quartile filters; DOI and local full-text links |
+| [Home](https://huguryildiz.com/) | Academic profile, research focus, selected publications, software, and an interactive ocean observatory simulation |
+| [Research](https://huguryildiz.com/research/) | Research program, an interactive research map, and the key research topics with short animated previews |
+| [Publications](https://huguryildiz.com/publications/) | Full publication catalogue with type, year and quartile filters, DOI links and local PDFs |
 | [Software](https://huguryildiz.com/software/) | Research software projects in alphabetical order, plus code and learning resources |
-| [Writing](https://huguryildiz.com/writing/) | Notes, announcements, and longer pieces retained as part of the scholarly record |
+| [Writing](https://huguryildiz.com/writing/) | Notes, announcements and longer pieces kept as part of the scholarly record |
 | [Teaching](https://huguryildiz.com/teaching/) | Undergraduate and graduate courses |
 | [Students](https://huguryildiz.com/students/) | Graduate supervision and information for prospective students |
-| [Service](https://huguryildiz.com/service/) | Editorial, reviewing, committee, chairing, institutional, and invited-talk activities |
-| [CV](https://huguryildiz.com/cv/) | Web curriculum vitae and the downloadable PDF version |
-| [Site Reach](https://huguryildiz.com/stats/) | Aggregated GoatCounter page-view, content, geographic, referral, and reading-environment summaries, selectable by date range, with explicit data limitations |
+| [Service](https://huguryildiz.com/service/) | Editorial, reviewing, committee, chairing, institutional and invited-talk activities |
+| [CV](https://huguryildiz.com/cv/) | Web CV and the downloadable PDF |
+| [Site Reach](https://huguryildiz.com/stats/) | Aggregated GoatCounter readership summaries by date range, with their data limits stated |
 
-## Rendering architecture
+The Site Reach and Terms pages are linked from the footer.
 
-The repository has one presentation path. Every page uses it, in the order of the top navigation above.
+## How the site is built
 
-| Path | Pages | Rendering chain |
-| --- | --- | --- |
-| Academic interface | All of them — the eight sections above, writing posts, site reach, terms, and 404 | Page (`astro/src/pages/`) → `astro/src/layouts/Academic.astro` → `assets/css/redesign.css`; posts are rendered by `astro/src/pages/writing/[slug].astro` |
+Each page is an Astro file in `astro/src/pages/`. All pages share one layout,
+`astro/src/layouts/Academic.astro`, which writes the head metadata, the navigation, the theme
+toggle and the footer. All styling is in `assets/css/redesign.css`.
 
-The primary navigation is defined directly in `astro/src/layouts/Academic.astro`; there
-is no navigation data file. The Stats and Terms links sit in the footer. The site
-uses no theme: extend `assets/css/redesign.css` instead of adding one.
+The content is kept as data where it is reused:
 
-### HUY monogram and site icons
+- `_data/cv.yml` feeds the CV, Service, Teaching and Students pages and the PDF CV.
+- `_data/publications.yml` feeds the Publications page, the home page and the PDF CV.
+- `_data/research_map.yml` and `_data/research_relations.yml` feed the research map.
+- `_posts/*.md` are the writing entries, published at `/writing/<slug>/`.
+- `_data/scholar_metrics.json` and `_data/site_stats.json` are snapshots written by scripts.
 
-The blue [HUY monogram](assets/images/favicon/favicon.svg) appears in the masthead
-and browser tab. The Y curves into a wave, echoing the home page’s ocean observatory.
-The masthead and [README logo](assets/images/favicon/huy-readme.svg) share a
-CSS animation. Light filters through the water and bubbles rise beside the Y
-for 2.4 seconds, followed by a 1.6-second pause. The masthead works without
-JavaScript. The tab icon uses cached PNG frames while the page is visible.
-Browsers that cache the original favicon may keep it static. Both animations
-respect the system’s reduced motion setting.
+The folder names `_data/`, `_includes/` and `_posts/` come from the site's earlier Jekyll
+version. Astro reads them in place.
 
-To update the artwork, edit both SVGs and regenerate the ICO and PNG files in
-[`assets/images/favicon/`](assets/images/favicon/). Increment the `?v=` version
-across [the layout](astro/src/layouts/Academic.astro),
-[the icon links and animation](_includes/_shared/site-favicon.html), and
-[the web app manifest](assets/images/favicon/site.webmanifest) so browsers
-pick up the new icons.
+Only the build output in `astro/dist/` is published. It contains the generated pages and the
+files that `astro/public/` links in: `assets/`, `files/`, `robots.txt`, `CNAME` and `LICENSE`.
+Nothing else in the repository reaches the public site.
 
 ## Repository map
 
-| Path | Responsibility |
+| Path | Contents |
 | --- | --- |
-| `astro/` | The site build: Astro config, pages, layout and page scripts (see `astro/README.md`) |
-| `astro/src/pages/` | Home page, main and utility pages, writing index and posts, feed and sitemap |
-| `astro/src/layouts/Academic.astro` | Primary navigation, page shell, head metadata, footer, theme control, and shared interactions |
-| `_posts/` | Dated writing entries published under `/writing/<slug>/` |
-| `_includes/_shared/` | Shared fragments: favicon markup and animation, direct GA4, GoatCounter |
-| `_includes/icons.html` | SVG icon symbols used across all pages |
-| `_includes/hero-uwsn.html` | Interactive ocean observatory simulation and underwater acoustic-network scenario |
-| `astro/src/components/ResearchMap.astro` | Interactive research map rendered from `_data/research_map.yml` and `_data/research_relations.yml` |
+| `astro/` | The Astro build: config, pages, layout, components and page scripts (file map in `astro/README.md`) |
+| `_data/` | CV, publications, research map and metrics snapshots |
+| `_posts/` | Writing entries |
+| `_includes/` | Shared HTML fragments: SVG icons, favicon and analytics tags, and the ocean observatory simulation (`hero-uwsn.html`) |
 | `assets/css/redesign.css` | All site styles |
-| `_data/cv.yml` | CV data — the source for the CV, Service, Teaching and Students pages and the downloadable PDF |
-| `_data/publications.yml` | Publication records — the source for the Publications page and the downloadable PDF |
-| `_data/research_map.yml`, `_data/research_relations.yml` | Research-map topics with their publication mapping, and the curated links between topics |
-| `_data/scholar_metrics.json` | Google Scholar metrics snapshot; rendered by the home, CV and Publications pages |
-| `_data/openalex_metrics.json` | OpenAlex metrics snapshot; dormant fallback, not rendered |
-| `_data/site_stats.json` | Sanitized GoatCounter snapshot rendered by the Site Reach page |
-| `cv-latex/cv.tex.j2` | LaTeX template for the PDF CV, filled by `scripts/render_cv_tex.py` |
-| `files/` | CV, theses, papers, and other downloadable scholarly documents |
-| `assets/images/` | The only image location: portraits, research graphics, course images, software previews, and favicons |
-| `assets/video/courses/`, `assets/video/topics/` | Course and research-topic media |
-| `scripts/` | Metrics retrieval (Google Scholar, GoatCounter, OpenAlex), the CV PDF renderer, and dormant utilities; excluded from the build (see `scripts/README.md`) |
-| `PRODUCT.md` | Product, data-honesty, design, and accessibility contract for the ocean observatory simulation |
-| `DESIGN.md` | Visual design tokens and principles for the whole site |
-| `AGENTS.md`, `CLAUDE.md` | Working rules for coding agents |
-| `design-artifacts/` | Design prompts, review screenshots, and banner images; excluded from the build |
+| `assets/images/` | All images: portrait, research graphics, course images, software previews and favicons |
+| `assets/video/` | Course videos and the research-topic previews |
+| `files/` | The PDF CV, theses and publication PDFs |
+| `cv-latex/` | LaTeX template for the PDF CV |
+| `scripts/` | CV PDF renderer, metrics fetchers and their tests (see `scripts/README.md`) |
+| `.github/workflows/` | Deploy and metrics-refresh workflows |
+| `PRODUCT.md` | Product, data-honesty and accessibility contract for the ocean observatory |
+| `DESIGN.md` | Visual design system: palette, typography, layout and components |
 
-## Writing entries
+## HUY monogram and site icons
 
-Add dated records in `_posts/`. Keep new entries self-contained on this site: do not add
-LinkedIn embeds. A `linkedin:` URL in front matter renders the "Discuss this post on
-LinkedIn" box at the end of the post.
+The blue [HUY monogram](assets/images/favicon/favicon.svg) appears in the masthead and in the
+browser tab. The Y curves into a wave, a nod to the home page's ocean observatory. The
+masthead and the [README logo](assets/images/favicon/huy-readme.svg) share one CSS animation:
+light filters through the water and bubbles rise beside the Y for 2.4 seconds, then a
+1.6-second pause. The masthead works without JavaScript. The tab icon plays cached PNG frames
+while the page is visible; browsers that cache the original favicon may show it static. Both
+animations respect the system's reduced-motion setting.
 
-## What gets published
-
-Generated output under `astro/dist/` is not a source and should not be edited.
-
-Only two things reach the public site: the pages under `astro/src/pages/`, and the
-files that `astro/public/` links in (`assets/`, `files/`, `robots.txt`, `CNAME`,
-`LICENSE`). Any other path in the repository stays private. To publish a new
-top-level file, add a link to it in `astro/public/`.
+To change the artwork, edit both SVGs and regenerate the ICO and PNG files in
+[`assets/images/favicon/`](assets/images/favicon/). Then raise the `?v=` version in
+[the layout](astro/src/layouts/Academic.astro),
+[the icon links and animation](_includes/_shared/site-favicon.html) and
+[the web app manifest](assets/images/favicon/site.webmanifest), so browsers fetch the new
+icons.
 
 ## Local development
 
-Astro needs Node 22.23.4 or newer; Homebrew's Node 24 works:
+Astro needs Node 22.23.4 or newer. Homebrew's Node 24 works:
 
 ```bash
 cd astro
-PATH=/opt/homebrew/bin:$PATH npm ci
-PATH=/opt/homebrew/bin:$PATH npx astro dev      # live server at http://localhost:4321
-PATH=/opt/homebrew/bin:$PATH npx astro build    # production build into astro/dist
+export PATH=/opt/homebrew/bin:$PATH
+npm ci
+npx astro dev      # live preview at http://localhost:4321
+npx astro build    # production build into astro/dist/
 ```
 
-## Content maintenance
+The scripts in `scripts/` have unit tests:
 
-The web CV, the downloadable PDF, and the publication catalogue share one
-source of truth: `_data/cv.yml` and `_data/publications.yml`.
+```bash
+uv run --with jinja2 --with pyyaml --with requests python -m unittest discover -s scripts
+```
 
-- Updating the CV means editing `_data/cv.yml`. The CV, Service, Teaching and
-  Students pages render it directly, and the
-  PDF regenerates from the same file on every deploy via
-  `scripts/render_cv_tex.py` — never edit `files/Yildiz_HuseyinUgur_CV.pdf` or
-  `main.tex` by hand. Run `scripts/build_cv_pdf.sh` to refresh the local PDF
-  from the same data and template used by production.
-- Publication records live in `_data/publications.yml`; `astro/src/pages/publications.astro`
-  renders them and also drives the PDF's publication list. Verify metadata,
-  DOI links, and local PDF paths when adding a record.
-- Research-map content belongs in `_data/research_map.yml` and
-  `_data/research_relations.yml`; `astro/src/components/ResearchMap.astro` renders both.
-- Software projects are hand-written entries in `astro/src/pages/software.astro`, kept in
-  alphabetical order. Each has a preview image under `assets/images/software/`;
-  update the page `description` when a project is added or removed.
-- The writing index is `astro/src/pages/writing/index.astro`; dated entries live in
-  `_posts/`. A post's URL is `/writing/<file name without the date>/`, or
-  `/writing/<slug>/` when its front matter sets `slug`.
-- Do not infer or hand-edit bibliometric values without a source. The citation
-  counts, h-index, and work count shown on the home page and the CV come from
-  `_data/scholar_metrics.json`. To refresh that snapshot locally, run:
+## Updating content
 
-  ```bash
-  SERPAPI_KEY=... SCHOLAR_AUTHOR_ID=nQwHS1gAAAAJ python3 scripts/fetch_scholar.py
-  ```
+**CV.** Edit `_data/cv.yml`. The CV, Service, Teaching and Students pages render it directly,
+and the PDF is rebuilt from it on every deploy. Do not edit
+`files/Yildiz_HuseyinUgur_CV.pdf` or `main.tex` by hand. To refresh the local copy of the PDF,
+run `scripts/build_cv_pdf.sh`.
 
-  Google Scholar has no public API, so the script reads the profile through
-  SerpApi's Google Scholar Author endpoint. The key is a secret: never print it,
-  embed it in browser code, or commit it. The OpenAlex snapshot is a dormant
-  fallback that no page renders; refresh it only when needed:
+**Publications.** Add or correct records in `_data/publications.yml`. The page computes its
+totals, year groups and charts from the records. Check the authors, venue, year, DOI and the
+local PDF path under `files/papers/` for every new record.
 
-  ```bash
-  OPENALEX_AUTHOR_ID=A5085505896 python3 scripts/fetch_openalex.py
-  ```
+**Research map.** Edit `_data/research_map.yml` and `_data/research_relations.yml`.
 
-  Both scripts require Python's `requests` package. `OPENALEX_MAILTO` is optional.
-- `astro/src/pages/stats.astro` renders the sanitized snapshot in
-  `_data/site_stats.json`. The daily GitHub Actions workflow runs
-  `scripts/fetch_goatcounter.py` with the `GOATCOUNTER_API_TOKEN` repository
-  secret. The token must never be placed in client-side code or committed
-  data. The public report does not infer visitors, sessions, bounce rate, or
-  other measures unavailable from the source API.
+**Research topics.** The topic cards are written in `astro/src/pages/research.astro`. Each card
+shows a short looping video from `assets/video/topics/`, with a still poster image from
+`assets/images/research/`. The videos are decorative and carry no data.
 
-The JSON Resume conversion (`scripts/update_cv_json.sh`,
-`scripts/cv_markdown_to_json.py`) is a dormant utility, not part of the CV
-pipeline. It parsed the former `_pages/cv.md`, which no longer exists, so it must
-be pointed at a new source before any further use.
+**Software.** Entries are written directly in `astro/src/pages/software.astro`, in alphabetical
+order, each with a preview image in `assets/images/software/`. Update the page `description`
+when a project is added or removed.
 
-## Validation
+**Writing.** Add a dated Markdown file to `_posts/`. The post's address is
+`/writing/<file name without the date>/`, or `/writing/<slug>/` when the front matter sets
+`slug`. Every post needs `title`, `date`, `description` and `excerpt`; a missing field stops
+the build. A `linkedin:` URL in the front matter adds a "Discuss this post on LinkedIn" link
+at the end of the post.
 
-There is no automated test suite. Before publishing a change:
+**Metrics.** Citation counts, h-index and work count come from `_data/scholar_metrics.json`.
+Never edit them by hand. The weekly workflow refreshes the file; to refresh it locally:
 
-1. Run `git diff --check` and inspect the focused diff.
-2. Complete a production build (`npx astro build` in `astro/`).
-3. Inspect the affected page at desktop and narrow mobile widths.
-4. Check light and dark themes.
-5. Exercise changed controls with both keyboard and pointer input.
-6. Check the browser console when JavaScript changes.
-7. Confirm that affected internal links and local assets resolve.
+```bash
+SERPAPI_KEY=... SCHOLAR_AUTHOR_ID=nQwHS1gAAAAJ python3 scripts/fetch_scholar.py
+```
 
-Changes to shared layouts, navigation, CSS, or theme behavior should be checked
-on every page.
+Google Scholar has no public API, so the script reads the profile through SerpApi. The key is
+a secret. `_data/openalex_metrics.json` is a second source that no page shows and that is
+refreshed only by hand (`scripts/fetch_openalex.py`).
+
+**Site reach.** `_data/site_stats.json` is refreshed daily from GoatCounter by
+`scripts/fetch_goatcounter.py`. The report shows only what GoatCounter measures; it does not
+estimate visitors, sessions or bounce rate.
+
+## Checking a change
+
+There is no automated test suite for the pages. Before publishing:
+
+1. Run `git diff --check` and read the diff.
+2. Run a production build (`npx astro build` in `astro/`).
+3. Look at the changed page at desktop and narrow mobile widths, in light and dark themes.
+4. Use any changed controls with the keyboard and the mouse.
+5. Read the browser console when a script changed.
+6. Make sure changed internal links and local files resolve.
+
+Changes to the shared layout, navigation or stylesheet should be checked on every page.
 
 ## Deployment and metrics
 
-A push to `main`, a daily schedule, or manual dispatch starts
-`.github/workflows/deploy.yml`, which builds the site with Astro (Node 24, from
-`astro/`), renders and compiles the CV PDF from `_data/cv.yml` +
+`.github/workflows/deploy.yml` runs on every push to `main`, once a day, and on manual
+dispatch. It builds the site with Astro, renders the PDF CV from `_data/cv.yml` and
 `_data/publications.yml` with `scripts/render_cv_tex.py` and `pdflatex`, places it at
-`astro/dist/files/Yildiz_HuseyinUgur_CV.pdf`, and deploys to GitHub Pages. A failed
-or empty PDF fails the build so the previously deployed site stays live. The
-custom domain is declared in `CNAME`.
+`/files/Yildiz_HuseyinUgur_CV.pdf`, and deploys to GitHub Pages. If the PDF fails to build, the
+job fails and the previous site stays live. The custom domain is set in `CNAME`.
 
-`.github/workflows/update-scholar.yml` runs weekly and can also be triggered
-manually. It reads the Google Scholar profile through SerpApi and commits an
-updated `_data/scholar_metrics.json` only when the snapshot changes. It needs the
-`SERPAPI_KEY` and `SCHOLAR_AUTHOR_ID` repository secrets.
+| Workflow | Schedule | What it does |
+| --- | --- | --- |
+| `update-scholar.yml` | Weekly (Mondays) and manual | Reads Google Scholar through SerpApi; commits `scholar_metrics.json` when it changes. Needs the `SERPAPI_KEY` and `SCHOLAR_AUTHOR_ID` secrets |
+| `update-goatcounter.yml` | Daily and manual | Reads aggregated GoatCounter data; commits `site_stats.json` when it changes |
+| `update-openalex.yml` | Manual only | Refreshes the unused OpenAlex snapshot |
 
-`.github/workflows/update-openalex.yml` is a dormant fallback: manual dispatch
-only, no schedule. `_data/openalex_metrics.json` is retained as a second
-bibliometric source but is not rendered by any page and is not refreshed
-automatically.
-
-`.github/workflows/update-goatcounter.yml` runs daily and can also be triggered
-manually. It retrieves aggregated analytics with a repository secret and
-commits `_data/site_stats.json` only when the snapshot changes.
+A data commit from these workflows triggers a new deploy, so the pages always show the latest
+snapshot.
 
 ## License
 
-Code and content are licensed separately; see [LICENSE](LICENSE) for the exact
-paths each covers.
+Code and content are licensed separately; [LICENSE](LICENSE) lists the exact paths each covers.
 
-- **Software** — the layouts, includes, stylesheet, scripts, LaTeX template, and
-  workflows are MIT licensed. Take any part of them, including the
-  `_data/cv.yml` → web CV + LaTeX PDF pipeline.
-- **Content and media** — the prose, biography, publication and teaching
-  records, and images are CC BY-NC 4.0. This is a personal scholarly record, so
-  reuse means credit and non-commercial use, not adoption as your own CV.
-- **Publication PDFs under `files/`** — excluded from both. Copyright in most of
-  them belongs to their publishers and they are posted here only under the
-  self-archiving terms each publisher permits.
+- **Software.** The layout, includes, stylesheet, scripts, LaTeX template and workflows are
+  MIT licensed. You may take any part of them, including the `_data/cv.yml` → web CV + PDF
+  pipeline.
+- **Content and media.** The prose, biography, publication and teaching records, and the images
+  are CC BY-NC 4.0. This is a personal scholarly record: reuse means credit and
+  non-commercial use, not adoption as your own CV.
+- **Publication PDFs under `files/`.** Excluded from both licenses. Most belong to their
+  publishers and are posted here under each publisher's self-archiving terms.
 
-This repository is a working site rather than a template: content is written
-directly into the pages, and `_includes/hero-uwsn.html` is specific to one
-research programme. It is published to be read and borrowed from, not forked
-wholesale.
+This repository is a working site, not a template. Content is written directly into the
+pages, and the ocean observatory is specific to one research program. It is published to be
+read and borrowed from, not forked wholesale.
