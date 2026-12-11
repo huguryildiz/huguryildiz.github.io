@@ -1,0 +1,158 @@
+---
+// Research map: area overview and topic-relations graph (port of _includes/research-map.html)
+import { readData, slugify } from '../lib/site';
+// Interaction script, inlined after the figure as before
+import mapJs from '../scripts/research-map.js?raw';
+
+// Areas with their publication groups, and the relations graph
+const areas = readData<any[]>('research_map.yml');
+const rel = readData<{ nodes: any[]; edges: any[] }>('research_relations.yml');
+const nodeById = (id: string) => rel.nodes.find((n) => n.id === id);
+// Publication count of an area: the sum over its groups
+const pubCount = (area: any) => (area.groups ?? []).reduce((n: number, g: any) => n + (g.pubs?.length ?? 0), 0);
+// Site-relative links stay as written; external ones too
+const pubHref = (url: string) => url;
+---
+<figure class="rmap" id="research-map">
+  <div class="rmap-views" role="group" aria-label="Map view">
+    <button type="button" data-view="tree" aria-pressed="false">Overview</button>
+    <button type="button" data-view="relations" aria-pressed="true">Topic relations</button>
+  </div>
+  <div class="rmap-grid" id="rmapGrid" hidden>
+    <svg class="rmap-wires" aria-hidden="true" focusable="false"></svg>
+    <div class="rmap-core" id="rmapCore">
+      <span class="t">Operations Research</span>
+      <span class="s">LP · MILP · CP · network flow · multi-objective</span>
+    </div>
+    {areas.map((area) => {
+      const npubs = pubCount(area);
+      const groups = area.groups ?? [];
+      return (
+    <details class={`rmap-node ${area.status}`} id={`map-${area.id}`}>
+      <summary aria-label={`${area.title} — ${npubs > 0 ? `${npubs} publications` : 'exploratory, no publications yet'}`}>
+        <span class="rmap-title">{area.title}</span>
+        {area.status === 'established'
+          ? <span class="rmap-count tnum">{npubs}<span class="sr-only"> publications</span></span>
+          : <span class="status ongoing">{area.status}</span>}
+        <svg class="rmap-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="rmap-panel">
+        {area.note && <p class="rmap-note">{area.note}</p>}
+        {groups.length > 0 ? (
+        <div class="rmap-branches">
+          {groups.map((g: any) => (
+          <details class="rmap-sub" id={`map-${area.id}-${slugify(g.name)}`}>
+            <summary aria-label={`${g.name} — ${g.pubs.length} publications`}>
+              <span class="rmap-subtitle">{g.name}</span>
+              <span class="rmap-count tnum">{g.pubs.length}<span class="sr-only"> publications</span></span>
+              <svg class="rmap-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </summary>
+            <ul class="rmap-pubs">
+              {g.pubs.map((p: any) => (
+              <li>
+                <a class="ext" href={pubHref(p.url)} target="_blank" rel="noopener">{p.title}</a>
+                <span class="m"><i>{p.venue}</i>, {p.year}{p.note && <> · <span class="tag tag-award">{p.note}</span></>}</span>
+              </li>
+              ))}
+            </ul>
+          </details>
+          ))}
+        </div>
+        ) : (
+        <ul class="chiprow" aria-label="Keywords">
+          {(area.keywords ?? []).map((kw: string) => <li class="chip">{kw}</li>)}
+        </ul>
+        )}
+      </div>
+    </details>
+      );
+    })}
+  </div>
+  <div class="rgraph-wrap">
+    <div class="rgraph-key" aria-hidden="true">
+      <span><i class="solid"></i>publication-backed</span>
+      <span><i class="frontier"></i>ongoing / exploratory</span>
+    </div>
+    <p class="rgraph-pan-hint" id="rgraphPanHint">Swipe horizontally to explore the full map.</p>
+    <div class="rgraph-stage" aria-describedby="rgraphPanHint">
+      <svg class="rgraph" viewBox="0 0 900 560" role="group" aria-label="Research constellation: shared topics connecting the research areas">
+        <defs>
+          <filter id="rgGlow" x="-100%" y="-100%" width="300%" height="300%">
+            <feGaussianBlur stdDeviation="6"/>
+          </filter>
+        </defs>
+        <g class="rg-contours" aria-hidden="true">
+          <path d="M18 108C86 22 213 31 277 76s129 27 188-8 168-54 246-8 126 40 171 6"/>
+          <path d="M6 169c83-75 180-72 252-26s145 38 211 1 155-56 238-13 130 51 180 17"/>
+          <path d="M14 239c71-53 166-54 235-17s142 41 216 8 158-52 235-18 133 53 190 34"/>
+          <path d="M7 320c79-39 163-40 240-10s139 39 219 11 153-42 237-16 132 44 188 33"/>
+          <path d="M16 402c74-30 153-21 226 9s147 35 219 13 156-31 237-8 135 36 188 25"/>
+          <path d="M12 486c76-23 155-6 226 20s151 26 224 8 151-19 231 2 137 25 193 8"/>
+        </g>
+        <g class="rg-edges" aria-hidden="true">
+          {rel.edges.map((edge) => {
+            const source = nodeById(edge.from), target = nodeById(edge.to);
+            return (
+          <path class={`rg-edge${edge.status === 'frontier' ? ' dashed' : ''}`}
+            data-from={edge.from} data-to={edge.to}
+            data-e={`${edge.from} ${edge.to}`} data-bend={edge.bend ?? 0}
+            d={`M${source.x} ${source.y}L${target.x} ${target.y}`}/>
+            );
+          })}
+        </g>
+        <g class="rg-signals" aria-hidden="true">
+          {rel.edges.map((edge, i) => edge.signal && (
+          <circle class={`rg-signal${edge.status === 'frontier' ? ' frontier' : ''}`}
+            data-from={edge.from} data-to={edge.to}
+            data-e={`${edge.from} ${edge.to}`} data-bend={edge.bend ?? 0}
+            data-phase={i} r="2.4"/>
+          ))}
+        </g>
+        <g class="rg-nodes">
+          {rel.nodes.map((node, i) => {
+            // Nodes that open an area are buttons; the rest are plain groups
+            const openAttrs = node.open
+              ? { 'data-open': node.open.join(' '), tabindex: '0', role: 'button' }
+              : { tabindex: '-1', focusable: 'false', role: 'group' };
+            return (
+          <g class={`rg-node ${node.type ?? ''} ${node.status ?? ''}`} data-id={node.id}
+            {...openAttrs}
+            aria-label={node.aria} data-x={node.x} data-y={node.y} data-radius={node.radius}
+            transform={`translate(${node.x} ${node.y})`}
+            style={`--sx:${node.start_x}px;--sy:${node.start_y}px;--d:${i * 38}ms`}>
+            <g class="rg-node-body">
+              {node.open && <circle class="rg-hit" r={node.radius + 19}/>}
+              <circle class="rg-halo" r={node.radius + 10} filter="url(#rgGlow)"/>
+              <circle class="rg-ring" r={node.radius + 6}/>
+              <circle class="rg-dot" r={node.radius}/>
+              <circle class="rg-seed" r={Math.floor(node.radius / 3)}/>
+              <text class="rg-label" text-anchor="middle" y={node.label_y}>
+                {node.label_lines.map((line: string, j: number) => (
+                <tspan x="0" dy={j === 0 ? undefined : '15'}>{line}</tspan>
+                ))}
+              </text>
+              <text class="rg-meta" text-anchor="middle" y={node.meta_y}>{node.meta}</text>
+            </g>
+          </g>
+            );
+          })}
+        </g>
+      </svg>
+    </div>
+    <ul class="rgraph-list" aria-label="Research areas and shared topics">
+      {rel.nodes.filter((node) => node.open).map((node) => (
+      <li>
+        <button type="button" data-open={node.open.join(' ')}>
+          <span>{node.label_lines.join(' ')}</span>
+          <small>{node.meta}</small>
+        </button>
+      </li>
+      ))}
+    </ul>
+  </div>
+  <figcaption class="cap">Solid boxes: established lines of work, evidenced by the publication record.
+    Dashed outlines: ongoing integration and exploratory directions. Select an area to see the
+    related publications; each title links to the paper. The relations view shows how shared topics
+    connect the research areas — selecting a node jumps to its publications in the overview.</figcaption>
+</figure>
+<script is:inline set:html={mapJs}></script>

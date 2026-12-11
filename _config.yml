@@ -124,6 +124,8 @@ exclude:
   - Dockerfile
   - docker-compose.yaml
   - design-artifacts/
+  # Astro site sources; built by deploy.yml, never copied by a Jekyll build.
+  - astro/
 
 # Force rebuild
 force_rebuild: 2026-02-11-06

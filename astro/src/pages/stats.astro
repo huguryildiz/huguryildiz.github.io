@@ -1,0 +1,202 @@
+---
+// Site analytics report (port of _pages/stats.md); data from _data/site_stats.json (GoatCounter snapshot)
+import Academic from '../layouts/Academic.astro';
+import { readData } from '../lib/site';
+// Report script: re-slices the stored snapshot by date range in the browser
+import statsJs from '../scripts/stats.js?raw';
+
+const stats = readData('site_stats.json');
+// The snapshot inside a JSON script block; "</" is broken up so it cannot close the tag
+const reachJson = JSON.stringify(stats).replaceAll('</', '<\\/');
+
+// UTC timestamps formatted as Liquid's date filter printed them
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const parts = (s: string) => {
+  const d = new Date(s);
+  const p = (n: number) => String(n).padStart(2, '0');
+  return { day: p(d.getUTCDate()), mon: MON[d.getUTCMonth()], year: d.getUTCFullYear(), hh: p(d.getUTCHours()), mm: p(d.getUTCMinutes()) };
+};
+// "%d %b %Y, %H:%M UTC"
+const utcStamp = (s: string) => { const x = parts(s); return `${x.day} ${x.mon} ${x.year}, ${x.hh}:${x.mm} UTC`; };
+// "%d %b %Y"
+const utcDay = (s: string) => { const x = parts(s); return `${x.day} ${x.mon} ${x.year}`; };
+// "%b %Y"
+const utcMonth = (s: string) => { const x = parts(s); return `${x.mon} ${x.year}`; };
+---
+<Academic
+  title="Site Analytics – huguryildiz.com"
+  description="An aggregated public report of page views, geographic reach and reading environment for huguryildiz.com.">
+<article class="shell reach-report">
+  <header class="pagehead reach-head">
+    <p class="reach-kicker">Public analytics report</p>
+    <h1>Site Reach</h1>
+    <p class="lede">The figures published here come from GoatCounter and are refreshed daily when the data pipeline is available. This report presents aggregated page-view activity—not individual visitors—and reflects the measurement coverage and limitations stated below.</p>
+
+    <dl class="reach-meta" aria-label="Report metadata">
+      <div><dt>Last updated</dt><dd>{stats.updated ? <time id="reachUpdated" datetime={stats.updated}>{utcStamp(stats.updated)}</time> : 'Awaiting refresh'}</dd></div>
+      <div><dt>Tracked since</dt><dd>{stats.range?.start ? utcDay(stats.range.start) : 'Not available'}</dd></div>
+      <div><dt>Source</dt><dd><a href="https://www.goatcounter.com/" target="_blank" rel="noopener">GoatCounter<span class="sr-only"> (opens in a new tab)</span></a></dd></div>
+    </dl>
+  </header>
+
+  <div class="reach-toolbar" id="reachToolbar" hidden>
+    <div class="reach-field">
+      <span class="reach-field-label" id="reachRangeLabel">Date range</span>
+      <div class="reach-picker">
+        <button type="button" class="reach-picker-btn" id="reachRangeBtn"
+                aria-haspopup="dialog" aria-expanded="false" aria-describedby="reachRangeLabel">
+          <span id="reachRangeValue">All time</span>
+          <svg viewBox="0 0 10 6" aria-hidden="true" focusable="false"><path d="M1 1l4 4 4-4"/></svg>
+        </button>
+        <div class="reach-picker-pop" id="reachRangePop" role="dialog" aria-label="Choose a date range" hidden></div>
+      </div>
+    </div>
+    <p class="reach-scope" id="reachScope"></p>
+  </div>
+
+  <dl class="reach-metrics" id="reachMetrics" aria-label="Site reach summary" aria-live="polite"></dl>
+
+  <noscript>
+    <div class="reach-empty" role="status">
+      <div>
+        <h3>Interactive report requires JavaScript</h3>
+        <p>This report is rendered in the browser so that a single stored snapshot can be re-sliced across date ranges. Without JavaScript the totals below remain available: {stats.totals?.pageviews ?? 0} page views recorded across {stats.countries?.length ?? 0} countries since {stats.range?.start ? utcMonth(stats.range.start) : ''}.</p>
+      </div>
+    </div>
+  </noscript>
+
+  <div class="reach-grid reach-grid-primary">
+    <section class="reach-panel reach-traffic" aria-labelledby="traffic-title">
+      <header class="reach-section-head">
+        <div>
+          <p class="reach-index">01 / Temporal coverage</p>
+          <h2 id="traffic-title">Traffic over time</h2>
+        </div>
+        <div class="reach-toggle" id="reachChartMode" role="group" aria-label="Trend display">
+          <button type="button" data-mode="raw" aria-pressed="true">Raw</button>
+          <button type="button" data-mode="cumulative" aria-pressed="false">Cumulative</button>
+        </div>
+      </header>
+      <div class="reach-chart" id="reachChart"></div>
+      <p class="reach-chart-summary" id="reachChartSummary"></p>
+    </section>
+
+    <section class="reach-panel reach-pages" aria-labelledby="pages-title">
+      <header class="reach-section-head">
+        <div>
+          <p class="reach-index">02 / Readership</p>
+          <h2 id="pages-title">Most viewed pages</h2>
+        </div>
+        <span class="reach-unit">Top five</span>
+      </header>
+      <div id="reachPages"></div>
+    </section>
+  </div>
+
+  <div class="reach-grid reach-grid-secondary">
+    <section class="reach-panel reach-geography" aria-labelledby="geography-title">
+      <header class="reach-section-head">
+        <div>
+          <p class="reach-index">03 / Geographic reach</p>
+          <h2 id="geography-title">Where readers arrived from</h2>
+        </div>
+        <span class="reach-unit">Top five listed</span>
+      </header>
+      <div class="reach-map-layout">
+        <div class="worldmap" id="worldMap" data-map-url="/assets/maps/world.svg">
+          <p class="reach-map-fallback">The interactive map is loading. The ranked country list remains available.</p>
+        </div>
+        <div id="reachCountries"></div>
+      </div>
+      <p class="reach-note worldmap-credit" id="mapCredit" hidden>Map geometry: <a href="https://github.com/VictorCazanave/svg-maps" target="_blank" rel="noopener">@svg-maps/world<span class="sr-only"> (opens in a new tab)</span></a>, CC BY 4.0. Shading uses a logarithmic scale; names and exact counts are available by keyboard focus and in the ranked list.</p>
+      <div class="reach-provinces" id="turkeySnapshot" hidden>
+        <div class="reach-subhead">
+          <h3>Türkiye — recent province snapshot</h3>
+          <span class="reach-unit" id="turkeySnapshotRange"></span>
+        </div>
+        <p class="reach-note reach-coverage" id="turkeySnapshotNote"></p>
+        <div class="worldmap worldmap-tr" id="turkeySnapshotMap" data-map-url="/assets/maps/turkey.svg">
+          <p class="reach-map-fallback">The province map is loading.</p>
+        </div>
+        <p class="reach-note worldmap-credit">Map geometry: <a href="https://simplemaps.com/svg/country/tr" target="_blank" rel="noopener">simplemaps.com<span class="sr-only"> (opens in a new tab)</span></a>. Province names and exact counts are available by keyboard focus.</p>
+      </div>
+    </section>
+
+    <section class="reach-panel reach-discovery" aria-labelledby="discovery-title">
+      <header class="reach-section-head">
+        <div>
+          <p class="reach-index">04 / Discovery</p>
+          <h2 id="discovery-title">Discovery sources</h2>
+        </div>
+      </header>
+      <div id="reachReferrers"></div>
+      <p class="reach-note">Only named external referrers are ranked. Direct arrivals, same-site navigation, and requests without retained referrer information are excluded; the coverage line states how much of the selected traffic the ranking describes.</p>
+    </section>
+  </div>
+
+  <section class="reach-panel reach-environment" aria-labelledby="environment-title">
+    <header class="reach-section-head">
+      <div>
+        <p class="reach-index">05 / Reading environment</p>
+        <h2 id="environment-title">How the site was read</h2>
+      </div>
+      <span class="reach-unit">Share of recorded environment data</span>
+    </header>
+    <div class="reach-stacks" id="reachEnvironment"></div>
+  </section>
+
+  <section class="reach-panel reach-events" aria-labelledby="events-title" id="reachEventsPanel" hidden>
+    <header class="reach-section-head">
+      <div>
+        <p class="reach-index">06 / Interactions</p>
+        <h2 id="events-title">What readers acted on</h2>
+      </div>
+      <span class="reach-unit">Clicks</span>
+    </header>
+    <div id="reachEvents"></div>
+    <p class="reach-note">Counted only where the page could record the click: a download, a DOI, or a link out. These are clicks, not completed downloads, and they are missing wherever scripts were blocked—so they read as a floor, not a total.</p>
+  </section>
+
+  <section class="reach-panel reach-hours" aria-labelledby="hours-title" id="reachHoursPanel" hidden>
+    <header class="reach-section-head">
+      <div>
+        <p class="reach-index">07 / Daily rhythm</p>
+        <h2 id="hours-title">When the site is read</h2>
+      </div>
+      <span class="reach-unit" id="reachHoursZone">By hour</span>
+    </header>
+    <div id="reachHours"></div>
+  </section>
+
+  <section class="reach-panel reach-trails" aria-labelledby="trails-title" id="reachTrailsPanel" hidden>
+    <header class="reach-section-head">
+      <div>
+        <p class="reach-index">08 / Page trends</p>
+        <h2 id="trails-title">How each page trended</h2>
+      </div>
+      <span class="reach-unit" id="reachTrailsRange">Selected range</span>
+    </header>
+    <div id="reachTrails"></div>
+    <p class="reach-note">Each line is restricted to the selected date range and uses the same page-view-only daily aggregates as the KPI row.</p>
+  </section>
+
+  <aside class="reach-method" aria-labelledby="method-title">
+    <p class="reach-index">Method note</p>
+    <h2 id="method-title">How to read this report</h2>
+    <div>
+      <p>Every headline figure is an aggregate page-view count from GoatCounter for the selected date range. GoatCounter does not track sessions, so this report contains no sessions, bounce rate, average session duration, or new-versus-returning split; those measures are absent rather than estimated. Country, referrer, browser, operating-system, screen-class, and language lists cover only requests for which the relevant value was retained; each affected panel reports its denominator rather than implying complete coverage.</p>
+      <p>The date-range control re-slices stored daily aggregates. Page-view totals, averages, ranked breakdowns and interactions are recomputed from the same selected days for both presets and custom ranges, so selecting the same dates produces the same figures. If daily detail is missing for any part of a range, the affected panel is marked unavailable rather than filled with a partial or broader total.</p>
+      <p>Sub-country detail is not part of the date-filtered report because the snapshot does not contain daily region aggregates. The separate Türkiye map is a fixed seven-day province snapshot with its own dates and coverage statement; it does not change with the main filter or represent a longer period. GoatCounter does not provide city data.</p>
+      <p>Page views and interactions are separated before aggregation. A tracked download, DOI or outbound-link click therefore appears only in the interactions panel and never increases the page-view KPI or trend. A change is shown only when the whole preceding period of equal length falls inside the tracked window—otherwise it is omitted rather than compared against partial data.</p>
+      <p>The trend can be read two ways. <strong>Raw</strong> plots the page views recorded in each day or week on its own; <strong>Cumulative</strong> adds them up as the range progresses, so the final point equals the range total shown above. Neither adds information the other lacks—the axis label states which one is on screen.</p>
+      <p>Browser, operating-system, screen-class, and language shares are reported as coarse aggregates over requests for which GoatCounter recorded the relevant value. They carry no per-visitor detail and are not linked to any other dimension in this report. A missing value is excluded rather than inferred; language is the preference the browser sent, which is a setting rather than a statement about the reader. Maintenance and measurement paths such as <code>/404.html</code> and <code>/stats/</code> are excluded from the public content ranking without altering the source data.</p>
+      <p>Interactions are counted separately from page views and are never added to them. A click on a download, a DOI, or an outbound link is recorded by the page itself, which means it is missing wherever scripts did not run, and it records the click rather than whether the file finished downloading or the destination loaded. Read those figures as a lower bound. The same applies to the referrer line under a page in the readership panel: it splits that page's own arrivals, so it does not sum to the site-wide discovery ranking.</p>
+      <p>The hour-of-day panel is in the site's configured time zone, named in the panel header, not in the reader's own clock and not in UTC. It aggregates every day in the selected range into twenty-four buckets, so it describes a typical day across that range rather than any particular one.</p>
+      <p>This statement describes the source of the figures on this page only. It is not a site-wide claim about every analytics service loaded by huguryildiz.com.</p>
+    </div>
+  </aside>
+</article>
+
+<script is:inline type="application/json" id="reachData" set:html={reachJson}></script>
+<script is:inline set:html={statsJs}></script>
+</Academic>

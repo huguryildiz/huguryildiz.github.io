@@ -1,0 +1,48 @@
+---
+// Writing index: every post, newest first (port of _pages/writing.md)
+import { getCollection } from 'astro:content';
+import Academic from '../../layouts/Academic.astro';
+import { isLive } from '../../content.config';
+import { readMinutes, excerptText, shortDate, xmlschema, postDate } from '../../lib/site';
+
+// Newest post first, as site.posts orders them
+const posts = (await getCollection('writing', isLive)).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+<Academic
+  title="Writing & Essays – Hüseyin Uğur Yıldız"
+  description="Notes, announcements, and longer pieces on operations research, network optimization, and machine learning for wireless, underwater, and aerial networks.">
+<div class="shell">
+  <header class="pagehead">
+    <h1 id="writing-h1">Writing</h1>
+    <p class="lede">Notes, announcements, and longer pieces — shared first on LinkedIn, kept here for the record.</p>
+  </header>
+
+  {posts.length > 0 ? (
+  <ul class="post-list">
+    {posts.map((post) => (
+    <li class="post-card">
+      <a class="post-card-link" href={`/writing/${post.id}/`}>
+        {post.data.image && <div class="post-card-cover"><img src={post.data.image} alt="" loading="lazy" decoding="async"></div>}
+        <div class="post-card-body">
+          <div class="post-card-meta">
+            <time datetime={xmlschema(postDate(post.id, post.data.date))}>{shortDate(postDate(post.id, post.data.date))}</time>
+            <span class="dot" aria-hidden="true">·</span>
+            <span>{readMinutes(post.rendered?.html ?? '')} min read</span>
+          </div>
+          <h2 class="post-card-title">{post.data.title}</h2>
+          <p class="post-card-excerpt">{excerptText(post.data.excerpt)}</p>
+          {post.data.tags.length > 0 && (
+          <ul class="chiprow">
+            {post.data.tags.map((tag) => <li class="chip">{tag}</li>)}
+          </ul>
+          )}
+        </div>
+      </a>
+    </li>
+    ))}
+  </ul>
+  ) : (
+  <p class="lede" style="margin-top:2rem;">No posts yet — check back soon.</p>
+  )}
+</div>
+</Academic>

@@ -1,0 +1,75 @@
+---
+// One Writing post at /writing/<slug>/ (port of _layouts/post.html)
+import { getCollection, render } from 'astro:content';
+import Academic from '../../layouts/Academic.astro';
+import { isLive } from '../../content.config';
+import { SITE, readMinutes, longDate, xmlschema, postDate, ldJson, absUrl } from '../../lib/site';
+
+// One static page per post
+export async function getStaticPaths() {
+  const posts = await getCollection('writing', isLive);
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const d = post.data;
+// Date as written: a date-only value stays local midnight
+const date = postDate(post.id, d.date);
+const minutes = readMinutes(post.rendered?.html ?? '');
+const pageUrl = `${SITE.url}/writing/${post.id}/`;
+const image = d.image ?? SITE.ogImage;
+
+// BlogPosting block that the post layout added beside the SEO one
+const postLd = {
+  '@context': 'https://schema.org', '@type': 'BlogPosting',
+  headline: d.title,
+  description: d.excerpt.replace(/<[^>]*>/g, ''),
+  image: absUrl(image),
+  datePublished: xmlschema(date),
+  dateModified: xmlschema(d.last_modified_at ?? date),
+  author: { '@type': 'Person', name: 'Hüseyin Uğur Yıldız', url: SITE.url },
+  publisher: { '@type': 'Organization', name: 'Hüseyin Uğur Yıldız', url: SITE.url },
+  mainEntityOfPage: { '@type': 'WebPage', '@id': pageUrl },
+};
+---
+<Academic title={d.title} description={d.description} image={image}
+  article={{ published: date, modified: d.last_modified_at }}>
+<div class="shell">
+  <article class="post">
+    <header class="post-head">
+      <p class="post-back"><a href="/writing/"><svg class="hicon" aria-hidden="true"><use href="#i-pen"/></svg>Writing</a></p>
+      <h1>{d.title}</h1>
+      <div class="post-meta">
+        <time datetime={xmlschema(date)}>{longDate(date)}</time>
+        <span class="dot" aria-hidden="true">·</span>
+        <span class="rt"><svg class="hicon" aria-hidden="true"><use href="#i-clock"/></svg>{minutes} min read</span>
+      </div>
+      {d.tags.length > 0 && (
+      <ul class="chiprow post-tags">
+        {d.tags.map((tag) => <li class="chip">{tag}</li>)}
+      </ul>
+      )}
+    </header>
+
+    <div class="post-body">
+      <Content />
+    </div>
+
+    {d.linkedin && (
+    <footer class="post-cite">
+      <p class="post-cite-lede">Comments are open where the conversation already is.</p>
+      <a class="post-cite-cta" href={d.linkedin} target="_blank" rel="noopener"
+         data-goatcounter-click={`linkedin/writing/${post.id}/`} data-goatcounter-title={`LinkedIn discuss: ${d.title}`}>
+        <svg class="licon" aria-hidden="true"><use href="#i-linkedin"/></svg>
+        Discuss this post on LinkedIn
+        <svg class="licon go" aria-hidden="true"><use href="#i-link"/></svg>
+      <span class="sr-only"> (external)</span></a>
+      <p class="post-cite-note">This piece was originally shared there — replies and questions are welcome.</p>
+    </footer>
+    )}
+  </article>
+</div>
+
+<script is:inline type="application/ld+json" set:html={ldJson(postLd)}></script>
+</Academic>
