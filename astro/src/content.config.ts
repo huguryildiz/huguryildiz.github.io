@@ -1,9 +1,9 @@
-// Content collections: the Writing posts, read in place from the Jekyll _posts folder
+// Content collections: the Writing posts, read in place from the root _posts folder
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
 const writing = defineCollection({
-  // Same files Jekyll publishes; the slug drops the YYYY-MM-DD- prefix like permalink /writing/:title/
+  // The slug drops the YYYY-MM-DD- prefix: _posts/2026-01-06-foo.md is published at /writing/foo/
   loader: glob({
     pattern: '*.md',
     base: '../_posts',
@@ -28,7 +28,7 @@ const writing = defineCollection({
   }),
 });
 
-// Posts Jekyll would build: published and not dated in the future (Jekyll's future: false)
+// Posts that are published and not dated in the future
 export function isLive(post: { data: { published: boolean; date: Date } }): boolean {
   return post.data.published && post.data.date.getTime() <= Date.now();
 }

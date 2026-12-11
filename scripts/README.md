@@ -1,7 +1,7 @@
 # scripts/
 
-Maintenance utilities. **Not part of the site build** — `_config.yml` excludes this
-directory, so nothing here is copied into `_site/` or published.
+Maintenance utilities. **Not part of the site build** — the Astro build publishes only its
+pages and what `astro/public/` links in, so nothing here is published.
 
 These paths are referenced by name from `.github/workflows/`, so do not move or rename
 the files without updating the workflows in the same change.
@@ -83,9 +83,9 @@ This is the counterweight to the rewritten snapshot above. It requests GoatCount
 export starting just after the last hit already archived, and writes it as a new gzipped CSV
 named for the hit-id span it covers. Files are never rewritten and the cursor lives in
 `analytics-archive/goatcounter/state.json`; a run whose export does not advance the cursor
-aborts rather than duplicating rows. `analytics-archive/` is in `_config.yml`'s `exclude`, so
-it is never published, and it is deliberately outside `_data/` so Jekyll does not parse it on
-every build.
+aborts rather than duplicating rows. `analytics-archive/` is never published (the build
+publishes only what `astro/public/` links in), and it is deliberately outside `_data/`,
+which the build reads.
 
 Run it when you want a durable checkpoint of the underlying hits — the aggregates the site
 renders only exist for as long as GoatCounter keeps them, and only in the shapes it computes.
@@ -127,8 +127,8 @@ through SerpApi's `google_scholar_author` endpoint:
 - Any SerpApi error, an unexpected table shape, or an all-zero result aborts with a non-zero
   exit and leaves the committed snapshot untouched, so a failed refresh is visible in Actions
   rather than silently publishing zeros.
-- `_data/scholar_metrics.json` carries `citations_display` (a pre-formatted `1,075`) because
-  Liquid has no thousands-separator filter. Pages render that field, not `citations`.
+- `_data/scholar_metrics.json` carries `citations_display` (a pre-formatted `1,075`), and
+  pages render that field, not `citations`.
 - `citations_per_year` mirrors `cited_by.graph`, the histogram Scholar draws on the profile —
   a sliding window of roughly the last decade whose final year is still accruing, so its years
   need not span the publication record and its sum is below the profile total. It arrives in
@@ -140,8 +140,8 @@ through SerpApi's `google_scholar_author` endpoint:
 
 Renders `cv-latex/cv.tex.j2` against `_data/cv.yml` + `_data/publications.yml` to produce
 `main.tex`, the LaTeX source of the downloadable PDF CV (invoked with `--out`, since the CI
-job needs it at the repo root). `cv-latex/cv.tex.j2` is excluded from the Jekyll build
-(`_config.yml`) so it never becomes a public URL. `main.tex` is compiled to PDF with
+job needs it at the repo root). `cv-latex/cv.tex.j2` is not linked into `astro/public/`, so it
+never becomes a public URL. `main.tex` is compiled to PDF with
 `pdflatex` (two passes, for `\pageref{LastPage}`; `xu-cheng/latex-action` runs `latexmk` in
 CI) and is never committed. The local PDF preview is tracked but generated only through
 `build_cv_pdf.sh`; the deployed PDF remains a build output. `deploy.yml` runs the renderer
@@ -157,7 +157,7 @@ toolchain required — it only covers the pure text-transform helpers).
 
 Two publication fields exist only for this script, not for the website: `month` on
 `confint`/`confnat`/`editorial` records (the LaTeX citation format includes the month;
-`_pages/publications.md` does not) and `title_tex`/`org_tex`-style overrides in `_data/cv.yml`
+the Publications page does not) and `title_tex`/`org_tex`-style overrides in `_data/cv.yml`
 wherever the PDF's citation-style text diverges from the web copy (see the `DIVERGED`
 comments next to those fields). Requires PyYAML, Jinja2.
 
@@ -214,12 +214,12 @@ Do not claim PDF/UA or screen-reader conformance until every acceptance check be
 
 | Script | Purpose | Status |
 | --- | --- | --- |
-| `cv_markdown_to_json.py` | Parses `_pages/cv.md` into JSON Resume format | No scheduled caller |
+| `cv_markdown_to_json.py` | Parsed the former `_pages/cv.md` into JSON Resume format; that page no longer exists | No scheduled caller |
 | `update_cv_json.sh` | Interactive wrapper around the converter | No scheduled caller |
 
 These are **not** a synchronization pipeline. Their target, `_data/cv.json`, is neither
-tracked nor rendered by any page, and neither script feeds `_pages/cv.md` or the downloadable
-PDF — both of those now render from `_data/cv.yml` and `_data/publications.yml` via
+tracked nor rendered by any page, and neither script feeds the CV page or the downloadable
+PDF — both of those render from `_data/cv.yml` and `_data/publications.yml` via
 `render_cv_tex.py` above. Run the converter only when JSON Resume output is explicitly
 requested, and review the result rather than assuming the parser preserved the hand-authored
 CV.
@@ -230,10 +230,10 @@ Requires PyYAML in addition to `requests`.
 
 | Script | Purpose | Status |
 | --- | --- | --- |
-| `convert_pubs_to_yaml.py` | Parsed the old `var PUBS = [...]` JS array literal in `_pages/publications.md` into `_data/publications.yml` | Ran once; do not re-run |
+| `convert_pubs_to_yaml.py` | Parsed the old `var PUBS = [...]` JS array literal in the former `_pages/publications.md` into `_data/publications.yml` | Ran once; do not re-run |
 
 `_data/publications.yml` is now the hand-maintained source for publication records;
-`_pages/publications.md` renders it via `{{ site.data.publications | jsonify }}`. Re-running
+`astro/src/pages/publications.astro` renders it. Re-running
 this script would overwrite any manual edits made to the YAML since the conversion — add or
 edit publication records directly in `_data/publications.yml` instead.
 

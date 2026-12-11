@@ -8,7 +8,7 @@ const REPO_ROOT = fileURLToPath(new URL('..', import.meta.url));
 export default defineConfig({
   // Canonical origin used for canonical and og:url links
   site: 'https://huguryildiz.com',
-  // Jekyll serves every page as /path/ ; keep the same addresses
+  // Every page is served as /path/ ; the addresses predate this build and stay as they are
   trailingSlash: 'always',
   build: { format: 'directory' },
   // Collapse whitespace like the Jekyll compress layout did

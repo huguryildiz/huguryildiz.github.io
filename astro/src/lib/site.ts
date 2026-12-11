@@ -29,7 +29,7 @@ const POSTS = import.meta.glob('../../../_posts/*.md', { query: '?raw', import: 
 
 // Read one YAML or JSON file from the shared _data folder
 export function readData<T = any>(name: string): T {
-  // The same files feed the Jekyll site and the CV PDF renderer
+  // The same files feed the CV PDF renderer and the metrics scripts
   const src = DATA[`../../../_data/${name}`];
   if (src === undefined) throw new Error(`_data/${name} not found`);
   return (name.endsWith('.json') ? JSON.parse(src) : yaml.load(src)) as T;
@@ -124,7 +124,7 @@ export function excerptText(s: string, n = 34): string {
   return words.length >= n ? words.slice(0, n).join(' ') + '...' : words.join(' ');
 }
 
-// Render a Jekyll include for reuse: drop Liquid comments, resolve relative_url
+// Use an _includes fragment: drop its Liquid comments and resolve relative_url
 export function liquidLite(src: string): string {
   return src
     .replace(/\{%-?\s*comment\s*-?%\}[\s\S]*?\{%-?\s*endcomment\s*-?%\}/g, '')

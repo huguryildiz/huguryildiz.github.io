@@ -1,9 +1,9 @@
 ---
-// Professional service page, rendered from _data/cv.yml (port of _pages/service.md)
+// Professional service page, rendered from _data/cv.yml
 import Academic from '../layouts/Academic.astro';
 import { readData } from '../lib/site';
 
-// Same YAML the Jekyll page and the CV PDF read
+// Same YAML the CV PDF reads
 const cv = readData('cv.yml');
 const s = cv.service;
 ---

@@ -1,5 +1,5 @@
-/* Publication data — sourced from _data/publications.yml, injected via jsonify.
-   The list above is rendered from the same file by Liquid; this copy exists only
+/* Publication data — sourced from _data/publications.yml, injected by publications.astro.
+   The list above is rendered from the same file at build time; this copy exists only
    for the counts and the two charts, which need the whole set regardless of what
    the current filter shows. */
 var PUBS = __PUBS__;
