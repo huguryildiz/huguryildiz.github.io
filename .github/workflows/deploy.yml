@@ -5,7 +5,7 @@ name: Deploy site to Pages
 on:
   # Runs on pushes targeting the default branch
   push:
-    branches: ["master", "main"]
+    branches: ["main"]
 
   # Regenerates the CV PDF daily even if nothing else triggered a build
   schedule:

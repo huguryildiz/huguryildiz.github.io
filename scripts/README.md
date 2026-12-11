@@ -12,7 +12,7 @@ the files without updating the workflows in the same change.
 | --- | --- | --- | --- |
 | `fetch_scholar.py` | `.github/workflows/update-scholar.yml` — weekly, Mondays at 01:30 UTC, plus manual dispatch | `_data/scholar_metrics.json` | `SERPAPI_KEY`, `SCHOLAR_AUTHOR_ID` (repo secrets); Python `requests` |
 | `fetch_goatcounter.py` | `.github/workflows/update-goatcounter.yml` — daily at 03:00 UTC, plus manual dispatch | `_data/site_stats.json` | `GOATCOUNTER_API_TOKEN` (repo secret); Python `requests` |
-| `render_cv_tex.py` | `.github/workflows/deploy.yml` — every push to `master`, daily at 04:17 UTC, plus manual dispatch | `main.tex`, compiled to `astro/dist/files/Yildiz_HuseyinUgur_CV.pdf` | PyYAML, Jinja2; `pdflatex` (`xu-cheng/latex-action`) |
+| `render_cv_tex.py` | `.github/workflows/deploy.yml` — every push to `main`, daily at 04:17 UTC, plus manual dispatch | `main.tex`, compiled to `astro/dist/files/Yildiz_HuseyinUgur_CV.pdf` | PyYAML, Jinja2; `pdflatex` (`xu-cheng/latex-action`) |
 | `build_cv_pdf.sh` | local, explicit | `files/Yildiz_HuseyinUgur_CV.pdf` (or the path passed as its first argument) | The same renderer and data as production; PyYAML, Jinja2, `latexmk` |
 
 Both workflows commit only when the snapshot actually changed, and **neither tags the commit

@@ -44,7 +44,7 @@ jobs:
           git diff --cached --quiet || git commit -m "chore: update site stats"
           # The fetch takes minutes; rebase onto anything pushed meanwhile so the push
           # is not rejected as non-fast-forward. Only _data/site_stats.json changes here.
-          git pull --rebase origin master
+          git pull --rebase origin main
           git push
 
       # A push made with GITHUB_TOKEN does not trigger other workflows, so the Pages
@@ -52,4 +52,4 @@ jobs:
       - name: Deploy the new snapshot
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run deploy.yml --ref master
+        run: gh workflow run deploy.yml --ref main

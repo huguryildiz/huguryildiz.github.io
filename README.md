@@ -24,7 +24,7 @@ writing section for notes and announcements and publishes an aggregated,
 privacy-conscious site-reach report.
 
 The website is generated with Astro (from `astro/`) and deployed to GitHub Pages
-from the `master` branch. It uses no theme: every page renders through a single
+from the `main` branch. It uses no theme: every page renders through a single
 custom academic interface.
 
 ## Site sections
@@ -178,7 +178,7 @@ on every page.
 
 ## Deployment and metrics
 
-A push to `master`, a daily schedule, or manual dispatch starts
+A push to `main`, a daily schedule, or manual dispatch starts
 `.github/workflows/deploy.yml`, which builds the site with Astro (Node 24, from
 `astro/`), renders and compiles the CV PDF from `_data/cv.yml` +
 `_data/publications.yml` with `scripts/render_cv_tex.py` and `pdflatex`, places it at
