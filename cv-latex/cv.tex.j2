@@ -10,6 +10,8 @@
 \usepackage{marvosym}
 \usepackage[usenames,dvipsnames]{color}
 \usepackage{enumitem}
+% Lists: small, even space above and below
+\setlist[itemize]{topsep=2pt, partopsep=0pt}
 \usepackage{fancyhdr}
 \usepackage[hidelinks]{hyperref}
 % Document properties: without these the PDF reaches a jury or a funding panel with an
@@ -29,6 +31,8 @@
 \pagenumbering{arabic}
 \usepackage{lastpage}
 \usepackage{comment}
+\usepackage{needspace}
+\usepackage{etoolbox}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 
@@ -48,7 +52,7 @@
 \fancyfoot[L]{\small \today}
 \fancyfoot[C]{\small Huseyin Ugur Yildiz}
 \fancyfoot[R]{\small \thepage/\pageref{LastPage}}
-\setlength{\footskip}{14pt}
+\setlength{\footskip}{28pt}
 \renewcommand{\headrulewidth}{0pt}
 \renewcommand{\footrulewidth}{0pt}
 
@@ -65,7 +69,8 @@
 \raggedright
 \setlength{\tabcolsep}{0in}
 
-% Sections formatting
+% Sections formatting: never leave a heading alone at a page bottom
+\pretocmd{\section}{\Needspace{5\baselineskip}}{}{}
 \titleformat{\section}{
   \vspace{-4pt}\Large\bf\scshape 
 }{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
@@ -105,13 +110,12 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %-----------SUMMARY--------------------
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\vspace{-10pt}
 \section{\faUser~Summary}
 \justify
 {{ tex(cv.summary_tex) }}
 \begin{comment}
 \begin{itemize}[leftmargin=*]
-\setlength\itemsep{-0.4em}
+\setlength\itemsep{-0.25em}
 \item \noindent Ph.D. in Electrical and Electronics Engineering, specializing in operations research for wireless sensor networks.
 \item \noindent 10+ years of experience in optimizing terrestrial and underwater acoustic wireless sensor networks.
 \item \noindent 6+ years of teaching experience in courses such as signal processing, probability, and communication systems.
@@ -126,7 +130,6 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %-----------EXPERIENCE-------------------
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\vspace{-10pt}
 \section{\faIndustry~Professional Experience}
 \justify
 
@@ -134,29 +137,31 @@
 \noindent {Associate Professor of Electrical and Electronics Engineering{% if cv.appointments[0].roles[0].note %} ({{ esc(cv.appointments[0].roles[0].note) }}){% endif %}} \hfill {03/2021 -- Present} \\
 \noindent {Chair of the Electrical and Electronics Engineering Department} \hfill {07/2021 -- 07/2024} \\
 \noindent {Assistant Professor of Electrical and Electronics Engineering} \hfill {09/2016 -- 03/2021} \\
-\vspace{-20pt}
+\vspace{-10pt}
 \begin{itemize}[leftmargin=*]
-\setlength\itemsep{-0.5em}
+\setlength\itemsep{-0.25em}
 {% for b in cv.appointments[0].bullets_tex %}
 \item \noindent {{ tex(b | replace('[theses_supervised_count]', (cv.theses_supervised | length | string))) }}
 {% endfor %}
 \end{itemize}
+\vspace{4pt}
 
 \noindent \textbf{\href{{ '{' }}{{ cv.appointments[1].org_url }}}{{ '{' }}{{ esc(cv.appointments[1].org) }}}} \hfill {{ '{' }}{{ esc(cv.appointments[1].location) }}} \\
 \noindent {Avionics Design Engineer, Unmanned Aerial Vehicles} \hfill {12/2015 -- 08/2016} \\
-\vspace{-20pt}
+\vspace{-10pt}
 \begin{itemize}[leftmargin=*]
-\setlength\itemsep{-0.5em}
+\setlength\itemsep{-0.25em}
 {% for b in cv.appointments[1].bullets_tex %}
 \item \noindent {{ tex(b) }}
 {% endfor %}
 \end{itemize}
+\vspace{4pt}
 
 \noindent \textbf{\href{{ '{' }}{{ cv.appointments[2].org_url }}}{{ '{' }}{{ esc(cv.appointments[2].org) }}}} \hfill {{ '{' }}{{ esc(cv.appointments[2].location) }}} \\
 \noindent {Senior Network Engineer, Deep Packet Inspection} \hfill {12/2010 -- 11/2015} \\
-\vspace{-20pt}
+\vspace{-10pt}
 \begin{itemize}[leftmargin=*]
-\setlength\itemsep{-0.5em}
+\setlength\itemsep{-0.25em}
 {% for b in cv.appointments[2].bullets_tex %}
 \item \noindent {{ tex(b) }}
 {% endfor %}
@@ -165,7 +170,6 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %-----------EDUCATION--------------------
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\vspace{-10pt}
 \section{\faGraduationCap~Education}
 \justify
 
@@ -174,27 +178,28 @@
 \noindent \emph{Dissertation Title:} \href{{ '{' }}{{ journals_by_id['J3'].doi }}}{\underline{{ '{' }}{{ tex(journals_by_id['J3'].title) }}}} \\
 %\noindent \emph{Doctoral Advisor:} Prof. Bulent Tavli\\
 
-\vspace{-10pt}
+\vspace{-2pt}
 
+\Needspace{4\baselineskip}
 \noindent \textbf{\href{https://www.etu.edu.tr/en}{TOBB University of Economics and Technology}} \hfill {{ '{' }}{{ esc(cv.education[1].location) }}} \\
 \noindent {M.Sc., Electrical and Electronics Engineering} \hfill {09/2011 -- 09/2013} \\
 \noindent \emph{Thesis Title:} \href{{ '{' }}{{ journals_by_id['J4'].doi }}}{\underline{{ '{' }}{{ esc(cv.theses_own[1].title_tex) }}}} \\
 %\noindent \emph{Advisor:} Prof. Bulent Tavli, \emph{Co-Advisor:} Prof. Kemal Bicakci \\
 
-\vspace{-10pt}
+\vspace{-2pt}
 
+\Needspace{4\baselineskip}
 \noindent \textbf{\href{https://w3.bilkent.edu.tr/bilkent/}{Bilkent University}} \hfill {{ '{' }}{{ esc(cv.education[2].location) }}} \\
 \noindent {B.Sc., Electrical and Electronics Engineering} \hfill {08/2005 -- 08/2009}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %-----------TECHNICAL SKILLS-------------------
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\vspace{-10pt}
 \section{\faCogs~Technical Skills}
 \justify
 
 \begin{itemize}[leftmargin=*]
-\setlength\itemsep{-0.5em}
+\setlength\itemsep{-0.25em}
 {% for s in technical_skills %}
 \item \noindent \textbf{ {{- s.label_tex -}} :} {{ s.text_tex }}
 {% endfor %}
@@ -203,12 +208,11 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %-----------SELECTED RESEARCH SOFTWARE---
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\vspace{-10pt}
 \section{\faCodeBranch~Selected Research Software}
 \justify
 
 \begin{itemize}[leftmargin=*]
-\setlength\itemsep{-0.5em}
+\setlength\itemsep{-0.25em}
 {% for project in cv.selected_research_software %}
 \item \noindent \textbf{\href{{ '{' }}{{ project.url }}}{\underline{{ '{' }}{{ esc(project.title) }}}}} --- {{ tex(project.detail_tex) }}
 {% endfor %}
@@ -218,12 +222,11 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %-----------CERTIFICATES-------------------
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\vspace{-10pt}
 \section{\faTrophy~Certificates}
 \justify
 
 \begin{itemize}[leftmargin=*]
-\setlength\itemsep{-0.5em}
+\setlength\itemsep{-0.25em}
 {% for c in cv.certificates %}
 \item \noindent \textbf{{ '{' }}{{ esc(c.title) }}}, {{ esc(c.org | replace(" (Coursera)", "")) }} -- Coursera, {{ c.year }} (\href{{ '{' }}{{ c.url }}}{\underline{Credential}})
 {% endfor %}
@@ -232,7 +235,6 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %-----------AWARDS-------------------
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\vspace{-10pt}
 \section{\faMedal~Honors \& Awards}
 \justify
 
@@ -247,7 +249,6 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %-----------RESEARCH INTERESTS-----------
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\vspace{-10pt}
 \section{\faMicroscope~Research Areas}
 \justify
 
@@ -256,38 +257,36 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %-----------PUBLICATIONS-------------------
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\vspace{-10pt}
 \section{\faBookOpen~Publications}
 \justify
 
 \subsection*{(1) \underline{Journal Articles:}}
 
 {% for p in journals %}
-\noindent [J{{ p.num }}] {{ p.authors_tex }} ({{ p.date_tex }}). {{ p.title_tex }}. \emph{{ '{' }}{{ p.venue_tex }}, {{ p.vol_tex }}\nocorr}{{ p.detail_rest_tex }}.\par{% if not loop.last %}\vspace{3pt}{% endif %}
+\noindent [J{{ p.num }}] {{ p.authors_tex }} ({{ p.date_tex }}). {{ p.title_tex }}. \emph{{ '{' }}{{ p.venue_tex }}, {{ p.vol_tex }}\nocorr}{{ p.detail_rest_tex }}.\par{% if not loop.last %}\vspace{5pt}{% endif %}
 {% endfor %}
-\vspace{-10pt}
+\vspace{-4pt}
 \subsection*{(2) \underline{Editorial:}}
 
 {% for p in editorials %}
 \noindent [E{{ p.num }}] {{ p.authors_tex }} ({{ p.date_tex }}). {{ p.title_tex }}. \emph{{ '{' }}{{ p.venue_tex }}, {{ p.vol_tex }}\nocorr}{{ p.detail_rest_tex }}.
 {% endfor %}
-\vspace{-10pt}
+\vspace{-4pt}
 \subsection*{(3) \underline{Conference Proceedings:}}
 
 {% for p in confints %}
-\noindent [C{{ p.num }}] {{ p.authors_tex }} ({{ p.date_tex }}). {{ p.title_tex }}. In \emph{{ '{' }}{{ p.venue_tex }}} ({{ p.pages_tex }}). {{ p.publisher_tex }}.\par{% if not loop.last %}\vspace{3pt}{% endif %}
+\noindent [C{{ p.num }}] {{ p.authors_tex }} ({{ p.date_tex }}). {{ p.title_tex }}. In \emph{{ '{' }}{{ p.venue_tex }}} ({{ p.pages_tex }}). {{ p.publisher_tex }}.\par{% if not loop.last %}\vspace{5pt}{% endif %}
 {% endfor %}
-\vspace{-10pt}
+\vspace{-4pt}
 \subsection*{(4) \underline{Conference Proceedings (in Turkish):}}
 
 {% for p in confnats %}
-\noindent [CT{{ p.num }}] {{ p.authors_tex }} ({{ p.date_tex }}). {{ p.title_tex }}. In \emph{{ '{' }}{{ p.venue_tex }}} ({{ p.pages_tex }}). {{ p.publisher_tex }}.\par{% if not loop.last %}\vspace{3pt}{% endif %}
+\noindent [CT{{ p.num }}] {{ p.authors_tex }} ({{ p.date_tex }}). {{ p.title_tex }}. In \emph{{ '{' }}{{ p.venue_tex }}} ({{ p.pages_tex }}). {{ p.publisher_tex }}.\par{% if not loop.last %}\vspace{5pt}{% endif %}
 {% endfor %}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %-----------CITATIONS-------------------
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\vspace{-5pt}
 \section{\faChartBar~Citations}
 \justify
 \noindent $\bullet$ Total \href{{ '{' }}{{ scholar.profile_url }}}{\underline{Google Scholar}} Citations: {{ scholar.citations_display }},
@@ -297,59 +296,64 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %-----------SERVICES-------------------
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\vspace{-10pt}
 \section{\faSuitcase~Professional Activities and Service}
 \justify
 
 \subsection*{(1) \underline{Editorial Board:}}
+\begin{itemize}[leftmargin=*]
+\setlength\itemsep{-0.25em}
 {% for e in cv.service.editorial %}
-$\bullet$ \textbf{ {{- esc(e.role) -}} }, \textit{ {{- esc(e.journal) -}} } ({{ esc(e.publisher) }}, {{ esc(e.period) }}){% if e.special_issue %}, Special Issue on ``{{ esc(e.special_issue) }}''{% endif %}{% if not loop.last %}, {% else %}.{% endif %}
+\item \noindent \textbf{ {{- esc(e.role) -}} }, \textit{ {{- esc(e.journal) -}} } ({{ esc(e.publisher) }}, {{ esc(e.period) }}){% if e.special_issue %}, Special Issue on ``{{ esc(e.special_issue) }}''{% endif %}.
 {% endfor %}
+\end{itemize}
 
-\vspace{-10pt}
+\vspace{-4pt}
 \subsection*{(2) \underline{Technical Program Committee Member:}}
 \begin{itemize}[leftmargin=*]
-\setlength\itemsep{-0.4em}
+\setlength\itemsep{-0.25em}
 {% for t in cv.service.tpc %}
 \item \noindent {{ esc(t) }}{% if not loop.last %},{% else %}.{% endif %}
 
 {% endfor %}
 \end{itemize}
 
-\vspace{-20pt}
-
 \subsection*{(3) \underline{Reviewer:}}
 {% for r in cv.service.reviewing %}
-$\bullet$ {{ esc(r) }},
+$\bullet$ {{ esc(r) }}{% if not loop.last %}, {% else %}.{% endif %}
 {% endfor %}
 
-\vspace{-10pt}
+\vspace{-4pt}
 \subsection*{(4) \underline{Session Chair:}}
 
 \begin{itemize}[leftmargin=*]
-\setlength\itemsep{-0.4em}
+\setlength\itemsep{-0.25em}
 {% for c in cv.service.chairing %}
 \item \noindent ``{{ esc(c.session) }}'' -- {{ esc(c.venue) }}{% if not loop.last %},{% else %}.{% endif %}
 
 {% endfor %}
 \end{itemize}
 
-\vspace{-10pt}
+\vspace{-4pt}
 \subsection*{(5) \underline{Institutional Service:}}
+\begin{itemize}[leftmargin=*]
+\setlength\itemsep{-0.25em}
 {% for i in cv.service.institutional %}
-$\bullet$ {{ esc(i.role) }}, {{ esc(i.org) }} ({{ esc(i.period) }}){% if not loop.last %}, {% else %}.{% endif %}
+\item \noindent {{ esc(i.role) }}, {{ esc(i.org) }} ({{ esc(i.period) }}).
 {% endfor %}
+\end{itemize}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %-----------COURSES TAUGHT----------------
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\vspace{-15pt}
 \section{\faChalkboardTeacher~Courses Taught}
 \justify
 \subsection*{(1) \underline{TED University:}}
+\begin{itemize}[leftmargin=*]
+\setlength\itemsep{-0.25em}
 {% for c in cv.courses %}
-$\bullet$ {{ esc(c.code) }} -- {{ esc(c.name) }} ({{ esc(c.terms) }}){% if not loop.last %}, {% else %}.{% endif %}
+\item \noindent {{ esc(c.code) }} -- {{ esc(c.name) }} ({{ esc(c.terms) }}).
 {% endfor %}
+\end{itemize}
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -362,7 +366,7 @@ $\bullet$ {{ esc(c.code) }} -- {{ esc(c.name) }} ({{ esc(c.terms) }}){% if not l
 \noindent \textbf{Yildiz, H. U.} ({{ t.date_tex }}). \emph{{ '{' }}{{ tex(t.title_tex) if t.title_tex else sentence_case(esc(t.title)) }}} [{{ esc(t.kind) }}]. {{ esc(t.venue) }}.{% if t.host %} Hosted by {{ esc(host_initials(t.host)) }}.{% endif %}
 
 {% if not loop.last %}
-\vspace{3pt}
+\vspace{5pt}
 
 {% endif %}
 {% endfor %}
@@ -370,7 +374,6 @@ $\bullet$ {{ esc(c.code) }} -- {{ esc(c.name) }} ({{ esc(c.terms) }}){% if not l
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %-------THESES SUPERVISED-*--------------
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\vspace{-10pt}
 \section{\faUserGraduate~Theses Supervised}
 \justify
 
@@ -378,7 +381,7 @@ $\bullet$ {{ esc(c.code) }} -- {{ esc(c.name) }} ({{ esc(c.terms) }}){% if not l
 \noindent [{{ t.id }}] {{ esc(t.student) }} ({{ esc(t.status | lower) if t.status else t.year }}). \textit{{ '{' }}{{ esc(t.title) }}} ({{ esc(t.kind) }}). {{ esc(t.org) }}, {{ esc(t.location) }}.
 
 {% if not loop.last %}
-\vspace{3pt}
+\vspace{5pt}
 
 {% endif %}
 {% endfor %}
@@ -386,7 +389,6 @@ $\bullet$ {{ esc(c.code) }} -- {{ esc(c.name) }} ({{ esc(c.terms) }}){% if not l
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %-----------LANGUAGES----------------
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\vspace{-10pt}
 \section{\faLanguage~Languages}
 \justify
 
@@ -397,12 +399,11 @@ $\bullet$ {{ esc(c.code) }} -- {{ esc(c.name) }} ({{ esc(c.terms) }}){% if not l
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %-----------ORGANIZATIONS----------------
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\vspace{-10pt}
 \section{\faNetworkWired~Professional Memberships}
 \justify
 
 \begin{itemize}[leftmargin=*]
-\setlength\itemsep{-0.5em}
+\setlength\itemsep{-0.25em}
 \item \noindent {% for m in cv.service.memberships %}{{ esc(m.name) }} ({{ esc(m.period) }}){% if not loop.last %}, {% endif %}{% endfor %}.
 \end{itemize}
 
@@ -419,11 +420,10 @@ $\bullet$ {{ esc(c.code) }} -- {{ esc(c.name) }} ({{ esc(c.terms) }}){% if not l
 %-----------REFERENCES----------------
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{comment}
-\vspace{-10pt}
 \section{\faAddressCard[regular]~References}
 \justify
 \begin{itemize}[leftmargin=*]
-\setlength\itemsep{-0.5em}
+\setlength\itemsep{-0.25em}
 \item \noindent 
 \textbf{Bulent Tavli} $\vert$
 Professor of Electrical and Electronics Engineering $\vert$
