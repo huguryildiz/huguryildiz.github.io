@@ -1,25 +1,56 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img">
-  <title>Huseyin Ugur Yildiz — sonar sweep over aerial, terrestrial and underwater sensor networks</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img">
+  <title>Hüseyin Uğur Yıldız — HUY</title>
   <defs>
-    <radialGradient id="sweep" cx="64" cy="64" r="46" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#E09A6A" stop-opacity=".85"/>
-      <stop offset="1" stop-color="#E09A6A" stop-opacity="0"/>
+    <radialGradient id="ocean" cx=".19" cy="-.02" r=".93">
+      <stop stop-color="#8ADAF2"/>
+      <stop offset=".18" stop-color="#28567E"/>
+      <stop offset=".52" stop-color="#12314E"/>
+      <stop offset="1" stop-color="#12314E"/>
     </radialGradient>
+    <linearGradient id="rays" x2=".2" y2="1">
+      <stop stop-color="#E2F4FB" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#8FB8DC" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="pearl" x1=".5" x2=".5" y2="1">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset=".35" stop-color="#E2F4FB"/>
+      <stop offset=".7" stop-color="#8ADAF2"/>
+      <stop offset="1" stop-color="#8FB8DC"/>
+    </linearGradient>
+    <linearGradient id="foam" x2="0" y2="1">
+      <stop stop-color="#EEF3F5"/>
+      <stop offset="1" stop-color="#7FDCF2" stop-opacity="0"/>
+    </linearGradient>
   </defs>
-  <style>
-    .sweep-arm { transform-origin: 64px 64px; animation: sonar-sweep 4s linear infinite; }
-    @keyframes sonar-sweep { to { transform: rotate(360deg); } }
-    @media (prefers-reduced-motion: reduce) { .sweep-arm { animation: none; } }
-  </style>
-  <rect width="128" height="128" rx="28" fill="#12314E"/>
-  <circle cx="64" cy="64" r="44" fill="none" stroke="#F6F2EA" stroke-opacity=".22" stroke-width="4"/>
-  <circle cx="64" cy="64" r="28" fill="none" stroke="#8FB8DC" stroke-opacity=".55" stroke-width="4"/>
-  <g class="sweep-arm">
-    <path d="M64 64 L87 24.2 A46 46 0 0 1 108.4 52.1 Z" fill="url(#sweep)"/>
-    <line x1="64" y1="64" x2="98" y2="38" stroke="#E09A6A" stroke-width="6" stroke-linecap="round"/>
+  <rect width="128" height="128" rx="27" fill="url(#ocean)"/>
+  <path fill="url(#rays)" d="M17 3 L21 2 40 65 Z M24 1 L29 0 81 59 Z M32 0 H36 L93 32 Z"/>
+  <g id="monogram">
+    <path fill="url(#pearl)" d="
+      M5 48 Q14 27 41 27
+      Q34 30 34 38 V53 Q42 49 49 50
+      V27 Q49 20 43 18 Q54 17 66 18
+      Q60 20 60 27 V44 C60 61 79 61 79 44
+      V27 Q79 20 73 18 Q83 17 94 18
+      Q88 20 87 29 Q91 31 100 50
+      C109 34 109 32 102 30 Q112 28 123 30
+      C115 32 103 55 98 72
+      C92 97 80 114 44 114
+      C25 114 11 105 24 94
+      Q15 96 9 109 C10 90 32 83 37 97
+      C28 90 20 104 43 104
+      C67 104 80 99 89 82
+      C79 92 68 84 43 84 Q49 82 49 74
+      V56 Q42 55 34 59 V74 Q34 82 41 84
+      Q26 84 12 87 Q23 82 23 73
+      V40 Q23 32 5 48 Z
+      M60 59 V73 Q60 80 66 80 V62 Z
+      M74 62 V73 C74 83 87 89 94 60
+      L86 44 Q85 58 74 62 Z"/>
+    <path fill="url(#foam)" d="M9 109 C10 90 32 83 37 97 C26 88 17 103 43 114
+      C29 111 14 104 24 94 Q15 96 9 109 Z"/>
+    <g stroke="#8ADAF2" fill="none">
+      <circle cx="104" cy="99" r="3.4" stroke-width="1.6"/>
+      <circle cx="110" cy="89" r="1.6" stroke-width="1.2"/>
+    </g>
   </g>
-  <circle cx="98" cy="38" r="8" fill="#E09A6A"/>
-  <circle cx="30" cy="82" r="7" fill="#F6F2EA"/>
-  <circle cx="92" cy="92" r="7" fill="#8FB8DC"/>
-  <circle cx="64" cy="64" r="12" fill="#F6F2EA"/>
 </svg>

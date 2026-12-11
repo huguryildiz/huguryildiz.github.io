@@ -1,63 +1,82 @@
-{% comment %}
-Shared by both rendering paths: _layouts/academic.html and _includes/head/custom.html.
-Edit here only. Per-path chrome colour (theme-color meta, status bar style) stays in the
-caller because the two paths intentionally differ.
-{% endcomment %}
-
-<link rel="icon" type="image/svg+xml" href="{{ '/assets/images/favicon/favicon.svg?v=6' | relative_url }}">
-<link rel="alternate icon" href="{{ '/assets/images/favicon/favicon.ico?v=6' | relative_url }}">
-<link rel="apple-touch-icon" href="{{ '/assets/images/favicon/apple-touch-icon.png' | relative_url }}">
-<link rel="shortcut icon" href="{{ '/assets/images/favicon/favicon.ico' | relative_url }}">
+<link rel="icon" href="/assets/images/favicon/favicon.ico?v=10" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/svg+xml" href="/assets/images/favicon/favicon.svg?v=10" sizes="any">
+<link rel="apple-touch-icon" href="/assets/images/favicon/apple-touch-icon.png?v=10">
 <meta name="apple-mobile-web-app-title" content="Huseyin Ugur Yildiz">
-<link rel="manifest" href="{{ '/assets/images/favicon/site.webmanifest' | relative_url }}">
+<link rel="manifest" href="/assets/images/favicon/site.webmanifest?v=10">
 
-<!-- Animated sonar-sweep favicon: rotates the radar sweep in the tab.
-     Falls back to the static SVG above when JS is off or reduced-motion is set. -->
 <script>
-(function(){
-  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var NAVY="#12314E", CREAM="#F6F2EA", BLUE="#8FB8DC", TERRA="#E09A6A";
-  var NODES=[[98,38,8,TERRA],[30,82,7,CREAM],[92,92,7,BLUE]];
-  function nodeAng(n){return Math.atan2(n[1]-64,n[0]-64);}
-  var S=64, cv=document.createElement('canvas'); cv.width=cv.height=S;
-  var ctx=cv.getContext('2d');
-  function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
-  function draw(theta){
-    var k=S/128, c=64*k;
-    ctx.clearRect(0,0,S,S);
-    ctx.fillStyle=NAVY; rr(0,0,S,S,28*k); ctx.fill();
-    ctx.lineWidth=4*k;
-    ctx.strokeStyle="rgba(246,242,234,.22)"; ctx.beginPath(); ctx.arc(c,c,44*k,0,7); ctx.stroke();
-    ctx.strokeStyle="rgba(143,184,220,.55)"; ctx.beginPath(); ctx.arc(c,c,28*k,0,7); ctx.stroke();
-    var R=46*k, N=10, span=1.15, i;
-    for(i=0;i<N;i++){
-      var a1=theta-span*i/N, a2=theta-span*(i+1)/N, alpha=0.5*(1-i/N);
-      ctx.beginPath(); ctx.moveTo(c,c); ctx.arc(c,c,R,a2,a1); ctx.closePath();
-      ctx.fillStyle="rgba(224,154,106,"+alpha+")"; ctx.fill();
-    }
-    ctx.strokeStyle=TERRA; ctx.lineWidth=6*k; ctx.lineCap="round";
-    ctx.beginPath(); ctx.moveTo(c,c); ctx.lineTo(c+R*Math.cos(theta), c+R*Math.sin(theta)); ctx.stroke();
-    for(i=0;i<NODES.length;i++){
-      var nd=NODES[i], d=theta-nodeAng(nd);
-      d=((d%(2*Math.PI))+2*Math.PI)%(2*Math.PI);
-      var glow=Math.max(0,1-d/1.1);
-      if(glow>0){ ctx.fillStyle="rgba(255,240,220,"+(0.5*glow)+")"; ctx.beginPath(); ctx.arc(nd[0]*k,nd[1]*k,(nd[2]+6*glow)*k,0,7); ctx.fill(); }
-      ctx.fillStyle=nd[3]; ctx.beginPath(); ctx.arc(nd[0]*k,nd[1]*k,nd[2]*k,0,7); ctx.fill();
-    }
-    ctx.fillStyle=CREAM; ctx.beginPath(); ctx.arc(c,c,12*k,0,7); ctx.fill();
+document.addEventListener('DOMContentLoaded', function () {
+  const wordmark = document.querySelector('.wordmark');
+  const logo = wordmark.querySelector('.wordmark-fav');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const original = new Image();
+  const canvas = document.createElement('canvas');
+  const size = 128;
+  canvas.width = canvas.height = size;
+  const context = canvas.getContext('2d');
+  if (!context) return;
+
+  /* Share a brief reflection between the masthead and the browser tab. */
+  const icon = document.createElement('link');
+  icon.rel = 'icon';
+  icon.type = 'image/png';
+  let timer;
+
+  function restore() {
+    clearInterval(timer);
+    timer = undefined;
+    icon.remove();
+    logo.src = original.src;
   }
-  var link=document.createElement('link'); link.rel='icon'; link.type='image/png';
-  function mountLink(){
-    var olds=document.querySelectorAll('link[rel~="icon"]');
-    for(var j=0;j<olds.length;j++) olds[j].parentNode.removeChild(olds[j]);
-    document.head.appendChild(link);
+
+  function shine() {
+    if (timer || document.hidden || motion.matches || !original.naturalWidth) return;
+    const start = performance.now();
+    timer = setInterval(function () {
+      const progress = (performance.now() - start) / 2400;
+      if (progress >= 1) return restore();
+
+      context.clearRect(0, 0, size, size);
+      context.drawImage(original, 0, 0, size, size);
+      context.save();
+      context.globalCompositeOperation = 'source-atop';
+      context.globalAlpha = Math.sin(Math.PI * progress);
+
+      /* Sunlight fans out from the surface as bubbles rise beside the Y. */
+      const x = 18 + 40 * progress;
+      const light = context.createLinearGradient(x, 0, x + 44, 0);
+      light.addColorStop(0, 'rgba(143,184,220,0)');
+      light.addColorStop(0.32, 'rgba(138,218,242,0.35)');
+      light.addColorStop(0.5, 'rgba(143,184,220,0.07)');
+      light.addColorStop(0.68, 'rgba(138,218,242,0.22)');
+      light.addColorStop(1, 'rgba(143,184,220,0)');
+      context.save();
+      context.transform(1, 0, 0.36 + 0.4 * progress, 1, 0, 0);
+      context.fillStyle = light;
+      context.fillRect(x, 0, 44, size);
+      context.restore();
+
+      context.strokeStyle = '#E2F4FB';
+      context.lineWidth = 1.6;
+      const drift = 3 * Math.sin(2 * Math.PI * progress);
+      context.beginPath();
+      context.arc(109 + drift, 91 - 40 * progress, 3.5, 0, 2 * Math.PI);
+      context.stroke();
+      context.beginPath();
+      context.arc(115 - drift, 82 - 45 * progress, 2, 0, 2 * Math.PI);
+      context.stroke();
+      context.restore();
+
+      icon.href = logo.src = canvas.toDataURL();
+      if (!icon.isConnected) document.head.appendChild(icon);
+    }, 50);
   }
-  var t=0, timer=null;
-  function tick(){ t+=0.05; draw(t); link.href=cv.toDataURL('image/png'); }
-  function start(){ if(timer) return; mountLink(); tick(); timer=setInterval(tick,50); }
-  function stop(){ if(timer){ clearInterval(timer); timer=null; } }
-  document.addEventListener('visibilitychange', function(){ document.hidden ? stop() : start(); });
-  if(document.readyState!=='loading') start();
-  else document.addEventListener('DOMContentLoaded', start);
-})();
+
+  original.onload = shine;
+  original.src = logo.src;
+  wordmark.addEventListener('pointerenter', shine);
+  wordmark.addEventListener('focus', shine);
+  motion.addEventListener('change', restore);
+  document.addEventListener('visibilitychange', restore);
+});
 </script>
