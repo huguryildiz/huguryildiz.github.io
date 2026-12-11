@@ -43,6 +43,11 @@
         var qa = anchor(q.querySelector('summary')), ma = anchor(ml);
         path('M'+ma.right+' '+m.cy+' L'+qa.left+' '+m.cy, true, 'map-ml map-quantum');
       }
+      var mo = grid.querySelector('#map-molecular');
+      if (mo){
+        var oa = anchor(mo.querySelector('summary')), mb = anchor(ml), ox = (mb.right + oa.left)/2;
+        path('M'+mb.right+' '+m.cy+' C'+ox+' '+m.cy+' '+ox+' '+oa.cy+' '+oa.left+' '+oa.cy, true, 'map-ml map-molecular');
+      }
     }
     if (!wiresDrawn) armWires();
     applyHl();

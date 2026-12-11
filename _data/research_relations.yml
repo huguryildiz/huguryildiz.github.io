@@ -79,17 +79,32 @@ nodes:
   - id: quantum
     type: area
     status: exploratory
-    x: 470
-    y: 485
+    x: 600
+    y: 478
     radius: 12
-    start_x: -4
+    start_x: -8
     start_y: -38
-    label_lines: ["Hybrid classical–", "quantum routing"]
-    label_y: 33
+    label_lines: ["Quantum networks"]
+    label_y: 34
     meta: "exploratory"
-    meta_y: 66
+    meta_y: 51
     open: ["map-quantum"]
-    aria: "Hybrid classical quantum routing, exploratory direction with no publications yet; open in overview"
+    aria: "Quantum networks, exploratory direction with no publications yet; open in overview"
+
+  - id: molecular
+    type: area
+    status: exploratory
+    x: 330
+    y: 478
+    radius: 12
+    start_x: 8
+    start_y: -38
+    label_lines: ["Molecular communications"]
+    label_y: 34
+    meta: "exploratory"
+    meta_y: 51
+    open: ["map-molecular"]
+    aria: "Molecular communications, exploratory direction with no publications yet; open in overview"
 
   - id: packet
     type: topic
@@ -209,7 +224,10 @@ edges:
   - {from: core, to: aerial}
   - {from: core, to: ml, status: frontier, signal: true}
   - {from: core, to: quantum, status: frontier}
-  - {from: ml, to: quantum, status: frontier, signal: true}
+  - {from: ml, to: quantum, status: frontier, bend: -18, signal: true}
+  - {from: underwater, to: quantum, status: frontier, bend: -40}
+  - {from: core, to: molecular, status: frontier}
+  - {from: ml, to: molecular, status: frontier, signal: true}
   - {from: terrestrial, to: packet, bend: -10, signal: true}
   - {from: underwater, to: packet, bend: 10}
   - {from: terrestrial, to: lifetime, bend: -24}

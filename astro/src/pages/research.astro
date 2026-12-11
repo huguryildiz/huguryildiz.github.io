@@ -17,9 +17,11 @@ import ResearchMap from '../components/ResearchMap.astro';
       systems, with an emphasis on wireless ad hoc networks, underwater acoustic sensor networks, and
       drone-assisted aerial networks. I develop optimization-based models and increasingly combine
       them with reinforcement learning to address scalability and uncertainty.</p>
-    <p>More recently, I have been exploring hybrid classical–quantum network routing, investigating how
-      physical constraints such as entanglement lifetime and network reliability influence routing and
-      control decisions.</p>
+    <p>More recently, my work has extended to quantum networks and molecular communications. In quantum
+      networks, I study entanglement distribution scheduling, including underwater links, with Markov
+      decision processes and linear programming. In molecular communications, I am developing digital
+      twins of algae-based signaling, the Internet of Algae, that combine channel and modulation models
+      with machine-learning surrogates.</p>
 
     <ResearchMap />
   </div>
@@ -98,10 +100,43 @@ import ResearchMap from '../components/ResearchMap.astro';
       <p>Integration of mathematical optimization frameworks with machine learning and reinforcement
         learning techniques to enable adaptive, data-driven, and scalable control of complex networked
         systems. Current work explores hybrid optimization–learning methodologies for dynamic
-        decision-making and emerging paradigms such as hybrid classical–quantum network routing
-        architectures.</p>
+        decision-making in large networks under uncertainty.</p>
       <p class="reps"><span class="lbl">Representative</span>
         <a href="/publications/">Neural network–based instant parameter prediction (Wireless Netw. 2019)</a></p>
+    </div>
+  </article>
+
+  <article class="theme-item">
+    <img class="thumb" src="/assets/images/research/quantum_entanglement_networks.webp" width="480" height="360"
+      alt="" loading="lazy" decoding="async">
+    <div class="tbody">
+      <div class="head"><h3>Entanglement distribution in quantum networks</h3>
+        <span class="status ongoing">Exploratory</span></div>
+      <p class="methods"><b>Methods:</b> Markov decision processes · linear programming · mixed-integer planning models</p>
+      <p>Scheduling of entanglement generation, swapping, and storage in quantum networks, where stored
+        entangled pairs lose fidelity as they age and quantum memories are scarce. Current work models an
+        underwater quantum hub that serves competing user requests over links of different quality, and
+        solves the resulting constrained Markov decision process exactly as a linear program, with the age
+        of entanglement as the service measure. A related line plans quantum-pair inventory over general
+        network graphs with mixed-integer programming. No publications yet.</p>
+    </div>
+  </article>
+
+  <article class="theme-item">
+    <img class="thumb" src="/assets/images/research/internet_of_algae.webp" width="480" height="360"
+      alt="" loading="lazy" decoding="async">
+    <div class="tbody">
+      <div class="head"><h3>Molecular communications and the Internet of Algae</h3>
+        <span class="status ongoing">Exploratory</span></div>
+      <p class="methods"><b>Methods:</b> communication-theoretic channel models · molecular modulation · machine-learning surrogates</p>
+      <p>Digital twins of algae-based signaling, in which algae colonies exchange information through
+        quorum-sensing molecules, volatile organic compounds, and electrical and optical signals. The work
+        combines diffusion-based channel and modulation models with machine-learning surrogates for
+        experiment design, and the models are built so that they can be calibrated once experimental data
+        become available. No publications yet.</p>
+      <p class="reps"><span class="lbl">Resources</span>
+        <a href="https://algaentia.com" target="_blank" rel="noopener">Internet of Algae<span class="sr-only"> (external)</span></a> ·
+        <a href="https://ioa-lab.algaentia.com" target="_blank" rel="noopener">Internet of Algae Lab simulator<span class="sr-only"> (external)</span></a></p>
     </div>
   </article>
 

@@ -1002,6 +1002,7 @@ ol.publist{list-style:none; margin:0; padding:0;}
 .rmap-node.established{grid-column:2;}
 .rmap-node.ongoing{grid-column:1; grid-row:4; align-self:start;}
 .rmap-node.exploratory{grid-column:2; grid-row:4; align-self:start;}
+#map-molecular{grid-row:5;}
 .rmap-node.ongoing,.rmap-node.exploratory{border-style:dashed; border-color:var(--accent); background:none;}
 .rmap-node summary{list-style:none; cursor:pointer; display:flex; align-items:center; gap:.65rem;
   padding:.8rem 1rem; border-radius:8px;}
@@ -1159,7 +1160,7 @@ ol.publist{list-style:none; margin:0; padding:0;}
   .rmap-grid{grid-template-columns:1fr; row-gap:.8rem;}
   .rmap-wires{display:none;}
   .rmap-core{grid-column:1; grid-row:auto; align-self:stretch;}
-  .rmap-node.established,.rmap-node.ongoing,.rmap-node.exploratory{grid-column:1; grid-row:auto;}
+  .rmap-node.established,.rmap-node.ongoing,.rmap-node.exploratory,#map-molecular{grid-column:1; grid-row:auto;}
 }
 @media (max-width:620px){
   .rgraph-key{justify-content:flex-start; margin:.1rem 0 .45rem; font-size:.68rem;}

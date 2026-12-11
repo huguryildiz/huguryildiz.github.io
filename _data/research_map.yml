@@ -1,6 +1,6 @@
 # Interactive research map — topic → publication mapping.
 # Every entry is transcribed 1:1 from _pages/publications.md (the publication record).
-# Unmapped on purpose (outside the five map areas): DASH–QoS (Computer Networks 2019),
+# Unmapped on purpose (outside the map areas): DASH–QoS (Computer Networks 2019),
 # editorial brief (Internet of Things 2025).
 - id: terrestrial
   status: established
@@ -92,7 +92,14 @@
 
 - id: quantum
   status: exploratory
-  title: "Hybrid classical–quantum routing"
-  keywords: [entanglement lifetime, reliability]
-  note: "Exploratory frontier — how entanglement lifetime and reliability constraints shape routing and control decisions. No publications yet."
+  title: "Quantum networks"
+  keywords: [entanglement distribution scheduling, age of entanglement, underwater quantum links, Markov decision processes]
+  note: "Exploratory direction — entanglement distribution scheduling, including underwater links, with Markov decision processes and linear programming. No publications yet."
+  groups: []
+
+- id: molecular
+  status: exploratory
+  title: "Molecular communications"
+  keywords: [Internet of Algae, diffusion-based channels, quorum sensing, molecular type division multiplexing]
+  note: "Exploratory direction — digital twins of algae-based signaling (the Internet of Algae) that combine channel and modulation models with machine-learning surrogates. No publications yet."
   groups: []
