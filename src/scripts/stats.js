@@ -827,8 +827,20 @@
       });
     }
 
+    /* The map SVG is large (the world map is about 1.2 MB), so it is fetched only when
+       its section comes within 600 px of the viewport; the ranked list does not wait. */
     function load(onReady){
       if (!host || !window.fetch) return;
+      if (!('IntersectionObserver' in window)) { fetchMap(onReady); return; }
+      var io = new IntersectionObserver(function(entries){
+        if (!entries.some(function(e){ return e.isIntersecting; })) return;
+        io.disconnect();
+        fetchMap(onReady);
+      }, { rootMargin:'600px 0px' });
+      io.observe(host);
+    }
+
+    function fetchMap(onReady){
       fetch(host.dataset.mapUrl).then(function(res){
         if (!res.ok) throw new Error('Map request failed: ' + res.status);
         return res.text();

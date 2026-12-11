@@ -1,7 +1,17 @@
 ---
 // Web CV, rendered from data/cv.yml and the Scholar snapshot
 import Academic from '../layouts/Academic.astro';
-import { readData } from '../lib/site';
+import fs from 'node:fs';
+import path from 'node:path';
+import { readData, REPO_ROOT } from '../lib/site';
+
+// Raster tool icons have 48 px WebP copies (scripts/make_icon_thumbs.sh); SVGs are used as they are
+function iconUrl(icon: string) {
+  const small = `/assets/images/icons/small/${icon.replace(/\.(jpe?g|png)$/i, '')}.webp`;
+  // Use the small copy only for a raster icon whose copy exists on disk
+  const raster = /\.(jpe?g|png)$/i.test(icon);
+  return raster && fs.existsSync(path.join(REPO_ROOT, 'public', small)) ? small : `/assets/images/icons/${icon}`;
+}
 
 // Every section below is rendered from data/cv.yml, the same file as the CV PDF
 const cv = readData('cv.yml');
@@ -123,7 +133,7 @@ const LANG_SEP = ' \u00a0·\u00a0 ';
         <div>
           <h3 class="sub">{g.group}</h3>
           <ul class="chiprow">
-            {g.items.map((it: any) => <li class="chip"><img class="clogo" src={`/assets/images/icons/${it.icon}`} alt="" aria-hidden="true">{it.name}</li>)}
+            {g.items.map((it: any) => <li class="chip"><img class="clogo" src={iconUrl(it.icon)} width="18" height="18" loading="lazy" decoding="async" alt="" aria-hidden="true">{it.name}</li>)}
           </ul>
         </div>
         ))}

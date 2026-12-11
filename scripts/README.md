@@ -14,6 +14,8 @@ the files without updating the workflows in the same change.
 | `fetch_goatcounter.py` | `.github/workflows/update-goatcounter.yml` — daily at 03:00 UTC, plus manual dispatch | `data/metrics/site_stats.json` | `GOATCOUNTER_API_TOKEN` (repo secret); Python `requests` |
 | `render_cv_tex.py` | `.github/workflows/deploy.yml` — every push to `main`, daily at 04:17 UTC, plus manual dispatch | `cv/build/main.tex`, compiled to `dist/files/Yildiz_HuseyinUgur_CV.pdf` | PyYAML, Jinja2; `pdflatex` (`xu-cheng/latex-action`) |
 | `build_cv_pdf.sh` | local, explicit | `public/files/Yildiz_HuseyinUgur_CV.pdf` (or the path passed as its first argument) | The same renderer and data as production; PyYAML, Jinja2, `latexmk` |
+| `make_writing_thumbs.sh` | local, after adding a post or changing its cover | `public/assets/images/writing/thumbs/<cover>-264.webp` and `-720.webp`, the Writing index cards | `cwebp`, `webpmux` (Homebrew `webp`), macOS `sips` |
+| `make_icon_thumbs.sh` | local, after adding a raster tool icon | `public/assets/images/icons/small/<icon>.webp`, the CV toolbox icons | `cwebp`, macOS `sips` |
 
 Both workflows commit only when the snapshot actually changed, and **neither tags the commit
 with a CI-skip marker** — each refresh is meant to trigger a Pages rebuild. The pages state

@@ -3,7 +3,19 @@
 import { getCollection } from 'astro:content';
 import Academic from '../../layouts/Academic.astro';
 import { isLive } from '../../content.config';
-import { readMinutes, excerptText, shortDate, xmlschema, postDate } from '../../lib/site';
+import fs from 'node:fs';
+import path from 'node:path';
+import { readMinutes, excerptText, shortDate, xmlschema, postDate, REPO_ROOT } from '../../lib/site';
+
+// Small static WebP covers made by scripts/make_writing_thumbs.sh; the full image is the fallback
+function cover(image: string) {
+  // Thumbnail name: the cover's file name without its extension
+  const name = path.basename(image).replace(/\.[^.]+$/, '');
+  const url = (w: number) => `/assets/images/writing/thumbs/${name}-${w}.webp`;
+  // Use the thumbnails only when both widths exist on disk
+  const ok = [264, 720].every((w) => fs.existsSync(path.join(REPO_ROOT, 'public', url(w))));
+  return ok ? { src: url(264), srcset: `${url(264)} 264w, ${url(720)} 720w` } : { src: image, srcset: undefined };
+}
 
 // Newest post first, as site.posts orders them
 const posts = (await getCollection('writing', isLive)).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
@@ -22,7 +34,11 @@ const posts = (await getCollection('writing', isLive)).sort((a, b) => b.data.dat
     {posts.map((post) => (
     <li class="post-card">
       <a class="post-card-link" href={`/writing/${post.id}/`}>
-        {post.data.image && <div class="post-card-cover"><img src={post.data.image} alt="" loading="lazy" decoding="async"></div>}
+        {post.data.image && (() => {
+          const c = cover(post.data.image);
+          /* 132 px card on desktop, full-width card below 620 px */
+          return <div class="post-card-cover"><img src={c.src} srcset={c.srcset} sizes="(max-width:620px) 100vw, 132px" width="264" height="139" alt="" loading="lazy" decoding="async"></div>;
+        })()}
         <div class="post-card-body">
           <div class="post-card-meta">
             <time datetime={xmlschema(postDate(post.id, post.data.date))}>{shortDate(postDate(post.id, post.data.date))}</time>
