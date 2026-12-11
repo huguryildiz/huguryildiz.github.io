@@ -13,9 +13,8 @@ the account's retention change, the site move to another counter, or a
 breakdown be wanted that GoatCounter does not compute, the raw rows are still
 here to derive it from.
 
-The archive is excluded from the Jekyll build (`_config.yml`), so it never
-becomes a public URL, and it lives outside `_data/` so Jekyll does not parse
-it on every build.
+The archive is not linked into `astro/public/`, so it never becomes a public
+URL, and it lives outside `_data/` so the site build does not read it.
 
 Requires GOATCOUNTER_API_TOKEN. Not wired to a workflow — run it when you want
 a checkpoint, then inspect and commit the diff.

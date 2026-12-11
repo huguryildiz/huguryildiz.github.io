@@ -29,8 +29,7 @@ package-lock.json
 .playwright-cli/
 
 # Agent instructions (personal agent state and agent contracts stay local).
-# Keep these in _config.yml `exclude` too — they remain on disk, so a local
-# build would otherwise copy them into _site/ and publish them.
+# The Astro build never publishes them: only astro/public/ links reach the site.
 .claude/
 CLAUDE.md
 AGENTS.md
@@ -52,8 +51,7 @@ design-artifacts/
 
 # Generated CV artifacts. main.tex is produced from _data/cv.yml by
 # scripts/render_cv_tex.py at build time and compiled to PDF; neither is a
-# source file. Also excluded in _config.yml so a stray local copy cannot be
-# published as huguryildiz.com/main.tex.
+# source file.
 /main.tex
 /main.pdf
 /main.aux

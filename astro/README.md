@@ -48,8 +48,8 @@ The port aims at identical pages. Details that keep it so:
   written.
 - "min read" counts whitespace-separated tokens of the rendered HTML, as Liquid's
   `number_of_words` did, including the class kramdown put on inline code.
-- A post without `image` uses `/assets/images/og-default.jpg`, the posts default in
-  `_config.yml`.
+- A post without `image` uses `/assets/images/og-default.jpg`, the posts default
+  the Jekyll site used.
 - A post with `published: false` or a date in the future is left out, and a `slug` in
   front matter replaces the file-name slug, as Jekyll does.
 - Code blocks get no syntax colouring; the site CSS styles none.

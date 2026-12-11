@@ -17,7 +17,7 @@ const writing = defineCollection({
     date: z.coerce.date(),
     description: z.string(),
     excerpt: z.string(),
-    // Same fallback as the posts default in _config.yml: card cover and og:image
+    // Fallback card cover and og:image for a post without its own image
     image: z.string().default('/assets/images/og-default.jpg'),
     tags: z.array(z.string()).default([]),
     linkedin: z.string().url().optional(),
