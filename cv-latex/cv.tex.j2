@@ -290,8 +290,7 @@ Python (NumPy, Pandas, Scikit-Learn, Matplotlib), MATLAB-Octave, Simulink, \LaTe
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %-----------CITATIONS-------------------
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\clearpage
-\vspace{-10pt}
+\vspace{-5pt}
 \section{\faChartBar~Citations}
 \justify
 \noindent $\bullet$ Total \href{{ '{' }}{{ scholar.profile_url }}}{\underline{Google Scholar}} Citations: {{ scholar.citations_display }},
@@ -351,18 +350,14 @@ $\bullet$ {{ esc(i.role) }}, {{ esc(i.org) }} ({{ esc(i.period) }}){% if not loo
 \section{\faChalkboardTeacher~Courses Taught}
 \justify
 \subsection*{(1) \underline{TED University:}}
-\begin{itemize}[leftmargin=*]
-\setlength\itemsep{-0.4em}
 {% for c in cv.courses %}
-\item \noindent {{ esc(c.code) }} -- {{ esc(c.name) }} ({{ esc(c.terms) }}){% if not loop.last %},{% else %}.{% endif %}
-
+$\bullet$ {{ esc(c.code) }} -- {{ esc(c.name) }} ({{ esc(c.terms) }}){% if not loop.last %}, {% else %}.{% endif %}
 {% endfor %}
-\end{itemize}
+
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %-----------TALKS-------------------
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\vspace{-15pt}
 \section{\faUsers~Seminars and Invited Talks}
 \justify
 
