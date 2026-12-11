@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/images/favicon/favicon.svg" width="132" height="132" alt="">
+<a href="https://huguryildiz.com/"><img src="assets/images/favicon/favicon.svg" width="132" height="132" alt="HUY monogram — visit huguryildiz.com"></a>
 
 # Hüseyin Uğur Yıldız
 
@@ -53,6 +53,22 @@ The repository has one presentation path. Every page uses it, in the order of th
 The primary navigation is defined directly in `astro/src/layouts/Academic.astro`; there
 is no navigation data file. The Stats and Terms links sit in the footer. The site
 uses no theme: extend `assets/css/redesign.css` instead of adding one.
+
+### HUY monogram and site icons
+
+The blue [HUY monogram](assets/images/favicon/favicon.svg) appears in the masthead
+and browser tab. The Y curves into a wave, echoing the home page’s ocean observatory.
+When a page loads, a 2.4-second animation shows light filtering through the water
+and bubbles rising beside the Y. It replays when visitors hover over the masthead
+link or focus it with the keyboard. The logo stays static when visitors prefer
+reduced motion or disable JavaScript.
+
+To update the artwork, edit the SVG and regenerate the ICO and PNG files in
+[`assets/images/favicon/`](assets/images/favicon/). Increment the `?v=` version
+across [the layout](astro/src/layouts/Academic.astro),
+[the icon links and animation](_includes/_shared/site-favicon.html), and
+[the web app manifest](assets/images/favicon/site.webmanifest) so browsers
+pick up the new icons.
 
 ## Repository map
 
