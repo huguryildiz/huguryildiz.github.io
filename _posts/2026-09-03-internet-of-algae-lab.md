@@ -30,5 +30,5 @@ The simulations translate models from *The Internet of Algae: End-to-End Communi
 
 These are communication-theoretic simulations, not experimental validation of biological signaling. The project is available here:
 
-- [Try the live lab →](https://internet-of-algae-lab.vercel.app)
+- [Try the live lab →](https://ioa-lab.algaentia.com)
 - [Read the code →](https://github.com/huguryildiz/internet-of-algae-lab)
