@@ -181,8 +181,9 @@ job fails and the previous site stays live. The custom domain is set in `public/
 | `update-goatcounter.yml` | Daily and manual | Reads aggregated GoatCounter data; commits `site_stats.json` when it changes |
 | `update-openalex.yml` | Manual only | Refreshes the unused OpenAlex snapshot |
 
-A data commit from these workflows triggers a new deploy, so the pages always show the latest
-snapshot.
+The Scholar and GoatCounter workflows start a deploy after they run. A push made with the
+workflow's own token does not start other workflows, so each one dispatches `deploy.yml`
+itself; otherwise the pages would keep the previous snapshot.
 
 ## License
 
