@@ -45,7 +45,6 @@ hand-written layout, one stylesheet, published on GitHub Pages from `main`.
 | `public/` | Published as is: `assets/` (styles, images, video), `files/` (PDFs), `robots.txt`, `CNAME` |
 | `cv/` | LaTeX template for the PDF CV |
 | `scripts/` | CV renderer, metrics fetchers, image helpers and tests (see `scripts/README.md`) |
-| `legacy/` | Unused files kept for reference |
 | `PRODUCT.md`, `DESIGN.md` | Ocean observatory contract and the visual design system |
 
 Only the build output `dist/` is published: the generated pages plus everything under `public/`.
