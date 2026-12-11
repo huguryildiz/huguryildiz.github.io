@@ -305,7 +305,13 @@ Python (NumPy, Pandas, Scikit-Learn, Matplotlib), MATLAB-Octave, Simulink, \LaTe
 \section{\faSuitcase~Professional Activities and Service}
 \justify
 
-\subsection*{(1) \underline{Technical Program Committee Member:}}
+\subsection*{(1) \underline{Editorial Board:}}
+{% for e in cv.service.editorial %}
+$\bullet$ \textbf{ {{- esc(e.role) -}} }, \textit{ {{- esc(e.journal) -}} } ({{ esc(e.publisher) }}, {{ esc(e.period) }}){% if not loop.last %}, {% else %}.{% endif %}
+{% endfor %}
+
+\vspace{-10pt}
+\subsection*{(2) \underline{Technical Program Committee Member:}}
 \begin{itemize}[leftmargin=*]
 \setlength\itemsep{-0.4em}
 {% for t in cv.service.tpc %}
@@ -316,13 +322,13 @@ Python (NumPy, Pandas, Scikit-Learn, Matplotlib), MATLAB-Octave, Simulink, \LaTe
 
 \vspace{-20pt}
 
-\subsection*{(2) \underline{Reviewer:}}
+\subsection*{(3) \underline{Reviewer:}}
 {% for r in cv.service.reviewing %}
 $\bullet$ {{ esc(r) }},
 {% endfor %}
 
 \vspace{-10pt}
-\subsection*{(3) \underline{Session Chair:}}
+\subsection*{(4) \underline{Session Chair:}}
 
 \begin{itemize}[leftmargin=*]
 \setlength\itemsep{-0.4em}
@@ -364,7 +370,7 @@ $\bullet$ {{ esc(r) }},
 \noindent \textbf{Yildiz, H. U.} ({{ t.date_tex }}). \emph{{ '{' }}{{ tex(t.title_tex) if t.title_tex else sentence_case(esc(t.title)) }}} [{{ esc(t.kind) }}]. {{ esc(t.venue) }}.{% if t.host %} Hosted by {{ esc(host_initials(t.host)) }}.{% endif %}
 
 {% if not loop.last %}
-\vspace{5pt}
+\vspace{3pt}
 
 {% endif %}
 {% endfor %}
@@ -380,7 +386,7 @@ $\bullet$ {{ esc(r) }},
 \noindent [{{ t.id }}] {{ esc(t.student) }} ({{ esc(t.status | lower) if t.status else t.year }}). \textit{{ '{' }}{{ esc(t.title) }}} ({{ esc(t.kind) }}). {{ esc(t.org) }}, {{ esc(t.location) }}.
 
 {% if not loop.last %}
-\vspace{5pt}
+\vspace{3pt}
 
 {% endif %}
 {% endfor %}
