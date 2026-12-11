@@ -114,9 +114,9 @@ components:
 
 **Creative North Star: "The Academic Observatory"**
 
-The incumbent interface combines an editorial academic record with a restrained scientific-instrument character. STIX Two Text headings, Source Sans 3 body text, rust accents, compact records, and a moving topographic background define the site. Light and dark themes retain the same hierarchy and component language.
+The interface combines an editorial academic record with a restrained scientific-instrument character. STIX Two Text headings, Source Sans 3 body text, rust accents, compact records, and a moving topographic background define the site. Light and dark themes retain the same hierarchy and component language.
 
-The current enhancement adds a short native scroll sequence to the existing ocean opening. Identity remains directly over the continuous dark scene without an opaque identity card. Existing content order, typography, navigation, portrait ornament, metrics, publication rows, software list, and academic page layouts remain the design authority.
+The home page opens on a continuous dark ocean scene with a short native scroll sequence. Identity sits directly over the scene without an opaque identity card. Content order, typography, navigation, portrait ornament, metrics, publication rows, software list, and academic page layouts are the design authority.
 
 **Key Characteristics:**
 
@@ -124,7 +124,7 @@ The current enhancement adds a short native scroll sequence to the existing ocea
 - Map-like imagery, existing subtle animation, and semantic scientific overlays.
 - A continuous dark ocean opening in both page themes.
 
-This document records the current source, not the superseded redesign studies. Source locations are `public/assets/css/redesign.css`, `src/layouts/Academic.astro`, `src/pages/index.astro`, `src/fragments/hero-uwsn.html`, `public/assets/js/observatory-scroll.js`, and `public/assets/js/topographic-bg.js`. Read the complete CSS cascade, including the appended scroll enhancement. `PRODUCT.md` governs simulation semantics.
+This document describes the source as it is. Source locations are `public/assets/css/redesign.css`, `src/layouts/Academic.astro`, `src/pages/index.astro`, `src/fragments/hero-uwsn.html`, `public/assets/js/observatory-scroll.js`, and `public/assets/js/topographic-bg.js`. Read the complete CSS cascade, including the scroll sequence rules. `PRODUCT.md` governs simulation semantics.
 
 ## Colors
 
@@ -156,7 +156,7 @@ The ocean extends under the masthead. On wide screens, its scene fills the stage
 
 Mobile remains in normal flow, with the continuous ocean extending beneath the identity into the interactive field. The portrait and name stack below 400px; homepage action buttons can take full rows below 360px. The compact navigation container query (64rem) accommodates enlarged text alongside the existing viewport breakpoint (51.25em).
 
-Below the scene, keep the incumbent research/profile columns, compact metrics, selected-publication rows, software list, biography, and closing section. Research/profile columns collapse below 860px. Software entries retain small icons, names, descriptions, and links; they are not large image features.
+Below the scene, keep the research/profile columns, compact metrics, selected-publication rows, software list, biography, and closing section. Research/profile columns collapse below 860px. Software entries retain small icons, names, descriptions, and links; they are not large image features.
 
 ## Elevation & Depth
 
@@ -184,7 +184,7 @@ The serif wordmark, animated favicon, and existing navigation icons remain. Acti
 
 ### Filters and records
 
-Publication filters use outlined pill buttons with a filled heading-ink selected state and native select fields. Preserve `aria-pressed` and text labels. Selected publications retain their title-then-metadata arrangement, thin row dividers, compact spacing, and inline classification tags. Metrics remain in their existing typographic strip. Do not redesign these components while adjusting scroll behavior.
+Publication filters use outlined pill buttons with a filled heading-ink selected state and native select fields. Preserve `aria-pressed` and text labels. Selected publications retain their title-then-metadata arrangement, thin row dividers, compact spacing, and inline classification tags. Metrics remain in their existing typographic strip. Do not redesign these components as a side effect of other work.
 
 ### Observatory
 
@@ -194,9 +194,9 @@ Native forward and reverse scrolling control presentation only: the identity giv
 
 ## Do's and Don'ts
 
-- **Do** preserve the incumbent typography, palette, content order, portrait, navigation, lists, and animated topographic background.
-- **Do** reuse the existing tokens, local fonts, icons, and Jekyll presentation path.
-- **Do** check both themes, narrow layouts, enlarged text, reduced motion, keyboard focus, and interactive controls after scroll changes.
+- **Do** preserve the typography, palette, content order, portrait, navigation, lists, and animated topographic background.
+- **Do** reuse the existing tokens, local fonts, icons, and the single Astro layout.
+- **Do** check both themes, narrow layouts, enlarged text, reduced motion, keyboard focus, and interactive controls after any change.
 - **Don't** add an opaque identity card or split the opening into unrelated panels.
 - **Don't** enlarge the academic record into display-sized sections or replace compact software/publication lists with image cards.
 - **Don't** replace scientific overlay colors with decorative brand colors or remove simulation disclosures.
