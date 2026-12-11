@@ -201,6 +201,32 @@ def prepare_publication(p):
     return out
 
 
+def skill_tex(name: str) -> str:
+    """Escapes one skill name; LaTeX gets its logo."""
+    return r"\LaTeX{}" if name == "LaTeX" else tex_escape(name)
+
+
+def technical_skills(cv: dict) -> list:
+    """Builds the PDF Technical Skills lines from technical_skills and toolbox."""
+    # Tool names per toolbox group, as /cv/ shows them
+    groups = {g["group"]: [i["name"] for i in g["items"]] for g in cv["toolbox"]}
+    lines = []
+    for entry in cv["technical_skills"]:
+        parts = []
+        # Methods first, comma-separated
+        if entry.get("methods"):
+            parts.append(", ".join(skill_tex(m) for m in entry["methods"]))
+        # Then the tools of the named group; an unknown name fails the build
+        if entry.get("toolbox_group"):
+            name = entry["toolbox_group"]
+            if name not in groups:
+                raise KeyError(f"technical_skills: unknown toolbox group {name!r}")
+            parts.append(", ".join(skill_tex(t) for t in groups[name]))
+        lines.append({"label_tex": tex_escape(entry["label"]),
+                      "text_tex": "; ".join(parts) + "."})
+    return lines
+
+
 def build_context(cv, pubs, scholar):
     journals = [prepare_publication(p) for p in numbered_by_type(pubs, "journal", "J")]
     editorials = [prepare_publication(p) for p in numbered_by_type(pubs, "editorial", "E")]
@@ -223,6 +249,7 @@ def build_context(cv, pubs, scholar):
         "confnats": confnats,
         "journals_by_id": journals_by_id,
         "research_areas_tex": research_areas_tex,
+        "technical_skills": technical_skills(cv),
     }
 
 

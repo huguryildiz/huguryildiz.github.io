@@ -195,12 +195,9 @@
 
 \begin{itemize}[leftmargin=*]
 \setlength\itemsep{-0.5em}
-\item \noindent \textbf{Optimization \& Operations Research:} 
-Linear Programming (LP), Mixed-Integer Programming (MIP), Multi-Objective Optimization, Network Flow Programming, Constraint Programming, Metaheuristics; GAMS, Gurobi, CPLEX, XPRESS, PuLP, Pyomo.
-\item \noindent \textbf{Machine Learning \& Reinforcement Learning:} 
-Supervised and Unsupervised Learning, Regression and Classification Models, Decision Trees, Neural Networks, Markov Decision Processes (MDPs), Q-Learning, Proximal Policy Optimization (PPO), Deep Reinforcement Learning.
-\item \noindent \textbf{Programming \& Scientific Computing:} 
-Python (NumPy, Pandas, Scikit-Learn, Matplotlib), MATLAB-Octave, Simulink, \LaTeX.
+{% for s in technical_skills %}
+\item \noindent \textbf{ {{- s.label_tex -}} :} {{ s.text_tex }}
+{% endfor %}
 \end{itemize}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

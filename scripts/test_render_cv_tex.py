@@ -156,5 +156,23 @@ class TestScholarMetrics(unittest.TestCase):
                 self._load_from(partial)
 
 
+class TestTechnicalSkills(unittest.TestCase):
+    CV = {"toolbox": [{"group": "Code", "items": [{"name": "Python"}, {"name": "LaTeX"}]}],
+          "technical_skills": [
+              {"label": "Optimization & OR", "methods": ["Linear Programming (LP)"]},
+              {"label": "Programming", "toolbox_group": "Code"}]}
+
+    def test_methods_and_toolbox_tools_rendered(self):
+        lines = render_cv_tex.technical_skills(self.CV)
+        self.assertEqual(lines[0], {"label_tex": r"Optimization \& OR",
+                                    "text_tex": "Linear Programming (LP)."})
+        self.assertEqual(lines[1]["text_tex"], r"Python, \LaTeX{}.")
+
+    def test_unknown_toolbox_group_fails(self):
+        cv = dict(self.CV, technical_skills=[{"label": "X", "toolbox_group": "Missing"}])
+        with self.assertRaises(KeyError):
+            render_cv_tex.technical_skills(cv)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -40,12 +40,14 @@ summary_tex: >-
   operations research and optimization for wireless, underwater, and aerial communication
   systems. Over 10 years of research experience, I develop mathematical optimization models for
   routing, resource allocation, reliability, and energy efficiency across complex networked
-  systems, integrating reinforcement learning techniques for dynamic and large-scale
+  systems, integrating reinforcement learning for dynamic and large-scale
   environments. My current interests include hybrid optimization–learning methodologies for
-  next-generation network paradigms, including quantum communication systems. I have authored
-  40+ peer-reviewed journal and conference publications and actively serve as editor, reviewer,
-  and TPC member. I also teach probability, signals and systems, and communication networks,
-  contributing to curriculum development, accreditation, and academic leadership.
+  next-generation networks, quantum networking, and molecular communications
+  ([Internet of Algae](https://algaentia.com)). I have
+  authored 40+ peer-reviewed publications and serve as an Associate Editor for IEEE Internet of
+  Things Journal and an Area Editor for Ad Hoc Networks (Elsevier). I also teach probability,
+  signals and systems, and communication networks, contributing to curriculum development,
+  accreditation, and academic leadership.
 
 appointments:
   - years: "2016 – present"
@@ -197,7 +199,7 @@ honors:
     detail_tex: "**The best paper award (3rd place),** “Utilization of multi-sink architectures for lifetime maximization in underwater sensor networks,” 2nd IEEE Middle East & North Africa Communications Conference (MENACOMM'19), Manama, Bahrain, 2019."
     certificate_pdf: "/files/Yildiz_HuseyinUgur_BestPaperAward_MENACOMM_2019.pdf"
 
-toolbox:                                    # /cv/ Technical toolbox — LaTeX'te düz metin (main.tex Technical Skills)
+toolbox:                                    # /cv/ Technical toolbox; technical_skills below pulls tool names from it
   - group: "Programming & scientific computing"
     items:
       - { name: "Python", icon: "python.jpg" }
@@ -244,6 +246,31 @@ toolbox:                                    # /cv/ Technical toolbox — LaTeX't
       - { name: "GitHub Copilot", icon: "githubcopilot.svg" }
       - { name: "Antigravity", icon: "antigravity.png" }
 
+# CV PDF Technical Skills: one line per entry. Methods come first, then the
+# tool names of the named toolbox group, so the PDF and /cv/ share one tool list.
+technical_skills:
+  - label: "Optimization & Operations Research"
+    methods:
+      - "Linear Programming (LP)"
+      - "Mixed-Integer Programming (MIP)"
+      - "Multi-Objective Optimization"
+      - "Network Flow Programming"
+      - "Constraint Programming"
+      - "Metaheuristics"
+    toolbox_group: "Optimization & modeling"
+  - label: "Machine Learning & Reinforcement Learning"
+    methods:
+      - "Supervised and Unsupervised Learning"
+      - "Regression and Classification Models"
+      - "Decision Trees"
+      - "Neural Networks"
+      - "Markov Decision Processes (MDPs)"
+      - "Q-Learning"
+      - "Proximal Policy Optimization (PPO)"
+      - "Deep Reinforcement Learning"
+  - label: "Programming & Scientific Computing"
+    toolbox_group: "Programming & scientific computing"
+
 # Seçilmiş, kamuya açık araştırma yazılımları. PDF'de Technical Skills sonrasında
 # render edilir; uzun bir GitHub envanteri değil, akademik profile doğrudan kanıt
 # sağlayan sınırlı bir seçkidir.
@@ -279,6 +306,8 @@ research_areas:                             # main.tex Research Areas — yalnı
   - "Underwater Acoustic Sensor Networks"
   - "Internet of Things"
   - "Drone Networks"
+  - "Quantum Networks"
+  - "Molecular Communications"
   - "Smart Grids"
   - "Operations Research"
   - "Metaheuristics"
