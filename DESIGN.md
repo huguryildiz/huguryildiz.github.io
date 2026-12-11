@@ -124,7 +124,7 @@ The current enhancement adds a short native scroll sequence to the existing ocea
 - Map-like imagery, existing subtle animation, and semantic scientific overlays.
 - A continuous dark ocean opening in both page themes.
 
-This document records the current source, not the superseded redesign studies. Source locations are `public/assets/css/redesign.css`, `src/layouts/Academic.astro`, `src/pages/index.astro`, `src/fragments/hero-uwsn.html`, `public/assets/js/observatory-scroll.js`, and `public/assets/js/topographic-bg.js`. Read the complete CSS cascade, including the appended scroll enhancement. `.impeccable.md` records scope; `PRODUCT.md` governs simulation semantics.
+This document records the current source, not the superseded redesign studies. Source locations are `public/assets/css/redesign.css`, `src/layouts/Academic.astro`, `src/pages/index.astro`, `src/fragments/hero-uwsn.html`, `public/assets/js/observatory-scroll.js`, and `public/assets/js/topographic-bg.js`. Read the complete CSS cascade, including the appended scroll enhancement. `PRODUCT.md` governs simulation semantics.
 
 ## Colors
 
