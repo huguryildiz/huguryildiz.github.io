@@ -1,6 +1,6 @@
 <div align="center">
 
-<a href="https://huguryildiz.com/"><img src="assets/images/favicon/favicon.svg" width="132" height="132" alt="HUY monogram — visit huguryildiz.com"></a>
+<a href="https://huguryildiz.com/"><img src="assets/images/favicon/huy-readme.svg" width="132" height="132" alt="HUY monogram — visit huguryildiz.com"></a>
 
 # Hüseyin Uğur Yıldız
 
@@ -58,12 +58,16 @@ uses no theme: extend `assets/css/redesign.css` instead of adding one.
 
 The blue [HUY monogram](assets/images/favicon/favicon.svg) appears in the masthead
 and browser tab. The Y curves into a wave, echoing the home page’s ocean observatory.
-When a page loads, a 2.4-second animation shows light filtering through the water
-and bubbles rising beside the Y. It replays when visitors hover over the masthead
-link or focus it with the keyboard. The logo stays static when visitors prefer
-reduced motion or disable JavaScript.
+On the website, a 2.4-second animation shows light filtering through the water
+and bubbles rising beside the Y. It starts on page load and replays when
+visitors hover over the masthead link or focus it with the keyboard.
 
-To update the artwork, edit the SVG and regenerate the ICO and PNG files in
+The [README logo](assets/images/favicon/huy-readme.svg) uses CSS inside the SVG
+to repeat the animation every four seconds. Both versions respect the system’s
+reduced motion setting. The website also shows the static logo when JavaScript
+is disabled.
+
+To update the artwork, edit both SVGs and regenerate the ICO and PNG files in
 [`assets/images/favicon/`](assets/images/favicon/). Increment the `?v=` version
 across [the layout](astro/src/layouts/Academic.astro),
 [the icon links and animation](_includes/_shared/site-favicon.html), and
