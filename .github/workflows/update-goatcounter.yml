@@ -52,4 +52,4 @@ jobs:
       - name: Deploy the new snapshot
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run jekyll.yml --ref master
+        run: gh workflow run deploy.yml --ref master

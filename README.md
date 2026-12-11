@@ -10,7 +10,7 @@ Publications, research, software, writing, teaching, supervision, service, and a
 
 [![Jekyll](https://img.shields.io/badge/Jekyll-3.10%20(github--pages)-12314E?style=flat-square&logo=jekyll&logoColor=white)](https://jekyllrb.com) [![Ruby](https://img.shields.io/badge/Ruby-3.3-12314E?style=flat-square&logo=ruby&logoColor=white)](https://www.ruby-lang.org) [![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-12314E?style=flat-square&logo=githubpages&logoColor=white)](https://pages.github.com) [![LaTeX](https://img.shields.io/badge/LaTeX-CV%20PDF-12314E?style=flat-square&logo=latex&logoColor=white)](cv-latex/) [![GoatCounter](https://img.shields.io/badge/GoatCounter-analytics-12314E?style=flat-square&logo=googleanalytics&logoColor=white)](https://huguryildiz.com/stats/)
 
-[![huguryildiz.com](https://img.shields.io/badge/huguryildiz.com-LIVE-E09A6A?style=flat-square&labelColor=2b2b2b&logo=googlechrome&logoColor=white)](https://huguryildiz.com) [![Deploy Jekyll site to Pages](https://github.com/huguryildiz/huguryildiz.github.io/actions/workflows/jekyll.yml/badge.svg)](https://github.com/huguryildiz/huguryildiz.github.io/actions/workflows/jekyll.yml)
+[![huguryildiz.com](https://img.shields.io/badge/huguryildiz.com-LIVE-E09A6A?style=flat-square&labelColor=2b2b2b&logo=googlechrome&logoColor=white)](https://huguryildiz.com) [![Deploy site to Pages](https://github.com/huguryildiz/huguryildiz.github.io/actions/workflows/deploy.yml/badge.svg)](https://github.com/huguryildiz/huguryildiz.github.io/actions/workflows/deploy.yml)
 
 </div>
 
@@ -204,10 +204,10 @@ on every page.
 ## Deployment and metrics
 
 A push to `master`, a daily schedule, or manual dispatch starts
-`.github/workflows/jekyll.yml`, which builds the site with Ruby 3.1, renders
-and compiles the CV PDF from `_data/cv.yml` + `_data/publications.yml` with
-`scripts/render_cv_tex.py` and `pdflatex`, places it at
-`_site/files/Yildiz_HuseyinUgur_CV.pdf`, and deploys to GitHub Pages. A failed
+`.github/workflows/deploy.yml`, which builds the site with Astro (Node 24, from
+`astro/`), renders and compiles the CV PDF from `_data/cv.yml` +
+`_data/publications.yml` with `scripts/render_cv_tex.py` and `pdflatex`, places it at
+`astro/dist/files/Yildiz_HuseyinUgur_CV.pdf`, and deploys to GitHub Pages. A failed
 or empty PDF fails the build so the previously deployed site stays live. The
 custom domain is declared in `CNAME`.
 

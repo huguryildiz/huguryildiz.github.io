@@ -111,7 +111,7 @@ def load_scholar():
 
     Fail-closed: dosya yoksa, bozuksa ya da beklenen anahtarlardan biri
     eksikse render'ı düşürür. Sessizce boş bir metrik basmaktansa Actions
-    derlemesinin kırılıp bir önceki PDF'in canlı kalması yeğdir (jekyll.yml
+    derlemesinin kırılıp bir önceki PDF'in canlı kalması yeğdir (deploy.yml
     içindeki `test -s` guard'ıyla aynı felsefe)."""
     try:
         data = json.loads(SCHOLAR_JSON.read_text(encoding="utf-8"))

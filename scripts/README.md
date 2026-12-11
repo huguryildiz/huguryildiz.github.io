@@ -12,7 +12,7 @@ the files without updating the workflows in the same change.
 | --- | --- | --- | --- |
 | `fetch_scholar.py` | `.github/workflows/update-scholar.yml` — weekly, Mondays at 01:30 UTC, plus manual dispatch | `_data/scholar_metrics.json` | `SERPAPI_KEY`, `SCHOLAR_AUTHOR_ID` (repo secrets); Python `requests` |
 | `fetch_goatcounter.py` | `.github/workflows/update-goatcounter.yml` — daily at 03:00 UTC, plus manual dispatch | `_data/site_stats.json` | `GOATCOUNTER_API_TOKEN` (repo secret); Python `requests` |
-| `render_cv_tex.py` | `.github/workflows/jekyll.yml` — every push to `master`, daily at 04:17 UTC, plus manual dispatch | `main.tex`, compiled to `_site/files/Yildiz_HuseyinUgur_CV.pdf` | PyYAML, Jinja2; `pdflatex` (`xu-cheng/latex-action`) |
+| `render_cv_tex.py` | `.github/workflows/deploy.yml` — every push to `master`, daily at 04:17 UTC, plus manual dispatch | `main.tex`, compiled to `astro/dist/files/Yildiz_HuseyinUgur_CV.pdf` | PyYAML, Jinja2; `pdflatex` (`xu-cheng/latex-action`) |
 | `build_cv_pdf.sh` | local, explicit | `files/Yildiz_HuseyinUgur_CV.pdf` (or the path passed as its first argument) | The same renderer and data as production; PyYAML, Jinja2, `latexmk` |
 
 Both workflows commit only when the snapshot actually changed, and **neither tags the commit
@@ -144,8 +144,8 @@ job needs it at the repo root). `cv-latex/cv.tex.j2` is excluded from the Jekyll
 (`_config.yml`) so it never becomes a public URL. `main.tex` is compiled to PDF with
 `pdflatex` (two passes, for `\pageref{LastPage}`; `xu-cheng/latex-action` runs `latexmk` in
 CI) and is never committed. The local PDF preview is tracked but generated only through
-`build_cv_pdf.sh`; the deployed PDF remains a build output. `jekyll.yml` runs the renderer
-after the Jekyll build step and before the artifact upload, since Jekyll rebuilds `_site/`
+`build_cv_pdf.sh`; the deployed PDF remains a build output. `deploy.yml` runs the renderer
+after the Astro build step and before the artifact upload, since Astro rebuilds `astro/dist/`
 from scratch; a `test -s main.pdf` guard fails the job if the compile produced a missing or
 empty file, so a broken LaTeX template fails the build rather than publishing a broken or
 stale PDF.

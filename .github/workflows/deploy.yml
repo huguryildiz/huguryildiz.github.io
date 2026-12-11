@@ -1,10 +1,6 @@
-# This workflow uses actions that are not certified by GitHub.
-# They are provided by a third-party and are governed by
-# separate terms of service, privacy policy, and support
-# documentation.
-
-# Sample workflow for building and deploying a Jekyll site to GitHub Pages
-name: Deploy Jekyll site to Pages
+# Builds the site with Astro, adds the CV PDF compiled from the same data, and deploys
+# the result to GitHub Pages.
+name: Deploy site to Pages
 
 on:
   # Runs on pushes targeting the default branch
@@ -37,25 +33,27 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v5
-      - name: Setup Ruby
-        # https://github.com/ruby/setup-ruby/releases/tag/v1.321.0
-        uses: ruby/setup-ruby@95ef2b042f9d7a56d8268cba8559e2842e2ad01b
+      - name: Setup Node
+        uses: actions/setup-node@v5
         with:
-          ruby-version: '3.1' # Not needed with a .ruby-version file
-          bundler-cache: true # runs 'bundle install' and caches installed gems automatically
-          cache-version: 0 # Increment this number if you need to re-download cached gems
+          # Astro needs Node 22.23.4 or newer
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: astro/package-lock.json
       - name: Setup Pages
-        id: pages
         uses: actions/configure-pages@v6
       - name: Stamp build date
+        # The footer's "Last updated" date and the pages' last-modified meta read this file
         run: |
           commit_date="$(git show -s --format=%cI "${GITHUB_SHA}")"
           printf 'updated_at: "%s"\n' "${commit_date}" > _data/site_build.yml
-      - name: Build with Jekyll
-        # Outputs to the './_site' directory by default
-        run: bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path }}"
-        env:
-          JEKYLL_ENV: production
+      - name: Install site dependencies
+        working-directory: astro
+        run: npm ci
+      - name: Build with Astro
+        # Outputs to astro/dist
+        working-directory: astro
+        run: npx astro build
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -74,12 +72,13 @@ jobs:
         run: |
           test -s main.pdf || { echo "PDF üretilmedi veya boş"; exit 1; }
           test -s main.tex || { echo "main.tex üretilmedi veya boş"; exit 1; }
-          mkdir -p _site/files
-          cp main.pdf _site/files/Yildiz_HuseyinUgur_CV.pdf
-          cp main.tex _site/files/Yildiz_HuseyinUgur_CV.tex
+          mkdir -p astro/dist/files
+          cp main.pdf astro/dist/files/Yildiz_HuseyinUgur_CV.pdf
+          cp main.tex astro/dist/files/Yildiz_HuseyinUgur_CV.tex
       - name: Upload artifact
-        # Automatically uploads an artifact from the './_site' directory by default
         uses: actions/upload-pages-artifact@v5
+        with:
+          path: astro/dist
 
   # Deployment job
   deploy:
