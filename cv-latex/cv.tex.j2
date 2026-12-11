@@ -307,7 +307,7 @@ Python (NumPy, Pandas, Scikit-Learn, Matplotlib), MATLAB-Octave, Simulink, \LaTe
 
 \subsection*{(1) \underline{Editorial Board:}}
 {% for e in cv.service.editorial %}
-$\bullet$ \textbf{ {{- esc(e.role) -}} }, \textit{ {{- esc(e.journal) -}} } ({{ esc(e.publisher) }}, {{ esc(e.period) }}){% if not loop.last %}, {% else %}.{% endif %}
+$\bullet$ \textbf{ {{- esc(e.role) -}} }, \textit{ {{- esc(e.journal) -}} } ({{ esc(e.publisher) }}, {{ esc(e.period) }}){% if e.special_issue %}, Special Issue on ``{{ esc(e.special_issue) }}''{% endif %}{% if not loop.last %}, {% else %}.{% endif %}
 {% endfor %}
 
 \vspace{-10pt}
@@ -338,12 +338,12 @@ $\bullet$ {{ esc(r) }},
 {% endfor %}
 \end{itemize}
 
-%\vspace{-20pt}
-%\subsection*{(4) \underline{Editor:}}
-%\begin{itemize}[leftmargin=*]
-%\setlength\itemsep{-0.4em}
-%\item \noindent Computer Standards \& Interfaces, Special Issue on ``Resilience and Security in Next-Generation Wireless Sensor Networks'' (Elsevier, 2025).
-%\end{itemize}
+\vspace{-10pt}
+\subsection*{(5) \underline{Institutional Service:}}
+{% for i in cv.service.institutional %}
+$\bullet$ {{ esc(i.role) }}, {{ esc(i.org) }} ({{ esc(i.period) }}){% if not loop.last %}, {% else %}.{% endif %}
+{% endfor %}
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %-----------COURSES TAUGHT----------------
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

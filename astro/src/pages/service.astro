@@ -25,7 +25,7 @@ const s = cv.service;
 
   <h2 class="sec"><svg class="hicon" aria-hidden="true"><use href="#i-pen"/></svg>Editorial service</h2>
   <ul class="dotlist">
-    {s.editorial.map((e: any) => <li><b>{e.role}</b>, <i>{e.journal}</i> ({e.publisher}, {e.period}){e.scope && ` — ${e.scope}`}</li>)}
+    {s.editorial.map((e: any) => <li><b>{e.role}</b>, <i>{e.journal}</i> ({e.publisher}, {e.period}){e.special_issue && `, Special Issue on “${e.special_issue}”`}{e.scope && ` — ${e.scope}`}</li>)}
   </ul>
 
   <h2 class="sec"><svg class="hicon" aria-hidden="true"><use href="#i-check"/></svg>Peer-review service</h2>

@@ -290,6 +290,8 @@ service:
   editorial:
     - { role: "Associate Editor", journal: "IEEE Internet of Things Journal", publisher: "IEEE", period: "Oct 2026 – present" }
     - { role: "Area Editor", journal: "Ad Hoc Networks", publisher: "Elsevier", period: "Sep 2026 – present", scope: "Wireless ad hoc, sensor, underwater acoustic, and UAV-assisted networks" }
+    - { role: "Guest Editor", journal: "Internet of Things", publisher: "Elsevier", period: "2025", special_issue: "Mass Connectivity and Communication Paradigms for IoT" }
+    - { role: "Guest Editor", journal: "Computer Standards & Interfaces", publisher: "Elsevier", period: "2025", special_issue: "Resilience and Security in Next-Generation Wireless Sensor Networks" }
   tpc:
     - "IEEE International Conference on Communications (ICC 2018–2022)"
     - "IEEE Wireless Communications and Networking Conference (WCNC 2019, 2021–2027)"
@@ -325,14 +327,13 @@ service:
     - "IEEE Transactions on Mobile Computing"
     - "IEEE WCNC 2018–2024"
     - "IEEE Wireless Communications Letters"
-    - "Internet of Things (Guest Editor)"
   memberships:
     - { name: "IEEE Senior Member", period: "2021 – present" }
     - { name: "IEEE Member", period: "2016 – 2021" }
     - { name: "IEEE Student Member", period: "2013 – 2016" }
     - { name: "IEEE Oceanic Engineering Society", period: "2021" }
     - { name: "IEEE Communications Society", period: "2015 – 2018" }
-  institutional:                            # yalnızca web — main.tex'te bir "institutional service" bölümü yok
+  institutional:                            # /service/ ve CV PDF "Institutional Service" alt bölümü
     - { role: "External Advisory Board Member", org: "Department of Electrical and Electronics Engineering, Çankaya University", period: "2022 – 2024" }
     - { role: "Web Committee Member", org: "Faculty of Engineering, TED University", period: "2021 – present" }
     - { role: "Alumni Coordinator", org: "Department of Electrical and Electronics Engineering, TED University", period: "2021 – 2024" }
