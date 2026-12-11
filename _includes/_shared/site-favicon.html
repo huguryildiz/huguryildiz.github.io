@@ -6,8 +6,7 @@
 
 <script>
 document.addEventListener('DOMContentLoaded', function () {
-  const wordmark = document.querySelector('.wordmark');
-  const logo = wordmark.querySelector('.wordmark-fav');
+  const fallback = document.querySelector('link[rel="icon"][type="image/svg+xml"]');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const original = new Image();
   const canvas = document.createElement('canvas');
@@ -16,67 +15,74 @@ document.addEventListener('DOMContentLoaded', function () {
   const context = canvas.getContext('2d');
   if (!context) return;
 
-  /* Share a brief reflection between the masthead and the browser tab. */
+  /* Cache a short sequence for browsers that repaint dynamic tab icons. */
   const icon = document.createElement('link');
   icon.rel = 'icon';
   icon.type = 'image/png';
+  icon.sizes = 'any';
+  const frames = [];
   let timer;
 
   function restore() {
-    clearInterval(timer);
+    clearTimeout(timer);
     timer = undefined;
-    icon.remove();
-    logo.src = original.src;
+    if (icon.isConnected) icon.replaceWith(fallback);
+  }
+
+  function renderFrame(progress) {
+    context.clearRect(0, 0, size, size);
+    context.drawImage(original, 0, 0, size, size);
+    context.save();
+    context.globalCompositeOperation = 'source-atop';
+    context.globalAlpha = Math.sin(Math.PI * progress);
+    /* Sunlight fans out from the surface as bubbles rise beside the Y. */
+    const x = 18 + 40 * progress;
+    const light = context.createLinearGradient(x, 0, x + 44, 0);
+    light.addColorStop(0, 'rgba(143,184,220,0)');
+    light.addColorStop(0.32, 'rgba(138,218,242,0.35)');
+    light.addColorStop(0.5, 'rgba(143,184,220,0.07)');
+    light.addColorStop(0.68, 'rgba(138,218,242,0.22)');
+    light.addColorStop(1, 'rgba(143,184,220,0)');
+    context.save();
+    context.transform(1, 0, 0.36 + 0.4 * progress, 1, 0, 0);
+    context.fillStyle = light;
+    context.fillRect(x, 0, 44, size);
+    context.restore();
+    context.strokeStyle = '#E2F4FB';
+    context.lineWidth = 1.6;
+    const drift = 3 * Math.sin(2 * Math.PI * progress);
+    context.beginPath();
+    context.arc(109 + drift, 91 - 40 * progress, 3.5, 0, 2 * Math.PI);
+    context.stroke();
+    context.beginPath();
+    context.arc(115 - drift, 82 - 45 * progress, 2, 0, 2 * Math.PI);
+    context.stroke();
+    context.restore();
+    return canvas.toDataURL();
   }
 
   function shine() {
-    if (timer || document.hidden || motion.matches || !original.naturalWidth) return;
+    restore();
+    if (document.hidden || motion.matches || !original.naturalWidth) return;
     const start = performance.now();
-    timer = setInterval(function () {
-      const progress = (performance.now() - start) / 2400;
-      if (progress >= 1) return restore();
-
-      context.clearRect(0, 0, size, size);
-      context.drawImage(original, 0, 0, size, size);
-      context.save();
-      context.globalCompositeOperation = 'source-atop';
-      context.globalAlpha = Math.sin(Math.PI * progress);
-
-      /* Sunlight fans out from the surface as bubbles rise beside the Y. */
-      const x = 18 + 40 * progress;
-      const light = context.createLinearGradient(x, 0, x + 44, 0);
-      light.addColorStop(0, 'rgba(143,184,220,0)');
-      light.addColorStop(0.32, 'rgba(138,218,242,0.35)');
-      light.addColorStop(0.5, 'rgba(143,184,220,0.07)');
-      light.addColorStop(0.68, 'rgba(138,218,242,0.22)');
-      light.addColorStop(1, 'rgba(143,184,220,0)');
-      context.save();
-      context.transform(1, 0, 0.36 + 0.4 * progress, 1, 0, 0);
-      context.fillStyle = light;
-      context.fillRect(x, 0, 44, size);
-      context.restore();
-
-      context.strokeStyle = '#E2F4FB';
-      context.lineWidth = 1.6;
-      const drift = 3 * Math.sin(2 * Math.PI * progress);
-      context.beginPath();
-      context.arc(109 + drift, 91 - 40 * progress, 3.5, 0, 2 * Math.PI);
-      context.stroke();
-      context.beginPath();
-      context.arc(115 - drift, 82 - 45 * progress, 2, 0, 2 * Math.PI);
-      context.stroke();
-      context.restore();
-
-      icon.href = logo.src = canvas.toDataURL();
-      if (!icon.isConnected) document.head.appendChild(icon);
-    }, 50);
+    function tick() {
+      const elapsed = performance.now() - start;
+      const index = Math.floor(elapsed / 150);
+      if (index >= 16) {
+        restore();
+        timer = setTimeout(shine, Math.max(0, 4000 - elapsed));
+        return;
+      }
+      icon.href = frames[index] ??= renderFrame(index / 16);
+      if (!icon.isConnected) fallback.replaceWith(icon);
+      timer = setTimeout(tick, (index + 1) * 150 - elapsed);
+    }
+    tick();
   }
 
   original.onload = shine;
-  original.src = logo.src;
-  wordmark.addEventListener('pointerenter', shine);
-  wordmark.addEventListener('focus', shine);
-  motion.addEventListener('change', restore);
-  document.addEventListener('visibilitychange', restore);
+  original.src = fallback.href;
+  motion.addEventListener('change', shine);
+  document.addEventListener('visibilitychange', shine);
 });
 </script>

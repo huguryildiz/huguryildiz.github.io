@@ -159,7 +159,10 @@ const year = new Date().getFullYear();
   <header class="masthead">
     <div class="shell masthead-in">
       <a class="wordmark" href="/">
-        <img class="wordmark-fav" src="/assets/images/favicon/favicon.svg?v=10" width="30" height="30" alt="">
+        <picture class="wordmark-fav">
+          <source media="(prefers-reduced-motion: no-preference)" srcset="/assets/images/favicon/huy-readme.svg?v=10">
+          <img src="/assets/images/favicon/favicon.svg?v=10" width="30" height="30" alt="">
+        </picture>
         Hüseyin Uğur Yıldız
       </a>
       <button class="iconbtn" id="navToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Menu">

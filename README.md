@@ -58,14 +58,12 @@ uses no theme: extend `assets/css/redesign.css` instead of adding one.
 
 The blue [HUY monogram](assets/images/favicon/favicon.svg) appears in the masthead
 and browser tab. The Y curves into a wave, echoing the home page’s ocean observatory.
-On the website, a 2.4-second animation shows light filtering through the water
-and bubbles rising beside the Y. It starts on page load and replays when
-visitors hover over the masthead link or focus it with the keyboard.
-
-The [README logo](assets/images/favicon/huy-readme.svg) uses CSS inside the SVG
-to repeat the animation every four seconds. Both versions respect the system’s
-reduced motion setting. The website also shows the static logo when JavaScript
-is disabled.
+The masthead and [README logo](assets/images/favicon/huy-readme.svg) share a
+CSS animation. Light filters through the water and bubbles rise beside the Y
+for 2.4 seconds, followed by a 1.6-second pause. The masthead works without
+JavaScript. The tab icon uses cached PNG frames while the page is visible.
+Browsers that cache the original favicon may keep it static. Both animations
+respect the system’s reduced motion setting.
 
 To update the artwork, edit both SVGs and regenerate the ICO and PNG files in
 [`assets/images/favicon/`](assets/images/favicon/). Increment the `?v=` version
