@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11T23:33:51Z",
+  "updated": "2026-12-12T17:53:14Z",
   "range": {
     "start": "2026-02-05",
     "end": "2026-12-12"
@@ -18,51 +18,169 @@
       "label": "Today",
       "start": "2026-12-12",
       "end": "2026-12-12",
-      "pageviews": 0,
-      "pages_total": 0,
-      "pages": [],
+      "pageviews": 8,
+      "pages_total": 5,
+      "pages": [
+        {
+          "path": "/",
+          "title": "Home | Huseyin Ugur Yildiz",
+          "path_id": 80749188,
+          "event": false,
+          "count": 3,
+          "refs": [
+            {
+              "name": "com.linkedin.android",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "path": "/writing/claude-watermark-academic-misconduct",
+          "title": "Would you fail a student based on a Claude watermark alone? | Huseyin Ugur Yildiz",
+          "path_id": 106047814,
+          "event": false,
+          "count": 2,
+          "refs": [
+            {
+              "name": "Google",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "path": "/writing/iclr-2027-submission-volume-peer-review",
+          "title": "ICLR 2027 registrations and the peer-review workload | Huseyin Ugur Yildiz",
+          "path_id": 116031638,
+          "event": false,
+          "count": 1
+        },
+        {
+          "path": "/stats",
+          "title": "Site Stats | Huseyin Ugur Yildiz",
+          "path_id": 95945764,
+          "event": false,
+          "count": 1
+        },
+        {
+          "path": "/publications",
+          "title": "Publications | Huseyin Ugur Yildiz",
+          "path_id": 80750273,
+          "event": false,
+          "count": 1
+        }
+      ],
       "events_total": 0,
       "events": [],
       "hourly": [
         0,
         0,
         0,
+        2,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
         0,
         0,
         0,
         0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
+        2,
         0,
         0,
         0,
         0,
         0
       ],
-      "countries_total": 0,
-      "countries": [],
-      "referrers_total": 0,
-      "referrers": [],
-      "browsers_total": 0,
-      "browsers": [],
-      "systems_total": 0,
-      "systems": [],
+      "countries_total": 3,
+      "countries": [
+        {
+          "code": "IN",
+          "name": "India",
+          "count": 1
+        },
+        {
+          "code": "TR",
+          "name": "Turkey",
+          "count": 1
+        },
+        {
+          "code": "US",
+          "name": "United States",
+          "count": 1
+        }
+      ],
+      "referrers_total": 1,
+      "referrers": [
+        {
+          "name": "com.linkedin.android",
+          "count": 1
+        }
+      ],
+      "browsers_total": 2,
+      "browsers": [
+        {
+          "name": "Chrome",
+          "count": 2
+        },
+        {
+          "name": "Safari",
+          "count": 1
+        }
+      ],
+      "systems_total": 3,
+      "systems": [
+        {
+          "name": "Android",
+          "count": 1
+        },
+        {
+          "name": "iOS",
+          "count": 1
+        },
+        {
+          "name": "Linux",
+          "count": 1
+        }
+      ],
       "sizes_total": 0,
       "sizes": [],
-      "languages_total": 0,
-      "languages": [],
-      "regions_total": 0,
-      "regions": [],
+      "languages_total": 1,
+      "languages": [
+        {
+          "name": "English",
+          "count": 3
+        }
+      ],
+      "regions_total": 3,
+      "regions": [
+        {
+          "name": "Uttar Pradesh",
+          "country": "India",
+          "country_code": "IN",
+          "code": null,
+          "count": 1
+        },
+        {
+          "name": "Ankara",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "06",
+          "count": 1
+        },
+        {
+          "name": "California",
+          "country": "United States",
+          "country_code": "US",
+          "code": null,
+          "count": 1
+        }
+      ],
       "regions_unmatched": []
     },
     "yesterday": {
@@ -255,23 +373,36 @@
       "label": "Last 7 days",
       "start": "2026-12-06",
       "end": "2026-12-12",
-      "pageviews": 75,
-      "pages_total": 23,
+      "pageviews": 83,
+      "pages_total": 24,
       "pages": [
         {
           "path": "/",
           "title": "Home | Huseyin Ugur Yildiz",
           "path_id": 80749188,
           "event": false,
-          "count": 9,
+          "count": 12,
           "refs": [
+            {
+              "name": "com.linkedin.android",
+              "count": 2
+            },
             {
               "name": "Google",
               "count": 1
-            },
+            }
+          ]
+        },
+        {
+          "path": "/writing/claude-watermark-academic-misconduct",
+          "title": "Would you fail a student based on a Claude watermark alone? | Huseyin Ugur Yildiz",
+          "path_id": 106047814,
+          "event": false,
+          "count": 7,
+          "refs": [
             {
-              "name": "com.linkedin.android",
-              "count": 1
+              "name": "Google",
+              "count": 6
             }
           ]
         },
@@ -292,19 +423,6 @@
             {
               "name": "Google",
               "count": 5
-            }
-          ]
-        },
-        {
-          "path": "/writing/claude-watermark-academic-misconduct",
-          "title": "Would you fail a student based on a Claude watermark alone? | Huseyin Ugur Yildiz",
-          "path_id": 106047814,
-          "event": false,
-          "count": 5,
-          "refs": [
-            {
-              "name": "Google",
-              "count": 4
             }
           ]
         },
@@ -389,9 +507,23 @@
           "count": 3
         },
         {
+          "path": "/publications",
+          "title": "Publications | Huseyin Ugur Yildiz",
+          "path_id": 80750273,
+          "event": false,
+          "count": 3
+        },
+        {
           "path": "/writing/perplexity-as-ai-safety-threshold",
           "title": "Perplexity as an AI safety threshold: a good thermometer, not yet a thermostat | Huseyin Ugur Yildiz",
           "path_id": 130737928,
+          "event": false,
+          "count": 2
+        },
+        {
+          "path": "/writing/iclr-2027-submission-volume-peer-review",
+          "title": "ICLR 2027 registrations and the peer-review workload | Huseyin Ugur Yildiz",
+          "path_id": 116031638,
           "event": false,
           "count": 2
         },
@@ -417,13 +549,6 @@
           "count": 2
         },
         {
-          "path": "/publications",
-          "title": "Publications | Huseyin Ugur Yildiz",
-          "path_id": 80750273,
-          "event": false,
-          "count": 2
-        },
-        {
           "path": "/writing/ieee-iot-journal-associate-editor",
           "title": "Associate Editor, IEEE Internet of Things Journal | Huseyin Ugur Yildiz",
           "path_id": 134429296,
@@ -431,16 +556,16 @@
           "count": 1
         },
         {
-          "path": "/writing/iclr-2027-submission-volume-peer-review",
-          "title": "ICLR 2027 registrations and the peer-review workload | Huseyin Ugur Yildiz",
-          "path_id": 116031638,
+          "path": "/writing/google-antigravity-science-program",
+          "title": "Selected for the Google Antigravity science program | Huseyin Ugur Yildiz",
+          "path_id": 115424872,
           "event": false,
           "count": 1
         },
         {
-          "path": "/writing/google-antigravity-science-program",
-          "title": "Selected for the Google Antigravity science program | Huseyin Ugur Yildiz",
-          "path_id": 115424872,
+          "path": "/stats",
+          "title": "Site Stats | Huseyin Ugur Yildiz",
+          "path_id": 95945764,
           "event": false,
           "count": 1
         },
@@ -466,49 +591,54 @@
         5,
         1,
         15,
-        8,
+        10,
         0,
         0,
-        3,
-        1,
-        2,
-        2,
         4,
         1,
-        1,
+        2,
         3,
         4,
         2,
-        2,
         1,
         4,
+        4,
+        2,
+        2,
+        1,
+        6,
         3,
         1,
         1,
         4,
         7
       ],
-      "countries_total": 2,
+      "countries_total": 3,
       "countries": [
         {
           "code": "TR",
           "name": "Turkey",
-          "count": 5
+          "count": 6
         },
         {
           "code": "US",
           "name": "United States",
-          "count": 4
+          "count": 5
+        },
+        {
+          "code": "IN",
+          "name": "India",
+          "count": 1
         }
       ],
       "referrers_total": 2,
       "referrers": [
         {
-          "name": "Google",
-          "count": 1
+          "name": "com.linkedin.android",
+          "count": 2
         },
         {
-          "name": "com.linkedin.android",
+          "name": "Google",
           "count": 1
         }
       ],
@@ -516,11 +646,11 @@
       "browsers": [
         {
           "name": "Chrome",
-          "count": 5
+          "count": 7
         },
         {
           "name": "Safari",
-          "count": 3
+          "count": 4
         },
         {
           "name": "Firefox",
@@ -531,19 +661,19 @@
       "systems": [
         {
           "name": "iOS",
-          "count": 3
+          "count": 4
         },
         {
           "name": "Linux",
+          "count": 3
+        },
+        {
+          "name": "Android",
           "count": 2
         },
         {
           "name": "macOS",
           "count": 2
-        },
-        {
-          "name": "Android",
-          "count": 1
         },
         {
           "name": "Windows",
@@ -556,28 +686,28 @@
       "languages": [
         {
           "name": "English",
-          "count": 8
+          "count": 11
         },
         {
           "name": "Turkish",
           "count": 1
         }
       ],
-      "regions_total": 3,
+      "regions_total": 4,
       "regions": [
         {
           "name": "Ankara",
           "country": "Turkey",
           "country_code": "TR",
           "code": "06",
-          "count": 5
+          "count": 6
         },
         {
           "name": "California",
           "country": "United States",
           "country_code": "US",
           "code": null,
-          "count": 2
+          "count": 3
         },
         {
           "name": "New York",
@@ -585,6 +715,13 @@
           "country_code": "US",
           "code": null,
           "count": 2
+        },
+        {
+          "name": "Uttar Pradesh",
+          "country": "India",
+          "country_code": "IN",
+          "code": null,
+          "count": 1
         }
       ],
       "regions_unmatched": []
@@ -593,7 +730,7 @@
       "label": "Last 30 days",
       "start": "2026-11-13",
       "end": "2026-12-12",
-      "pageviews": 295,
+      "pageviews": 303,
       "pages_total": 34,
       "pages": [
         {
@@ -618,7 +755,7 @@
           "title": "Home | Huseyin Ugur Yildiz",
           "path_id": 80749188,
           "event": false,
-          "count": 34,
+          "count": 37,
           "refs": [
             {
               "name": "Google",
@@ -626,7 +763,7 @@
             },
             {
               "name": "com.linkedin.android",
-              "count": 2
+              "count": 3
             },
             {
               "name": "www.linkedin.com",
@@ -647,7 +784,7 @@
           "title": "ICLR 2027 registrations and the peer-review workload | Huseyin Ugur Yildiz",
           "path_id": 116031638,
           "event": false,
-          "count": 33,
+          "count": 34,
           "refs": [
             {
               "name": "Google",
@@ -660,11 +797,11 @@
           "title": "Would you fail a student based on a Claude watermark alone? | Huseyin Ugur Yildiz",
           "path_id": 106047814,
           "event": false,
-          "count": 20,
+          "count": 22,
           "refs": [
             {
               "name": "Google",
-              "count": 16
+              "count": 18
             }
           ]
         },
@@ -673,7 +810,7 @@
           "title": "Publications | Huseyin Ugur Yildiz",
           "path_id": 80750273,
           "event": false,
-          "count": 15,
+          "count": 16,
           "refs": [
             {
               "name": "huguryildiz.com/research",
@@ -845,6 +982,13 @@
           "count": 2
         },
         {
+          "path": "/stats",
+          "title": "Site Stats | Huseyin Ugur Yildiz",
+          "path_id": 95945764,
+          "event": false,
+          "count": 2
+        },
+        {
           "path": "/writing/ieee-iot-journal-associate-editor",
           "title": "Associate Editor, IEEE Internet of Things Journal | Huseyin Ugur Yildiz",
           "path_id": 134429296,
@@ -892,13 +1036,6 @@
           "path_id": 96360102,
           "event": false,
           "count": 1
-        },
-        {
-          "path": "/stats",
-          "title": "Site Stats | Huseyin Ugur Yildiz",
-          "path_id": 95945764,
-          "event": false,
-          "count": 1
         }
       ],
       "events_total": 2,
@@ -922,22 +1059,22 @@
         16,
         6,
         20,
-        12,
+        14,
         25,
         13,
-        12,
+        13,
         7,
         8,
+        10,
         9,
-        9,
-        12,
+        13,
         3,
-        8,
+        9,
         20,
         9,
         9,
         8,
-        14,
+        16,
         17,
         12,
         12,
@@ -1220,7 +1357,7 @@
       "label": "Last 90 days",
       "start": "2026-09-14",
       "end": "2026-12-12",
-      "pageviews": 750,
+      "pageviews": 758,
       "pages_total": 38,
       "pages": [
         {
@@ -1228,7 +1365,7 @@
           "title": "Home | Huseyin Ugur Yildiz",
           "path_id": 80749188,
           "event": false,
-          "count": 139,
+          "count": 142,
           "refs": [
             {
               "name": "Google",
@@ -1278,7 +1415,7 @@
           "title": "ICLR 2027 registrations and the peer-review workload | Huseyin Ugur Yildiz",
           "path_id": 116031638,
           "event": false,
-          "count": 60,
+          "count": 61,
           "refs": [
             {
               "name": "Google",
@@ -1345,7 +1482,7 @@
           "title": "Publications | Huseyin Ugur Yildiz",
           "path_id": 80750273,
           "event": false,
-          "count": 39
+          "count": 40
         },
         {
           "path": "/students",
@@ -1387,7 +1524,7 @@
           "title": "Would you fail a student based on a Claude watermark alone? | Huseyin Ugur Yildiz",
           "path_id": 106047814,
           "event": false,
-          "count": 23
+          "count": 25
         },
         {
           "path": "/service",
@@ -1460,16 +1597,16 @@
           "count": 6
         },
         {
-          "path": "/writing/google-antigravity-science-program",
-          "title": "Selected for the Google Antigravity science program | Huseyin Ugur Yildiz",
-          "path_id": 115424872,
-          "event": false,
-          "count": 5
-        },
-        {
           "path": "/stats",
           "title": "Site Stats | Huseyin Ugur Yildiz",
           "path_id": 95945764,
+          "event": false,
+          "count": 6
+        },
+        {
+          "path": "/writing/google-antigravity-science-program",
+          "title": "Selected for the Google Antigravity science program | Huseyin Ugur Yildiz",
+          "path_id": 115424872,
           "event": false,
           "count": 5
         },
@@ -1600,22 +1737,22 @@
         24,
         33,
         34,
-        23,
+        25,
         37,
         28,
-        21,
+        22,
         13,
         29,
-        21,
+        22,
         39,
-        32,
+        33,
         21,
-        35,
+        36,
         34,
         44,
         36,
         27,
-        34,
+        36,
         46,
         28,
         40,
@@ -1627,12 +1764,12 @@
         {
           "code": "TR",
           "name": "Turkey",
-          "count": 55
+          "count": 56
         },
         {
           "code": "US",
           "name": "United States",
-          "count": 44
+          "count": 45
         },
         {
           "code": "GB",
@@ -1642,7 +1779,7 @@
         {
           "code": "IN",
           "name": "India",
-          "count": 5
+          "count": 6
         },
         {
           "code": "IT",
@@ -1744,16 +1881,16 @@
           "count": 5
         },
         {
+          "name": "com.linkedin.android",
+          "count": 3
+        },
+        {
           "name": "scholar.google.com.tr",
           "count": 3
         },
         {
           "name": "avesis.tedu.edu.tr",
           "count": 3
-        },
-        {
-          "name": "com.linkedin.android",
-          "count": 2
         },
         {
           "name": "github.com",
@@ -1776,11 +1913,11 @@
       "browsers": [
         {
           "name": "Chrome",
-          "count": 90
+          "count": 92
         },
         {
           "name": "Safari",
-          "count": 38
+          "count": 39
         },
         {
           "name": "Firefox",
@@ -1799,15 +1936,15 @@
         },
         {
           "name": "iOS",
-          "count": 26
+          "count": 27
         },
         {
           "name": "Linux",
-          "count": 18
+          "count": 19
         },
         {
           "name": "Android",
-          "count": 10
+          "count": 11
         },
         {
           "name": "Windows Phone",
@@ -1820,7 +1957,7 @@
       "languages": [
         {
           "name": "English",
-          "count": 93
+          "count": 96
         },
         {
           "name": "Turkish",
@@ -1855,14 +1992,14 @@
           "count": 1
         }
       ],
-      "regions_total": 26,
+      "regions_total": 27,
       "regions": [
         {
           "name": "Ankara",
           "country": "Turkey",
           "country_code": "TR",
           "code": "06",
-          "count": 33
+          "count": 34
         },
         {
           "name": "İstanbul",
@@ -1876,7 +2013,7 @@
           "country": "United States",
           "country_code": "US",
           "code": null,
-          "count": 8
+          "count": 9
         },
         {
           "name": "Georgia",
@@ -1948,7 +2085,7 @@
       "label": "Last 12 months",
       "start": "2025-12-13",
       "end": "2026-12-12",
-      "pageviews": 1884,
+      "pageviews": 1892,
       "pages_total": 45,
       "pages": [
         {
@@ -1956,7 +2093,7 @@
           "title": "Home | Huseyin Ugur Yildiz",
           "path_id": 80749188,
           "event": false,
-          "count": 587,
+          "count": 590,
           "refs": [
             {
               "name": "Google",
@@ -1968,7 +2105,7 @@
             },
             {
               "name": "com.linkedin.android",
-              "count": 17
+              "count": 18
             },
             {
               "name": "avesis.tedu.edu.tr",
@@ -1985,7 +2122,7 @@
           "title": "Publications | Huseyin Ugur Yildiz",
           "path_id": 80750273,
           "event": false,
-          "count": 173,
+          "count": 174,
           "refs": [
             {
               "name": "huguryildiz.com",
@@ -2122,7 +2259,7 @@
           "title": "ICLR 2027 registrations and the peer-review workload | Huseyin Ugur Yildiz",
           "path_id": 116031638,
           "event": false,
-          "count": 60
+          "count": 61
         },
         {
           "path": "/writing/openai-math-release-citations-withdrawals",
@@ -2157,7 +2294,7 @@
           "title": "Would you fail a student based on a Claude watermark alone? | Huseyin Ugur Yildiz",
           "path_id": 106047814,
           "event": false,
-          "count": 24
+          "count": 26
         },
         {
           "path": "/software",
@@ -2199,7 +2336,7 @@
           "title": "Site Stats | Huseyin Ugur Yildiz",
           "path_id": 95945764,
           "event": false,
-          "count": 11
+          "count": 12
         },
         {
           "path": "/writing/ai-layoff-trap",
@@ -2426,22 +2563,22 @@
         65,
         89,
         93,
-        76,
+        78,
         69,
         39,
-        27,
+        28,
         33,
         40,
-        49,
+        50,
         66,
-        90,
+        91,
         58,
-        103,
+        104,
         113,
         111,
         114,
         74,
-        118,
+        120,
         99,
         72,
         79,
@@ -2453,12 +2590,12 @@
         {
           "code": "TR",
           "name": "Turkey",
-          "count": 336
+          "count": 337
         },
         {
           "code": "US",
           "name": "United States",
-          "count": 106
+          "count": 107
         },
         {
           "code": "GB",
@@ -2468,7 +2605,7 @@
         {
           "code": "IN",
           "name": "India",
-          "count": 15
+          "count": 16
         },
         {
           "code": "NL",
@@ -2658,7 +2795,7 @@
         },
         {
           "name": "com.linkedin.android",
-          "count": 17
+          "count": 18
         },
         {
           "name": "avesis.tedu.edu.tr",
@@ -2717,11 +2854,11 @@
       "browsers": [
         {
           "name": "Chrome",
-          "count": 364
+          "count": 366
         },
         {
           "name": "Safari",
-          "count": 203
+          "count": 204
         },
         {
           "name": "Firefox",
@@ -2736,7 +2873,7 @@
       "systems": [
         {
           "name": "iOS",
-          "count": 175
+          "count": 176
         },
         {
           "name": "Windows",
@@ -2748,11 +2885,11 @@
         },
         {
           "name": "Android",
-          "count": 44
+          "count": 45
         },
         {
           "name": "Linux",
-          "count": 42
+          "count": 43
         },
         {
           "name": "Windows Phone",
@@ -2769,7 +2906,7 @@
         },
         {
           "name": "English",
-          "count": 162
+          "count": 165
         },
         {
           "name": "Turkish",
@@ -2812,21 +2949,21 @@
           "count": 1
         }
       ],
-      "regions_total": 34,
+      "regions_total": 35,
       "regions": [
         {
           "name": "Ankara",
           "country": "Turkey",
           "country_code": "TR",
           "code": "06",
-          "count": 65
+          "count": 66
         },
         {
           "name": "California",
           "country": "United States",
           "country_code": "US",
           "code": null,
-          "count": 17
+          "count": 18
         },
         {
           "name": "İstanbul",
@@ -2926,7 +3063,7 @@
       "label": "All time",
       "start": "2019-01-01",
       "end": "2026-12-12",
-      "pageviews": 1884,
+      "pageviews": 1892,
       "pages_total": 45,
       "pages": [
         {
@@ -2934,7 +3071,7 @@
           "title": "Home | Huseyin Ugur Yildiz",
           "path_id": 80749188,
           "event": false,
-          "count": 587,
+          "count": 590,
           "refs": [
             {
               "name": "Google",
@@ -2946,7 +3083,7 @@
             },
             {
               "name": "com.linkedin.android",
-              "count": 17
+              "count": 18
             },
             {
               "name": "avesis.tedu.edu.tr",
@@ -2963,7 +3100,7 @@
           "title": "Publications | Huseyin Ugur Yildiz",
           "path_id": 80750273,
           "event": false,
-          "count": 173,
+          "count": 174,
           "refs": [
             {
               "name": "huguryildiz.com",
@@ -3100,7 +3237,7 @@
           "title": "ICLR 2027 registrations and the peer-review workload | Huseyin Ugur Yildiz",
           "path_id": 116031638,
           "event": false,
-          "count": 60
+          "count": 61
         },
         {
           "path": "/writing/openai-math-release-citations-withdrawals",
@@ -3135,7 +3272,7 @@
           "title": "Would you fail a student based on a Claude watermark alone? | Huseyin Ugur Yildiz",
           "path_id": 106047814,
           "event": false,
-          "count": 24
+          "count": 26
         },
         {
           "path": "/software",
@@ -3177,7 +3314,7 @@
           "title": "Site Stats | Huseyin Ugur Yildiz",
           "path_id": 95945764,
           "event": false,
-          "count": 11
+          "count": 12
         },
         {
           "path": "/writing/ai-layoff-trap",
@@ -3404,22 +3541,22 @@
         65,
         89,
         93,
-        76,
+        78,
         69,
         39,
-        27,
+        28,
         33,
         40,
-        49,
+        50,
         66,
-        90,
+        91,
         58,
-        103,
+        104,
         113,
         111,
         114,
         74,
-        118,
+        120,
         99,
         72,
         79,
@@ -3431,12 +3568,12 @@
         {
           "code": "TR",
           "name": "Turkey",
-          "count": 336
+          "count": 337
         },
         {
           "code": "US",
           "name": "United States",
-          "count": 106
+          "count": 107
         },
         {
           "code": "GB",
@@ -3446,7 +3583,7 @@
         {
           "code": "IN",
           "name": "India",
-          "count": 15
+          "count": 16
         },
         {
           "code": "NL",
@@ -3636,7 +3773,7 @@
         },
         {
           "name": "com.linkedin.android",
-          "count": 17
+          "count": 18
         },
         {
           "name": "avesis.tedu.edu.tr",
@@ -3695,11 +3832,11 @@
       "browsers": [
         {
           "name": "Chrome",
-          "count": 364
+          "count": 366
         },
         {
           "name": "Safari",
-          "count": 203
+          "count": 204
         },
         {
           "name": "Firefox",
@@ -3714,7 +3851,7 @@
       "systems": [
         {
           "name": "iOS",
-          "count": 175
+          "count": 176
         },
         {
           "name": "Windows",
@@ -3726,11 +3863,11 @@
         },
         {
           "name": "Android",
-          "count": 44
+          "count": 45
         },
         {
           "name": "Linux",
-          "count": 42
+          "count": 43
         },
         {
           "name": "Windows Phone",
@@ -3747,7 +3884,7 @@
         },
         {
           "name": "English",
-          "count": 162
+          "count": 165
         },
         {
           "name": "Turkish",
@@ -3790,21 +3927,21 @@
           "count": 1
         }
       ],
-      "regions_total": 34,
+      "regions_total": 35,
       "regions": [
         {
           "name": "Ankara",
           "country": "Turkey",
           "country_code": "TR",
           "code": "06",
-          "count": 65
+          "count": 66
         },
         {
           "name": "California",
           "country": "United States",
           "country_code": "US",
           "code": null,
-          "count": 17
+          "count": 18
         },
         {
           "name": "İstanbul",
@@ -5144,7 +5281,7 @@
     },
     {
       "date": "2026-12-12",
-      "views": 0
+      "views": 8
     }
   ],
   "daily_breakdowns": {
@@ -33857,48 +33994,132 @@
       ]
     },
     "2026-12-12": {
-      "pageviews": 0,
-      "pages": [],
+      "pageviews": 8,
+      "pages": [
+        {
+          "path": "/",
+          "title": "Home | Huseyin Ugur Yildiz",
+          "path_id": 80749188,
+          "event": false,
+          "count": 3
+        },
+        {
+          "path": "/writing/claude-watermark-academic-misconduct",
+          "title": "Would you fail a student based on a Claude watermark alone? | Huseyin Ugur Yildiz",
+          "path_id": 106047814,
+          "event": false,
+          "count": 2
+        },
+        {
+          "path": "/writing/iclr-2027-submission-volume-peer-review",
+          "title": "ICLR 2027 registrations and the peer-review workload | Huseyin Ugur Yildiz",
+          "path_id": 116031638,
+          "event": false,
+          "count": 1
+        },
+        {
+          "path": "/stats",
+          "title": "Site Stats | Huseyin Ugur Yildiz",
+          "path_id": 95945764,
+          "event": false,
+          "count": 1
+        },
+        {
+          "path": "/publications",
+          "title": "Publications | Huseyin Ugur Yildiz",
+          "path_id": 80750273,
+          "event": false,
+          "count": 1
+        }
+      ],
       "events": [],
       "hourly": [
         0,
         0,
         0,
+        2,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
         0,
         0,
         0,
         0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
+        2,
         0,
         0,
         0,
         0,
         0
       ],
-      "countries": [],
-      "referrers": [],
-      "browsers": [],
-      "systems": [],
+      "countries": [
+        {
+          "code": "IN",
+          "name": "India",
+          "count": 1
+        },
+        {
+          "code": "TR",
+          "name": "Turkey",
+          "count": 1
+        },
+        {
+          "code": "US",
+          "name": "United States",
+          "count": 1
+        }
+      ],
+      "referrers": [
+        {
+          "name": "com.linkedin.android",
+          "count": 1
+        }
+      ],
+      "browsers": [
+        {
+          "name": "Chrome",
+          "count": 2
+        },
+        {
+          "name": "Safari",
+          "count": 1
+        }
+      ],
+      "systems": [
+        {
+          "name": "Android",
+          "count": 1
+        },
+        {
+          "name": "iOS",
+          "count": 1
+        },
+        {
+          "name": "Linux",
+          "count": 1
+        }
+      ],
       "sizes": [],
-      "languages": []
+      "languages": [
+        {
+          "name": "English",
+          "count": 3
+        }
+      ]
     }
   },
   "page_series": [
     {
       "path": "/",
       "title": "Home | Huseyin Ugur Yildiz",
-      "count": 587,
+      "count": 590,
       "stats": [
         {
           "date": "2026-02-05",
@@ -35142,7 +35363,7 @@
         },
         {
           "date": "2026-12-12",
-          "views": 2
+          "views": 5
         },
         {
           "date": "2026-12-13",
@@ -36408,7 +36629,7 @@
     {
       "path": "/publications",
       "title": "Publications | Huseyin Ugur Yildiz",
-      "count": 173,
+      "count": 174,
       "stats": [
         {
           "date": "2026-02-05",
@@ -37652,7 +37873,7 @@
         },
         {
           "date": "2026-12-12",
-          "views": 0
+          "views": 1
         },
         {
           "date": "2026-12-13",
@@ -43561,7 +43782,7 @@
     "data_retention_days": 0
   },
   "totals": {
-    "pageviews": 1884,
+    "pageviews": 1892,
     "visitors": null
   },
   "pages": [
@@ -43570,7 +43791,7 @@
       "title": "Home | Huseyin Ugur Yildiz",
       "path_id": 80749188,
       "event": false,
-      "count": 587,
+      "count": 590,
       "refs": [
         {
           "name": "Google",
@@ -43582,7 +43803,7 @@
         },
         {
           "name": "com.linkedin.android",
-          "count": 17
+          "count": 18
         },
         {
           "name": "avesis.tedu.edu.tr",
@@ -43599,7 +43820,7 @@
       "title": "Publications | Huseyin Ugur Yildiz",
       "path_id": 80750273,
       "event": false,
-      "count": 173,
+      "count": 174,
       "refs": [
         {
           "name": "huguryildiz.com",
@@ -43736,7 +43957,7 @@
       "title": "ICLR 2027 registrations and the peer-review workload | Huseyin Ugur Yildiz",
       "path_id": 116031638,
       "event": false,
-      "count": 60
+      "count": 61
     },
     {
       "path": "/writing/openai-math-release-citations-withdrawals",
@@ -43771,7 +43992,7 @@
       "title": "Would you fail a student based on a Claude watermark alone? | Huseyin Ugur Yildiz",
       "path_id": 106047814,
       "event": false,
-      "count": 24
+      "count": 26
     },
     {
       "path": "/software",
@@ -43813,7 +44034,7 @@
       "title": "Site Stats | Huseyin Ugur Yildiz",
       "path_id": 95945764,
       "event": false,
-      "count": 11
+      "count": 12
     },
     {
       "path": "/writing/ai-layoff-trap",
@@ -43995,12 +44216,12 @@
     {
       "code": "TR",
       "name": "Turkey",
-      "count": 336
+      "count": 337
     },
     {
       "code": "US",
       "name": "United States",
-      "count": 106
+      "count": 107
     },
     {
       "code": "GB",
@@ -44010,7 +44231,7 @@
     {
       "code": "IN",
       "name": "India",
-      "count": 15
+      "count": 16
     },
     {
       "code": "NL",
@@ -44199,7 +44420,7 @@
     },
     {
       "name": "com.linkedin.android",
-      "count": 17
+      "count": 18
     },
     {
       "name": "avesis.tedu.edu.tr",
@@ -44257,11 +44478,11 @@
   "browsers": [
     {
       "name": "Chrome",
-      "count": 364
+      "count": 366
     },
     {
       "name": "Safari",
-      "count": 203
+      "count": 204
     },
     {
       "name": "Firefox",
@@ -44275,7 +44496,7 @@
   "systems": [
     {
       "name": "iOS",
-      "count": 175
+      "count": 176
     },
     {
       "name": "Windows",
@@ -44287,11 +44508,11 @@
     },
     {
       "name": "Android",
-      "count": 44
+      "count": 45
     },
     {
       "name": "Linux",
-      "count": 42
+      "count": 43
     },
     {
       "name": "Windows Phone",
