@@ -2799,7 +2799,7 @@ function updateDOM(){
 function tick(now){
   if(!vis||!inView){raf=0;return;}
   /* Limit passive playback while keeping interactive camera input responsive. */
-  var interval=exploring?0:1000/(W<768?30:60);
+  var interval=exploring?0:1000/60;
   if(now-prevNow<interval-1){raf=requestAnimationFrame(tick);return;}
   var dt=Math.max(0,Math.min(0.1,(now-prevNow)/1000));prevNow=now;
   if(mode!=='pause')t+=dt;
