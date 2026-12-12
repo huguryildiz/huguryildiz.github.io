@@ -1,0 +1,57 @@
+name: Site quality
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+      - run: npm ci && npm run build
+      - name: Install isolated audit dependencies
+        run: npm install --prefix "$RUNNER_TEMP/audit" --ignore-scripts lighthouse@13.8.0 puppeteer-core@26.1.0
+      - name: Check layouts, keyboard interaction and performance
+        run: |
+          export CHROME_PATH="$(command -v google-chrome)"
+          export NODE_PATH="$RUNNER_TEMP/audit/node_modules"
+          python3 -m http.server 4321 --bind 127.0.0.1 --directory dist > /dev/null 2>&1 &
+          trap 'kill $!' EXIT
+          curl --retry 5 --retry-connrefused -fsS http://127.0.0.1:4321/ -o /dev/null
+          mkdir reports
+          for mode in mobile desktop; do
+            args=()
+            if [ "$mode" = desktop ]; then args+=(--preset=desktop); fi
+            "$NODE_PATH/.bin/lighthouse" http://127.0.0.1:4321/ "${args[@]}" --chrome-flags="--headless" --output=json --output-path="reports/$mode.json" --quiet
+          done
+          node scripts/check_browser.cjs
+      - name: Summarize Lighthouse measurements
+        if: always()
+        run: |
+          node <<'JS' >> "$GITHUB_STEP_SUMMARY"
+          const fs = require('node:fs');
+          for (const device of ['mobile', 'desktop']) {
+            const file = 'reports/' + device + '.json';
+            if (!fs.existsSync(file)) continue;
+            const { categories, audits } = JSON.parse(fs.readFileSync(file));
+            console.log('### ' + device);
+            for (const c of Object.values(categories)) console.log('- ' + c.title + ' ' + Math.round(c.score * 100));
+            for (const k of ['largest-contentful-paint', 'total-blocking-time', 'cumulative-layout-shift'])
+              console.log('- ' + audits[k].title + ' ' + audits[k].displayValue);
+            if (categories.performance.score < .95 || audits['total-blocking-time'].numericValue >= 200)
+              console.log('Performance target missed. Review the trace before attributing a regression.');
+          }
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lighthouse
+          path: reports/
+          retention-days: 14
