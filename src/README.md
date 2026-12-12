@@ -12,7 +12,9 @@ Every page the Jekyll site publishes, at the same address:
 | --- | --- |
 | `/` | `src/pages/index.astro` (hero from `src/fragments/hero-uwsn.html`) |
 | `/research/` | `src/pages/research.astro`, map in `src/components/ResearchMap.astro` |
-| `/publications/` | `src/pages/publications.astro`, script in `src/scripts/publications.js` |
+| `/publications/` | `src/pages/publications.astro`, filters in `src/scripts/publications.js` and copy controls in `src/scripts/bib-copy.js` |
+| `/publications/<key>.bib`, `/publications/all.bib` | `src/pages/publications/[key].bib.ts` and `src/lib/publications.ts` |
+| `/assets/css/redesign.min.css` | Minified from `public/assets/css/redesign.css` at build time |
 | `/cv/`, `/service/`, `/teaching/`, `/students/` | `src/pages/*.astro`, data from `data/cv.yml` |
 | `/software/` | `src/pages/software.astro` and `data/software.yml` (also used by the PDF CV) |
 | `/terms/`, `/404.html` | `src/pages/*.astro` |
@@ -83,3 +85,15 @@ PATH=/opt/homebrew/bin:$PATH npx astro build   # output in dist/
 Serve `dist/` with any static server, for example `python3 -m http.server 4321 -d dist`.
 On macOS, `.DS_Store` files under `public/` are copied into `dist/`; a fresh clone, as in CI,
 has none.
+
+## Release checks
+
+After building, run `uv run --with pyyaml python scripts/check_site.py` from the repository root.
+Deployment runs this offline check before uploading the site. It compares the individual
+BibTeX downloads and the clipboard text with the complete bibliography, and checks internal
+links, page metadata and the sitemap. A custom `pdf_label` identifies supporting documents
+that must not appear as the article's full text in JSON-LD.
+
+The separate Site quality workflow tests the local build at mobile and desktop widths.
+It checks both themes, filters, keyboard actions and clipboard output, and retains Lighthouse
+reports for 14 days. The local server has different caching and latency from GitHub Pages.

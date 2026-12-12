@@ -617,16 +617,22 @@ html.obs-over .masthead :focus-visible{outline-color:#EBB289;}
 .profilelinks a:hover svg,
 .profilelinks a:hover .ai{color:var(--accent); opacity:1;}
 
-/* Below the plate: research statement, chips and the profile links, on the page surface. */
+/* Below the plate: research statement and the profile links, on the page surface. */
 .idband{padding:clamp(1.8rem,4vw,2.8rem) 0 clamp(1.6rem,3.5vw,2.4rem);}
-.idband .supporting{color:var(--ink-soft); font-size:1.02rem; margin:0; max-width:none;}
+.idband .supporting{color:var(--ink-soft); font-size:1.02rem; margin:0; max-width:68ch;}
 .idband-cols{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr);
-  gap:1.4rem clamp(1.6rem,4vw,3rem); align-items:start; margin-top:1.4rem;}
-.idband-areas .chiprow{margin-top:.6rem;}
+  gap:1.4rem clamp(1.6rem,4vw,3rem); align-items:start;}
+.more-profiles summary{cursor:pointer; color:var(--accent); font-size:.92rem; padding:.45rem 0;}
+@media (max-width:600px){
+  .idband{padding:1.2rem 0;}
+  .idband-cols{gap:.8rem;}
+  #home-record h2.sec{margin-top:1.7rem;}
+}
 .idband .profiles{margin-top:0;}
 @media (max-width:860px){ .idband-cols{grid-template-columns:1fr;} }
 
 .home-biography .fullw{color:var(--ink-soft);}
+.home-biography p,.program > p,.swproject p{max-width:78ch;}
 
 /* Spotlight plaque of the observatory scene (markup in src/fragments/hero-uwsn.html) */
 .uw-plaque{
@@ -1929,3 +1935,8 @@ html:not([data-js]) #themeToggle,html:not([data-js]) #navToggle{display:none;}
   .terms-glance>div{border-left:0; padding-inline:0;}
   .terms-glance>div+div{border-top:1px solid var(--hairline);}
 }
+
+.bib-copy[hidden]{display:none;}
+.bib-copy{font-family:inherit; color:var(--accent); background:none; border:0;
+  padding:0; min-height:32px; cursor:pointer;}
+.bib-copy:hover{text-decoration:underline;}
