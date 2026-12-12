@@ -114,7 +114,7 @@ components:
 
 **Creative North Star: "The Academic Observatory"**
 
-The interface combines an editorial academic record with a restrained scientific-instrument character. STIX Two Text headings, Source Sans 3 body text, rust accents, compact records, and a moving topographic background define the site. Light and dark themes retain the same hierarchy and component language.
+The interface combines an editorial academic record with a restrained scientific-instrument character. STIX Two Text headings, Source Sans 3 body text, rust accents, compact records, and a subtly animated topographic background define the site. Light and dark themes retain the same hierarchy and component language.
 
 The home page opens on a continuous dark ocean scene with a short native scroll sequence. Identity sits directly over the scene without an opaque identity card. Content order, typography, navigation, portrait ornament, metrics, publication rows, software list, and academic page layouts are the design authority.
 
@@ -164,7 +164,7 @@ Rules, tonal surfaces, typography, and measured spacing organize reading pages. 
 
 The ocean frame has no rounded border or outer shadow. Terrain, directional shading, and translucent analysis overlays provide scene depth. Its compact explanatory plaque retains a shadow (`0 14px 34px rgba(0,0,0,.38)`) and a dark translucent fill. The shared tooltip shadow is `0 4px 12px rgba(10,16,24,.18)`; navigation and metadata badges have their existing local treatments.
 
-The global topographic background and its animation remain intact. It is non-interactive, masked to quiet the reading lane, and uses the existing theme-dependent opacity. Its rendering loop pauses while the document is hidden and respects reduced motion. Do not remove or restyle it as part of scroll work.
+The global topographic background is non-interactive, masked to quiet the reading lane, and uses the existing theme-dependent opacity. A worker animates the contours while the document is visible. On the home page it runs only while the academic record intersects the viewport. Reduced motion and browsers without canvas worker support use a static rendering. Do not remove or restyle it as part of scroll work.
 
 ## Shapes
 
