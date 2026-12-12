@@ -1,17 +1,5 @@
-# Jekyll build output
-_site/
-.sass-cache/
-.jekyll-cache/
-.jekyll-metadata
-
 # Dependencies
-Gemfile.lock
-.bundle/
-/vendor/
 node_modules/
-
-# Docker
-.docker/
 
 # Notebooks
 .ipynb_checkpoints/
@@ -59,3 +47,6 @@ design-artifacts/
 
 # Build date the deploy workflow stamps before building
 /data/site_build.yml
+
+# Lighthouse reports written by the site-quality checks
+/reports/
