@@ -1,4 +1,4 @@
-import { slugify } from './site';
+import { SITE, slugify } from './site';
 
 // GoatCounter event key: PDF basename, else the bare DOI, else year + title slug
 export function pubKey(p: any): string {
@@ -24,4 +24,31 @@ export function parseAuthors(a: string): { family: string; initials: string; own
     out.push({ family, initials, owner });
   }
   return out;
+}
+
+// The per-paper download, clipboard and complete bibliography share one format.
+export function bibtex(p: any): string {
+  const key = pubKey(p);
+  const authors = parseAuthors(p.authors);
+  const conference = p.type === 'confint' || p.type === 'confnat';
+  const details = conference
+    ? /^pp\. (\d+–\d+), (.+)$/.exec(p.detail)
+    : /^(\d+)(?:\((\d+)\))?, (\w+(?:–\d+)?)$/.exec(p.detail);
+  if (!authors || !details) throw new Error(`Check publication metadata for ${key}`);
+
+  const escape = (text: string) => text.replace(/[&%$#_]/g, '\\$&');
+  const fields = {
+    author: authors.map(a => escape(`${a.family}, ${a.initials}`)).join(' and '),
+    title: `{${escape(p.title)}}`,
+    [conference ? 'booktitle' : 'journal']: escape(p.venue),
+    year: p.year,
+    month: p.month,
+    ...(conference ? { pages: details[1].replace('–', '--'), publisher: escape(details[2]) }
+      : { volume: details[1], number: details[2], pages: details[3].replace('–', '--') }),
+    doi: p.doi?.replace('https://doi.org/', ''),
+    url: p.doi || (p.pdf && SITE.url + p.pdf),
+  };
+  const body = Object.entries(fields).filter(([, value]) => value)
+    .map(([name, value]) => `  ${name} = {${value}}`).join(',\n');
+  return `@${conference ? 'inproceedings' : 'article'}{${key},\n${body}\n}\n`;
 }

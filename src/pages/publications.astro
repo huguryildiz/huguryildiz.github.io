@@ -1,6 +1,6 @@
 ---
 // Publications: metrics, charts, filters and the full list
-import { parseAuthors, pubKey } from '../lib/publications';
+import { bibtex, parseAuthors, pubKey } from '../lib/publications';
 import Academic from '../layouts/Academic.astro';
 import { SITE, readData, slugify, ldJson } from '../lib/site';
 // Filtering and chart script; data is injected at build time in place of its tokens
@@ -54,7 +54,7 @@ const pubLd = {
     isPartOf: { '@type': 'CreativeWork', name: p.venue },
     mainEntityOfPage: { '@id': `${SITE.url}/publications/` },
     ...(p.doi ? { sameAs: p.doi, url: p.doi } : p.pdf ? { url: `${SITE.url}${p.pdf}` } : {}),
-    ...(p.pdf ? { encoding: { '@type': 'MediaObject', contentUrl: `${SITE.url}${p.pdf}`, encodingFormat: 'application/pdf' } } : {}),
+    ...(p.pdf && !p.pdf_label ? { encoding: { '@type': 'MediaObject', contentUrl: `${SITE.url}${p.pdf}`, encodingFormat: 'application/pdf' } } : {}),
   })),
 };
 
@@ -79,6 +79,7 @@ const pubsJs = pubsJsRaw.replace(/__(PUBS|CITES|CITATIONS)__/g, (t) => tokens[t]
       <a href={sm.profile_url} target="_blank" rel="noopener">Google Scholar<span class="sr-only"> (external)</span></a> and refreshed weekly.
       Scholar indexes {sm.works} records; the {pubs.length} below are all of
       them except my own M.Sc. and Ph.D. theses.</p>
+    <a class="publink" download="Yildiz-publications.bib" href="/publications/all.bib">Download all {pubs.length} records (.bib)</a>
   </header>
 
   <div class="statgrid" role="group" aria-label="Publication metrics">
@@ -162,8 +163,9 @@ const pubsJs = pubsJsRaw.replace(/__(PUBS|CITES|CITATIONS)__/g, (t) => tokens[t]
                   {p.award && <span class="tag tag-award">{p.award}</span>}
                   {p.mostCited && <span class="tag tag-award">Most cited</span>}
                   {p.doi && <a class="publink ext" data-goatcounter-click={`doi/${key}`} data-goatcounter-title={p.title} href={p.doi} target="_blank" rel="noopener"><i class="ai ai-doi" aria-hidden="true"></i> DOI<span class="sr-only"> for {p.title} (external)</span></a>}
-                  {p.pdf && <a class="publink ext" data-goatcounter-click={`pdf/${key}`} data-goatcounter-title={p.title} href={p.pdf} target="_blank" rel="noopener"><svg class="licon" aria-hidden="true"><use href="#i-file"/></svg> PDF<span class="sr-only"> for {p.title} (opens in a new tab)</span></a>}
-                  <a class="publink" href={`/publications/${key}.bib`} download={`${key}.bib`}>BibTeX<span class="sr-only"> download for {p.title}</span></a>
+                  {p.pdf && <a class="publink ext" data-goatcounter-click={`pdf/${key}`} data-goatcounter-title={p.title} href={p.pdf} target="_blank" rel="noopener"><svg class="licon" aria-hidden="true"><use href="#i-file"/></svg> {p.pdf_label ?? 'PDF'}<span class="sr-only"> for {p.title} (opens in a new tab)</span></a>}
+                  <a class="publink" href={`/publications/${key}.bib`} download={`${key}.bib`}>Download .bib<span class="sr-only"> for {p.title}</span></a>
+                  <button type="button" class="publink bib-copy" hidden data-bib={bibtex(p)} aria-label={`Copy BibTeX for ${p.title}`}>Copy BibTeX</button>
                   {p.slides && <a class="publink ext" data-goatcounter-click={`slides/${key}`} data-goatcounter-title={p.title} href={p.slides} target="_blank" rel="noopener"><svg class="licon" aria-hidden="true"><use href="#i-slides"/></svg> Slides<span class="sr-only"> for {p.title} (external)</span></a>}
                   {p.poster && <a class="publink ext" data-goatcounter-click={`poster/${key}`} data-goatcounter-title={p.title} href={p.poster} target="_blank" rel="noopener"><svg class="licon" aria-hidden="true"><use href="#i-image"/></svg> Poster<span class="sr-only"> for {p.title} (external)</span></a>}
                 </div>
@@ -191,5 +193,7 @@ const pubsJs = pubsJsRaw.replace(/__(PUBS|CITES|CITATIONS)__/g, (t) => tokens[t]
   </div>
 </div>
 
+<div class="sr-only" role="status" id="bib-status"></div>
+<script src="../scripts/bib-copy.js"></script>
 <script is:inline set:html={pubsJs}></script>
 </Academic>
