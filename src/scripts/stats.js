@@ -200,6 +200,8 @@
     if (name !== 'regions') {
       var blocks = dailyBlocks(b.start, b.end);
       var rows = blocks && mergeBreakdown(blocks, name);
+      /* "(unknown)" is a missing value, not a category: drop it so shares cover known values only */
+      if (rows && name !== 'pages') rows = rows.filter(function(r){ return r.name !== '(unknown)'; });
       if (rows && breakdownMatchesViews(name, rows, expected)) {
         if (name === 'pages') rows = attachPresetPageRefs(key, rows);
         return breakdownInfo(rows, expected, 'daily');
@@ -518,7 +520,9 @@
      the curated map has no entry, and it keeps new pages from showing up as
      bare paths until someone remembers to add them here. */
   function pageLabel(row){
-    return PAGE_LABELS[row.path] || row.title || row.path;
+    /* Drop the site-name suffix GoatCounter keeps from the document title */
+    var title = (row.title || '').replace(/\s*\|\s*H[uü]seyin U[gğ]ur Y[iı]ld[iı]z\s*$/i, '');
+    return PAGE_LABELS[row.path] || title || row.path;
   }
 
   function renderPages(key){

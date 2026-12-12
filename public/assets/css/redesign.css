@@ -1353,24 +1353,27 @@ footer.site a:hover .licon.spotify{color:var(--accent);}
 
 /* ---------- SITE REACH REPORT ---------- */
 .reach-report{container-type:inline-size;}
-.reach-head{padding-top:clamp(2.8rem,7vw,5.4rem);}
-.reach-head h1{font-size:clamp(2.35rem,5vw,4.3rem); letter-spacing:-.025em;}
-.reach-head .lede{max-width:none; font-size:clamp(1.02rem,1.7vw,1.15rem); line-height:1.65;}
-.reach-kicker,.reach-index{
+/* Compact dashboard: header, one control row, a KPI strip, then a board of
+   bordered panels laid out on a 12-column grid so most of it fits in a screen. */
+.reach-head{display:grid; grid-template-columns:auto minmax(0,1fr); gap:.6rem clamp(2rem,5vw,4.5rem);
+  align-items:end; padding-top:clamp(1.8rem,4vw,2.8rem);}
+.reach-head h1{margin:0; font-size:clamp(2rem,3.6vw,2.9rem); letter-spacing:-.025em; line-height:1;}
+.reach-head .lede{max-width:none; margin:0; color:var(--ink-soft); font-size:.9rem; line-height:1.55;}
+.reach-kicker{
   margin:0 0 .4rem; color:var(--accent); font-size:.72rem; font-weight:700;
   letter-spacing:.12em; line-height:1.35; text-transform:uppercase;
 }
-.reach-meta{display:flex; flex-wrap:wrap; gap:.45rem clamp(1.5rem,4vw,3.5rem);
-  margin:clamp(1.5rem,3vw,2.2rem) 0 0; padding:1rem 0; border-block:1px solid var(--hairline);}
+.reach-bar-top{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.6rem 2rem;
+  margin:clamp(1.1rem,2.4vw,1.6rem) 0 1rem; padding:.7rem 0; border-block:1px solid var(--hairline);}
+.reach-meta{display:flex; flex-wrap:wrap; gap:.35rem clamp(1rem,2.5vw,2rem); margin:0;}
 .reach-meta div{display:flex; gap:.45rem; align-items:baseline;}
-.reach-meta dt{color:var(--ink-faint); font-size:.76rem; font-weight:700; letter-spacing:.045em; text-transform:uppercase;}
-.reach-meta dd{margin:0; color:var(--ink-soft); font-size:.9rem; font-variant-numeric:tabular-nums;}
+.reach-meta dt{color:var(--ink-faint); font-size:.7rem; font-weight:700; letter-spacing:.045em; text-transform:uppercase;}
+.reach-meta dd{margin:0; color:var(--ink-soft); font-size:.84rem; font-variant-numeric:tabular-nums;}
 
 /* Date-range control: one row, above everything it scopes. Hidden until the
    script has populated it, so it never shows as an empty control. */
 .reach-toolbar[hidden]{display:none;}
-.reach-toolbar{display:flex; flex-wrap:wrap; gap:.6rem clamp(1rem,3vw,2rem); align-items:center;
-  margin:clamp(1.6rem,3vw,2.4rem) 0 0; padding-bottom:1rem; border-bottom:1px solid var(--hairline);}
+.reach-toolbar{display:flex; flex-wrap:wrap; gap:.5rem clamp(.8rem,2vw,1.4rem); align-items:center;}
 .reach-field{display:flex; gap:.6rem; align-items:center;}
 .reach-field-label{color:var(--ink-faint); font-size:.78rem; font-weight:650; letter-spacing:.055em; text-transform:uppercase;}
 .reach-scope{margin:0; color:var(--ink-faint); font-size:.82rem; font-variant-numeric:tabular-nums;}
@@ -1428,30 +1431,34 @@ footer.site a:hover .licon.spotify{color:var(--accent);}
 .reach-cal-cell.is-edge{background:var(--accent); color:var(--btn-ink); font-weight:650;}
 .reach-cal-hint{margin:.55rem .1rem 0; color:var(--ink-faint); font-size:.74rem; line-height:1.45;}
 
-.reach-metrics{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); margin:0 0 clamp(3.4rem,7vw,6.5rem);}
-.reach-metrics div{padding:clamp(1.35rem,3vw,2.2rem) clamp(1rem,3vw,2.4rem); border-right:1px solid var(--hairline);}
-.reach-metrics div:first-child{padding-left:0;}
+.reach-metrics{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); margin:0 0 1rem;
+  border:1px solid var(--hairline); border-radius:8px; background:var(--surface-raise);}
+.reach-metrics div{padding:1rem clamp(1rem,2.2vw,1.5rem); border-right:1px solid var(--hairline);}
 .reach-metrics div:last-child{border-right:0;}
-.reach-metrics dt{color:var(--ink-faint); font-size:.78rem; font-weight:650; letter-spacing:.055em; text-transform:uppercase;}
+.reach-metrics dt{color:var(--ink-faint); font-size:.7rem; font-weight:650; letter-spacing:.055em; text-transform:uppercase;}
 /* The qualifier sits inside the dd (a dl grouping div may hold nothing else), so the
    display face is set on the value span rather than on the dd itself. */
 .reach-metrics dd{margin:.25rem 0 0;}
-.reach-metric-value{display:block; color:var(--head); font-family:var(--serif); font-size:clamp(1.8rem,4vw,3rem);
+.reach-metric-value{display:block; color:var(--head); font-family:var(--serif); font-size:clamp(1.6rem,2.8vw,2.2rem);
   font-weight:600; font-variant-numeric:tabular-nums; letter-spacing:-.025em; line-height:1;}
 /* Direction is carried by the glyph and the wording, never by hue alone. */
-.reach-delta{display:flex; gap:.35rem; align-items:baseline; margin:.5rem 0 0;
+.reach-delta{display:flex; gap:.35rem; align-items:baseline; margin:.35rem 0 0;
   color:var(--ink-faint); font-size:.78rem; line-height:1.35;}
 .reach-delta-mark{font-size:.66rem;}
 .reach-delta-up{color:var(--cc-ai);}
 .reach-delta-down{color:var(--accent);}
 
-.reach-grid{display:grid; grid-template-columns:minmax(0,1.65fr) minmax(17rem,.85fr); gap:clamp(2.2rem,5vw,5rem);}
-.reach-grid+.reach-grid{margin-top:clamp(4rem,8vw,7rem);}
-.reach-panel{min-width:0;}
-.reach-section-head{display:flex; justify-content:space-between; gap:1.5rem; align-items:flex-end;
-  border-top:1px solid var(--hairline-strong); padding-top:1rem; margin-bottom:clamp(1.35rem,3vw,2rem);}
-.reach-section-head h2{font-size:clamp(1.35rem,2.4vw,1.8rem); font-weight:600;}
-.reach-unit{color:var(--ink-faint); font-size:.78rem; white-space:nowrap;}
+.reach-board{display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:1rem;}
+.reach-panel{min-width:0; grid-column:span 4; padding:1rem 1.15rem 1.1rem;
+  border:1px solid var(--hairline); border-radius:8px; background:var(--surface-raise);}
+.reach-panel[hidden]{display:none;}
+.reach-traffic{grid-column:span 8;}
+.reach-geography{grid-column:span 6;}
+.reach-discovery,.reach-environment{grid-column:span 3;}
+.reach-trails{grid-column:1/-1;}
+.reach-section-head{display:flex; justify-content:space-between; gap:1rem; align-items:center; margin-bottom:.8rem;}
+.reach-section-head h2{margin:0; font-family:var(--sans); font-size:.95rem; font-weight:650; letter-spacing:0;}
+.reach-unit{color:var(--ink-faint); font-size:.74rem; white-space:nowrap;}
 
 .reach-empty{display:flex; gap:1.25rem; align-items:center; min-height:clamp(13rem,25vw,18rem); padding:clamp(1.4rem,3vw,2.2rem);
   border-block:1px solid var(--hairline); background:var(--accent-wash);}
@@ -1460,10 +1467,10 @@ footer.site a:hover .licon.spotify{color:var(--accent);}
 .reach-empty p{margin:.4rem 0 0; color:var(--ink-soft); font-size:.9rem; line-height:1.55;}
 
 .reach-bars{list-style:none; margin:0; padding:0;}
-.reach-bars li{display:grid; grid-template-columns:2rem minmax(7rem,1.05fr) minmax(4rem,1fr) auto;
-  align-items:center; gap:.7rem; min-height:3.15rem; border-bottom:1px solid var(--hairline);}
-.reach-bars li:first-child{border-top:1px solid var(--hairline);}
-.reach-bars a,.reach-bars li>span:nth-child(2){min-width:0; overflow-wrap:anywhere; color:var(--ink); font-size:.94rem; font-weight:550;}
+.reach-bars li{display:grid; grid-template-columns:1.4rem minmax(0,1.6fr) minmax(2.5rem,.7fr) auto;
+  align-items:center; gap:.6rem; min-height:2.35rem; border-bottom:1px solid var(--hairline);}
+.reach-bars li:last-of-type{border-bottom:0;}
+.reach-bars a,.reach-bars li>span:nth-child(2){min-width:0; overflow-wrap:anywhere; color:var(--ink); font-size:.86rem; font-weight:550; line-height:1.35;}
 .reach-bars a:hover{color:var(--accent);}
 .reach-rank{color:var(--ink-faint); font-size:.72rem; font-variant-numeric:tabular-nums;}
 .reach-bars strong{color:var(--head); font-size:.88rem; font-weight:650; font-variant-numeric:tabular-nums;
@@ -1475,7 +1482,7 @@ footer.site a:hover .licon.spotify{color:var(--accent);}
 /* Per-page referrer split: chips rather than a run-on sentence, colour-keyed
    by source kind (own site · search · social · other). */
 .reach-srcs{grid-column:1/-1; display:flex; flex-wrap:wrap; align-items:center;
-  gap:.3rem .32rem; margin:-.2rem 0 .6rem 2.7rem; text-align:left;}
+  gap:.25rem .3rem; margin:-.35rem 0 .45rem 2rem; text-align:left;}
 .reach-srcs-label{margin-right:.1rem; color:var(--ink-faint); font-family:var(--sans);
   font-size:.66rem; font-weight:650; letter-spacing:.09em; text-transform:uppercase;}
 .reach-src{display:inline-flex; align-items:center; gap:.3rem;
@@ -1490,10 +1497,7 @@ footer.site a:hover .licon.spotify{color:var(--accent);}
 .reach-src.is-other{--chip-key:var(--cc-ai);}
 .reach-src:hover{border-color:var(--hairline-strong);}
 .reach-src-name{overflow:hidden; max-width:16ch; text-overflow:ellipsis;}
-.reach-subhead{display:flex; justify-content:space-between; gap:1rem; align-items:baseline;
-  margin:clamp(1.6rem,3vw,2.2rem) 0 .7rem;}
-.reach-subhead h3{margin:0; font-family:var(--sans); font-size:.95rem; font-weight:650;}
-.reach-note{margin:1rem 0 0; color:var(--ink-faint); font-size:.8rem; line-height:1.55;}
+.reach-note{margin:.7rem 0 0; color:var(--ink-faint); font-size:.74rem; line-height:1.5;}
 .reach-note strong{color:var(--ink-soft);}
 
 .reach-chart{position:relative;}
@@ -1511,7 +1515,7 @@ footer.site a:hover .licon.spotify{color:var(--accent);}
 .reach-toggle button[aria-pressed="true"]{background:var(--surface-raise); color:var(--head); box-shadow:0 1px 2px rgba(var(--shadow-ink),.10);}
 .reach-chart-cross{stroke:var(--hairline-strong); stroke-width:1;}
 .reach-chart-dot{fill:var(--accent); stroke:var(--bg); stroke-width:2;}
-.reach-chart-summary{margin:.65rem 0 0; color:var(--ink-faint); font-size:.8rem; font-variant-numeric:tabular-nums;}
+.reach-chart-summary{margin:.4rem 0 0; color:var(--ink-faint); font-size:.8rem; font-variant-numeric:tabular-nums;}
 
 /* Hour-of-day profile. The peak bar carries the accent; the rest stay quiet
    so the shape of the day reads before any single value does. */
@@ -1524,20 +1528,20 @@ footer.site a:hover .licon.spotify{color:var(--accent);}
 .reach-hour-bar:focus-visible{outline:2px solid var(--focus); outline-offset:1px;}
 
 /* Per-page trend lines: small multiples on one shared vertical scale. */
-#reachTrails{display:grid; gap:clamp(1rem,2.4vw,1.6rem);
-  grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));}
+#reachTrails{display:grid; gap:.9rem 1.2rem;
+  grid-template-columns:repeat(auto-fill,minmax(7.25rem,1fr));}
 .reach-trail{position:relative;}   /* anchors the tooltip */
 .reach-trail-head{display:flex; justify-content:space-between; gap:.8rem; align-items:baseline;
   margin-bottom:.45rem;}
-.reach-trail-head h3{margin:0; font-family:var(--sans); font-size:.9rem; font-weight:650;
+.reach-trail-head h3{margin:0; font-family:var(--sans); font-size:.82rem; font-weight:650;
   overflow-wrap:anywhere;}
 .reach-trail-total{color:var(--ink-faint); font-size:.76rem; font-variant-numeric:tabular-nums;
   white-space:nowrap;}
-.reach-spark{display:block; width:100%; height:3.4rem; border-bottom:1px solid var(--hairline);}
+.reach-spark{display:block; width:100%; height:2.4rem; border-bottom:1px solid var(--hairline);}
 .reach-spark-area{fill:var(--accent-wash);}
 .reach-spark-line{fill:none; stroke:var(--accent); stroke-width:1.5;
   stroke-linejoin:round; stroke-linecap:round;}
-.reach-trail-foot{margin:.4rem 0 0; color:var(--ink-faint); font-size:.75rem;
+.reach-trail-foot{margin:.3rem 0 0; color:var(--ink-faint); font-size:.7rem;
   font-variant-numeric:tabular-nums;}
 .reach-tip[hidden]{display:none;}
 .reach-tip{position:absolute; z-index:5; transform:translate(-50%,-140%); pointer-events:none;
@@ -1546,11 +1550,10 @@ footer.site a:hover .licon.spotify{color:var(--accent);}
 .reach-tip strong{font-size:.88rem; font-weight:650; font-variant-numeric:tabular-nums;}
 .reach-tip span{opacity:.75;}
 
-.reach-map-layout{display:grid; grid-template-columns:minmax(0,1.45fr) minmax(14rem,.85fr); gap:clamp(1.5rem,3vw,3rem); align-items:center;}
-.worldmap{position:relative; min-height:12rem; display:grid; place-items:center; margin:0;}
-.worldmap-svg{display:block; width:100%; height:auto; max-height:min(40vw,390px);}
-.reach-map-sparse{grid-template-columns:minmax(0,1.2fr) minmax(13rem,.8fr);}
-.reach-map-sparse .worldmap-svg{max-height:min(26vw,240px);}
+.reach-map-layout{display:grid; grid-template-columns:minmax(0,1.25fr) minmax(11rem,1fr); gap:1.2rem; align-items:center;}
+.worldmap{position:relative; min-height:9rem; display:grid; place-items:center; margin:0;}
+.worldmap-svg{display:block; width:100%; height:auto; max-height:230px;}
+.reach-map-sparse .worldmap-svg{max-height:200px;}
 .worldmap-svg path{fill:var(--surface); stroke:var(--hairline); stroke-width:.3px; vector-effect:non-scaling-stroke;}
 .worldmap-svg path.wm-b1{fill:color-mix(in srgb, var(--accent) 24%, var(--surface));}
 .worldmap-svg path.wm-b2{fill:color-mix(in srgb, var(--accent) 42%, var(--surface));}
@@ -1570,25 +1573,23 @@ footer.site a:hover .licon.spotify{color:var(--accent);}
 .worldmap-tip{position:absolute; z-index:5; transform:translate(-50%,-135%); pointer-events:none;
   background:var(--head); color:var(--bg); font-size:.8rem; line-height:1.2; padding:.24rem .5rem;
   border-radius:5px; white-space:nowrap; font-variant-numeric:tabular-nums; box-shadow:var(--shadow-tip);}
-.worldmap-credit{margin:.1rem 0 .9rem;}
+.worldmap-credit{margin:.5rem 0 0;}
 /* Province map: full width under the region list, and shorter than the world
    map because Türkiye's outline is roughly 2.4:1 rather than 1.5:1. */
-.reach-provinces{margin-top:1.15rem;}
-.worldmap-tr{min-height:0; margin-top:.3rem;}
-.worldmap-tr .worldmap-svg{max-height:min(34vw,330px);}
+.worldmap-tr{min-height:0;}
+.worldmap-tr .worldmap-svg{max-height:150px;}
 .reach-map-fallback{margin:0; color:var(--ink-faint); font-size:.84rem; text-align:center;}
 
 /* Reading environment — part-to-whole stacked bars. Hue slots are fixed per
    entity (assigned from the all-time ordering) so changing the range never
    repaints a category. Segment values are printed in the legend, so nothing
    is reachable only by hovering. */
-.reach-environment{margin-top:clamp(4rem,8vw,7rem);}
-.reach-stacks{display:grid; grid-template-columns:repeat(auto-fit,minmax(15rem,1fr)); gap:clamp(1.8rem,4vw,3.2rem);}
-.reach-stack-head{display:flex; justify-content:space-between; gap:1rem; align-items:baseline; margin-bottom:.7rem;}
-.reach-stack-head h3{margin:0; font-family:var(--sans); font-size:.95rem; font-weight:650;}
-.reach-stack-total{color:var(--ink-faint); font-size:.78rem; font-variant-numeric:tabular-nums;}
+.reach-stacks{display:grid; gap:1rem;}
+.reach-stack-head{display:flex; justify-content:space-between; gap:.6rem; align-items:baseline; margin-bottom:.4rem;}
+.reach-stack-head h3{margin:0; font-family:var(--sans); font-size:.8rem; font-weight:650;}
+.reach-stack-total{color:var(--ink-faint); font-size:.7rem; font-variant-numeric:tabular-nums;}
 .reach-stack-plot{position:relative;}
-.reach-stack-track{display:flex; gap:2px; height:14px; overflow:hidden;}
+.reach-stack-track{display:flex; gap:2px; height:8px; overflow:hidden;}
 .reach-tip{position:absolute; top:0; z-index:5; transform:translate(-50%,-118%); pointer-events:none;
   background:var(--head); color:var(--bg); font-size:.78rem; line-height:1.2; padding:.24rem .5rem;
   border-radius:5px; white-space:nowrap; font-variant-numeric:tabular-nums; box-shadow:var(--shadow-tip);}
@@ -1596,55 +1597,57 @@ footer.site a:hover .licon.spotify{color:var(--accent);}
 .reach-seg:first-child{border-radius:3px 0 0 3px;}
 .reach-seg:last-child{border-radius:0 3px 3px 0;}
 .reach-seg:hover,.reach-seg:focus-visible{filter:brightness(1.18); outline:none;}
-.reach-legend{list-style:none; margin:.75rem 0 0; padding:0;}
-.reach-legend li{display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:.5rem; align-items:center;
-  padding:.32rem 0; border-bottom:1px solid var(--hairline);}
-.reach-legend li:last-child{border-bottom:0;}
-.reach-swatch{width:10px; height:10px; border-radius:2px; background:var(--hairline-strong);}
+.reach-legend{list-style:none; display:flex; flex-wrap:wrap; gap:.2rem .8rem; margin:.45rem 0 0; padding:0;}
+.reach-legend li{display:inline-flex; gap:.3rem; align-items:center;}
+.reach-swatch{width:8px; height:8px; border-radius:2px; background:var(--hairline-strong);}
 /* Slot hues come last so they win over both the segment and swatch defaults. */
 .reach-seg-1{background:var(--cc-net);}
 .reach-seg-2{background:var(--cc-opt);}
 .reach-seg-3{background:var(--cc-ai);}
 .reach-seg-4{background:var(--cc-q);}
-.reach-legend-name{min-width:0; overflow-wrap:anywhere; color:var(--ink); font-size:.86rem;}
-.reach-legend-value{color:var(--ink-faint); font-size:.8rem; font-variant-numeric:tabular-nums; white-space:nowrap;}
+.reach-legend-name{min-width:0; overflow-wrap:anywhere; color:var(--ink); font-size:.76rem;}
+.reach-legend-value{color:var(--ink-faint); font-size:.72rem; font-variant-numeric:tabular-nums; white-space:nowrap;}
 .reach-flag{margin:.8rem 0 0; padding-left:.7rem; border-left:2px solid var(--hairline-strong);
   color:var(--ink-faint); font-size:.78rem; line-height:1.5;}
 
-.reach-method{display:grid; grid-template-columns:minmax(11rem,.45fr) minmax(0,1.55fr); gap:.4rem clamp(2rem,6vw,6rem);
-  border-top:1px solid var(--hairline-strong); margin-top:clamp(4rem,9vw,8rem); padding-top:1.2rem;}
-.reach-method .reach-index{grid-column:1/-1;}
-.reach-method h2{font-size:clamp(1.35rem,2.4vw,1.8rem);}
-.reach-method p{color:var(--ink-soft); font-size:.9rem; line-height:1.65;}
+.reach-method{margin-top:1rem; border:1px solid var(--hairline); border-radius:8px; background:var(--surface-raise);}
+.reach-method summary{display:flex; justify-content:space-between; align-items:center; gap:1rem;
+  padding:.85rem 1.15rem; cursor:pointer; list-style:none;}
+.reach-method summary::-webkit-details-marker{display:none;}
+.reach-method summary::after{content:"+"; color:var(--ink-faint); font-size:1.1rem; line-height:1;}
+.reach-method[open] summary::after{content:"\2212";}
+.reach-method summary:focus-visible{outline:2px solid var(--focus); outline-offset:-2px; border-radius:8px;}
+.reach-method summary .reach-unit{margin-left:auto;}
+.reach-method h2{margin:0; font-family:var(--sans); font-size:.95rem; font-weight:650;}
+.reach-method>div{columns:2 22rem; column-gap:2.5rem; padding:0 1.15rem 1rem;}
+.reach-method p{margin:0 0 .8rem; break-inside:avoid; color:var(--ink-soft); font-size:.84rem; line-height:1.6;}
 .reach-method code{font-size:.82em; color:var(--ink); background:var(--surface); padding:.06em .28em; border-radius:2px;}
 
+@container (max-width:1060px){
+  .reach-board>.reach-panel{grid-column:span 6;}
+  .reach-traffic,.reach-trails{grid-column:1/-1 !important;}
+}
 @container (max-width:760px){
-  .reach-grid,.reach-map-layout{grid-template-columns:1fr;}
-  .reach-grid{gap:3.8rem;}
-  .reach-map-layout{gap:1.2rem;}
-  .worldmap-svg,.worldmap-tr .worldmap-svg{max-height:none;}
+  .reach-head{grid-template-columns:1fr;}
+  .reach-board>.reach-panel{grid-column:1/-1 !important;}
+  .reach-map-layout{grid-template-columns:1fr;}
   .reach-metrics{grid-template-columns:repeat(2,minmax(0,1fr));}
   .reach-metrics div:nth-child(2n){border-right:0;}
-  .reach-metrics div:nth-child(2n+1){padding-left:0;}
   .reach-metrics div:nth-child(-n+2){border-bottom:1px solid var(--hairline);}
 }
 @container (max-width:560px){
-  .reach-metrics{grid-template-columns:1fr;}
-  .reach-metrics div{display:grid; grid-template-columns:1fr auto; align-items:baseline; padding:1rem 0; border-right:0; border-bottom:1px solid var(--hairline);}
-  .reach-metrics div:last-child{border-bottom:0;}
-  .reach-metrics dd{font-size:clamp(1.7rem,10vw,2.4rem);}
-  .reach-delta{grid-column:1/-1; margin-top:.25rem;}
+  .reach-metrics div{padding:.8rem .9rem;}
+  .reach-head .lede{font-size:.84rem;}
   .reach-section-head{align-items:flex-start;}
   .reach-unit{white-space:normal; text-align:right;}
-  .reach-bars li{grid-template-columns:1.6rem minmax(0,1fr) auto; gap:.55rem; padding:.55rem 0;}
+  .reach-bars li{grid-template-columns:1.4rem minmax(0,1fr) auto; gap:.55rem; padding:.45rem 0;}
   .reach-bars .reach-rank{grid-column:1; grid-row:1;}
   .reach-bars li>a,.reach-bars li>span:nth-child(2){grid-column:2; grid-row:1;}
   .reach-bars strong{grid-column:3; grid-row:1;}
   .reach-bars .reach-bar{grid-column:2/-1; grid-row:2; width:100%;}
-  .reach-srcs{margin-left:2.15rem;}
+  .reach-srcs{margin-left:1.95rem;}
   .reach-empty{align-items:flex-start; min-height:0;}
   .reach-empty svg{width:3.5rem;}
-  .reach-method{grid-template-columns:1fr;}
 }
 @media (prefers-reduced-motion:reduce){
   .reach-chart-line,.reach-chart-area,.reach-bar i{transition:none;}
