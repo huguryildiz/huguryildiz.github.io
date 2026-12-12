@@ -1,10 +1,11 @@
 ---
-// Software page: research software projects, in alphabetical order
+// Software page: research software projects, alphabetically within each category
 import Academic from '../layouts/Academic.astro';
 import { readData } from '../lib/site';
 
 interface Project {
   title: string;
+  category: string;
   subtitle?: string;
   image: string;
   github: string;
@@ -15,6 +16,7 @@ interface Project {
 
 const projects = readData<Project[]>('software.yml')
   .sort((a, b) => a.title.localeCompare(b.title, 'en', { sensitivity: 'base' }));
+const categories = [...new Set(projects.map(p => p.category))];
 const names = new Intl.ListFormat('en').format(projects.map(project => project.title));
 ---
 <Academic
@@ -26,22 +28,27 @@ const names = new Intl.ListFormat('en').format(projects.map(project => project.t
     <h1 id="software-h1">Software</h1>
   </header>
 
-  {projects.map(project => (
-    <article class="swproject">
-      <img src={project.image} alt={project.title + ' GitHub social preview'} width="1280" height="640" loading="lazy" decoding="async">
-      <div>
-        <h2>{project.title}{project.subtitle && ' — ' + project.subtitle}</h2>
-        <p>{project.description_web}{project.collaborator && (
-          <> Developed in collaboration with <a href={project.collaborator.url} target="_blank" rel="noopener">{project.collaborator.name}</a>.</>
-        )}</p>
-        <div class="links">
-          {project.website && (
-            <a class="ext" href={project.website} target="_blank" rel="noopener"><svg class="licon" aria-hidden="true"><use href="#i-globe"/></svg> {new URL(project.website).hostname}</a>
-          )}
-          <a class="ext" href={project.github} target="_blank" rel="noopener"><svg class="licon" aria-hidden="true"><use href="#i-github"/></svg> GitHub repository</a>
-        </div>
-      </div>
-    </article>
+  {categories.map(category => (
+    <section>
+      <h2 class="sec">{category}</h2>
+      {projects.filter(p => p.category === category).map(project => (
+        <article class="swproject">
+          <img src={project.image} alt={project.title + ' GitHub social preview'} width="1280" height="640" loading="lazy" decoding="async">
+          <div>
+            <h3>{project.title}{project.subtitle && ' — ' + project.subtitle}</h3>
+            <p>{project.description_web}{project.collaborator && (
+              <> Developed in collaboration with <a href={project.collaborator.url} target="_blank" rel="noopener">{project.collaborator.name}</a>.</>
+            )}</p>
+            <div class="links">
+              {project.website && (
+                <a class="ext" href={project.website} target="_blank" rel="noopener"><svg class="licon" aria-hidden="true"><use href="#i-globe"/></svg> {new URL(project.website).hostname}</a>
+              )}
+              <a class="ext" href={project.github} target="_blank" rel="noopener"><svg class="licon" aria-hidden="true"><use href="#i-github"/></svg> GitHub repository</a>
+            </div>
+          </div>
+        </article>
+      ))}
+    </section>
   ))}
 
   <h2 class="sec"><svg class="hicon" aria-hidden="true"><use href="#i-book"/></svg>Code &amp; learning resources</h2>
