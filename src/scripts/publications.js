@@ -287,6 +287,8 @@ var PUBS = __PUBS__;
 
   window.resetFilters = function(){
     state.type = "all"; state.year = "all"; state.q = "all"; sync();
+    /* Both reset controls become disabled or hidden. */
+    $('#typeSeg button[data-type="all"]').focus();
   };
   $("#resetBtn").addEventListener("click", window.resetFilters);
   /* The empty-state button clears the filters too (wired here, not with an inline onclick) */

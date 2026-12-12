@@ -71,6 +71,7 @@
 
 % Sections formatting: never leave a heading alone at a page bottom
 \pretocmd{\section}{\Needspace{5\baselineskip}}{}{}
+\titlespacing*{\section}{0pt}{10pt}{8pt}
 \titleformat{\section}{
   \vspace{-4pt}\Large\bf\scshape 
 }{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
@@ -223,7 +224,7 @@
 \subsection*{(1) \underline{Journal Articles:}}
 
 {% for p in journals %}
-\noindent [J{{ p.num }}] {{ p.authors_tex }} ({{ p.date_tex }}). {{ p.title_tex }}. \emph{{ '{' }}{{ p.venue_tex }}, {{ p.vol_tex }}\nocorr}{{ p.detail_rest_tex }}.\par{% if not loop.last %}\vspace{5pt}{% endif %}
+\noindent [J{{ p.num }}] {{ p.authors_tex }} ({{ p.date_tex }}). {{ p.title_tex }}. \emph{{ '{' }}{{ p.venue_tex }}, {{ p.vol_tex }}\nocorr}{{ p.detail_rest_tex }}.\par{% if not loop.last %}\vspace{3pt}{% endif %}
 {% endfor %}
 \vspace{-4pt}
 \subsection*{(2) \underline{Editorial:}}
@@ -235,13 +236,13 @@
 \subsection*{(3) \underline{Conference Proceedings:}}
 
 {% for p in confints %}
-\noindent [C{{ p.num }}] {{ p.authors_tex }} ({{ p.date_tex }}). {{ p.title_tex }}. In \emph{{ '{' }}{{ p.venue_tex }}} ({{ p.pages_tex }}). {{ p.publisher_tex }}.\par{% if not loop.last %}\vspace{5pt}{% endif %}
+\noindent [C{{ p.num }}] {{ p.authors_tex }} ({{ p.date_tex }}). {{ p.title_tex }}. In \emph{{ '{' }}{{ p.venue_tex }}} ({{ p.pages_tex }}). {{ p.publisher_tex }}.\par{% if not loop.last %}\vspace{3pt}{% endif %}
 {% endfor %}
 \vspace{-4pt}
 \subsection*{(4) \underline{Conference Proceedings (in Turkish):}}
 
 {% for p in confnats %}
-\noindent [CT{{ p.num }}] {{ p.authors_tex }} ({{ p.date_tex }}). {{ p.title_tex }}. In \emph{{ '{' }}{{ p.venue_tex }}} ({{ p.pages_tex }}). {{ p.publisher_tex }}.\par{% if not loop.last %}\vspace{5pt}{% endif %}
+\noindent [CT{{ p.num }}] {{ p.authors_tex }} ({{ p.date_tex }}). {{ p.title_tex }}. In \emph{{ '{' }}{{ p.venue_tex }}} ({{ p.pages_tex }}). {{ p.publisher_tex }}.\par{% if not loop.last %}\vspace{3pt}{% endif %}
 {% endfor %}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -326,7 +327,7 @@ $\bullet$ {{ esc(r) }}{% if not loop.last %}, {% else %}.{% endif %}
 \noindent \textbf{Yildiz, H. U.} ({{ t.date_tex }}). \emph{{ '{' }}{{ tex(t.title_tex) if t.title_tex else sentence_case(esc(t.title)) }}} [{{ esc(t.kind) }}]. {{ esc(t.venue) }}.{% if t.host %} Hosted by {{ esc(host_initials(t.host)) }}.{% endif %}
 
 {% if not loop.last %}
-\vspace{5pt}
+\vspace{3pt}
 
 {% endif %}
 {% endfor %}
@@ -341,7 +342,7 @@ $\bullet$ {{ esc(r) }}{% if not loop.last %}, {% else %}.{% endif %}
 \noindent [{{ t.id }}] {{ esc(t.student) }} ({{ esc(t.status | lower) if t.status else t.year }}). \textit{{ '{' }}{{ esc(t.title) }}} ({{ esc(t.kind) }}). {{ esc(t.org) }}, {{ esc(t.location) }}.
 
 {% if not loop.last %}
-\vspace{5pt}
+\vspace{3pt}
 
 {% endif %}
 {% endfor %}

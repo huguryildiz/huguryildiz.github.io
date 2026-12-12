@@ -811,7 +811,7 @@ html.obs-over .masthead :focus-visible{outline-color:#EBB289;}
   padding:.8rem 0 .75rem; margin:1.8rem 0 0;
 }
 .filters .rows{display:flex; flex-wrap:wrap; gap:.6rem 1.4rem; align-items:center;}
-.seg{display:flex; flex-wrap:wrap; gap:.3rem; border:0; padding:0; margin:0;}
+.seg{display:flex; min-width:0; flex-wrap:wrap; gap:.3rem; border:0; padding:0; margin:0;}
 .seg legend{font-size:.78rem; font-weight:650; letter-spacing:.04em; text-transform:uppercase;
   color:var(--ink-faint); margin-bottom:.3rem; padding:0;}
 .seg button{
@@ -841,7 +841,7 @@ html.obs-over .masthead :focus-visible{outline-color:#EBB289;}
    landing point clear it instead of the header alone. The margin gives the same
    breathing room at the top of the page, before sticky positioning takes over. */
 #pubToc{top:9.6rem; margin-top:2.4rem;}
-.pubgroup h2.sec[id]{scroll-margin-top:8.4rem;}
+.pubgroup h2.sec[id], .pub[id]{scroll-margin-top:8.4rem;}
 ol.publist{list-style:none; margin:0; padding:0;}
 /* .pub sets display:grid, which outranks the UA rule behind the hidden attribute —
    filtered-out entries would stay on screen. The filter hides entries rather than
@@ -955,6 +955,7 @@ ol.publist{list-style:none; margin:0; padding:0;}
   .pub .year{grid-row:auto; padding:0; margin-bottom:.05rem; font-size:.82rem;}
   .pub .t{font-size:1.03rem;}
   .filters{position:static;}
+  .pubgroup h2.sec[id], .pub[id]{scroll-margin-top:5.2rem;}
   .filters .meta{margin-left:0; width:100%; justify-content:space-between;}
 }
 
@@ -1775,7 +1776,7 @@ footer.site a:hover .licon.spotify{color:var(--accent);}
 /* On touch pointers, grow the small pill controls to the 44px WCAG 2.2 best-
    practice minimum without inflating them for precise mouse pointers. */
 @media (pointer:coarse){
-  .seg button, .rmap-views button, .uw-plaque .pctl button{min-height:44px;}
+  .pub .publink, .selectwrap select, #resetBtn, .seg button, .rmap-views button, .uw-plaque .pctl button{min-height:44px;}
   .uw-plaque .uw-plq-minimize{width:44px; min-height:44px;}
   #uwsn-hero .uw-drop summary{min-height:44px; display:inline-flex; align-items:center;}
   #uwsn-hero .uw-zoom button{width:44px; height:44px;}

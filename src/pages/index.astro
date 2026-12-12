@@ -1,10 +1,15 @@
 ---
 // Home page: ocean observatory hero, metrics, biography and news
 import Academic from '../layouts/Academic.astro';
-import { readData } from '../lib/site';
+import { livePosts, postDate, shortDate, readData } from '../lib/site';
 // The hero scene stays one self-contained fragment (markup, style and script)
 import heroRaw from '../fragments/hero-uwsn.html?raw';
 
+import { minifySync } from 'rolldown/experimental';
+
+const hero = heroRaw.replace(/<script>([\s\S]*?)<\/script>/g, (_, source) =>
+  '<script>' + minifySync('observatory.js', source).code + '</script>');
+const latest = (await livePosts()).slice(0, 3);
 const { person, headline, appointments } = readData('cv.yml');
 const current = appointments[0];
 const sm = readData('metrics/scholar_metrics.json');
@@ -17,8 +22,7 @@ const updated = `${MON[um - 1]} ${ud}, ${uy}`;
 <Academic
   home
   title={`${person.name_display} | ${person.short_title} at ${current.org}`}
-  description="Associate Professor of Electrical & Electronics Engineering at TED University. Operations research and mathematical optimization for wireless, underwater, and drone-assisted networks."
-  modified="2026-09-09">
+  description="Associate Professor of Electrical & Electronics Engineering at TED University. Operations research and mathematical optimization for wireless, underwater, and drone-assisted networks.">
 
 <section class="obs" aria-labelledby="home-h1">
   <div class="obs-stage">
@@ -76,7 +80,7 @@ const updated = `${MON[um - 1]} ${ud}, ${uy}`;
     </div>
   </div>
   <div class="obs-scene">
-    <Fragment set:html={heroRaw} />
+    <Fragment set:html={hero} />
   </div>
   <div class="obs-narrative" aria-hidden="true">
     <div class="obs-beat" data-beat="network">

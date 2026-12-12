@@ -8,7 +8,7 @@ export const SITE = {
   locale: 'en_US',
   ogImage: '/assets/images/og-default.jpg',
   // Fallback for the footer date when the CI stamp file is absent
-  contentLastUpdated: '2026-07-26',
+  contentLastUpdated: '2026-12-12',
   // Profiles that resolve to the same person; each is linked from /cv/
   sameAs: [
     'https://orcid.org/0000-0002-1556-2634',

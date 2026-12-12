@@ -13,7 +13,7 @@ An arXiv paper can be rigorous and still be difficult to navigate. **arXivisual*
 The open-source project takes an arXiv paper, divides it into sections, identifies concepts that can be visualized, and generates an interactive presentation around them. The aim is not to replace the paper, but to make its structure and key ideas easier to follow.
 
 <figure class="post-figure">
-  <video class="post-video" controls playsinline preload="metadata" width="3048" height="2160" poster="/assets/images/writing/posters/arxivisual.webp">
+  <video class="post-video" controls playsinline preload="none" width="3048" height="2160" poster="/assets/images/writing/posters/arxivisual.webp">
     <source src="/assets/video/writing/arxivisual.mp4" type="video/mp4">
     Your browser does not support the video element.
   </video>

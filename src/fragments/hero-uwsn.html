@@ -293,7 +293,7 @@
 'use strict';
 var host=document.getElementById('uwsn-hero'); if(!host){return;}
 var cv=host.querySelector('canvas'); var ctx=cv.getContext('2d'); if(!ctx){return;}
-var DPR=Math.min(window.devicePixelRatio||1,2);
+var DPR=1;
 var MONO='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace';
 var REDUCED=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 var W=0,H=0,HV=0,TOPY=0,CXF=0.5; /* scene composes into [TOPY, TOPY+HV] of the canvas; CXF: horizontal anchor */
@@ -2764,6 +2764,9 @@ function updateDOM(){
 }
 function tick(now){
   if(!vis||!inView){raf=0;return;}
+  /* Limit passive playback while keeping interactive camera input responsive. */
+  var interval=exploring?0:1000/(W<768?24:30);
+  if(now-prevNow<interval-1){raf=requestAnimationFrame(tick);return;}
   var dt=Math.max(0,Math.min(0.05,(now-prevNow)/1000));prevNow=now;
   if(mode!=='pause')t+=dt;
   step(dt);
@@ -2771,7 +2774,7 @@ function tick(now){
   updateDOM();
   frames++;cv.__uwsnFrames=frames;
   /* quality auto-tier from a rolling frame-time average */
-  frameAcc+=dt;frameN++;
+  frameAcc+=interval?Math.min(dt,(performance.now()-now)/1000):dt;frameN++;
   if(frameN>=60){
     var avg=frameAcc/frameN;frameAcc=0;frameN=0;
     if(avg>0.026&&qt<2){qt++;}
@@ -2797,6 +2800,7 @@ function renderIfIdle(){
 }
 function resize(){
   var rct=host.getBoundingClientRect();
+  DPR=Math.min(window.devicePixelRatio||1,rct.width<768?1.5:2);
   W=Math.max(1,rct.width);H=Math.max(1,rct.height);
   portraitLayout=window.matchMedia('(max-width:63.99em) and (orientation:portrait)').matches;
   /* the home composition keeps identity copy on the left and asks the scene to

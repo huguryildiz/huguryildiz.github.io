@@ -21,7 +21,7 @@ Meet **VERA**, a jury evaluation platform that turns post-jury work into a struc
 VERA debuts at TED University's Electrical and Electronics Engineering Capstone Exhibition on May 22.
 
 <figure class="post-figure">
-  <video class="post-video" controls playsinline preload="metadata" width="1280" height="720" poster="/assets/images/writing/posters/vera-demo.webp">
+  <video class="post-video" controls playsinline preload="none" width="1280" height="720" poster="/assets/images/writing/posters/vera-demo.webp">
     <source src="/assets/video/vera-demo.mp4" type="video/mp4">
   </video>
   <figcaption>Walkthrough of the juror, coordinator, and reporting flows.</figcaption>

@@ -15,7 +15,7 @@ export default defineConfig({
   compressHTML: true,
   // Curly quotes and dashes, as kramdown produced them
   // No syntax colouring: the site CSS has none, and Jekyll's rouge spans were unstyled
-  markdown: { smartypants: true, syntaxHighlight: false },
+  markdown: { syntaxHighlight: false },
   // Build-time constant for code that reads files from disk (sitemap PDF list)
   vite: { define: { __REPO_ROOT__: JSON.stringify(REPO_ROOT) } },
 });

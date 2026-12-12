@@ -117,6 +117,7 @@ const year = new Date().getFullYear();
   <meta property="og:locale" content={SITE.locale}>
   <meta name="description" content={description}>
   <meta property="og:description" content={description}>
+  {path === '/404.html' && <meta name="robots" content="noindex">}
   <link rel="canonical" href={pageUrl}>
   <meta property="og:url" content={pageUrl}>
   <meta property="og:site_name" content={SITE.name}>
@@ -124,8 +125,13 @@ const year = new Date().getFullYear();
   <meta property="og:type" content={article ? 'article' : 'website'}>
   {article && <meta property="article:published_time" content={xmlschema(article.published)}>}
   <meta name="twitter:card" content="summary_large_image">
-  <meta property="twitter:image" content={imageUrl}>
-  <meta property="twitter:title" content={title}>
+  <meta name="twitter:image" content={imageUrl}>
+  <meta name="twitter:title" content={title}>
+  <meta name="twitter:description" content={description}>
+  {image === SITE.ogImage && <>
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="640">
+  </>}
   <script is:inline type="application/ld+json" set:html={ldJson(seoLd)}></script>
   <script is:inline type="application/ld+json" set:html={ldJson(home ? profileLd : crumbLd)}></script>
 
@@ -141,14 +147,14 @@ const year = new Date().getFullYear();
   document.documentElement.setAttribute('data-statcount','');})();
   </script>
 
-  <link rel="stylesheet" href="/assets/css/redesign.css">
+  <link rel="stylesheet" href="/assets/css/redesign.min.css">
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/stix_normal_latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/sans_normal_latin.woff2" crossorigin>
 
   <Fragment set:html={liquidLite(faviconRaw)} />
   <meta name="theme-color" content="#12314E">
   <meta name="last-modified" content={xmlschema(pageModified)}>
-  <meta property="article:modified_time" content={xmlschema(pageModified)}>
+  {article && <meta property="article:modified_time" content={xmlschema(pageModified)}>}
 </head>
 
 <body class="has-topographic-bg">
