@@ -104,7 +104,7 @@
   function create(){
     var cv=document.createElement('canvas');
     var opts={alpha:false,antialias:false,depth:false,stencil:false,
-      preserveDrawingBuffer:true,powerPreference:'low-power'};
+      preserveDrawingBuffer:true,powerPreference:'low-power',failIfMajorPerformanceCaveat:true};
     var gl=cv.getContext('webgl',opts)||cv.getContext('experimental-webgl',opts);
     if(!gl){return null;}
     /* scratch canvas: the terrain tile is scaled down here before upload */
@@ -162,8 +162,10 @@
     /* render one frame and add it onto the 2D context; false = skipped */
     function draw(ctx,p){
       if(lost||gl.isContextLost()){return false;}
-      /* render at CSS resolution: both effects are soft, so DPR is wasted work */
-      var w=Math.max(1,Math.round(p.W)),h=Math.max(1,Math.round(p.H));
+      /* Bound the cost of the soft light pass on wide screens. Geometry and
+         labels are still drawn at the main canvas resolution. */
+      var scale=Math.min(1,Math.sqrt(480000/(p.W*p.H)));
+      var w=Math.max(1,Math.round(p.W*scale)),h=Math.max(1,Math.round(p.H*scale));
       if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}
       gl.viewport(0,0,w,h);
       /* re-upload the terrain tile only when the 2D renderer repainted it;

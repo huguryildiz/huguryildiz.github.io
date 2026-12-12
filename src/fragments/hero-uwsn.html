@@ -1,5 +1,5 @@
 <div id="uwsn-hero">
-  <img class="obs-fallback" src="/assets/images/observatory-fallback.jpg" alt="Static view of the simulated underwater acoustic sensor field. Symbols not to scale." width="1440" height="936">
+  <img class="obs-fallback" fetchpriority="low" decoding="async" src="/assets/images/observatory-fallback.jpg" alt="Static view of the simulated underwater acoustic sensor field. Symbols not to scale." width="1440" height="936">
   <canvas tabindex="0" role="application" aria-roledescription="interactive simulation"
     aria-label="Interactive ocean observatory simulation: an underwater acoustic sensor network on a bathymetric seafloor relays data to a surface buoy while monitoring security contacts, marine habitat, and seismic activity along a fault zone. Simulated scenario."
     aria-describedby="uw-help"></canvas>
@@ -133,6 +133,7 @@
 }
 #uwsn-hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block;
   touch-action:pan-y;cursor:grab;}
+#uwsn-hero canvas[hidden]{display:none;}
 #uwsn-hero.uw-explore canvas{touch-action:none;}
 #uwsn-hero canvas.uw-drag{cursor:grabbing;}
 /* readability shade for the full-bleed home composition; inert and hidden elsewhere */
@@ -1372,7 +1373,9 @@ function drawTerrain(){
   /* half density while the camera is in motion; full the moment it settles */
   var moving=orbiting||Math.abs(camZoomT-camZoom)>0.0008
     ||Math.abs(camYawT-camYaw)>0.0008||Math.abs(camPitchT-camPitch)>0.0008;
-  var st=(qt>=2||moving)?2:1;
+  /* The overview spans a small fraction of the terrain tile. Reserve the
+     finest mesh for close inspection in Explore. */
+  var st=(qt>=2||moving||(homeScene&&!exploring))?2:1;
   var key=cw+'|'+ch+'|'+yawS.toFixed(4)+'|'+yawC.toFixed(4)+'|'+PT.toFixed(4)
     +'|'+S.toFixed(2)+'|'+SX.toFixed(2)+'|'+DH.toFixed(2)+'|'+qt+'|'+st;
   if(key!==tcKey){
@@ -2055,6 +2058,8 @@ function drawSelection(){
    added right after the terrain so every analysis overlay stays on top */
 var water=null,waterTried=false;
 function drawWater(){
+  /* Create the extra GPU context only when the visitor moves into the scene. */
+  if(homeScene&&!exploring&&!presentationProgress){return;}
   if(!water){
     if(waterTried||!window.UWSNWater){return;}   /* script not loaded yet: retry next frame */
     waterTried=true;water=window.UWSNWater.create();
@@ -2139,19 +2144,54 @@ var LAYER_DRAWS=[
     ctx.globalAlpha=emA('seismic');drawSeismicWave();ctx.globalAlpha=1;
     drawAwaken();}],
   ['buoy',drawBuoy],
-  ['ui',function(){drawSelection();drawVignette();drawHUD();}]
+  ['ui',function(overview){drawSelection();if(!overview)drawVignette();drawHUD();}]
 ];
-function drawFrame(){
-  cam();
-  pickables.length=0;
+/* At the opening camera position the seabed and lighting can stay on a
+   separate canvas. The simulation, packets, vehicles and events remain live. */
+var backdrop,backKey='';
+function paintOcean(){
   var g=ctx.createLinearGradient(0,0,0,H);
   g.addColorStop(0,'#0D3247');g.addColorStop(0.45,'#071B29');g.addColorStop(1,'#040E17');
   ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+}
+function drawFrame(){
+  cam();
+  pickables.length=0;
+  var overview=homeScene&&!exploring&&!presentationProgress&&!REDUCED
+    &&camYaw===camYawT&&camPitch===camPitchT&&camZoom===camZoomT
+    &&CXF===anchorT&&!panX&&!panY&&t-shakeT0>=1.1;
+  if(overview&&!backdrop){
+    backdrop=document.createElement('canvas');
+    backdrop.setAttribute('aria-hidden','true');
+    backdrop.style.pointerEvents='none';
+    host.insertBefore(backdrop,cv);
+  }
+  if(backdrop&&backdrop.hidden===overview)backdrop.hidden=!overview;
+  if(overview){
+    var key=[W,H,DPR,TOPY,HV,CX,TY,SX,qt].join('|');
+    if(key!==backKey){
+      backdrop.width=cv.width;backdrop.height=cv.height;
+      var front=ctx;
+      try{
+        ctx=backdrop.getContext('2d');
+        ctx.setTransform(DPR,0,0,DPR,0,0);
+        paintOcean();
+        drawSurface();
+        drawTerrain();
+        drawVignette();
+        backKey=key;
+      }finally{ctx=front;}
+    }
+    ctx.clearRect(0,0,W,H);
+  }else{
+    paintOcean();
+  }
   var k;
   for(k=0;k<LAYER_DRAWS.length;k++){
     var nm=LAYER_DRAWS[k][0];
+    if(overview&&(nm==='env'||nm==='water'))continue;
     if(layerFail[nm]){continue;}
-    try{LAYER_DRAWS[k][1]();}
+    try{LAYER_DRAWS[k][1](overview);}
     catch(err){
       /* fail one visual layer, keep the scene alive */
       layerFail[nm]=true;
@@ -2765,9 +2805,9 @@ function updateDOM(){
 function tick(now){
   if(!vis||!inView){raf=0;return;}
   /* Limit passive playback while keeping interactive camera input responsive. */
-  var interval=exploring?0:1000/(W<768?24:30);
+  var interval=exploring?0:1000/(W<768?20:30);
   if(now-prevNow<interval-1){raf=requestAnimationFrame(tick);return;}
-  var dt=Math.max(0,Math.min(0.05,(now-prevNow)/1000));prevNow=now;
+  var dt=Math.max(0,Math.min(0.1,(now-prevNow)/1000));prevNow=now;
   if(mode!=='pause')t+=dt;
   step(dt);
   drawFrame();
@@ -2819,7 +2859,10 @@ function resize(){
   TOPY=(topv>0&&topv<H*0.85)?topv:0;
   HV=H-TOPY;
   if(vhf>0){HV=Math.min(HV,Math.max(1,window.innerHeight*vhf));}
-  cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);
+  /* Assigning even the same dimensions clears the backing store. */
+  var pixelsW=Math.round(W*DPR),pixelsH=Math.round(H*DPR);
+  if(cv.width!==pixelsW)cv.width=pixelsW;
+  if(cv.height!==pixelsH)cv.height=pixelsH;
   ctx.setTransform(DPR,0,0,DPR,0,0);
   renderIfIdle();
 }
