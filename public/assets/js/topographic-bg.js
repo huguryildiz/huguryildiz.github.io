@@ -18,26 +18,98 @@
 (function(){
   'use strict';
 
-  var canvas=document.querySelector('.topographic-bg');
-  if(!canvas)return;
-  var ctx=canvas.getContext('2d',{alpha:true});
-  if(!ctx)return;
+  /* The same file runs as the worker and as its small DOM controller.
+     Keep the expensive noise table and raster loop out of the UI thread. */
+  if(typeof document!=='undefined'){
+    var canvas=document.querySelector('.topographic-bg');
+    if(!canvas)return;
+    var source=document.currentScript.src;
+    var motion=matchMedia('(prefers-reduced-motion: reduce)');
+    var record=document.getElementById('home-record');
+    var visible=!record,worker=null,queued=0;
+    function sync(){
+      queued=0;
+      if(!visible||document.hidden){
+        if(worker)worker.postMessage({pause:true});
+        return;
+      }
+      var scale=window.innerWidth<680?0.32:0.38;
+      var state={
+        width:Math.max(1,Math.ceil(window.innerWidth*scale)),
+        height:Math.max(1,Math.ceil((window.innerHeight-64)*scale)),
+        rgb:getComputedStyle(canvas).color.match(/\d+/g).slice(0,3).map(Number),
+        animate:!motion.matches
+      };
+      if(!worker&&canvas.transferControlToOffscreen&&window.Worker){
+        try{
+          worker=new Worker(source);
+          state.canvas=canvas.transferControlToOffscreen();
+          worker.postMessage(state,[state.canvas]);
+          return;
+        }catch(error){
+          if(worker)worker.terminate();
+          worker=null;
+        }
+      }
+      if(worker){worker.postMessage(state);return;}
+      /* Static, lower-resolution fallback for browsers without canvas workers. */
+      state.width=Math.ceil(state.width/2);
+      state.height=Math.ceil(state.height/2);
+      state.canvas=canvas;
+      state.animate=false;
+      render(state);
+    }
+    function schedule(){
+      if(!queued)queued=requestAnimationFrame(sync);
+    }
+    if(record&&window.IntersectionObserver){
+      new IntersectionObserver(function(entries){
+        visible=entries[0].isIntersecting;
+        schedule();
+      }).observe(record);
+    }else{visible=true;schedule();}
+    window.addEventListener('resize',schedule,{passive:true});
+    document.addEventListener('visibilitychange',schedule);
+    if(motion.addEventListener)motion.addEventListener('change',schedule);
+    else motion.addListener(schedule);
+    new MutationObserver(schedule).observe(document.documentElement,{
+      attributes:true,attributeFilter:['data-theme']
+    });
+  }else{
+    self.onmessage=function(event){render(event.data);};
+  }
 
-  var motion=window.matchMedia('(prefers-reduced-motion: reduce)');
-  var animated=!motion.matches;
-  var frame=0;
-  var lastPaint=0;
-  var image=null;
-  var width=0;
-  var height=0;
-  var rgb=[224,154,106];
-  var resizeFrame=0;
-  var random=new Float32Array(65536);
-  var seed=73;
+  var target,ctx,image,width,height,rgb,timer,random;
+  function render(state){
+    clearTimeout(timer);
+    if(state.pause)return;
+    if(!random)initNoise();
+    if(state.canvas){
+      target=state.canvas;
+      ctx=target.getContext('2d');
+    }
+    if(!ctx)return;
+    rgb=state.rgb;
+    if(!image||width!==state.width||height!==state.height){
+      target.width=width=state.width;
+      target.height=height=state.height;
+      image=ctx.createImageData(width,height);
+    }
+    function frame(){
+      paint(state.animate?performance.now()/1000:0);
+      if(state.animate)timer=setTimeout(frame,166);
+    }
+    frame();
+  }
 
-  for(var r=0;r<random.length;r++){
-    seed=(seed*16807)%2147483647;
-    random[r]=(seed-1)/2147483646;
+  function initNoise(){
+    random=new Float32Array(65536);
+    var seed=73;
+
+    for(var r=0;r<random.length;r++){
+      seed=(seed*16807)%2147483647;
+      random[r]=(seed-1)/2147483646;
+    }
   }
 
   function fade(t){
@@ -86,27 +158,7 @@
     return t*t*(3-2*t);
   }
 
-  function readColor(){
-    var color=getComputedStyle(canvas).color.match(/[\d.]+/g);
-    if(color&&color.length>=3)rgb=[
-      Math.round(Number(color[0])),
-      Math.round(Number(color[1])),
-      Math.round(Number(color[2]))
-    ];
-  }
-
-  function size(){
-    var scale=window.innerWidth<680?0.32:0.38;
-    width=Math.max(1,Math.ceil(window.innerWidth*scale));
-    height=Math.max(1,Math.ceil((window.innerHeight-64)*scale));
-    canvas.width=width;
-    canvas.height=height;
-    image=ctx.createImageData(width,height);
-    readColor();
-  }
-
   function paint(time){
-    if(!image)size();
     var pixels=image.data;
     var levels=9;
     var aspect=width/Math.max(1,height);
@@ -133,62 +185,4 @@
     }
     ctx.putImageData(image,0,0);
   }
-
-  function loop(timestamp){
-    frame=0;
-    if(document.hidden||!animated)return;
-    /* About 6 frames a second: the contours drift slowly, so this keeps the motion
-       while repainting the whole field far less often (it was 15 a second) */
-    if(timestamp-lastPaint>=166){
-      lastPaint=timestamp;
-      paint(timestamp/1000);
-    }
-    frame=requestAnimationFrame(loop);
-  }
-
-  function start(){
-    if(frame||document.hidden||!animated)return;
-    frame=requestAnimationFrame(loop);
-  }
-
-  function stop(){
-    if(frame)cancelAnimationFrame(frame);
-    frame=0;
-  }
-
-  function queueResize(){
-    if(resizeFrame)cancelAnimationFrame(resizeFrame);
-    resizeFrame=requestAnimationFrame(function(){
-      resizeFrame=0;
-      size();
-      paint(performance.now()/1000);
-      start();
-    });
-  }
-
-  function motionChanged(event){
-    animated=!event.matches;
-    if(animated)start();
-    else{
-      stop();
-      paint(0);
-    }
-  }
-
-  window.addEventListener('resize',queueResize,{passive:true});
-  document.addEventListener('visibilitychange',function(){
-    if(document.hidden)stop();
-    else start();
-  });
-  if(motion.addEventListener)motion.addEventListener('change',motionChanged);
-  else if(motion.addListener)motion.addListener(motionChanged);
-
-  new MutationObserver(function(){
-    readColor();
-    paint(animated?performance.now()/1000:0);
-  }).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
-
-  size();
-  paint(0);
-  start();
 })();

@@ -2242,7 +2242,7 @@ var plqTimer=0;
 function setPlaque(key){
   var it=PLQ[key];
   if(!it||!plqTitle){return;}
-  if(REDUCED){plqTitle.textContent=it[0];plqText.textContent=it[1];return;}
+  if(REDUCED||homeScene){plqTitle.textContent=it[0];plqText.textContent=it[1];return;}
   plqText.classList.add('fading');
   clearTimeout(plqTimer);
   plqTimer=setTimeout(function(){

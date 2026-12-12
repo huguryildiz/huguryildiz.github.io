@@ -216,23 +216,7 @@ const year = new Date().getFullYear();
 
   <!-- Theme toggle, mobile menu, table-of-contents highlight and metric count-up -->
   <script is:inline set:html={shellJs}></script>
-  {home ? (
-    <script is:inline>
-      /* The opaque observatory covers the contour map until the record enters view. */
-      (function(){
-        function startMap(){
-          var script=document.createElement('script');
-          script.src='/assets/js/topographic-bg.js';
-          document.body.appendChild(script);
-        }
-        if(!window.IntersectionObserver){startMap();return;}
-        var observer=new IntersectionObserver(function(entries){
-          if(entries[0].isIntersecting){observer.disconnect();startMap();}
-        },{rootMargin:'0px 0px 120px'});
-        observer.observe(document.getElementById('home-record'));
-      })();
-    </script>
-  ) : <script is:inline src="/assets/js/topographic-bg.js" defer></script>}
+  <script is:inline src="/assets/js/topographic-bg.js?v=2" defer></script>
   <Fragment set:html={liquidLite(analyticsRaw)} />
 </body>
 </html>
