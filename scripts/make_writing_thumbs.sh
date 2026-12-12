@@ -34,11 +34,19 @@ while read -r url; do
     webpmux -get frame 1 "${src}" -o "${tmp_dir}/${name}.webp" >/dev/null
     src="${tmp_dir}/${name}.webp"
   fi
+  # The card shows the cover at 1200:630 with a centred object-fit crop.
+  # A taller source is cut to that centre band, so no hidden pixels ship.
+  read -r sw sh < <(sips -g pixelWidth -g pixelHeight "${src}" | awk '/pixelWidth/{w=$2} /pixelHeight/{h=$2} END{print w, h}')
+  crop=()
+  ch=$(( sw * 630 / 1200 ))
+  if [ "${sh}" -gt "$(( ch + 2 ))" ]; then
+    crop=(-crop 0 "$(( (sh - ch) / 2 ))" "${sw}" "${ch}")
+  fi
   # Card width on desktop (132 px at 2x) and full-width card on phones
   for w in 264 720; do
     dst="${out_dir}/${name}-${w}.webp"
     [ -f "${dst}" ] && continue
-    cwebp -quiet -q 80 -resize "${w}" 0 "${src}" -o "${dst}"
+    cwebp -quiet -q 80 ${crop[@]+"${crop[@]}"} -resize "${w}" 0 "${src}" -o "${dst}"
   done
 done
 echo "thumbnails in ${out_dir#"${repo_root}"/}"
