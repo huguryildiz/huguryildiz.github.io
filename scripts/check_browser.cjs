@@ -7,9 +7,10 @@ const origin = 'http://127.0.0.1:4321';
 async function audit() {
   const browser = await puppeteer.launch({ executablePath: process.env.CHROME_PATH, pipe: true });
   try {
-    const context = browser.defaultBrowserContext();
-    await context.overridePermissions(origin, ['clipboard-read', 'clipboard-write']);
-    const page = await context.newPage();
+    // Grant clipboard access through CDP; overridePermissions leaves writeText denied
+    const cdp = await browser.target().createCDPSession();
+    await cdp.send('Browser.grantPermissions', { origin, permissions: ['clipboardReadWrite', 'clipboardSanitizedWrite'] });
+    const page = await browser.defaultBrowserContext().newPage();
     const errors = [];
     page.on('pageerror', e => errors.push(e.message));
     page.on('console', msg => {
@@ -38,7 +39,9 @@ async function audit() {
           await page.focus('.more-profiles summary');
           await page.keyboard.press('Enter');
           assert(await page.$('.more-profiles[open]'));
-          await page.click('a[href="#home-selected"]');
+          // Activate by keyboard; the arrival animation can briefly cover the link for a mouse click
+          await page.focus('a[href="#home-selected"]');
+          await page.keyboard.press('Enter');
           assert.equal(new URL(page.url()).hash, '#home-selected');
         }
         if (path === '/publications/') {
