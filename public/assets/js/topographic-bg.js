@@ -137,7 +137,9 @@
   function loop(timestamp){
     frame=0;
     if(document.hidden||!animated)return;
-    if(timestamp-lastPaint>=66){
+    /* About 6 frames a second: the contours drift slowly, so this keeps the motion
+       while repainting the whole field far less often (it was 15 a second) */
+    if(timestamp-lastPaint>=166){
       lastPaint=timestamp;
       paint(timestamp/1000);
     }
