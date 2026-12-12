@@ -160,7 +160,7 @@ const year = new Date().getFullYear();
 <body class="has-topographic-bg">
   <Fragment set:html={iconsRaw} />
 
-  <canvas class="topographic-bg" aria-hidden="true"></canvas>
+  <canvas class="topographic-bg" data-static aria-hidden="true"></canvas>
 
   <a class="skip" href="#main">Skip to content</a>
 
@@ -216,7 +216,7 @@ const year = new Date().getFullYear();
 
   <!-- Theme toggle, mobile menu, table-of-contents highlight and metric count-up -->
   <script is:inline set:html={shellJs}></script>
-  <script is:inline src="/assets/js/topographic-bg.js?v=2" defer></script>
+  <script is:inline src="/assets/js/topographic-bg.js?v=3" defer></script>
   <Fragment set:html={liquidLite(analyticsRaw)} />
 </body>
 </html>

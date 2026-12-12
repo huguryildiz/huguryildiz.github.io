@@ -38,7 +38,7 @@
         width:Math.max(1,Math.ceil(window.innerWidth*scale)),
         height:Math.max(1,Math.ceil((window.innerHeight-64)*scale)),
         rgb:getComputedStyle(canvas).color.match(/\d+/g).slice(0,3).map(Number),
-        animate:!motion.matches
+        animate:!canvas.hasAttribute('data-static')&&!motion.matches
       };
       if(!worker&&canvas.transferControlToOffscreen&&window.Worker){
         try{
