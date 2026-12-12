@@ -1331,13 +1331,11 @@ footer.site{border-top:1px solid var(--hairline); margin-top:clamp(3rem,7vw,4.5r
   padding:1.1rem 0; font-size:.85rem; color:var(--ink-faint);}
 footer.site .footer-row{display:flex; flex-wrap:wrap; gap:.5rem 1.6rem; align-items:center; justify-content:space-between;}
 footer.site .fcopy{font-variant-numeric:tabular-nums;}
-footer.site .fupdated{display:inline-flex; align-items:center; gap:.55rem; color:var(--ink-soft);
+footer.site .fupdated{display:inline-flex; align-items:center; gap:.4rem; color:var(--ink-soft);
   font-variant-numeric:tabular-nums;}
-footer.site .fupdated-mark{width:.42rem; height:.42rem; border-radius:50%; background:var(--accent);
-  box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 13%, transparent);}
-footer.site .fupdated-copy{display:inline-flex; align-items:baseline; gap:.45rem;}
-footer.site .fupdated-label{color:var(--ink-faint); font-size:.7rem; font-weight:700;
-  letter-spacing:.11em; text-transform:uppercase;}
+/* clock icon stands in for the "Last updated" label; the label stays for screen readers */
+footer.site .fupdated-icon{color:var(--accent);}
+footer.site .fupdated-copy{display:inline-flex; align-items:baseline;}
 footer.site .fupdated time{font-weight:600; letter-spacing:.01em;}
 footer.site .flisten{display:inline-flex; flex-wrap:wrap; align-items:center; gap:.3rem 1rem; margin-left:auto;}
 footer.site .flabel{font-size:.7rem; font-weight:650; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-faint);}

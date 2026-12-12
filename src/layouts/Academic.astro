@@ -190,10 +190,10 @@ const year = new Date().getFullYear();
 
   <footer class="site">
     <div class="shell footer-row">
-      <span class="fcopy">© {year} Hüseyin Uğur Yıldız · Astro · GitHub Pages</span>
+      <span class="fcopy">© {year} Hüseyin Uğur Yıldız</span>
       <span class="fupdated">
-        <span class="fupdated-mark" aria-hidden="true"></span>
-        <span class="fupdated-copy"><span class="fupdated-label">Last updated</span><time datetime={isoDay(updated)}>{longDate(updated)}</time></span>
+        <svg class="licon fupdated-icon" aria-hidden="true"><use href="#i-clock"/></svg>
+        <span class="fupdated-copy" title="Last updated"><span class="sr-only">Last updated </span><time datetime={isoDay(updated)}>{longDate(updated)}</time></span>
       </span>
       <span class="flisten">
         <span class="flabel">Listening</span>
