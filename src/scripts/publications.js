@@ -289,6 +289,9 @@ var PUBS = __PUBS__;
     state.type = "all"; state.year = "all"; state.q = "all"; sync();
   };
   $("#resetBtn").addEventListener("click", window.resetFilters);
+  /* The empty-state button clears the filters too (wired here, not with an inline onclick) */
+  var emptyReset = $("#emptyResetBtn");
+  if (emptyReset) emptyReset.addEventListener("click", window.resetFilters);
 
   if (window.ResizeObserver){
     var ro = new ResizeObserver(function(){

@@ -24,14 +24,14 @@ Decision variables assign each flight to a gate in one of two modes — contact 
 On a 200-flight day across 41 gates, the load-balancing term flattens the passenger distribution almost completely: every gate ends up carrying between 640 and 661 passengers — a 21-passenger spread on a 26,635-passenger total.
 
 <figure class="post-figure">
-  <img src="/assets/images/writing/gap/optimized_total_pax_by_gate.png" alt="Bar chart titled Optimized Total Passengers by Gate: 41 bars, one per gate (1–30 and 90–100), all reaching essentially the same height just above 0.64 thousand passengers, showing a near-flat passenger distribution across gates" loading="lazy">
+  <img src="/assets/images/writing/gap/optimized_total_pax_by_gate.png" width="2800" height="1000" alt="Bar chart titled Optimized Total Passengers by Gate: 41 bars, one per gate (1–30 and 90–100), all reaching essentially the same height just above 0.64 thousand passengers, showing a near-flat passenger distribution across gates" loading="lazy">
   <figcaption>Optimized passenger load per gate — bars are visually indistinguishable, which is exactly the intended effect of the load-balancing term.</figcaption>
 </figure>
 
 The remote-stand penalty, meanwhile, is driven to zero: all 200 flights are assigned to contact gates, against a 17.4% coached share in the historic baseline. The gate timeline shows how the slot-discretized overlap constraints pack boarding windows without collision, spreading occupancy across the full operating day rather than crowding the morning and evening peaks onto a few gates.
 
 <figure class="post-figure">
-  <img src="/assets/images/writing/gap/optimized_gate_timeline.webp" alt="Gantt-style timeline titled Optimized Gate Timeline (Boarding–Departure): horizontal colored bars for each flight's boarding window, stacked by gate on the vertical axis (gates 1–30 and 90–100) against a 04:00–24:00 time axis, with no overlapping bars on any single gate row" loading="lazy">
+  <img src="/assets/images/writing/gap/optimized_gate_timeline.webp" width="3000" height="1800" alt="Gantt-style timeline titled Optimized Gate Timeline (Boarding–Departure): horizontal colored bars for each flight's boarding window, stacked by gate on the vertical axis (gates 1–30 and 90–100) against a 04:00–24:00 time axis, with no overlapping bars on any single gate row" loading="lazy">
   <figcaption>Boarding-to-departure occupancy per gate. No two bars overlap on a row — the time-compatibility constraint holding across all 41 gates.</figcaption>
 </figure>
 

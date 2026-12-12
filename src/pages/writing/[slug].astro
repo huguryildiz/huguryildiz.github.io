@@ -3,7 +3,7 @@
 import { getCollection, render } from 'astro:content';
 import Academic from '../../layouts/Academic.astro';
 import { isLive } from '../../content.config';
-import { SITE, readMinutes, longDate, xmlschema, postDate, ldJson, absUrl } from '../../lib/site';
+import { SITE, readMinutes, longDate, xmlschema, postDate } from '../../lib/site';
 
 // One static page per post
 export async function getStaticPaths() {
@@ -17,21 +17,8 @@ const d = post.data;
 // Date as written: a date-only value stays local midnight
 const date = postDate(post.id, d.date);
 const minutes = readMinutes(post.rendered?.html ?? '');
-const pageUrl = `${SITE.url}/writing/${post.id}/`;
 const image = d.image ?? SITE.ogImage;
 
-// BlogPosting block that the post layout added beside the SEO one
-const postLd = {
-  '@context': 'https://schema.org', '@type': 'BlogPosting',
-  headline: d.title,
-  description: d.excerpt.replace(/<[^>]*>/g, ''),
-  image: absUrl(image),
-  datePublished: xmlschema(date),
-  dateModified: xmlschema(d.last_modified_at ?? date),
-  author: { '@type': 'Person', name: 'Hüseyin Uğur Yıldız', url: SITE.url },
-  publisher: { '@type': 'Organization', name: 'Hüseyin Uğur Yıldız', url: SITE.url },
-  mainEntityOfPage: { '@type': 'WebPage', '@id': pageUrl },
-};
 ---
 <Academic title={d.title} description={d.description} image={image}
   article={{ published: date, modified: d.last_modified_at }}>
@@ -71,5 +58,4 @@ const postLd = {
   </article>
 </div>
 
-<script is:inline type="application/ld+json" set:html={ldJson(postLd)}></script>
 </Academic>

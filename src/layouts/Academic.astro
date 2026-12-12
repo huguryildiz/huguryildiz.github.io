@@ -30,7 +30,8 @@ const path = pathProp ?? Astro.url.pathname;
 const pageUrl = SITE.url + path;
 const imageUrl = absUrl(image);
 // Title tag follows jekyll-seo-tag: "<page title> | <site name>"
-const fullTitle = home ? rawTitle : `${title} | ${SITE.name}`;
+// Page titles that already end with the display name do not repeat it in ASCII
+const fullTitle = home ? rawTitle : rawTitle.includes('Hüseyin Uğur Yıldız') ? title : `${title} | ${SITE.name}`;
 // Breadcrumb label drops the author suffix, as the Liquid remove filters did
 const crumb = rawTitle.replace(' – Hüseyin Uğur Yıldız', '').replace(' – huguryildiz.com', '');
 
@@ -53,6 +54,7 @@ const seoLd = home
       datePublished: xmlschema(article.published),
       description, headline: title, image: imageUrl,
       mainEntityOfPage: { '@type': 'WebPage', '@id': pageUrl }, url: pageUrl,
+      publisher: { '@type': 'Person', name: SITE.name, url: SITE.url },
     }
   : {
       '@context': 'https://schema.org', '@type': 'WebPage',

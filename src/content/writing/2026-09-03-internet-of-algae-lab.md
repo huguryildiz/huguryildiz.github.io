@@ -19,7 +19,7 @@ The lab covers four signaling modalities:
 Users can modify model parameters, visualize signal propagation toward the receiver, and examine attenuation and propagation delay as functions of distance. The lab is a static web page and requires no installation or build step.
 
 <figure class="post-figure">
-  <video class="post-video" controls playsinline preload="metadata" width="3840" height="2160">
+  <video class="post-video" controls playsinline preload="metadata" width="3840" height="2160" poster="/assets/images/writing/posters/internet-of-algae-lab.webp">
     <source src="/assets/video/writing/internet-of-algae-lab.mp4" type="video/mp4">
     Your browser does not support the video element.
   </video>

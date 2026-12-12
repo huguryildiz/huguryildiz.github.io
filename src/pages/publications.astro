@@ -34,6 +34,38 @@ const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct
 const [uy, um, ud] = String(sm.updated_utc).slice(0, 10).split('-').map(Number);
 const updated = `${MON[um - 1]} ${ud}, ${uy}`;
 
+// Split an APA author list ("Akgun, M. B., **Yildiz, H. U.**, & Tavli, B.") into authors in order;
+// the site owner is the one wrapped in ** in the YAML. Returns null when the list does not follow
+// that pattern.
+function parseAuthors(a: string): { family: string; initials: string; owner: boolean }[] | null {
+  const toks = a.replace(/,?\s*&\s*/g, ', ').split(/,\s*/).map((t) => t.trim()).filter(Boolean);
+  if (toks.length % 2) return null;
+  const out: { family: string; initials: string; owner: boolean }[] = [];
+  for (let i = 0; i < toks.length; i += 2) {
+    // ** opens on the family name and closes on the initials of the emphasised author
+    const owner = toks[i].startsWith('**') && toks[i + 1].endsWith('**');
+    const family = toks[i].replaceAll('**', '');
+    const initials = toks[i + 1].replaceAll('**', '');
+    // Initials such as "H. U." or "Ş."; any letter, upper case first
+    if (!/^(\p{Lu}\p{Ll}?\.(\s|-)?)+$/u.test(initials)) return null;
+    out.push({ family, initials, owner });
+  }
+  return out;
+}
+
+// Authors in publication order; the site owner points at the home page Person node
+function ldAuthors(p: any) {
+  const list = parseAuthors(p.authors);
+  if (!list) {
+    // An unparsable list is reported in the build log and falls back to the owner alone
+    console.warn(`publications.yml: author list not in "Family, I." form, JSON-LD lists only the owner: ${p.title}`);
+    return { '@id': `${SITE.url}/#person` };
+  }
+  return list.map((x) => x.owner
+    ? { '@id': `${SITE.url}/#person` }
+    : { '@type': 'Person', name: `${x.initials} ${x.family}`, familyName: x.family });
+}
+
 // One ScholarlyArticle per publication
 const pubLd = {
   '@context': 'https://schema.org',
@@ -42,18 +74,17 @@ const pubLd = {
     '@id': `${SITE.url}/publications/#${p.year}-${slugify(p.title)}`,
     headline: p.title,
     datePublished: String(p.year),
-    author: { '@id': `${SITE.url}/#person` },
+    author: ldAuthors(p),
     isPartOf: { '@type': 'CreativeWork', name: p.venue },
-    citation: `${p.authors.replaceAll('**', '')}. ${p.title}. ${p.venue}, ${p.year}.`,
     mainEntityOfPage: { '@id': `${SITE.url}/publications/` },
     ...(p.doi ? { sameAs: p.doi, url: p.doi } : p.pdf ? { url: `${SITE.url}${p.pdf}` } : {}),
     ...(p.pdf ? { encoding: { '@type': 'MediaObject', contentUrl: `${SITE.url}${p.pdf}`, encodingFormat: 'application/pdf' } } : {}),
   })),
 };
 
-// The script gets the whole data set for counts and charts
+// The script needs only type, year and quartile for its counts and charts
 const tokens: Record<string, string> = {
-  __PUBS__: JSON.stringify(pubs).replace(/</g, '\\u003c'),
+  __PUBS__: JSON.stringify(pubs.map((p) => ({ type: p.type, year: p.year, q: p.q }))).replace(/</g, '\\u003c'),
   __CITES__: JSON.stringify(sm.citations_per_year ?? null).replace(/</g, '\\u003c'),
   __CITATIONS__: String(Number(sm.citations) || 0),
 };
@@ -171,7 +202,7 @@ const pubsJs = pubsJsRaw.replace(/__(PUBS|CITES|CITATIONS)__/g, (t) => tokens[t]
       <div class="emptystate" id="pubEmpty" hidden>
         <p><strong>No publications match these filters.</strong><br>
           For example, there are no national conference papers ranked Q1 — quartiles apply to journals only.</p>
-        <button class="btn btn-quiet" type="button" onclick="resetFilters()">Clear all filters</button>
+        <button class="btn btn-quiet" type="button" id="emptyResetBtn">Clear all filters</button>
       </div>
     </div>
 

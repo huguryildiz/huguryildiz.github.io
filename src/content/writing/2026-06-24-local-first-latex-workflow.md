@@ -13,11 +13,11 @@ My usual workflow is **VS Code + LaTeX Workshop + Claude Code**: files on my dis
 Now there's an open-source project packaging much of that into a single local-first workspace: [**ClaudePrism**](https://claudeprism.delibae.dev/).
 
 <div class="carousel" role="group" aria-label="ClaudePrism screenshots — swipeable slides">
-  <img src="/assets/images/writing/claudeprism/slide-1.jpg" alt="ClaudePrism workspace — main.tex editor with proposed changes to accept or reject, live PDF preview, and an inline Claude Code chat" loading="lazy">
-  <img src="/assets/images/writing/claudeprism/slide-2.jpg" alt="Template picker — research paper, IEEE conference, ACM conference, thesis, and presentation starters" loading="lazy">
-  <img src="/assets/images/writing/claudeprism/slide-3.jpg" alt="Capture &amp; Ask — selecting a region of the compiled PDF and asking Claude about it" loading="lazy">
-  <img src="/assets/images/writing/claudeprism/slide-4.jpg" alt="Scientific Skills panel — 148 skills across 16 domains, from bioinformatics to engineering and simulation" loading="lazy">
-  <img src="/assets/images/writing/claudeprism/slide-5.jpg" alt="Built-in Python environment — uv-managed virtual environment active for the project" loading="lazy">
+  <img src="/assets/images/writing/claudeprism/slide-1.jpg" width="800" height="533" alt="ClaudePrism workspace — main.tex editor with proposed changes to accept or reject, live PDF preview, and an inline Claude Code chat" loading="lazy">
+  <img src="/assets/images/writing/claudeprism/slide-2.jpg" width="800" height="561" alt="Template picker — research paper, IEEE conference, ACM conference, thesis, and presentation starters" loading="lazy">
+  <img src="/assets/images/writing/claudeprism/slide-3.jpg" width="800" height="533" alt="Capture &amp; Ask — selecting a region of the compiled PDF and asking Claude about it" loading="lazy">
+  <img src="/assets/images/writing/claudeprism/slide-4.jpg" width="800" height="533" alt="Scientific Skills panel — 148 skills across 16 domains, from bioinformatics to engineering and simulation" loading="lazy">
+  <img src="/assets/images/writing/claudeprism/slide-5.jpg" width="800" height="533" alt="Built-in Python environment — uv-managed virtual environment active for the project" loading="lazy">
 </div>
 <p class="carousel-hint">Swipe / scroll for the editor, templates, PDF capture, skills, and Python environment →</p>
 

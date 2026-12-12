@@ -326,7 +326,12 @@
         if (d) for (var el = d; el; el = el.parentElement && el.parentElement.closest('details')) el.open = true;
       });
       var first = document.getElementById(ids[0]);
-      if (first) first.scrollIntoView({block:'center'});
+      if (!first) return;
+      /* The graph view is now hidden, so move keyboard focus to the opened branch's summary
+         and centre that summary, so the focus ring stays on screen even for a long branch */
+      var sum = first.querySelector(':scope > summary') || first;
+      sum.scrollIntoView({block:'center'});
+      if (sum.focus) sum.focus({preventScroll:true});
     }
     rNodes.forEach(function(n){
       var id = n.getAttribute('data-id');

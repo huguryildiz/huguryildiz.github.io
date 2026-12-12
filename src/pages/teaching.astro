@@ -183,6 +183,8 @@ const course = (code: string) => {
 </div>
 
 <script is:inline>
+/* Course videos load and play only while at least 5% is visible; under reduced motion or without
+   IntersectionObserver they never start, and turning reduced motion on rewinds them to the start */
 (function(){
   var videos=Array.prototype.slice.call(document.querySelectorAll('.course-video'));
   var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -217,14 +219,12 @@ const course = (code: string) => {
   if('IntersectionObserver' in window){
     var observer=new IntersectionObserver(function(entries){
       entries.forEach(function(entry){
-        if(entry.isIntersecting)entry.target.setAttribute('data-in-view','');
+        if(entry.isIntersecting&&entry.intersectionRatio>=.05)entry.target.setAttribute('data-in-view','');
         else entry.target.removeAttribute('data-in-view');
         syncVideo(entry.target);
       });
-    },{rootMargin:'600px 0px',threshold:.05});
+    },{threshold:.05});
     videos.forEach(function(video){observer.observe(video);});
-  }else{
-    videos.forEach(function(video){video.setAttribute('data-in-view','');});
   }
 
   document.addEventListener('visibilitychange',function(){syncAll();});
