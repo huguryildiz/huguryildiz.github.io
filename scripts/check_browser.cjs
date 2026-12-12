@@ -42,7 +42,8 @@ async function audit() {
           // Activate by keyboard; the arrival animation can briefly cover the link for a mouse click
           await page.focus('a[href="#home-selected"]');
           await page.keyboard.press('Enter');
-          assert.equal(new URL(page.url()).hash, '#home-selected');
+          // The fragment navigation can land a tick after the key press
+          await page.waitForFunction(() => location.hash === '#home-selected', { timeout: 5000 });
         }
         if (path === '/publications/') {
           await page.focus('#typeSeg [data-type="journal"]');
