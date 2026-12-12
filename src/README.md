@@ -14,7 +14,8 @@ Every page the Jekyll site publishes, at the same address:
 | `/research/` | `src/pages/research.astro`, map in `src/components/ResearchMap.astro` |
 | `/publications/` | `src/pages/publications.astro`, script in `src/scripts/publications.js` |
 | `/cv/`, `/service/`, `/teaching/`, `/students/` | `src/pages/*.astro`, data from `data/cv.yml` |
-| `/software/`, `/terms/`, `/404.html` | `src/pages/*.astro` |
+| `/software/` | `src/pages/software.astro` and `data/software.yml` (also used by the PDF CV) |
+| `/terms/`, `/404.html` | `src/pages/*.astro` |
 | `/stats/` | `src/pages/stats.astro`, script in `src/scripts/stats.js` |
 | `/writing/`, `/writing/<slug>/` | `src/pages/writing/`, one page per `src/content/writing/*.md` |
 | `/feed.xml`, `/sitemap.xml` | `src/pages/feed.xml.ts`, `src/pages/sitemap.xml.ts` |

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""data/cv.yml + data/publications.yml + data/metrics/scholar_metrics.json -> main.tex
+"""data/cv.yml + data/software.yml + data/publications.yml + data/metrics/scholar_metrics.json -> main.tex
 
-GENERATED FILE: main.tex is not edited by hand. Source: data/cv.yml,
+GENERATED FILE: main.tex is not edited by hand. Source: data/cv.yml, data/software.yml,
 data/publications.yml and data/metrics/scholar_metrics.json. Regenerate with:
 
     python3 scripts/render_cv_tex.py --out cv/build/main.tex
@@ -18,6 +18,7 @@ from jinja2 import Environment, FileSystemLoader
 REPO_ROOT = Path(__file__).resolve().parent.parent
 TEMPLATE_DIR = REPO_ROOT / "cv"
 CV_YML = REPO_ROOT / "data" / "cv.yml"
+SOFTWARE_YML = REPO_ROOT / "data" / "software.yml"
 PUBLICATIONS_YML = REPO_ROOT / "data" / "publications.yml"
 SCHOLAR_JSON = REPO_ROOT / "data" / "metrics" / "scholar_metrics.json"
 
@@ -135,6 +136,12 @@ def scholar_date(updated_utc: str) -> str:
 
 def load_data():
     cv = yaml.safe_load(CV_YML.read_text(encoding="utf-8"))
+    projects = yaml.safe_load(SOFTWARE_YML.read_text(encoding="utf-8"))
+    cv["selected_research_software"] = sorted(
+        ({"title": p.get("title_cv", p["title"]), "url": p["github"], "detail_tex": p["description_cv"]}
+         for p in projects if p["include_in_cv"]),
+        key=lambda project: project["title"].casefold(),
+    )
     pubs = yaml.safe_load(PUBLICATIONS_YML.read_text(encoding="utf-8"))
     return cv, pubs
 
@@ -206,6 +213,14 @@ def skill_tex(name: str) -> str:
     return r"\LaTeX{}" if name == "LaTeX" else tex_escape(name)
 
 
+def role_period(period: str) -> str:
+    """Render the web appointment dates in the compact PDF format."""
+    return " – ".join(
+        "Present" if part == "present" else datetime.strptime(part, "%b %Y").strftime("%m/%Y")
+        for part in period.split(" – ")
+    )
+
+
 def technical_skills(cv: dict) -> list:
     """Builds the PDF Technical Skills lines from technical_skills and toolbox."""
     # Tool names per toolbox group, as /cv/ shows them
@@ -238,6 +253,8 @@ def build_context(cv, pubs, scholar):
 
     return {
         "cv": cv,
+        "role_period": role_period,
+        "theses_by_year": {str(t["year"]): t for t in cv["theses_own"]},
         "scholar": scholar,
         "tex": tex_text,
         "esc": tex_escape,
@@ -268,7 +285,7 @@ def render(cv: dict, pubs: list, scholar: dict, out_path: Path) -> None:
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Render main.tex from data/cv.yml + data/publications.yml")
+    parser = argparse.ArgumentParser(description="Render main.tex from data/cv.yml + data/software.yml + data/publications.yml")
     parser.add_argument("--out", type=Path, default=REPO_ROOT / "cv" / "build" / "main.tex")
     args = parser.parse_args()
     cv, pubs = load_data()

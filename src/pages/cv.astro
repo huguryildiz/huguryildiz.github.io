@@ -17,6 +17,20 @@ function iconUrl(icon: string) {
 const cv = readData('cv.yml');
 const sm = readData('metrics/scholar_metrics.json');
 const thesesCount = cv.theses_supervised.length;
+
+// Render the same inline links as the PDF without injecting raw HTML.
+function bulletParts(bullet: string) {
+  const text = bullet.replaceAll('[theses_supervised_count]', String(thesesCount));
+  const parts: { text: string; href?: string }[] = [];
+  let start = 0;
+  for (const match of text.matchAll(/\[([^\]]+)\]\((https:\/\/[^)]+)\)/g)) {
+    parts.push({ text: text.slice(start, match.index) }, { text: match[1], href: match[2].replace(/^https:\/\/huguryildiz\.com\//, "/") });
+    start = match.index + match[0].length;
+  }
+  parts.push({ text: text.slice(start) });
+  return parts;
+}
+
 // Scholar's refresh month, "Dec 2026"
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const [uy, um] = String(sm.updated_utc).slice(0, 7).split('-').map(Number);
@@ -80,7 +94,12 @@ const LANG_SEP = ' \u00a0·\u00a0 ';
           <div class="cvrole">
             <div class="rt">{r.title}{r.note && <> <span class="rn">({r.note})</span></>}<span class="rp tnum">{r.period}</span></div>
             <ul class="dotlist">
-              {r.bullets_web.map((b: string) => <li>{b.replaceAll('[theses_supervised_count]', String(thesesCount))}</li>)}
+              {r.bullets_web.map((b: string) => (
+                <li>{bulletParts(b).map(part => part.href
+                  ? part.href.startsWith("/") ? <a href={part.href}>{part.text}</a>
+                  : <a href={part.href} target="_blank" rel="noopener">{part.text}<span class="sr-only"> (external)</span></a>
+                  : part.text)}</li>
+              ))}
             </ul>
           </div>
           ))}
@@ -91,7 +110,7 @@ const LANG_SEP = ' \u00a0·\u00a0 ';
       <h2 class="sec" id="cv-education"><svg class="hicon" aria-hidden="true"><use href="#i-cap"/></svg>Education</h2>
       {cv.education.map((e: any) => (
       <div class="cvrow">
-        <div class="when tnum">{e.years}</div>
+        <div class="when tnum">{e.period.replace(/\d{2}\//g, '')}</div>
         <div class="what">
           <div class="t">{e.degree}</div>
           <div class="w"><a class="instlink" href={e.org_url} target="_blank" rel="noopener">{e.org}<span class="sr-only"> (external)</span></a>, {e.location}</div>

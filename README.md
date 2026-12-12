@@ -64,14 +64,18 @@ uv run --with jinja2 --with pyyaml --with requests python -m unittest discover -
 ## Updating content
 
 - **CV:** edit `data/cv.yml`. The web pages and the PDF are rebuilt from it; never edit the
-  PDF by hand. `scripts/build_cv_pdf.sh` refreshes the local copy.
+  PDF by hand. Run `npm run build:full` to refresh the PDF and then build the site locally.
+  The homepage and PDF share `headline`. Reuse a web bullet in `bullets_tex` with a YAML
+  alias (e.g. `*academic_software`). Separate PDF wording is reserved for condensed entries.
 - **Publications:** edit `data/publications.yml`; totals and charts follow. Check authors,
   venue, year, DOI and the PDF path under `public/files/papers/`.
 - **Writing:** add a dated Markdown file to `src/content/writing/` with `title`, `date`,
   `description` and `excerpt` (a missing field stops the build). Run
   `scripts/make_writing_thumbs.sh` to make the small cover the index shows.
-- **Research topics, software:** written directly in `src/pages/research.astro` and
-  `src/pages/software.astro`.
+- **Research topics:** edit `src/pages/research.astro`.
+- **Software:** edit `data/software.yml` for both the Software page and the PDF CV.
+  Set `include_in_cv: true` and supply `description_cv` for selected projects.
+  Both lists sort automatically by name. Learning resources stay in `src/pages/software.astro`.
 - **Tool icons:** a new raster icon gets a small copy from `scripts/make_icon_thumbs.sh`.
 - **Metrics:** never edit them by hand. They come from `data/metrics/`, refreshed by the
   workflows below.

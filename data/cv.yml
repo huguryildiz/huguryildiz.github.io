@@ -1,16 +1,11 @@
-# Tek kaynak. Elle düzenlenir.
-# Tüketiciler: _pages/cv.md, _pages/service.md (Task 3), _pages/teaching.md (Task 3),
-#              scripts/render_cv_tex.py (Task 4, → main.tex → PDF)
-#
-# Web/LaTeX metinleri ayrışmış olan alanlarda HER İKİ metin de korunur
-# (ör. summary_web/summary_tex, bullets_web/bullets_tex, detail_web/detail_tex).
-# Hangisinin tek metin olarak kalacağına kullanıcı karar verecek; o karar gelene
-# kadar hiçbir metin uydurulmadı veya birleştirilmedi.
+# Shared by Astro pages and scripts/render_cv_tex.py. Keep PDF-specific wording only where needed.
 
 person:
   name_display: "Hüseyin Uğur Yıldız"     # web
   name_ascii: "Huseyin Ugur Yildiz"       # LaTeX ve metadata
   title: "Associate Professor of Electrical and Electronics Engineering"
+  short_title: "Associate Professor of Electrical Engineering"
+  membership: &membership "IEEE Senior Member"
   phone: "+90 (312) 585 02 21"
   email: "hugur.yildiz@tedu.edu.tr"
   website: "huguryildiz.com"
@@ -18,38 +13,34 @@ person:
   location: "Ankara, Türkiye"
   location_maps_url: "https://goo.gl/maps/vU69BadSTiav3s3B9"   # main.tex:82 header — wraps the location text in an \href, not represented anywhere else
 
+headline:
+  discipline: &discipline "Operations Research"
+  specialization: "Network Optimization"
+  method: "Machine Learning"
+  method_short: "ML/RL"
+  networks: "Wireless, Underwater, Aerial & Quantum Networks"
+
 identifiers:
   orcid: "0000-0002-1556-2634"
   scopus: "56242674200"
   researcherid: "S-6587-2016"
   scholar: "nQwHS1gAAAAJ"
 
-# DIVERGED — bkz. task-2-report.md. Web sürümü /cv/ sayfasında render edilir;
-# LaTeX sürümü yalnızca veri olarak tutulur (main.tex Summary bölümü, main.tex:95).
-summary_web: >-
-  Associate Professor of Electrical and Electronics Engineering at TED University and IEEE Senior
-  Member. Research on routing, resource allocation, energy efficiency, and reliability in wireless
-  ad hoc, underwater acoustic, and UAV-assisted IoT networks, using network flow, mixed-integer,
-  multi-objective, and constraint programming models combined with machine learning, both to
-  accelerate combinatorial solvers and to learn control policies through reinforcement learning.
-  Current work extends to entanglement distribution scheduling in quantum networks and to digital
-  twins of algae-based molecular communication. Develops open-source research software, including
-  agentic AI tools for reproducible research. Associate Editor for IEEE Internet of Things Journal
-  and Area Editor for Ad Hoc Networks (Elsevier), alongside teaching, curriculum development,
-  accreditation, and academic leadership.
-summary_tex: >-
-  Associate Professor of Electrical and Electronics Engineering at TED University and IEEE Senior
-  Member. I build mathematical optimization models (network flow, mixed-integer, multi-objective,
-  and constraint programming) for routing, resource allocation, energy efficiency, and reliability
-  in wireless ad hoc, underwater acoustic, and UAV-assisted IoT networks, and I combine them with
-  machine learning to accelerate combinatorial solvers and to learn control policies through
-  reinforcement learning. My work now extends to entanglement distribution scheduling in quantum
-  networks and to digital twins of algae-based molecular communication
-  ([Internet of Algae](https://algaentia.com)). I also develop open-source agentic AI tools for
-  reproducible research. I have authored 40+ peer-reviewed publications and serve as an Associate
-  Editor for IEEE Internet of Things Journal and an Area Editor for Ad Hoc Networks (Elsevier). I
-  also teach probability, signals and systems, and communication networks, contributing to
-  curriculum development, accreditation, and academic leadership.
+# Web ve LaTeX aynı özeti kullanır.
+summary_web: &summary >-
+  I am an Associate Professor of Electrical and Electronics Engineering at TED University and a
+  Senior Member of the IEEE. I received my Ph.D. in Electrical and Electronics Engineering from
+  TOBB University of Economics and Technology in 2016.
+  My research focuses on routing and resource allocation in wireless
+  ad hoc networks, underwater acoustic sensor networks, and UAV-assisted IoT networks. I use
+  mathematical optimization to study trade-offs among energy consumption, delay, and reliability.
+  I also use machine learning to accelerate combinatorial solvers and reinforcement learning to
+  develop network control policies. My current work includes scheduling entanglement distribution
+  in quantum networks and developing digital twins of algae-based signaling for molecular
+  communication experiments. I develop open-source agentic AI tools for reproducible research
+  and serve as an Associate Editor for the IEEE Internet of Things Journal and an Area Editor
+  for Ad Hoc Networks.
+summary_tex: *summary
 
 appointments:
   - years: "2016 – present"
@@ -66,13 +57,15 @@ appointments:
     # uniformly for every occurrence, not just this one.
     roles:
       - title: "Associate Professor"
+        suffix_tex: " of Electrical and Electronics Engineering"
         period: "Mar 2021 – present"
         bullets_web:
           - "Develop optimization models for routing, resource allocation, reliability, and energy efficiency in wireless sensor, underwater acoustic, and drone networks using network flow, mixed-integer, and constraint programming, and extend these formulations with machine and reinforcement learning for dynamic and large-scale decision settings."
           - "Published seven peer-reviewed journal articles since March 2021, four of them in IEEE journals, and guest-edited a special issue on mass connectivity for the journal Internet of Things."
-          - "Built VERA for rubric-based capstone jury assessment and reporting, and KAIROS, a CP-SAT timetabling engine with independent post-solve validation — both in use at TED University."
+          - &academic_software "Used AI coding tools to develop [software](https://huguryildiz.com/software/) for literature review, network simulation, course scheduling, and assessment of capstone projects."
           - "Teach probability and random variables, signals and systems, and communication systems, together with a graduate course on optimization for communication networks; supervise graduate research and mentor the two-semester senior design sequence."
       - title: "Department Chair"
+        title_tex: "Chair of the Electrical and Electronics Engineering Department"
         period: "Jul 2021 – Jul 2024"
         bullets_web:
           - "Directed teaching, research, and strategic planning across the undergraduate and M.Sc. programmes, covering 8 faculty members, 4 research assistants, and more than 100 students."
@@ -80,6 +73,7 @@ appointments:
           - "Established the M.Sc. programme, founded the department's IEEE Student Branch, and set up a Microprocessors teaching laboratory with more than 20 TI ARM Cortex-M4F Tiva C development kits."
           - "Recruited and mentored three faculty members, coordinated the department's evaluation and reporting cycles, represented the department on the Engineering Faculty Board, and coordinated alumni relations."
       - title: "Assistant Professor"
+        suffix_tex: " of Electrical and Electronics Engineering"
         period: "Sep 2016 – Mar 2021"
         bullets_web:
           - "Established an independent research line on optimization for wireless sensor networks, covering network flow models for lifetime maximization, transmission power control, and reliability under physical constraints."
@@ -89,8 +83,19 @@ appointments:
     bullets_tex:
       - "Conducted research on network flow–based optimization to enhance wireless sensor network performance; authored 40+ peer-reviewed publications, including 15 articles in IEEE journals."
       - "Led academic operations for 100+ students, 8 faculty members, and 4 research assistants; oversaw accreditation and curriculum, established a new teaching laboratory, launched an M.Sc. program, and founded the IEEE Student Branch."
-      - "Developed [VERA](https://vera-eval.app/), a web-based capstone jury evaluation platform for secure rubric-based assessment, analytics, and reporting, and [KAIROS](https://github.com/huguryildiz/KAIROS), an OR-Tools CP-SAT university timetabling system with repair search and a separate post-solve validator."
+      - *academic_software
       - "Taught undergraduate and graduate courses in communications, signal processing, and probability using active learning methodologies; mentored 40+ senior design teams and supervised [theses_supervised_count] graduate theses."
+  - years: "2026 – present"
+    org: "Algaentia BioTech Labs"
+    org_url: "https://algaentia.com"
+    location: "Türkiye & United States"
+    roles:
+      - title: "Co-Founder"
+        period: "Dec 2026 – present"
+        bullets_web:
+          - &algaentia "Co-founded a non-profit, interdisciplinary research initiative with colleagues in Türkiye and the United States that models algal signaling as molecular communication; develop its digital twins and the [Internet of Algae Lab](https://ioa-lab.algaentia.com) simulator."
+    bullets_tex:
+      - *algaentia
   - years: "2015 – 2016"
     org: "Turkish Aerospace"
     org_url: "https://www.tusas.com/en"
@@ -99,6 +104,7 @@ appointments:
     # qualifier and keep the three web bullets condensed into a single sentence.
     roles:
       - title: "Avionics Design Engineer"
+        suffix_tex: ", Unmanned Aerial Vehicles"
         period: "Dec 2015 – Aug 2016"
         bullets_web:
           - "Contributed to the development and integration of the network architecture for the ANKA medium-altitude long-endurance UAV programme."
@@ -114,6 +120,7 @@ appointments:
     # sentence and says "regulatory compliance" where the web says what was actually kept.
     roles:
       - title: "Senior Network Engineer"
+        suffix_tex: ", Deep Packet Inspection"
         period: "Dec 2010 – Nov 2015"
         bullets_web:
           - "Contributed to the design and operation of the Safer Internet Service, a nationwide content-filtering and parental-control platform serving more than five million subscribers."
@@ -123,19 +130,20 @@ appointments:
       - "Contributed to design and operation of the [Safer Internet Service](https://www.guvenlinet.org.tr/), a nationwide content-filtering platform serving 5M+ users; managed 100+ Cisco/Procera DPI systems, ensuring 99.9% uptime and regulatory compliance."
 
 education:
-  - { years: "2014 – 2016", degree: "Ph.D., Electrical and Electronics Engineering",
+  - { period: "01/2014 – 04/2016", degree: "Ph.D., Electrical and Electronics Engineering",
       org: "TOBB University of Economics and Technology", org_url: "https://www.etu.edu.tr/en",
       location: "Ankara, Türkiye" }
-  - { years: "2011 – 2013", degree: "M.Sc., Electrical and Electronics Engineering",
+  - { period: "09/2011 – 09/2013", degree: "M.Sc., Electrical and Electronics Engineering",
       org: "TOBB University of Economics and Technology", org_url: "https://www.etu.edu.tr/en",
       location: "Ankara, Türkiye" }
-  - { years: "2005 – 2009", degree: "B.Sc., Electrical and Electronics Engineering",
+  - { period: "08/2005 – 08/2009", degree: "B.Sc., Electrical and Electronics Engineering",
       org: "Bilkent University", org_url: "https://w3.bilkent.edu.tr/bilkent/",
       location: "Ankara, Türkiye" }
 
 theses_own:                                 # kendi tezleri (/cv/ Graduate theses)
   - year: 2016
     kind: "Ph.D. dissertation"
+    related_article: J3
     title: "Transmission power control for link-level handshaking in wireless sensor networks"
     advisor: "Prof. Bulent Tavli"
     pdf: "/files/Yildiz_HuseyinUgur_PhD_Dissertation.pdf"
@@ -144,6 +152,7 @@ theses_own:                                 # kendi tezleri (/cv/ Graduate these
     yok_url: "https://tez.yok.gov.tr/UlusalTezMerkezi/TezGoster?key=Br_XTptK8CZ70f0JGX9xEjZCixd1XEodCqaT6dDVvnmfvltgkE09YEFFWmk5LBx2"
   - year: 2013
     kind: "M.Sc. thesis"
+    related_article: J4
     title: "Communication/computation trade-offs in wireless sensor networks: Comparing network-level and node-level strategies"
     # main.tex Education section links this thesis under an abbreviated title (main.tex:162),
     # distinct from the full title above — restored verbatim from the confirmed-canonical
@@ -240,9 +249,9 @@ toolbox:                                    # /cv/ Technical toolbox; technical_
   - group: "AI & LLM tooling"
     items:
       - { name: "Claude", icon: "claude.svg" }
-      - { name: "Claude Code", icon: "claude.svg" }
+      - { name: &claude_code "Claude Code", icon: "claude.svg" }
       - { name: "ChatGPT", icon: "openai.svg" }
-      - { name: "Codex", icon: "openai.svg" }
+      - { name: &codex "Codex", icon: "openai.svg" }
       - { name: "Gemini", icon: "gemini.svg" }
       - { name: "Sakana Fugu", icon: "sakana-fugu.png" }
       - { name: "GitHub Copilot", icon: "githubcopilot.svg" }
@@ -272,29 +281,8 @@ technical_skills:
       - "Deep Reinforcement Learning"
   - label: "Programming & Scientific Computing"
     toolbox_group: "Programming & scientific computing"
-
-# Seçilmiş, kamuya açık araştırma yazılımları. PDF'de Technical Skills sonrasında
-# render edilir; uzun bir GitHub envanteri değil, akademik profile doğrudan kanıt
-# sağlayan sınırlı bir seçkidir.
-selected_research_software:
-  - title: "paper-lector"
-    url: "https://github.com/huguryildiz/paper-lector"
-    detail_tex: >-
-      MIT-licensed literature-triage toolkit: searches OpenAlex, tests a research claim
-      against prior work with scoped verdicts instead of novelty scores, and ranks a PDF
-      collection into a reading order; automated tests and continuous integration.
-  - title: "research-graph"
-    url: "https://github.com/huguryildiz/research-graph"
-    detail_tex: >-
-      MIT-licensed Python verifier for multi-agent research: schema validation,
-      provenance-chain and producer--reviewer role checks, and bounded revisions;
-      public beta with automated tests and continuous integration.
-  - title: "KAIROS"
-    url: "https://github.com/huguryildiz/KAIROS"
-    detail_tex: >-
-      OR-Tools CP-SAT university timetabling system with repair search, independent
-      post-solve constraint validation, a bilingual web interface, and structured
-      schedule exports.
+  - label: "AI Coding Agents"
+    methods: [*claude_code, *codex]
 
 certificates:                               # /cv/ Professional development — main.tex Certificates
   - { year: 2025, title: "Reinforcement Learning Specialization", org: "University of Alberta (Coursera)",
@@ -317,7 +305,7 @@ research_areas:                             # main.tex Research Areas — yalnı
   - "Quantum Networks"
   - "Molecular Communications"
   - "Smart Grids"
-  - "Operations Research"
+  - *discipline
   - "Metaheuristics"
   - "Neural Networks"
   - "Reinforcement Learning"
@@ -365,13 +353,13 @@ service:
     - "IEEE WCNC 2018–2024"
     - "IEEE Wireless Communications Letters"
   memberships:
-    - { name: "IEEE Senior Member", period: "2021 – present" }
+    - { name: *membership, period: "2021 – present" }
     - { name: "IEEE Member", period: "2016 – 2021" }
     - { name: "IEEE Student Member", period: "2013 – 2016" }
     - { name: "IEEE Oceanic Engineering Society", period: "2021" }
     - { name: "IEEE Communications Society", period: "2015 – 2018" }
   institutional:                            # /service/ ve CV PDF "Institutional Service" alt bölümü
-    - { role: "External Advisory Board Member", org: "Department of Electrical and Electronics Engineering, Çankaya University", period: "2022 – 2024" }
+    - { role: "External Advisory Board Member", org: "Department of Electrical and Electronics Engineering, Çankaya University", org_tex: "Electrical & Electronics Engineering Dept., Çankaya University", period_tex: "2022–2024", period: "2022 – 2024" }
     - { role: "Web Committee Member", org: "Faculty of Engineering, TED University", period: "2021 – present" }
     - { role: "Alumni Coordinator", org: "Department of Electrical and Electronics Engineering, TED University", period: "2021 – 2024" }
     - { role: "Department Chair", org: "Department of Electrical and Electronics Engineering, TED University", period: "2021 – 2024" }

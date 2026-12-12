@@ -156,6 +156,28 @@ class TestScholarMetrics(unittest.TestCase):
                 self._load_from(partial)
 
 
+class TestSharedCV(unittest.TestCase):
+    def test_role_dates(self):
+        self.assertEqual(render_cv_tex.role_period("Mar 2021 – present"), "03/2021 – Present")
+        self.assertEqual(render_cv_tex.role_period("Jul 2021 – Jul 2024"), "07/2021 – 07/2024")
+
+    def test_shared_content(self):
+        cv, pubs = render_cv_tex.load_data()
+        job = cv["appointments"][0]
+        bullet = next(b for b in job["roles"][0]["bullets_web"] if b in job["bullets_tex"] and "](" in b)
+        self.assertIn("/software/", bullet)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "main.tex"
+            render_cv_tex.render(cv, pubs, SCHOLAR_SNAPSHOT, path)
+            output = path.read_text(encoding="utf-8")
+        self.assertIn(tex_text(bullet), output)
+        self.assertIn(tex_escape(cv["headline"]["networks"]), output)
+        self.assertIn(tex_text(cv["summary_web"]), output)
+        for degree in cv["education"]:
+            self.assertIn(tex_escape(degree["degree"]), output)
+            self.assertIn(degree["period"], output)
+
+
 class TestTechnicalSkills(unittest.TestCase):
     CV = {"toolbox": [{"group": "Code", "items": [{"name": "Python"}, {"name": "LaTeX"}]}],
           "technical_skills": [

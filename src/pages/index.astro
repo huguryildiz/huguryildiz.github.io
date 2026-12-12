@@ -5,6 +5,8 @@ import { readData } from '../lib/site';
 // The hero scene stays one self-contained fragment (markup, style and script)
 import heroRaw from '../fragments/hero-uwsn.html?raw';
 
+const { person, headline, appointments } = readData('cv.yml');
+const current = appointments[0];
 const sm = readData('metrics/scholar_metrics.json');
 const pubs = readData<any[]>('publications.yml');
 // Scholar's refresh date as a UTC calendar day, "Dec 7, 2026"
@@ -14,7 +16,7 @@ const updated = `${MON[um - 1]} ${ud}, ${uy}`;
 ---
 <Academic
   home
-  title="Hüseyin Uğur Yıldız | Associate Professor of Electrical Engineering at TED University"
+  title={`${person.name_display} | ${person.short_title} at ${current.org}`}
   description="Associate Professor of Electrical & Electronics Engineering at TED University. Operations research and mathematical optimization for wireless, underwater, and drone-assisted networks."
   modified="2026-09-09">
 
@@ -47,17 +49,17 @@ const updated = `${MON[um - 1]} ${ud}, ${uy}`;
         </svg>
       </figure>
         <div class="obs-idtext">
-      <h1 id="home-h1">Hüseyin Uğur Yıldız</h1>
+      <h1 id="home-h1">{person.name_display}</h1>
       <p class="obs-role">
-        <span class="obs-role-line">Associate Professor and IEEE Senior Member</span>
-        <span class="obs-role-line">Department of Electrical &amp; Electronics Engineering,
-          <a href="https://www.tedu.edu.tr/en/huseyin-ugur-yildiz" target="_blank" rel="noopener">TED University<span class="sr-only"> (external)</span></a></span>
+        <span class="obs-role-line">{current.roles[0].title} and {person.membership}</span>
+        <span class="obs-role-line">{current.unit.replace(" and ", " & ")},
+          <a href="https://www.tedu.edu.tr/en/huseyin-ugur-yildiz" target="_blank" rel="noopener">{current.org}<span class="sr-only"> (external)</span></a></span>
         <a class="obs-addr" href="https://share.google/AFFkStDzjSsudiC1V" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-map-pin"/></svg>
-          <span>Ankara, Türkiye<span class="sr-only"> — campus location on the map (external)</span></span></a></p>
+          <span>{person.location}<span class="sr-only"> — campus location on the map (external)</span></span></a></p>
         </div>
       </div>
-      <p class="obs-prop">Operations Research &amp; Machine Learning for Wireless, Underwater &amp; Aerial Networks</p>
+      <p class="obs-prop">{headline.discipline} &amp; {headline.method} for {headline.networks.replace(/ (\S+)$/, '\u00a0$1')}</p>
       <div class="obs-cta">
         <a class="btn btn-paper" href="/files/Yildiz_HuseyinUgur_CV.pdf" target="_blank" rel="noopener"
           data-goatcounter-click="cv-pdf" data-goatcounter-title="CV (PDF), from the home page">
@@ -103,9 +105,9 @@ const updated = `${MON[um - 1]} ${ud}, ${uy}`;
           <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-target"/></svg>
           Research areas</p>
       <ul class="chiprow hero-chips" aria-label="Research areas">
-        <li class="chip chip-opt">Operations Research</li>
-        <li class="chip chip-opt">Network Optimization</li>
-        <li class="chip chip-ai">Machine Learning</li>
+        <li class="chip chip-opt">{headline.discipline}</li>
+        <li class="chip chip-opt">{headline.specialization}</li>
+        <li class="chip chip-ai">{headline.method}</li>
         <li class="chip chip-ai">Reinforcement Learning</li>
         <li class="chip chip-net">Wireless Sensor Networks</li>
         <li class="chip chip-net">Underwater Acoustic Networks</li>
@@ -223,9 +225,11 @@ const updated = `${MON[um - 1]} ${ud}, ${uy}`;
         <p>My work now extends to quantum networks and molecular communications. In quantum networks, I study
           entanglement distribution scheduling, including underwater links, with Markov decision processes and linear
           programming. In molecular communications, I am developing digital twins of algae-based signaling, the
-          <a href="https://algaentia.com" target="_blank" rel="noopener">Internet of Algae<span class="sr-only"> (external)</span></a>,
-          that combine channel and modulation models with machine-learning surrogates for experiment design. The
-          models are built so that they can be calibrated once experimental data become available.</p>
+          Internet of Algae, that combine channel and modulation models with machine-learning surrogates for
+          experiment design. The models are built so that they can be calibrated once experimental data become
+          available. This work is part of
+          <a href="https://algaentia.com" target="_blank" rel="noopener">Algaentia BioTech Labs<span class="sr-only"> (external)</span></a>,
+          a non-profit research initiative I co-founded in 2026.</p>
         <p>I also write <a href="/software/">open-source research software</a>: agentic AI tools for reproducible
           research, such as paper-lector for literature search and prior-work checks and research-graph for tracing
           results back to their sources, together with the Internet of Algae Lab simulator, the KAIROS timetabling
@@ -302,7 +306,7 @@ const updated = `${MON[um - 1]} ${ud}, ${uy}`;
       <span class="fc-num" aria-hidden="true">05</span>
       <h3><span class="fc-icon" aria-hidden="true"><svg class="ficon"><use href="#i-neural"/></svg></span>Artificial intelligence &amp; machine learning</h3>
       <ul class="chiprow">
-        <li class="chip chip-ai">Machine Learning</li><li class="chip chip-ai">Deep Learning</li>
+        <li class="chip chip-ai">{headline.method}</li><li class="chip chip-ai">Deep Learning</li>
         <li class="chip chip-ai">Reinforcement Learning</li><li class="chip chip-ai">Neural Networks</li>
         <li class="chip chip-ai">Proximal Policy Optimization</li><li class="chip chip-ai">Graph Neural Networks</li>
       </ul>

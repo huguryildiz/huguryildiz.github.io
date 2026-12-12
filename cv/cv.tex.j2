@@ -50,7 +50,7 @@
 \pagestyle{fancy}
 \fancyhf{} % clear all header and footer fields
 \fancyfoot[L]{\small \today}
-\fancyfoot[C]{\small Huseyin Ugur Yildiz}
+\fancyfoot[C]{\small {{ esc(cv.person.name_ascii) }}}
 \fancyfoot[R]{\small \thepage/\pageref{LastPage}}
 \setlength{\footskip}{28pt}
 \renewcommand{\headrulewidth}{0pt}
@@ -87,14 +87,7 @@
 \begin{center}
 {\huge \scshape \textbf{{ '{' }}{{ cv.person.name_ascii }}, Ph.D.}} \\ \vspace{5pt}
 
-{\scshape \small Associate Professor of Electrical Engineering | IEEE Senior Member | Operations Research \\ · Network Optimization · ML/RL | Wireless, Underwater \& Aerial Networks} \\ \vspace{5pt}
-
-
-%{\scshape \small Operations Research Scientist | Expert in MILP, Heuristics, Network Flow | Ph.D. in Electrical Engineering | IEEE Senior Member
-%} \\ \vspace{5pt}
-
-%{\scshape \small Researcher with 10+ Years of Experience Applying Operations Research Techniques to Terrestrial and Underwater Acoustic Wireless Sensor Networks, IEEE Senior Member
-%} \\ \vspace{5pt}
+{\scshape \small {{ esc(cv.person.short_title) }} | {{ esc(cv.person.membership) }} | {{ esc(cv.headline.discipline) }} \\ · {{ esc(cv.headline.specialization) }} · {{ esc(cv.headline.method_short) }} | {{ esc(cv.headline.networks) }}} \\ \vspace{5pt}
 
 \small \raisebox{-0.1\height}\faPhone~{{ cv.person.phone }}~\textbar~
 \href{mailto:{{ cv.person.email }}}{\raisebox{-0.2\height}\faEnvelope~\underline{{ '{' }}{{ cv.person.email }}}} ~\textbar~
@@ -113,59 +106,29 @@
 \section{\faUser~Summary}
 \justify
 {{ tex(cv.summary_tex) }}
-\begin{comment}
-\begin{itemize}[leftmargin=*]
-\setlength\itemsep{-0.25em}
-\item \noindent Ph.D. in Electrical and Electronics Engineering, specializing in operations research for wireless sensor networks.
-\item \noindent 10+ years of experience in optimizing terrestrial and underwater acoustic wireless sensor networks.
-\item \noindent 6+ years of teaching experience in courses such as signal processing, probability, and communication systems.
-\item \noindent 5+ years of industry experience in network design, operations, and security.
-\item \noindent Author of 20+ journal articles (14 in IEEE), 10+ conference papers, with over 20 first-author contributions. 
-\item \noindent IEEE Senior Member ($<$ 10\% of the total IEEE membership achieves this grade).
-%\item \noindent Experience with presenting, briefing, or communicating analytical research material in industry or academia.
-\end{itemize}
-
-\end{comment}
-
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %-----------EXPERIENCE-------------------
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{\faIndustry~Professional Experience}
 \justify
 
-\noindent \textbf{\href{{ '{' }}{{ cv.appointments[0].org_url }}}{{ '{' }}{{ esc(cv.appointments[0].org) }}}} \hfill {{ '{' }}{{ esc(cv.appointments[0].location) }}} \\
-\noindent {Associate Professor of Electrical and Electronics Engineering{% if cv.appointments[0].roles[0].note %} ({{ esc(cv.appointments[0].roles[0].note) }}){% endif %}} \hfill {03/2021 -- Present} \\
-\noindent {Chair of the Electrical and Electronics Engineering Department} \hfill {07/2021 -- 07/2024} \\
-\noindent {Assistant Professor of Electrical and Electronics Engineering} \hfill {09/2016 -- 03/2021} \\
+{% for job in cv.appointments %}
+\noindent \textbf{\href{{ '{' }}{{ job.org_url }}}{{ '{' }}{{ esc(job.org) }}}} \hfill {{ '{' }}{{ esc(job.location) }}} \\
+{% for role in job.roles %}
+\noindent {{ esc(role.title_tex | default(role.title)) }}{{ esc(role.suffix_tex | default('')) }}{% if role.note %} ({{ esc(role.note) }}){% endif %} \hfill {{ role_period(role.period) }} \\
+{% endfor %}
 \vspace{-10pt}
 \begin{itemize}[leftmargin=*]
 \setlength\itemsep{-0.25em}
-{% for b in cv.appointments[0].bullets_tex %}
+{% for b in job.bullets_tex %}
 \item \noindent {{ tex(b | replace('[theses_supervised_count]', (cv.theses_supervised | length | string))) }}
 {% endfor %}
 \end{itemize}
+{% if not loop.last %}
 \vspace{4pt}
 
-\noindent \textbf{\href{{ '{' }}{{ cv.appointments[1].org_url }}}{{ '{' }}{{ esc(cv.appointments[1].org) }}}} \hfill {{ '{' }}{{ esc(cv.appointments[1].location) }}} \\
-\noindent {Avionics Design Engineer, Unmanned Aerial Vehicles} \hfill {12/2015 -- 08/2016} \\
-\vspace{-10pt}
-\begin{itemize}[leftmargin=*]
-\setlength\itemsep{-0.25em}
-{% for b in cv.appointments[1].bullets_tex %}
-\item \noindent {{ tex(b) }}
+{% endif %}
 {% endfor %}
-\end{itemize}
-\vspace{4pt}
-
-\noindent \textbf{\href{{ '{' }}{{ cv.appointments[2].org_url }}}{{ '{' }}{{ esc(cv.appointments[2].org) }}}} \hfill {{ '{' }}{{ esc(cv.appointments[2].location) }}} \\
-\noindent {Senior Network Engineer, Deep Packet Inspection} \hfill {12/2010 -- 11/2015} \\
-\vspace{-10pt}
-\begin{itemize}[leftmargin=*]
-\setlength\itemsep{-0.25em}
-{% for b in cv.appointments[2].bullets_tex %}
-\item \noindent {{ tex(b) }}
-{% endfor %}
-\end{itemize}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %-----------EDUCATION--------------------
@@ -173,24 +136,21 @@
 \section{\faGraduationCap~Education}
 \justify
 
-\noindent \textbf{\href{https://www.etu.edu.tr/en}{TOBB University of Economics and Technology (ETU)}} \hfill {{ '{' }}{{ esc(cv.education[0].location) }}} \\
-\noindent {Ph.D., Electrical and Electronics Engineering} \hfill  {01/2014 -- 04/2016} \\
-\noindent \emph{Dissertation Title:} \href{{ '{' }}{{ journals_by_id['J3'].doi }}}{\underline{{ '{' }}{{ tex(journals_by_id['J3'].title) }}}} \\
-%\noindent \emph{Doctoral Advisor:} Prof. Bulent Tavli\\
-
-\vspace{-2pt}
-
-\Needspace{4\baselineskip}
-\noindent \textbf{\href{https://www.etu.edu.tr/en}{TOBB University of Economics and Technology}} \hfill {{ '{' }}{{ esc(cv.education[1].location) }}} \\
-\noindent {M.Sc., Electrical and Electronics Engineering} \hfill {09/2011 -- 09/2013} \\
-\noindent \emph{Thesis Title:} \href{{ '{' }}{{ journals_by_id['J4'].doi }}}{\underline{{ '{' }}{{ esc(cv.theses_own[1].title_tex) }}}} \\
-%\noindent \emph{Advisor:} Prof. Bulent Tavli, \emph{Co-Advisor:} Prof. Kemal Bicakci \\
-
-\vspace{-2pt}
-
-\Needspace{4\baselineskip}
-\noindent \textbf{\href{https://w3.bilkent.edu.tr/bilkent/}{Bilkent University}} \hfill {{ '{' }}{{ esc(cv.education[2].location) }}} \\
-\noindent {B.Sc., Electrical and Electronics Engineering} \hfill {08/2005 -- 08/2009}
+{% for degree in cv.education %}
+{% set new_org = loop.changed(degree.org) %}
+{% set thesis = theses_by_year.get(degree.period[-4:]) %}
+{% if not loop.first %}
+{{ '\\medskip' if new_org else '\\smallskip' }}
+\Needspace{2\baselineskip}
+{% endif %}
+{% if new_org %}
+\noindent \textbf{\href{{ '{' }}{{ degree.org_url }}}{{ '{' }}{{ esc(degree.org) }}}} \hfill {{ '{' }}{{ esc(degree.location) }}} \\
+{% endif %}
+\noindent {{ esc(degree.degree) }} \hfill {{ esc(degree.period) }}{% if thesis %} \\
+\noindent \emph{ {{- 'Dissertation' if thesis.kind.endswith('dissertation') else 'Thesis' }} Title:} \href{{ '{' }}{{ journals_by_id[thesis.related_article].doi }}}{\underline{{ '{' }}{{ esc(thesis.title_tex | default(thesis.title)) }}}}
+{% endif %}
+\par
+{% endfor %}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %-----------TECHNICAL SKILLS-------------------
@@ -338,7 +298,7 @@ $\bullet$ {{ esc(r) }}{% if not loop.last %}, {% else %}.{% endif %}
 \begin{itemize}[leftmargin=*]
 \setlength\itemsep{-0.25em}
 {% for i in cv.service.institutional %}
-\item \noindent {{ esc(i.role) }}, {{ esc(i.org) }} ({{ esc(i.period) }}).
+\item \noindent {{ esc(i.role) }}, {{ esc(i.org_tex | default(i.org)) }} ({{ esc(i.period_tex | default(i.period)) }}).
 {% endfor %}
 \end{itemize}
 
@@ -347,7 +307,7 @@ $\bullet$ {{ esc(r) }}{% if not loop.last %}, {% else %}.{% endif %}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{\faChalkboardTeacher~Courses Taught}
 \justify
-\subsection*{(1) \underline{TED University:}}
+\subsection*{(1) \underline{ {{- esc(cv.appointments[0].org) -}} :}}
 \begin{itemize}[leftmargin=*]
 \setlength\itemsep{-0.25em}
 {% for c in cv.courses %}
