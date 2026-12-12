@@ -312,8 +312,9 @@ $\bullet$ {{ esc(r) }}{% if not loop.last %}, {% else %}.{% endif %}
 \begin{itemize}[leftmargin=*]
 \setlength\itemsep{-0.25em}
 {% for c in cv.courses %}
-\item \noindent {{ esc(c.code) }} -- {{ esc(c.name) }} ({{ esc(c.terms) }}).
-{% endfor %}
+{% if c.website %}\item \noindent {{ esc(c.code) }} -- \href{{ '{' }}{{ c.website }}}{\underline{{ '{' }}{{ esc(c.name) }}}} ({{ esc(c.terms) }}).
+{% else %}\item \noindent {{ esc(c.code) }} -- {{ esc(c.name) }} ({{ esc(c.terms) }}).
+{% endif %}{% endfor %}
 \end{itemize}
 
 
