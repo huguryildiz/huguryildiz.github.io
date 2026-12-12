@@ -1,5 +1,6 @@
 ---
 // Home page: ocean observatory hero, metrics, biography and news
+import { readFileSync } from 'node:fs';
 import Academic from '../layouts/Academic.astro';
 import { livePosts, postDate, shortDate, readData } from '../lib/site';
 // The hero scene stays one self-contained fragment (markup, style and script)
@@ -7,6 +8,8 @@ import heroRaw from '../fragments/hero-uwsn.html?raw';
 
 import { minifySync } from 'rolldown/experimental';
 
+// Include the small 3x portrait in the initial HTML so the frame never waits on a separate request.
+const portrait = 'data:image/webp;base64,' + readFileSync('public/assets/images/huguryildiz-378.webp').toString('base64');
 const hero = heroRaw.replace(/<script>([\s\S]*?)<\/script>/g, (_, source) =>
   '<script>' + minifySync('observatory.js', source).code + '</script>');
 const latest = (await livePosts()).slice(0, 3);
@@ -30,7 +33,7 @@ const updated = `${MON[um - 1]} ${ud}, ${uy}`;
     <div class="shell obs-copy-in">
       <div class="obs-idrow">
       <figure class="portrait">
-        <img src="/assets/images/huguryildiz-252.webp" srcset="/assets/images/huguryildiz-252.webp 252w, /assets/images/huguryildiz-378.webp 378w" sizes="126px" alt="Portrait of Hüseyin Uğur Yıldız" width="126" height="126">
+        <img src={portrait} decoding="sync" alt="Portrait of Hüseyin Uğur Yıldız" width="126" height="126">
         <svg class="orn" viewBox="0 0 160 160" aria-hidden="true" focusable="false">
           <g class="oarc" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round">
             <path d="M17.6 116 A72 72 0 0 0 147.7 104.6"/>
