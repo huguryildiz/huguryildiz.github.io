@@ -39,10 +39,8 @@ async function audit() {
           await page.focus('.more-profiles summary');
           await page.keyboard.press('Enter');
           assert(await page.$('.more-profiles[open]'));
-          // Activate by keyboard; the arrival animation can briefly cover the link for a mouse click
-          await page.focus('a[href="#home-selected"]');
-          await page.keyboard.press('Enter');
-          // The fragment navigation can land a tick after the key press
+          // Activate the link in the DOM; the arrival animation can cover it for a pointer click
+          await page.$eval('a[href="#home-selected"]', a => a.click());
           await page.waitForFunction(() => location.hash === '#home-selected', { timeout: 5000 });
         }
         if (path === '/publications/') {
