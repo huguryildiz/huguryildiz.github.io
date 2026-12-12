@@ -2058,14 +2058,12 @@ function drawSelection(){
    added right after the terrain so every analysis overlay stays on top */
 var water=null,waterTried=false;
 function drawWater(){
-  /* Create the extra GPU context only when the visitor moves into the scene. */
-  if(homeScene&&!exploring&&!presentationProgress){return;}
+  if(qt>=2||(REDUCED&&!exploring)){return;}
   if(!water){
     if(waterTried||!window.UWSNWater){return;}   /* script not loaded yet: retry next frame */
     waterTried=true;water=window.UWSNWater.create();
     if(!water){return;}                           /* no WebGL: layer stays off */
   }
-  if(qt>=2){return;}                              /* lowest quality tier skips it */
   proj(0,wave(0,-1),-1,A);                        /* far edge of the sea surface */
   water.draw(ctx,{W:W,H:H,CX:CX,TY:TY,SX:SX,DH:DH,PT:PT,yawS:yawS,yawC:yawC,
     t:REDUCED?6:t,
@@ -2146,8 +2144,8 @@ var LAYER_DRAWS=[
   ['buoy',drawBuoy],
   ['ui',function(overview){drawSelection();if(!overview)drawVignette();drawHUD();}]
 ];
-/* At the opening camera position the seabed and lighting can stay on a
-   separate canvas. The simulation, packets, vehicles and events remain live. */
+/* Cache only the opening terrain and surface. Composite the animated light
+   onto opaque pixels before drawing the simulation overlays. */
 var backdrop,backKey='';
 function paintOcean(){
   var g=ctx.createLinearGradient(0,0,0,H);
@@ -2162,11 +2160,7 @@ function drawFrame(){
     &&CXF===anchorT&&!panX&&!panY&&t-shakeT0>=1.1;
   if(overview&&!backdrop){
     backdrop=document.createElement('canvas');
-    backdrop.setAttribute('aria-hidden','true');
-    backdrop.style.pointerEvents='none';
-    host.insertBefore(backdrop,cv);
   }
-  if(backdrop&&backdrop.hidden===overview)backdrop.hidden=!overview;
   if(overview){
     var key=[W,H,DPR,TOPY,HV,CX,TY,SX,qt].join('|');
     if(key!==backKey){
@@ -2182,14 +2176,14 @@ function drawFrame(){
         backKey=key;
       }finally{ctx=front;}
     }
-    ctx.clearRect(0,0,W,H);
+    ctx.drawImage(backdrop,0,0,W,H);
   }else{
     paintOcean();
   }
   var k;
   for(k=0;k<LAYER_DRAWS.length;k++){
     var nm=LAYER_DRAWS[k][0];
-    if(overview&&(nm==='env'||nm==='water'))continue;
+    if(overview&&nm==='env')continue;
     if(layerFail[nm]){continue;}
     try{LAYER_DRAWS[k][1](overview);}
     catch(err){
@@ -2805,7 +2799,7 @@ function updateDOM(){
 function tick(now){
   if(!vis||!inView){raf=0;return;}
   /* Limit passive playback while keeping interactive camera input responsive. */
-  var interval=exploring?0:1000/(W<768?20:30);
+  var interval=exploring?0:1000/(W<768?30:60);
   if(now-prevNow<interval-1){raf=requestAnimationFrame(tick);return;}
   var dt=Math.max(0,Math.min(0.1,(now-prevNow)/1000));prevNow=now;
   if(mode!=='pause')t+=dt;
