@@ -58,6 +58,7 @@ const typeset = (tex: string) => katex.renderToString(tex, {displayMode:true, ou
     </div>
     <div class="wsn-settings">
       <div class="wsn-row"><strong>Parameters</strong><button id="wsn-reset">Reset</button></div>
+      <p class="wsn-group"><svg class="ic" aria-hidden="true"><use href="#i-network"/></svg>Scenario</p>
       <label class="wsn-row">Deployment
         <select id="wsn-seed">{[147,91,373].map(s => <option value={s}>Seed {s}</option>)}</select>
       </label>
@@ -70,16 +71,18 @@ const typeset = (tex: string) => katex.renderToString(tex, {displayMode:true, ou
         ['rate','Data generation',0.5,10,0.5,1,' B/s']
       ].map(([key,label,min,max,step,value,unit]) =>
         <>
-        {key === 'energy' && <label class="wsn-row wsn-target">Edit settings for
+        {key === 'energy' && <>
+        <p class="wsn-group"><svg class="ic" aria-hidden="true"><use href="#i-wave"/></svg>Energy and traffic</p>
+        <label class="wsn-row wsn-target">Edit settings for
           <select id="wsn-target"><option value="0">All sensors</option></select>
-        </label>}
+        </label></>}
         <label><span class="wsn-row">{label}<b data-unit={unit}>{value}{unit}</b></span>
           <input id={'wsn-'+key} type="range" min={min} max={max} step={step} value={value}/>
         </label></>)}
-      <button class="btn btn-primary" id="wsn-optimize">Optimize</button>
+      <button class="btn btn-primary" id="wsn-optimize"><svg class="ic" aria-hidden="true"><use href="#i-optimize"/></svg>Optimize</button>
       <div class="wsn-results">
-        <div>Network lifetime<strong id="wsn-life"></strong></div>
-        <div>Data received<strong id="wsn-total"></strong></div>
+        <div><span><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>Network lifetime</span><strong id="wsn-life"></strong></div>
+        <div><span><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Data received</span><strong id="wsn-total"></strong></div>
       </div>
     </div>
     <div class="wsn-play">
@@ -90,11 +93,11 @@ const typeset = (tex: string) => katex.renderToString(tex, {displayMode:true, ou
     </div>
   </section>
   <div class="wsn-report" aria-label="Optimization results" role="group">
-    <div>HiGHS status<strong id="wsn-mode" role="status"></strong></div>
-    <div>Objective z (s⁻¹)<strong id="wsn-objective"></strong></div>
-    <div>Optimality gap<strong id="wsn-gap"></strong></div>
-    <div>Solve time<strong id="wsn-duration"></strong></div>
-    <div>First depleted<strong id="wsn-first"></strong></div>
+    <div><span><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>HiGHS status</span><strong id="wsn-mode" role="status"></strong></div>
+    <div><span><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg>Objective z (s⁻¹)</span><strong id="wsn-objective"></strong></div>
+    <div><span><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg>Optimality gap</span><strong id="wsn-gap"></strong></div>
+    <div><span><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>Solve time</span><strong id="wsn-duration"></strong></div>
+    <div><span><svg class="ic" aria-hidden="true"><use href="#i-flag"/></svg>First depleted</span><strong id="wsn-first"></strong></div>
   </div>
   <p id="wsn-note" role="status"></p>
   <details><summary>Sensor batteries and outgoing flows</summary>

@@ -2216,6 +2216,67 @@ html:not([data-js]) #themeToggle,html:not([data-js]) #navToggle{display:none;}
   #wsn-clock{min-width:0;font-size:.88rem}
   .wsn-row>strong{font-size:1.16rem}
 }
+/* WSN simulator: refined panel, grouped parameters, KPI cards and disclosure cards */
+.wsn .ic{flex:none;width:1rem;height:1rem;color:var(--accent)}
+.wsn-panel{border-radius:18px;border-color:var(--hairline);box-shadow:0 1px 2px #0517280d,0 22px 48px -18px #05172833}
+.wsn-map{box-shadow:inset -1px 0 0 #ffffff12}
+.wsn-key span{padding:.18rem .7rem;border:1px solid #a6e2ee33;border-radius:999px;background:#04182aa6}
+.wsn-settings{gap:.75rem;padding-block:1.35rem 1.5rem}
+.wsn-settings>.wsn-row:first-child{padding-bottom:.85rem;border-bottom:1px solid var(--hairline)}
+/* Small uppercase heading that opens each parameter group */
+.wsn .wsn-group{display:flex;align-items:center;gap:.45rem;margin:.35rem 0 -.1rem;color:var(--ink-faint);font-size:.74rem;font-weight:650;letter-spacing:.07em;text-transform:uppercase}
+.wsn .wsn-group .ic{width:.95rem;height:.95rem}
+.wsn-target{padding-top:0;border-top:0}
+.wsn-settings label{font-size:.96rem;color:var(--ink)}
+/* Current slider value as a pill */
+.wsn-row b{padding:.08rem .6rem;border-radius:999px;background:var(--accent-wash);font-size:.86rem;line-height:1.5}
+.wsn select{min-height:2.2rem;padding:.3rem .55rem;border-radius:8px;background:var(--surface);cursor:pointer}
+.wsn select:hover{border-color:var(--ink-faint)}
+#wsn-reset{padding:.25rem .7rem;border:1px solid var(--hairline);border-radius:999px;font-size:.88rem}
+#wsn-reset:hover{background:var(--accent-wash);border-color:var(--accent)}
+#wsn-optimize{min-height:2.75rem;margin-top:.35rem;border-radius:10px;font-size:.98rem}
+#wsn-optimize .ic{color:currentColor}
+/* Lifetime and data received as two KPI cards */
+.wsn-results{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;border-top:0;padding-top:.2rem}
+.wsn-results>div{padding:.75rem .9rem;border:1px solid var(--hairline);border-radius:12px;background:var(--surface)}
+.wsn-results div:last-child{text-align:left}
+.wsn-results span,.wsn-report span{display:flex;align-items:center;gap:.4rem;color:var(--ink-faint);font-size:.72rem;font-weight:650;letter-spacing:.06em;text-transform:uppercase}
+.wsn-results .ic,.wsn-report .ic{width:.9rem;height:.9rem}
+.wsn-results strong{margin-top:.35rem;font-size:clamp(1.15rem,1.6vw,1.4rem);letter-spacing:-.01em}
+/* Playback bar */
+.wsn-play{padding-block:.85rem}
+#wsn-run{min-width:6.5rem;border-radius:999px}
+#wsn-clock{padding:.28rem .6rem;border:1px solid var(--hairline);border-radius:6px;background:var(--surface-raise);color:var(--head);font:500 .86rem/1.2 var(--mono)}
+#wsn-time{accent-color:var(--accent)}
+/* Solver report as one bordered strip */
+.wsn-report{grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:1.25rem;padding:1.05rem 0;border:1px solid var(--hairline);border-radius:14px;background:var(--surface-raise)}
+.wsn-report>div{padding:0 1.15rem;border-left:1px solid var(--hairline)}
+.wsn-report>div:first-child{border-left:0}
+.wsn-report strong{margin-top:.4rem;font:600 1.12rem/1.25 var(--serif)}
+.wsn #wsn-note{margin:.9rem 0 1.4rem;padding:.15rem 0 .15rem .9rem;border-left:3px solid var(--accent);font-size:.95rem}
+/* Disclosures as cards with a rotating chevron */
+.wsn details{margin-top:.75rem;padding:0 1.25rem;border:1px solid var(--hairline);border-radius:14px;background:var(--surface-raise)}
+.wsn details details{background:var(--surface)}
+.wsn summary{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.95rem 0;font-size:1.05rem;list-style:none}
+.wsn summary::-webkit-details-marker{display:none}
+.wsn summary::after{content:"";flex:none;width:.5rem;height:.5rem;margin-right:.2rem;border:solid var(--ink-faint);border-width:0 2px 2px 0;transform:translateY(-.15rem) rotate(45deg)}
+.wsn details[open]>summary{border-bottom:1px solid var(--hairline);margin-bottom:.4rem}
+.wsn details[open]>summary::after{transform:translateY(.1rem) rotate(-135deg)}
+.wsn summary:hover{color:var(--accent)}
+.wsn details>:last-child:not(summary){margin-bottom:1.1rem}
+.wsn th{color:var(--ink-faint);font-size:.74rem;font-weight:650;letter-spacing:.06em;text-transform:uppercase}
+.wsn thead{background:none}
+@media(prefers-reduced-motion:no-preference){.wsn summary::after{transition:transform .2s ease}}
+@media(max-width:800px){
+  .wsn-report{grid-template-columns:1fr 1fr;gap:1rem 0}
+  .wsn-report>div{border-left:0}
+  .wsn-report>div:nth-child(even){border-left:1px solid var(--hairline)}
+  .wsn-map{box-shadow:none}
+}
+@media(max-width:420px){
+  .wsn-results{grid-template-columns:1fr}
+  .wsn details{padding:0 .9rem}
+}
 
 /* Professional service */
 .svc-metrics,.svc-rows{list-style:none;padding:0;margin:0;border-block:1px solid var(--hairline);}
