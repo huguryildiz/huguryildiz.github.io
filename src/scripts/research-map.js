@@ -236,9 +236,7 @@
     heading.textContent = node ? name : 'Explore the map';
     find('.rg-meta span').textContent = meta || 'Select a topic to explore its connections.';
     find('.rg-meta svg').style.display = meta?.includes('publication') ? '' : 'none';
-    const art = ['underwater','voids','msink','kconn'].includes(id) ? 'waves' :
-      ['quantum','molecular','ml','param'].includes(id) ? 'orbits' : 'network';
-    map.querySelectorAll('[data-art]').forEach(g => g.style.display = g.dataset.art === art ? '' : 'none');
+    find('.rg-art').src = `/assets/images/research/topics/${id || 'overview'}.webp`;
     const links = neighbors(id);
     find('.rg-info label').textContent = node ? 'Related topics' : 'Research topics';
     related.replaceChildren();

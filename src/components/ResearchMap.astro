@@ -135,17 +135,7 @@ const pubHref = (url: string) => url;
     </div>
     <aside class="rg-info" aria-label="Topic details">
       <div class="rg-kicker">Selected topic <button type="button" aria-label="Clear selection">×</button></div>
-      <svg class="rg-art" viewBox="0 0 300 68" aria-hidden="true">
-        <g data-art="waves">
-          {Array.from({length:19},(_,i) => <path d={`M0 ${42+i} Q34 ${28+i*2} 68 ${42+i} C110 ${60+i} ${114+i*2} ${-13+i*3} 177 ${10+i*2.8} C${145+i*2} ${7+i*3} 173 ${62+i/2} 218 ${39+i} S270 ${40+i} 300 ${31+i*1.6}`}/>)}
-        </g>
-        <g data-art="orbits">
-          {Array.from({length:14},(_,i) => <ellipse cx="150" cy="34" rx="113" ry="18" transform={`rotate(${2*i-13} 150 34)`}/>)}
-        </g>
-        <g data-art="network">
-          {Array.from({length:12},(_,i) => <path d={`M0 ${45+i} L65 ${12+i*3} 110 ${54-i*3} 180 ${8+i*4} 236 ${53-i*3} 300 ${27+i*2}`}/>)}
-        </g>
-      </svg>
+      <img class="rg-art" src="/assets/images/research/topics/overview.webp" width="640" height="164" alt="" />
       <div aria-live="polite">
         <h2 tabindex="-1"></h2>
         <div class="rg-meta"><svg aria-hidden="true"><use href="#i-book"/></svg><span></span></div>
