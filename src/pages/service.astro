@@ -6,29 +6,97 @@ import { readData } from '../lib/site';
 // Same YAML the CV PDF reads
 const cv = readData('cv.yml');
 const s = cv.service;
+const metrics = [
+  ['book', s.editorial.length, 'Editorial roles'],
+  ['users', s.tpc.length, 'TPC venues'],
+  ['layers', s.reviewing.length, 'Review venues'],
+  ['mic', s.chairing.length, 'Chair & moderation roles'],
+];
+
+// The PDF uses the original "Name (Acronym years)" strings. Expand only
+// the stated intervals so gaps in service remain visible.
+const committees = (s.tpc as string[]).map((entry: string) => {
+  const match = entry.match(/^(.+) \((?:(\S+) )?(\d{4}[^)]*)\)$/);
+  if (!match) throw new Error('Invalid committee record: ' + entry);
+  const [, name, acronym, period] = match;
+  const years = period.split(/,\s*/).flatMap(part => {
+    const range = part.match(/^(\d{4})(?:–(\d{4}|Spring|Fall))?$/);
+    if (!range) throw new Error('Invalid service period: ' + part);
+    const start = Number(range[1]);
+    const end = Number(range[2]) || start;
+    if (end < start) throw new Error('Reversed service period: ' + part);
+    return Array.from({length: end - start + 1}, (_, i) => start + i);
+  });
+  const label = acronym ? (name.startsWith('IEEE ') ? 'IEEE ' : '') + acronym
+    : name.split(' Workshop')[0];
+  return { name, label, period, years, last: Math.max(...years) };
+}).sort((a, b) => b.last - a.last);
+const first = Math.min(...committees.flatMap(c => c.years));
+const years = Array.from({ length: committees[0].last - first + 1 }, (_, i) => first + i);
+const current = new Date().getFullYear();
 ---
 <Academic
   title="Professional Service – Hüseyin Uğur Yıldız"
   description="Professional service of Hüseyin Uğur Yıldız — technical program committees, chairing, peer review, memberships, institutional service, and invited talks.">
-<div class="shell">
+<div class="shell service">
   <header class="pagehead">
     <h1 id="service-h1">Service</h1>
-    <p class="lede">I contribute to the academic community through editorial responsibilities, peer review, conference committees, and academic administration.</p>
+    <p class="lede">My academic service includes journal editing, peer review, conference committees, and university administration.</p>
   </header>
 
-  <h2 class="sec"><svg class="hicon" aria-hidden="true"><use href="#i-clipboard"/></svg>Technical program committee service</h2>
-  <ul class="dotlist">
-    {s.tpc.map((t: string) => <li>{t}</li>)}
+  <ul class="svc-metrics" role="list">
+    {metrics.map(([icon, count, label]) => (
+      <li><svg class="hicon" aria-hidden="true"><use href={'#i-' + icon}/></svg>
+        <strong class="tnum">{count}</strong> <span>{label}</span></li>
+    ))}
   </ul>
+
+  <h2 class="sec svc-title"><svg class="hicon" aria-hidden="true"><use href="#i-pen"/></svg>Editorial service</h2>
+  <ul class="svc-rows" role="list">
+    {s.editorial.map((e: any) => (
+      <li class="svc-editor">
+        <strong>{e.journal}</strong><span>{e.publisher}</span><span>{e.role}</span>
+        <span class:list={['tnum', {'svc-current': e.period.endsWith('present')}]}>{e.period}</span>
+        {e.special_issue && <small>Special Issue on “{e.special_issue}”</small>}
+        {e.scope && <small>{e.scope}</small>}
+      </li>
+    ))}
+  </ul>
+
+  <div class="svc-heading">
+    <h2 class="sec svc-title" id="tpc"><svg class="hicon" aria-hidden="true"><use href="#i-clipboard"/></svg>Technical program committees</h2>
+    <div id="svc-views" role="group" aria-label="Committee view" hidden>
+      <button type="button" aria-controls="svc-list" aria-pressed="true"><svg class="licon" aria-hidden="true"><use href="#i-clipboard"/></svg> List</button>
+      <button type="button" aria-controls="svc-timeline" aria-pressed="false"><svg class="licon" aria-hidden="true"><use href="#i-calendar"/></svg> Timeline</button>
+    </div>
+  </div>
+  <ul class="svc-rows" id="svc-list" role="list">
+    {committees.map(c => (
+      <li><strong>{c.label}</strong><span>{c.name !== c.label && c.name}</span><span class="svc-period tnum">{c.period}</span></li>
+    ))}
+  </ul>
+  <div id="svc-timeline" hidden>
+    <div class="svc-scroll" role="region" aria-labelledby="tpc" tabindex="0">
+      <table class="tnum">
+        <caption class="sr-only">Technical program committee service by conference and year</caption>
+        <thead><tr><th scope="col">Conference</th>{years.map(y => <th scope="col">{y}</th>)}</tr></thead>
+        <tbody>{committees.map(c => (
+          <tr>
+            <th scope="row" title={c.name}>{c.label}<span class="sr-only">, {c.period}</span></th>
+            {years.map(y => <td>{c.years.includes(y) &&
+              <span class:list={['svc-mark', {'svc-future': y > current}]} title={c.name + ' · ' + y}>
+                <span class="sr-only">{y > current ? 'Upcoming' : 'Service'}</span>
+              </span>}</td>)}
+          </tr>
+        ))}</tbody>
+      </table>
+    </div>
+    <p><span class="svc-mark"></span> Service {years.some(y => y > current) && <><span class="svc-mark svc-future"></span> Upcoming</>}</p>
+  </div>
 
   <h2 class="sec"><svg class="hicon" aria-hidden="true"><use href="#i-users"/></svg>Conference chair &amp; moderation roles</h2>
   <ul class="dotlist">
     {s.chairing.map((c: any) => <li><i>{c.session}</i>, {c.venue}</li>)}
-  </ul>
-
-  <h2 class="sec"><svg class="hicon" aria-hidden="true"><use href="#i-pen"/></svg>Editorial service</h2>
-  <ul class="dotlist">
-    {s.editorial.map((e: any) => <li><b>{e.role}</b>, <i>{e.journal}</i> ({e.publisher}, {e.period}){e.special_issue && `, Special Issue on “${e.special_issue}”`}{e.scope && ` — ${e.scope}`}</li>)}
   </ul>
 
   <h2 class="sec"><svg class="hicon" aria-hidden="true"><use href="#i-check"/></svg>Peer-review service</h2>
@@ -58,4 +126,16 @@ const s = cv.service;
   </div>
   ))}
 </div>
+
+<script>
+  const views = document.getElementById('svc-views')!;
+  const buttons = views.querySelectorAll('button');
+  buttons.forEach(button => button.addEventListener('click', () => {
+    buttons.forEach(item => {
+      item.setAttribute('aria-pressed', String(item === button));
+      document.getElementById(item.getAttribute('aria-controls')!)!.hidden = item !== button;
+    });
+  }));
+  views.hidden = false;
+</script>
 </Academic>

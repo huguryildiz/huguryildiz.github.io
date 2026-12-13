@@ -22,7 +22,7 @@
     return p;
   }
   function draw(){
-    if (getComputedStyle(svg).display === 'none') return;
+    if (grid.hidden || getComputedStyle(svg).display === 'none') return;
     var g = grid.getBoundingClientRect();
     svg.setAttribute('viewBox','0 0 '+g.width+' '+g.height);
     while (svg.firstChild) svg.removeChild(svg.firstChild);
@@ -134,10 +134,11 @@
   }
 
   var booting = true;
+  let openingTargets = false;
   Array.prototype.forEach.call(grid.querySelectorAll('details'), function(n){
     n.addEventListener('toggle', function(){
       draw();
-      if (booting) return;
+      if (booting || openingTargets) return;
       if (n.open) history.replaceState(null,'','#'+n.id);
       else if (location.hash === '#'+n.id)
         history.replaceState(null,'', location.pathname + location.search);
@@ -147,287 +148,169 @@
   if ('ResizeObserver' in window) new ResizeObserver(draw).observe(grid);
   window.addEventListener('resize', draw);
 
-  if (location.hash){
-    var t = document.getElementById(location.hash.slice(1));
-    if (t && t.matches && t.matches('#research-map details')){
-      for (var el = t; el; el = el.parentElement && el.parentElement.closest('details'))
-        el.open = true;
-      t.scrollIntoView({block:'center'});
+  const map = document.getElementById('research-map');
+  const find = selector => map.querySelector(selector);
+  const wrap = find('.rgraph-wrap');
+  const tools = find('.rg-tools');
+  const filter = find('.rg-tools select');
+  const stage = find('.rgraph-stage');
+  const graph = find('.rgraph');
+  const topics = [...graph.querySelectorAll('.rg-node')];
+  const edges = [...graph.querySelectorAll('.rg-edge')];
+  const picker = find('#rg-topic');
+  const related = find('.rg-related');
+  const action = find('.rg-action');
+  const clear = find('.rg-kicker button');
+  const heading = find('.rg-info h2');
+  const [plus, minus] = map.querySelectorAll('.rg-zoom button');
+  const full = find('.rg-full');
+  let selected, scale = 1;
+
+  function showView(view){
+    grid.hidden = view !== 'tree';
+    wrap.hidden = tools.hidden = !grid.hidden;
+    find('figcaption').hidden = grid.hidden;
+    map.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === view));
+    if (grid.hidden){
+      if (document.getElementById(location.hash.slice(1))?.closest('#rmapGrid'))
+        history.replaceState(null, '', location.pathname + location.search);
+      center();
     }
+    else { draw(); reveal(); }
   }
-  var map = document.getElementById('research-map');
-  var viewBtns = Array.prototype.slice.call(map.querySelectorAll('.rmap-views button'));
-  var relWrap = map.querySelector('.rgraph-wrap');
-  var relStage = relWrap.querySelector('.rgraph-stage');
-  var graphWasMobile = window.innerWidth <= 620;
-  var animateGraph = null, startConstellation = null, stopConstellation = null, curView = 'relations';
-  function centerMobileGraph(){
-    if (!relStage || window.innerWidth > 620) return;
-    relStage.scrollLeft = Math.max(0, (relStage.scrollWidth - relStage.clientWidth) / 2);
+  map.querySelectorAll('[data-view]').forEach(b => b.onclick = () => showView(b.dataset.view));
+
+  function center(){
+    const point = selected?.transform.baseVal.getItem(0).matrix;
+    stage.scrollLeft = (point ? point.e / 900 : .5) * graph.clientWidth - stage.clientWidth / 2;
+    stage.scrollTop = (point ? point.f / 560 : .5) * graph.clientHeight - stage.clientHeight / 2;
   }
-  function showView(v){
-    var changed = (v !== curView);
-    curView = v;
-    grid.hidden = (v !== 'tree');
-    relWrap.hidden = (v !== 'relations');
-    viewBtns.forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.view === v)); });
-    if (v === 'relations') requestAnimationFrame(centerMobileGraph);
-    if (v === 'tree'){
-      draw();
-      if (stopConstellation) stopConstellation(true);
-    }
-    if (!changed){
-      if (v === 'relations' && startConstellation) startConstellation();
-      return;
-    }
-    if (reduce) return;
-    var shown = (v === 'tree') ? grid : relWrap;
-    shown.classList.remove('v-in');
-    shown.getBoundingClientRect();
-    shown.classList.add('v-in');
-    if (v === 'relations' && animateGraph) animateGraph();
+  function zoom(value){
+    scale = value;
+    graph.style.width = scale * 100 + '%';
+    graph.style.minWidth = scale * 760 + 'px';
+    minus.disabled = scale <= 1;
+    plus.disabled = scale >= 2;
+    center();
   }
-  viewBtns.forEach(function(b){
-    b.addEventListener('click', function(){ showView(b.dataset.view); });
+  plus.onclick = () => zoom(scale + .25);
+  minus.onclick = () => zoom(scale - .25);
+  full.hidden = !document.fullscreenEnabled;
+  full.onclick = async () => {
+    try {
+      if (document.fullscreenElement === map) await document.exitFullscreen();
+      else await map.requestFullscreen();
+    } catch { full.hidden = true; }
+  };
+  document.addEventListener('fullscreenchange', () => {
+    full.setAttribute('aria-label', document.fullscreenElement === map ? 'Exit fullscreen' : 'Enter fullscreen');
+    center();
   });
 
-  var rg = map.querySelector('svg.rgraph');
-  if (rg){
-    var rEdges = Array.prototype.slice.call(rg.querySelectorAll('.rg-edge'));
-    var rNodes = Array.prototype.slice.call(rg.querySelectorAll('.rg-node'));
-    var rSignals = Array.prototype.slice.call(rg.querySelectorAll('.rg-signal'));
-    var rListNodes = Array.prototype.slice.call(map.querySelectorAll('.rgraph-list button'));
-    var nodeById = {};
-    rNodes.forEach(function(n){ nodeById[n.getAttribute('data-id')] = n; });
-    function endpoints(el){
-      return [nodeById[el.getAttribute('data-from')], nodeById[el.getAttribute('data-to')]];
+  function neighbors(id){
+    const links = new Set();
+    for (const edge of edges){
+      if (edge.classList.contains('excluded')) continue;
+      const {from,to} = edge.dataset;
+      if (from === id) links.add(to);
+      if (to === id) links.add(from);
     }
-    function basePoint(n){
-      return {x:parseFloat(n.getAttribute('data-x')), y:parseFloat(n.getAttribute('data-y')),
-        r:parseFloat(n.getAttribute('data-radius')) || 0};
-    }
-    function trimLine(a,b){
-      var dx = b.x-a.x, dy = b.y-a.y, len = Math.sqrt(dx*dx+dy*dy) || 1;
-      var ux = dx/len, uy = dy/len;
-      return {
-        a:{x:a.x+ux*(a.r+7), y:a.y+uy*(a.r+7)},
-        b:{x:b.x-ux*(b.r+7), y:b.y-uy*(b.r+7)}
-      };
-    }
-    function curveGeometry(a,b,bend){
-      var segment = trimLine(a,b);
-      var dx = segment.b.x-segment.a.x, dy = segment.b.y-segment.a.y;
-      var len = Math.sqrt(dx*dx+dy*dy) || 1;
-      return {
-        a:segment.a, b:segment.b,
-        c:{x:(segment.a.x+segment.b.x)/2-dy/len*bend,
-          y:(segment.a.y+segment.b.y)/2+dx/len*bend}
-      };
-    }
-    function curvePoint(g,p){
-      var q = 1-p;
-      return {x:q*q*g.a.x+2*q*p*g.c.x+p*p*g.b.x,
-        y:q*q*g.a.y+2*q*p*g.c.y+p*p*g.b.y};
-    }
-    function updateLinks(points, elapsed){
-      rEdges.forEach(function(e){
-        var pair = endpoints(e), a = points[pair[0].getAttribute('data-id')], b = points[pair[1].getAttribute('data-id')];
-        var g = curveGeometry(a,b,parseFloat(e.getAttribute('data-bend')) || 0);
-        e.setAttribute('d','M'+g.a.x+' '+g.a.y+'Q'+g.c.x+' '+g.c.y+' '+g.b.x+' '+g.b.y);
-      });
-      rSignals.forEach(function(s){
-        var pair = endpoints(s), a = points[pair[0].getAttribute('data-id')], b = points[pair[1].getAttribute('data-id')];
-        var g = curveGeometry(a,b,parseFloat(s.getAttribute('data-bend')) || 0);
-        var phase = parseFloat(s.getAttribute('data-phase')) || 0;
-        var p = (elapsed / (5200 + phase*110) + phase*.137) % 1;
-        var point = curvePoint(g,p);
-        s.setAttribute('cx', point.x);
-        s.setAttribute('cy', point.y);
-        s.style.opacity = String(Math.sin(Math.PI*p)*.9);
-      });
-    }
-    function resetConstellation(){
-      var points = {};
-      rNodes.forEach(function(n){
-        var p = basePoint(n);
-        n.setAttribute('transform','translate('+p.x+' '+p.y+')');
-        points[n.getAttribute('data-id')] = p;
-      });
-      updateLinks(points, 0);
-      rSignals.forEach(function(s){ s.style.opacity = '0'; });
-    }
-    var motionFrame = 0, motionEpoch = 0, constellationVisible = true;
-    function canMove(){
-      return !reduce && curView === 'relations' && constellationVisible &&
-        document.visibilityState !== 'hidden' && window.innerWidth > 620;
-    }
-    function moveConstellation(now){
-      if (!canMove()){ motionFrame = 0; return; }
-      var elapsed = now-motionEpoch, points = {};
-      rNodes.forEach(function(n,i){
-        var base = basePoint(n), phase = i*.83, scale = n.classList.contains('core') ? .55 : 1;
-        var dx = (Math.sin(elapsed/2600+phase)-Math.sin(phase))*2.2*scale;
-        var dy = (Math.cos(elapsed/3100+phase)-Math.cos(phase))*1.8*scale;
-        var p = {x:base.x+dx, y:base.y+dy, r:base.r};
-        n.setAttribute('transform','translate('+p.x.toFixed(2)+' '+p.y.toFixed(2)+')');
-        points[n.getAttribute('data-id')] = p;
-      });
-      updateLinks(points, elapsed);
-      motionFrame = requestAnimationFrame(moveConstellation);
-    }
-    startConstellation = function(){
-      if (!canMove() || motionFrame) return;
-      motionEpoch = performance.now();
-      rg.setAttribute('data-motion','true');
-      motionFrame = requestAnimationFrame(moveConstellation);
-    };
-    stopConstellation = function(reset){
-      if (motionFrame) cancelAnimationFrame(motionFrame);
-      motionFrame = 0;
-      rg.removeAttribute('data-motion');
-      if (reset) resetConstellation();
-    };
-    var parents = {}, children = {};
-    rNodes.forEach(function(n){
-      var id = n.getAttribute('data-id');
-      parents[id] = []; children[id] = [];
-    });
-    rEdges.forEach(function(e){
-      var from = e.getAttribute('data-from'), to = e.getAttribute('data-to');
-      parents[to].push(from);
-      children[from].push(to);
-    });
-    function addAncestors(id,keep){
-      if (keep[id]) return;
-      keep[id] = 1;
-      parents[id].forEach(function(parent){ addAncestors(parent,keep); });
-    }
-    function setFocus(id){
-      if (!id){
-        rg.removeAttribute('data-focus');
-        rEdges.concat(rNodes).forEach(function(el){ el.classList.remove('hl'); });
-        return;
-      }
-      rg.setAttribute('data-focus','');
-      var keep = {}, seeds = [id].concat(parents[id],children[id]);
-      seeds.forEach(function(seed){ addAncestors(seed,keep); });
-      rEdges.forEach(function(e){
-        var on = !!keep[e.getAttribute('data-from')] && !!keep[e.getAttribute('data-to')];
-        e.classList.toggle('hl', on);
-      });
-      rNodes.forEach(function(n){ n.classList.toggle('hl', !!keep[n.getAttribute('data-id')]); });
-    }
-    function openTargets(value){
-      var ids = (value || '').split(' ').filter(Boolean);
-      if (!ids.length) return;
-      showView('tree');
-      ids.forEach(function(i){
-        var d = document.getElementById(i);
-        if (d) for (var el = d; el; el = el.parentElement && el.parentElement.closest('details')) el.open = true;
-      });
-      var first = document.getElementById(ids[0]);
-      if (!first) return;
-      /* The graph view is now hidden, so move keyboard focus to the opened branch's summary
-         and centre that summary, so the focus ring stays on screen even for a long branch */
-      var sum = first.querySelector(':scope > summary') || first;
-      sum.scrollIntoView({block:'center'});
-      if (sum.focus) sum.focus({preventScroll:true});
-    }
-    rNodes.forEach(function(n){
-      var id = n.getAttribute('data-id');
-      n.addEventListener('mouseenter', function(){
-        if (stopConstellation) stopConstellation(true);
-        setFocus(id);
-      });
-      n.addEventListener('mouseleave', function(){
-        setFocus(null);
-        if (startConstellation) startConstellation();
-      });
-      n.addEventListener('focus', function(){ setFocus(id); });
-      n.addEventListener('blur', function(){ setFocus(null); });
-      function act(){ openTargets(n.getAttribute('data-open')); }
-      n.addEventListener('click', act);
-      n.addEventListener('keydown', function(ev){
-        if (ev.key === 'Enter' || ev.key === ' '){ ev.preventDefault(); act(); }
-      });
-    });
-    rListNodes.forEach(function(n){
-      n.addEventListener('click', function(){ openTargets(n.getAttribute('data-open')); });
-    });
-
-    /* Entering the relations view: the constellation settles, then shifts into slow live motion. */
-    var gRun = 0;
-    animateGraph = function(){
-      var run = ++gRun;
-      rNodes.forEach(function(n){ n.classList.remove('rg-in'); });
-      rEdges.forEach(function(e){
-        e.style.transition = ''; e.style.strokeDasharray = ''; e.style.strokeDashoffset = '';
-      });
-      rg.getBoundingClientRect();
-      rNodes.forEach(function(n,i){
-        n.style.setProperty('--d', (i*30) + 'ms');
-        n.classList.add('rg-in');
-      });
-      rEdges.forEach(function(e,i){
-        var L = e.getTotalLength() || 1;
-        e.style.strokeDasharray = L + ' ' + L;
-        e.style.strokeDashoffset = L;
-        e.getBoundingClientRect();
-        e.style.transition = 'stroke-dashoffset .55s ease-out ' + (i*25) + 'ms';
-        e.style.strokeDashoffset = '0';
-      });
-      setTimeout(function(){
-        if (run !== gRun) return;
-        rNodes.forEach(function(n){ n.classList.remove('rg-in'); n.style.removeProperty('--d'); });
-        rEdges.forEach(function(e){
-          e.style.transition = ''; e.style.strokeDasharray = ''; e.style.strokeDashoffset = '';
-        });
-        if (startConstellation) startConstellation();
-      }, 600 + rEdges.length*25);
-    };
-    if ('IntersectionObserver' in window){
-      var rgIo = new IntersectionObserver(function(en){
-        constellationVisible = en[0].isIntersecting;
-        if (constellationVisible){
-          if (startConstellation) startConstellation();
-        } else if (stopConstellation) stopConstellation(true);
-      }, {threshold:.08});
-      rgIo.observe(map);
-    }
-    document.addEventListener('visibilitychange', function(){
-      if (document.visibilityState === 'hidden'){
-        if (stopConstellation) stopConstellation(true);
-      } else if (startConstellation) startConstellation();
-    });
-    window.addEventListener('resize', function(){
-      var graphIsMobile = window.innerWidth <= 620;
-      if (curView === 'relations' && graphIsMobile && !graphWasMobile)
-        requestAnimationFrame(centerMobileGraph);
-      graphWasMobile = graphIsMobile;
-      if (canMove()){
-        if (startConstellation) startConstellation();
-      } else if (stopConstellation) stopConstellation(true);
-    });
-    rg.addEventListener('focusin', function(){
-      if (stopConstellation) stopConstellation(true);
-    });
-    rg.addEventListener('focusout', function(){
-      setTimeout(function(){
-        if (!rg.contains(document.activeElement) && startConstellation) startConstellation();
-      },0);
-    });
-    resetConstellation();
+    return links;
   }
-
-  if ('IntersectionObserver' in window && !reduce){
-    var io = new IntersectionObserver(function(en){
-      if (en[0].isIntersecting){ io.disconnect(); reveal(); }
-    }, {threshold:0.12});
-    io.observe(grid);
-  } else {
-    reveal();
+  function highlight(node){
+    const id = node?.dataset.id;
+    const links = neighbors(id);
+    for (const edge of edges){
+      edge.classList.toggle('hl', [edge.dataset.from,edge.dataset.to].includes(id));
+    }
+    for (const n of topics) n.classList.toggle('muted', !!node && n !== node && !links.has(n.dataset.id));
+    graph.toggleAttribute('data-focus', !!node);
   }
+  function select(node){
+    selected = node;
+    const {id,name,meta,open} = node?.dataset || {};
+    topics.forEach(n => n.setAttribute('aria-pressed', n === node));
+    highlight(node);
+    picker.value = id || '';
+    clear.hidden = !node;
+    heading.textContent = node ? name : 'Explore the map';
+    find('.rg-meta span').textContent = meta || 'Select a topic to explore its connections.';
+    find('.rg-meta svg').style.display = meta?.includes('publication') ? '' : 'none';
+    const art = ['underwater','voids','msink','kconn'].includes(id) ? 'waves' :
+      ['quantum','molecular','ml','param'].includes(id) ? 'orbits' : 'network';
+    map.querySelectorAll('[data-art]').forEach(g => g.style.display = g.dataset.art === art ? '' : 'none');
+    const links = neighbors(id);
+    find('.rg-info label').textContent = node ? 'Related topics' : 'Research topics';
+    related.replaceChildren();
+    for (const n of topics){
+      if (node ? !links.has(n.dataset.id) : n.classList.contains('excluded')) continue;
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = n.dataset.name;
+      button.onclick = () => { select(n); center(); heading.focus(); };
+      related.append(button);
+    }
+    related.scrollTop = 0;
+    action.textContent = !open ? 'View overview' : node.classList.contains('exploratory') ?
+      'View research direction' : node.classList.contains('topic') ? 'View publication groups' : 'View publications';
+  }
+  for (const n of topics){
+    n.onmouseenter = n.onfocus = () => highlight(n);
+    n.onmouseleave = n.onblur = () => highlight(selected);
+    n.onclick = () => {
+      select(n);
+      if (window.matchMedia('(max-width: 960px)').matches) heading.focus();
+    };
+    n.onkeydown = e => {
+      if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); n.onclick(); heading.focus(); }
+    };
+  }
+  clear.onclick = () => { select(null); heading.focus(); };
+  picker.onchange = () => { select(topics.find(n => n.dataset.id === picker.value)); center(); };
+  function applyFilter(){
+    for (const edge of edges){
+      const group = edge.classList.contains('dashed') ? 'frontier' : 'published';
+      edge.classList.toggle('excluded', filter.value !== 'all' && filter.value !== group);
+    }
+    for (const n of topics){
+      const excluded = !neighbors(n.dataset.id).size;
+      n.classList.toggle('excluded', excluded);
+      picker.querySelector('option[value="' + n.dataset.id + '"]').disabled = excluded;
+    }
+    select(selected && !selected.classList.contains('excluded') ? selected : null);
+    center();
+  }
+  filter.onchange = applyFilter;
+  function reset(){
+    filter.value = 'all';
+    selected = find('[data-id="underwater"]');
+    applyFilter();
+    zoom(1);
+  }
+  find('.rg-reset').onclick = reset;
 
+  function openTargets(ids){
+    const targets = ids.map(id => document.getElementById(id)).filter(Boolean);
+    openingTargets = true;
+    grid.querySelectorAll('details[open]').forEach(d => d.open = false);
+    for (const d of targets){
+      d.open = true;
+      d.parentElement.closest('details')?.setAttribute('open','');
+      d.querySelectorAll('details').forEach(sub => sub.open = true);
+    }
+    showView('tree');
+    const hash = targets.length ? '#' + targets[0].id : '';
+    history.replaceState(null, '', location.pathname + location.search + hash);
+    requestAnimationFrame(() => { openingTargets = false; });
+    const first = targets[0]?.querySelector('summary') || find('[data-view="tree"]');
+    first.focus({preventScroll:true});
+    first.scrollIntoView({block:'center'});
+  }
+  action.onclick = () => openTargets(selected?.dataset.open?.split(' ') || []);
+  reset();
+  if ('ResizeObserver' in window) new ResizeObserver(center).observe(stage);
+  const target = document.getElementById(location.hash.slice(1));
+  if (target?.matches('#research-map details')) openTargets([target.id]);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
   draw();
 })();

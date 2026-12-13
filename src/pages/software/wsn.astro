@@ -1,41 +1,81 @@
 ---
+import scenarios from '../../../data/wsn.json';
+const deployments = scenarios.filter(s => s.points.length === 17 && s.limit === 1).map(({seed, points}) => ({seed, points}));
+import katex from 'katex';
 import Academic from '../../layouts/Academic.astro';
+const model = String.raw`\begin{aligned}
+\min_{f,y,z}\quad & z \\
+\sum_j f_{ij}-\sum_j f_{ji} &= g_i && i\in S \\
+\sum_j c_{ij} f_{ij}+ c_r\sum_j f_{ji} &\le 10^6 E_i z && i\in S \\
+\sum_j y_{ij} &\le K && i\in S \\
+0\le f_{ij} &\le G y_{ij} && (i,j)\in A \\
+y_{ij} &\in \{0,1\},\quad z\ge 0
+\end{aligned}`;
+const energy = String.raw`c_{ij}=0.05+10^{-4}d_{ij}^{4},\qquad c_r=0.05,\qquad T^*=1/z^*`;
+const typeset = (tex: string) => katex.renderToString(tex, {displayMode:true, output:'mathml'});
 ---
 <Academic title="Wireless sensor network simulator – Hüseyin Uğur Yıldız"
   description="Explore how routing, battery capacity and sensing rate affect wireless sensor network lifetime.">
-<div class="shell wsn">
+<div class="shell wsn" data-deployments={JSON.stringify(deployments)}>
   <header class="pagehead">
     <a href="/software/">← Software</a>
     <h1>Wireless sensor network simulator</h1>
-    <p class="lede">Follow data to the base station. The network reaches its lifetime when the first sensor runs out of energy.</p>
+    <p class="lede">Drag a sensor to reroute the network, or select it to adjust its battery and data rate. Run the simulation until the first battery runs out.</p>
   </header>
   <noscript>Enable JavaScript to run this simulation.</noscript>
   <section class="wsn-panel" aria-label="Network simulation">
     <div class="wsn-map">
+      <svg class="wsn-sea" aria-hidden="true" viewBox="0 0 800 640" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="ocean" x2="0" y2="1">
+            <stop stop-color="#267e90"/><stop offset=".22" stop-color="#10465e"/>
+            <stop offset=".7" stop-color="#09283e"/><stop offset="1" stop-color="#061525"/>
+          </linearGradient>
+          <linearGradient id="light" x2=".3" y2="1">
+            <stop stop-color="#92f6f2" stop-opacity=".24"/><stop offset="1" stop-color="#92f6f2" stop-opacity="0"/>
+          </linearGradient>
+          <path id="kelp" d="M0 0Q-18 -30 -7 -68Q-10 -40 1 -23Q9 -52 5 -93Q18 -54 7 -20Q20 -45 30 -48Q12 -26 9 0Z"/>
+        </defs>
+        <rect width="800" height="640" fill="url(#ocean)"/>
+        <path fill="url(#light)" d="M126 0H252L52 428H0V238Z M270 0H308L176 380H96Z M355 0H526L416 485H224Z M570 0H605L582 320H490Z"/>
+        {Array.from({length:9},(_,i)=><path d={`M0 ${i*3} q50 -9 100 0 t100 0t100 0t100 0t100 0t100 0t100 0t100 0`} stroke="#a6ede8" opacity={.32-i*.035} fill="none"/>)}
+        {Array.from({length:95},(_,i)=><circle cx={(i*313)%800} cy={(i*i*71)%600} r={.6+i%3*.5} fill="#b9ebed" opacity=".23"/>)}
+        <path fill="#15445a" d="M0 475L76 506L132 557L275 580L465 566L625 570L751 486L800 472V640H0Z"/>
+        <path fill="#0d3046" d="M0 505Q158 601 352 580T800 512V640H0Z"/>
+        <g fill="#061725">
+          {[6,29,48,87,717,745,761,787].map((x,i)=><use href="#kelp" transform={`translate(${x} ${550+i%4*8}) scale(${i%2 ? -.8 : 1} ${.6+i%3*.4})`}/>)}
+          <path d="M0 526Q75 548 135 571T400 603T670 568L800 523V640H0Z"/>
+        </g>
+      </svg>
       <div class="wsn-row"><strong>Network topology</strong><span id="wsn-state" role="status">Ready</span></div>
-      <svg id="wsn-field" viewBox="-234 -234 468 468" role="img" aria-label="Sensor routes to the central base station. The table below lists all flows and remaining batteries.">
-        { [50,100,150,200].map(r => <circle r={r} fill="none" stroke="var(--hairline-strong)" stroke-dasharray={r===200 ? 'none':'3 5'}/>) }
-        <path d="M-200 0H200 M0 -200V200" stroke="var(--hairline)" stroke-dasharray="4 5"/>
+      <div id="wsn-position">Drag a sensor or use the arrow keys.</div>
+      <svg id="wsn-field" viewBox="-250 -250 500 510" role="group" aria-label="Sensor routes. Drag a numbered sensor or use arrow keys to move it. Shift moves five metres.">
+        {[55,110,165,220].map(r => <circle r={r} fill="none" stroke="#c0eeff" opacity={r===220 ? '.35':'.19'} stroke-dasharray={r===220 ? 'none':'3 6'}/>)}
         <g id="wsn-network"></g>
       </svg>
-      <div class="wsn-key"><span>● Sensor</span><span>◆ Base station</span><span>→ Data flow</span><span>Radius 100 m</span></div>
+      <div class="wsn-key"><span>● Sensor</span><span>◆ Base station</span><span>→ Data flow</span><span>100 m radius</span></div>
     </div>
     <div class="wsn-settings">
       <div class="wsn-row"><strong>Parameters</strong><button id="wsn-reset">Reset</button></div>
       <label class="wsn-row">Deployment
         <select id="wsn-seed">{[147,91,373].map(s => <option value={s}>Seed {s}</option>)}</select>
       </label>
-      <label class="wsn-row">Outgoing links per sensor
-        <select id="wsn-limit">{[2,1,7].map(k => <option value={k}>Up to {k}</option>)}</select>
+      <label class="wsn-row">Outgoing links
+        <select id="wsn-limit">{[1,2,3,4,5,6,7].map(k => <option value={k} selected={k===2}>Up to {k}</option>)}</select>
       </label>
       {[
-        ['count','Sensors',8,16,4,12,''],
-        ['energy','Battery per sensor',1,20,1,10,' J'],
-        ['rate','Data per sensor',1,10,1,1,' B/s']
+        ['count','Sensors',8,16,1,12,''],
+        ['energy','Initial battery',1,20,1,10,' J'],
+        ['rate','Data generation',0.5,10,0.5,1,' B/s']
       ].map(([key,label,min,max,step,value,unit]) =>
+        <>
+        {key === 'energy' && <label class="wsn-row wsn-target">Edit settings for
+          <select id="wsn-target"><option value="0">All sensors</option></select>
+        </label>}
         <label><span class="wsn-row">{label}<b data-unit={unit}>{value}{unit}</b></span>
           <input id={'wsn-'+key} type="range" min={min} max={max} step={step} value={value}/>
-        </label>)}
+        </label></>)}
+      <button class="btn btn-primary" id="wsn-optimize">Optimize</button>
       <div class="wsn-results">
         <div>Network lifetime<strong id="wsn-life"></strong></div>
         <div>Data received<strong id="wsn-total"></strong></div>
@@ -48,18 +88,42 @@ import Academic from '../../layouts/Academic.astro';
       <select id="wsn-speed" aria-label="Playback speed">{[50,100,250,500].map(x => <option value={x} selected={x===250}>{x}×</option>)}</select>
     </div>
   </section>
+  <div class="wsn-report" aria-label="Optimization results" role="group">
+    <div>HiGHS status<strong id="wsn-mode" role="status"></strong></div>
+    <div>Objective z (s⁻¹)<strong id="wsn-objective"></strong></div>
+    <div>Optimality gap<strong id="wsn-gap"></strong></div>
+    <div>Solve time<strong id="wsn-duration"></strong></div>
+    <div>First depleted<strong id="wsn-first"></strong></div>
+  </div>
   <p id="wsn-note" role="status"></p>
   <details><summary>Sensor batteries and outgoing flows</summary>
-    <table><thead><tr><th>Sensor</th><th>Battery</th><th>Destination → rate (B/s)</th></tr></thead><tbody id="wsn-table"></tbody></table>
+    <div class="wsn-scroll"><table><thead><tr><th>Sensor</th><th>Remaining</th><th>Initial (J)</th><th>Source (B/s)</th><th>Destination → rate (B/s)</th></tr></thead><tbody id="wsn-table"></tbody></table></div>
   </details>
   <details><summary>Model and assumptions</summary>
-    <p>Gurobi solved 27 routing scenarios in advance using the
-      <a href="https://github.com/huguryildiz/wsn-opt-python/blob/e3d4a95453f4525ad9c32ba8917cd608196c47c6/main.py" rel="noopener">Python lifetime model</a>.
-      The three seeds were selected for visual clarity. Each deployment uses a 100 m disc and a central, externally powered base station.</p>
-    <p>Sending one byte over a distance of <i>d</i> metres costs 50 + 0.1<i>d</i>⁴ nJ. Receiving one byte costs 50 nJ.
-      Each sensor forwards all incoming data and generates its own. The model assumes continuous, lossless flows and ignores idle power.</p>
-    <p>For equal batteries and uniform generation rates, doubling capacity doubles lifetime and doubling the rate halves it.
-      The browser rescales the solved flows and energy use accordingly. Moving dots indicate direction. Line width indicates relative traffic. Playback at 250× advances 250 simulated seconds per second.</p>
+    <h2>Maximum network lifetime</h2>
+    <p>Each sensor in <i>S</i> generates <i>gᵢ</i> bytes per second and starts with <i>Eᵢ</i> joules.
+      The directed arcs <i>A</i> connect each sensor to every other sensor and to the externally powered base station (0).
+      Sums run over available arcs. Total generation <i>G</i> is the sum of all source rates.</p>
+    <div class="wsn-scroll wsn-math" tabindex="0" set:html={typeset(model)}></div>
+    <p>The flow <i>fᵢⱼ</i> (B/s) can use a link only if <i>yᵢⱼ</i> is one. Each sensor may use at most <i>K</i> outgoing links.
+      Minimizing the largest fraction of battery consumed per second, <i>z</i>, maximizes lifetime in seconds.
+      A cycle-free solution needs at most <i>G</i> on any link.</p>
+    <div class="wsn-scroll wsn-math" tabindex="0" set:html={typeset(energy)}></div>
+    <p>Transmission and reception costs are in µJ per byte. Distances are in metres. The underwater illustration is schematic.
+      The fourth-power distance law does not model acoustic propagation. Flows are continuous and lossless. Idle power is excluded.</p>
+    <p><a href="https://github.com/ERGO-Code/highs-js" rel="noopener">HiGHS</a> solves the model locally in your browser
+      (<a href="/assets/highs/LICENSE.txt">license</a>). The three deployments use the first selected sensors from each seeded sample.
+      Dragging a sensor automatically starts a new optimization on release. Arrow keys move a focused sensor by 1 m, or 5 m with Shift.
+      The base station stays at the origin. For legibility, the editor keeps sensors within 100 m of the base, at least 21 m from it and 18 m apart.
+      Reset restores the original layouts and parameters.
+      Each optimization uses the current battery capacities and source rates. If the unrestricted flow optimum meets the link limit,
+      it also solves the constrained problem. Otherwise, HiGHS solves the mixed-integer model with a 10-second search limit.
+      A feasible solution at the time limit may be suboptimal. The gap refers to the minimization of <i>z</i>.</p>
+    <p>A final linear program minimizes total energy on the selected links within a relative tolerance of 10⁻⁸ of the best peak drain.
+      Reported time includes this step and excludes loading. Line width indicates relative traffic.
+      The <a href="https://github.com/huguryildiz/wsn-opt-python/blob/e3d4a95453f4525ad9c32ba8917cd608196c47c6/main.py" rel="noopener">Python model</a>
+      provides the uniform reference cases.</p>
+    <details><summary>LaTeX source</summary><pre>{model + '\n\n' + energy}</pre></details>
   </details>
 </div>
 <script>import '../../scripts/wsn.js';</script>

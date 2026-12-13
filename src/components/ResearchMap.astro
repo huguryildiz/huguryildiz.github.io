@@ -14,9 +14,20 @@ const pubCount = (area: any) => (area.groups ?? []).reduce((n: number, g: any) =
 const pubHref = (url: string) => url;
 ---
 <figure class="rmap" id="research-map">
+  <div class="rg-bar">
   <div class="rmap-views" role="group" aria-label="Map view">
     <button type="button" data-view="tree" aria-pressed="false">Overview</button>
-    <button type="button" data-view="relations" aria-pressed="true">Topic relations</button>
+    <button type="button" data-view="relations" aria-pressed="true">Research Map</button>
+  </div>
+  <div class="rg-tools">
+    <select aria-label="Filter connections">
+      <option value="all">All topics</option>
+      <option value="published">Published</option>
+      <option value="frontier">Ongoing / exploratory</option>
+    </select>
+    <button type="button" class="rg-reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg>Reset view</button>
+    <button type="button" class="rg-full" aria-label="Enter fullscreen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7m0-7-7 7M10 21H3v-7m0 7 7-7"/></svg></button>
+  </div>
   </div>
   <div class="rmap-grid" id="rmapGrid" hidden>
     <svg class="rmap-wires" aria-hidden="true" focusable="false"></svg>
@@ -69,18 +80,9 @@ const pubHref = (url: string) => url;
     })}
   </div>
   <div class="rgraph-wrap">
-    <div class="rgraph-key" aria-hidden="true">
-      <span><i class="solid"></i>publication-backed</span>
-      <span><i class="frontier"></i>ongoing / exploratory</span>
-    </div>
-    <p class="rgraph-pan-hint" id="rgraphPanHint">Swipe horizontally to explore the full map.</p>
+    <div class="rg-chart">
     <div class="rgraph-stage" aria-describedby="rgraphPanHint">
       <svg class="rgraph" viewBox="0 0 900 560" role="group" aria-label="Research constellation: shared topics connecting the research areas">
-        <defs>
-          <filter id="rgGlow" x="-100%" y="-100%" width="300%" height="300%">
-            <feGaussianBlur stdDeviation="6"/>
-          </filter>
-        </defs>
         <g class="rg-contours" aria-hidden="true">
           <path d="M18 108C86 22 213 31 277 76s129 27 188-8 168-54 246-8 126 40 171 6"/>
           <path d="M6 169c83-75 180-72 252-26s145 38 211 1 155-56 238-13 130 51 180 17"/>
@@ -92,67 +94,71 @@ const pubHref = (url: string) => url;
         <g class="rg-edges" aria-hidden="true">
           {rel.edges.map((edge) => {
             const source = nodeById(edge.from), target = nodeById(edge.to);
+            const dx = target.x - source.x, dy = target.y - source.y;
+            const bend = (edge.bend ?? 0) / Math.hypot(dx, dy);
+            const cx = source.x + dx / 2 - dy * bend, cy = source.y + dy / 2 + dx * bend;
             return (
           <path class={`rg-edge${edge.status === 'frontier' ? ' dashed' : ''}`}
             data-from={edge.from} data-to={edge.to}
-            data-e={`${edge.from} ${edge.to}`} data-bend={edge.bend ?? 0}
-            d={`M${source.x} ${source.y}L${target.x} ${target.y}`}/>
+            d={`M${source.x} ${source.y}Q${cx} ${cy} ${target.x} ${target.y}`}/>
             );
           })}
-        </g>
-        <g class="rg-signals" aria-hidden="true">
-          {rel.edges.map((edge, i) => edge.signal && (
-          <circle class={`rg-signal${edge.status === 'frontier' ? ' frontier' : ''}`}
-            data-from={edge.from} data-to={edge.to}
-            data-e={`${edge.from} ${edge.to}`} data-bend={edge.bend ?? 0}
-            data-phase={i} r="2.4"/>
-          ))}
         </g>
         <g class="rg-nodes">
-          {rel.nodes.map((node, i) => {
-            // Nodes that open an area are buttons; the rest are plain groups
-            const openAttrs = node.open
-              ? { 'data-open': node.open.join(' '), tabindex: '0', role: 'button' }
-              : { tabindex: '-1', focusable: 'false', role: 'group' };
-            return (
-          <g class={`rg-node ${node.type ?? ''} ${node.status ?? ''}`} data-id={node.id}
-            {...openAttrs}
-            aria-label={node.aria} data-x={node.x} data-y={node.y} data-radius={node.radius}
-            transform={`translate(${node.x} ${node.y})`}
-            style={`--sx:${node.start_x}px;--sy:${node.start_y}px;--d:${i * 38}ms`}>
-            <g class="rg-node-body">
-              {node.open && <circle class="rg-hit" r={node.radius + 19}/>}
-              <circle class="rg-halo" r={node.radius + 10} filter="url(#rgGlow)"/>
-              <circle class="rg-ring" r={node.radius + 6}/>
+          {rel.nodes.map((node) => (
+          <g class={`rg-node ${node.type} ${node.status ?? ''}`} data-id={node.id}
+            data-name={node.label_lines.join(' ')} data-meta={node.meta} data-open={node.open?.join(' ')}
+            role="button" tabindex="0" aria-pressed="false" aria-label={node.aria.split(';')[0]}
+            transform={`translate(${node.x} ${node.y})`}>
+              <circle class="rg-hit" r={node.radius + 15}/>
+              <circle class="rg-ring" r={node.radius + 5}/>
               <circle class="rg-dot" r={node.radius}/>
               <circle class="rg-seed" r={Math.floor(node.radius / 3)}/>
-              <text class="rg-label" text-anchor="middle" y={node.label_y}>
+              <text class="rg-label" text-anchor="middle" y={node.type === 'topic' && node.label_y < 0 ? -22 : node.label_y}>
                 {node.label_lines.map((line: string, j: number) => (
-                <tspan x="0" dy={j === 0 ? undefined : '15'}>{line}</tspan>
+                <tspan x="0" dy={j === 0 ? undefined : '19'}>{line}</tspan>
                 ))}
               </text>
-              <text class="rg-meta" text-anchor="middle" y={node.meta_y}>{node.meta}</text>
-            </g>
           </g>
-            );
-          })}
+          ))}
         </g>
       </svg>
+      <span id="rgraphPanHint" class="sr-only">Scroll to explore the map or use the topic selector.</span>
     </div>
-    <ul class="rgraph-list" aria-label="Research areas and shared topics">
-      {rel.nodes.filter((node) => node.open).map((node) => (
-      <li>
-        <button type="button" data-open={node.open.join(' ')}>
-          <span>{node.label_lines.join(' ')}</span>
-          <small>{node.meta}</small>
-        </button>
-      </li>
-      ))}
-    </ul>
+    <div class="rg-foot">
+      <div class="rg-zoom">
+        <button type="button" aria-label="Zoom in">+</button>
+        <button type="button" aria-label="Zoom out">−</button>
+      </div>
+      <div class="rgraph-key"><span>Published</span><span>Ongoing / exploratory</span></div>
+    </div>
+    </div>
+    <aside class="rg-info" aria-label="Topic details">
+      <div class="rg-kicker">Selected topic <button type="button" aria-label="Clear selection">×</button></div>
+      <svg class="rg-art" viewBox="0 0 300 68" aria-hidden="true">
+        <g data-art="waves">
+          {Array.from({length:19},(_,i) => <path d={`M0 ${42+i} Q34 ${28+i*2} 68 ${42+i} C110 ${60+i} ${114+i*2} ${-13+i*3} 177 ${10+i*2.8} C${145+i*2} ${7+i*3} 173 ${62+i/2} 218 ${39+i} S270 ${40+i} 300 ${31+i*1.6}`}/>)}
+        </g>
+        <g data-art="orbits">
+          {Array.from({length:14},(_,i) => <ellipse cx="150" cy="34" rx="113" ry="18" transform={`rotate(${2*i-13} 150 34)`}/>)}
+        </g>
+        <g data-art="network">
+          {Array.from({length:12},(_,i) => <path d={`M0 ${45+i} L65 ${12+i*3} 110 ${54-i*3} 180 ${8+i*4} 236 ${53-i*3} 300 ${27+i*2}`}/>)}
+        </g>
+      </svg>
+      <div aria-live="polite">
+        <h2 tabindex="-1"></h2>
+        <div class="rg-meta"><svg aria-hidden="true"><use href="#i-book"/></svg><span></span></div>
+      </div>
+      <label class="rg-kicker" for="rg-topic">Related topics</label>
+      <select id="rg-topic" aria-label="Select a research topic">
+        <option value="">Choose a topic</option>
+        {rel.nodes.map(n => <option value={n.id}>{n.label_lines.join(' ')}</option>)}
+      </select>
+      <div class="rg-related"></div>
+      <button type="button" class="rg-action">View publications</button>
+    </aside>
   </div>
-  <figcaption class="cap">Solid boxes: established lines of work, evidenced by the publication record.
-    Dashed outlines: ongoing integration and exploratory directions. Select an area to see the
-    related publications; each title links to the paper. The relations view shows how shared topics
-    connect the research areas — selecting a node jumps to its publications in the overview.</figcaption>
+  <figcaption class="cap" hidden>Open an area and a publication group to see the papers. Some groups cover more than one map topic.</figcaption>
 </figure>
 <script is:inline set:html={mapJs}></script>

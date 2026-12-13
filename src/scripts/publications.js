@@ -17,14 +17,14 @@ var PUBS = __PUBS__;
     var qmax = Math.max(qCounts.Q1, qCounts.Q2, qCounts.Q3) || 1;
     var rows = ["Q1", "Q2", "Q3"].map(function(q){
       var c = qCounts[q];
-      var w = c ? Math.max(6, Math.round(c / qmax * 100)) : 0;
+      var w = c ? c / qmax * 100 : 0;
       return '<button type="button" class="qrow" data-q="' + q + '" aria-pressed="false" ' +
         'aria-label="' + q + ' journal articles: ' + c + '. Filter to ' + q + '.">' +
         '<span class="ql">' + q + '</span>' +
         '<span class="qtrack"><span class="qbar ' + q.toLowerCase() + '" style="width:' + w + '%"></span></span>' +
         '<span class="qn">' + c + '</span></button>';
     }).join("");
-    $("#qChart").innerHTML = rows + '<div class="cap" id="qCap">Journal articles by quartile</div>';
+    $("#qChart").innerHTML = rows + '<div class="sr-only" id="qCap">Journal articles by quartile</div>';
   })();
 
   /* Publications per year — clickable bars that drive the year filter. */
@@ -47,13 +47,13 @@ var PUBS = __PUBS__;
      running totals do not collide. */
   function barsSVG(W, y0, y1, valueOf, max, o){
     var nb = y1 - y0 + 1, y;
-    var LT = 12, plotH = 34, base = LT + plotH, H = base + 16;
-    var pitch = W / nb, gap = Math.max(4, Math.min(18, pitch * 0.3)), bw = pitch - gap;
+    var LT = 17, plotH = 60, base = LT + plotH, H = base + 21;
+    var inset = 7, pitch = (W - inset * 2) / nb, gap = Math.max(4, Math.min(18, pitch * 0.3)), bw = pitch - gap;
     var body = '<line class="axline" x1="0" y1="' + base + '" x2="' + W + '" y2="' + base + '"/>';
     for (y = y0; y <= y1; y++){
-      var c = valueOf(y), i = y - y0, edge = (i % 2 === 0 || y === y1);
+      var c = valueOf(y), i = y - y0, edge = ((i % 2 === 0 && y < y1 - 1) || y === y1);
       var h = c ? Math.max(3, Math.round(c / max * plotH)) : 1.5;
-      var cx = i * pitch + pitch / 2, x = (cx - bw / 2).toFixed(1), top = base - h;
+      var cx = inset + i * pitch + pitch / 2, x = (cx - bw / 2).toFixed(1), top = base - h;
       var lab = y + ": " + c + " " + o.noun + (c === 1 ? "" : "s");
       var hit = o.pick
         ? ' data-year="' + y + '" tabindex="0" role="button" aria-pressed="false" aria-label="' +
@@ -63,7 +63,7 @@ var PUBS = __PUBS__;
       body += '<rect class="bar' + (hi ? " hi" : "") + '"' + hit + ' x="' + x +
         '" y="' + top + '" width="' + bw.toFixed(1) + '" height="' + h + '"><title>' +
         (o.title ? o.title(y, c) : lab) + '</title></rect>';
-      if (!o.sparse || edge){
+      if ((!o.sparse && pitch >= 21) || edge){
         body += '<text class="blab' + (hi ? " hi" : "") + '" x="' + cx.toFixed(1) +
           '" y="' + (top - 3) + '" text-anchor="middle">' + c.toLocaleString("en-US") + '</text>';
       }
@@ -107,9 +107,9 @@ var PUBS = __PUBS__;
     yMeta.capHTML = "Publications" +
       (cum ? ' <span class="capnote">· ' + total + ' total</span>' : "");
     $("#yearChart").classList.toggle("static", cum);
-    $("#yearChart").innerHTML = svg +
-      '<div class="capline"><div class="cap" id="yearCap">' + yMeta.capHTML + '</div>' +
-      segHTML("Publication chart scale", cum) + '</div>';
+    $("#yearChart").innerHTML =
+      '<div class="capline"><div class="sr-only" id="yearCap">' + yMeta.capHTML + '</div>' +
+      segHTML("Publication chart scale", cum) + '</div>' + svg;
   }
   var lastYW = Math.round($("#yearChart").clientWidth) || 480;
   drawYearChart(lastYW);
@@ -154,10 +154,10 @@ var PUBS = __PUBS__;
            title:function(y, c){return y + ": " + c + " citations · " +
              fmt(cMeta.cum[y - cMeta.y0]) + " cumulative";},
            aria:"Citations per year from Google Scholar, " + cMeta.y0 + " to " + cMeta.y1 + "."});
-    citeHost.innerHTML = svg +
-      '<div class="capline"><div class="cap">Citations' +
+    citeHost.innerHTML =
+      '<div class="capline"><div class="sr-only">Citations' +
       (cum ? ' <span class="capnote">· ' + fmt(total) + ' total</span>' : "") +
-      '</div>' + segHTML("Citation chart scale", cum) + '</div>';
+      '</div>' + segHTML("Citation chart scale", cum) + '</div>' + svg;
   }
   if (citeHost && CITES.length){
     lastCW = Math.round(citeHost.clientWidth) || 480;
@@ -184,7 +184,7 @@ var PUBS = __PUBS__;
     if (state.q !== "all" && p.q !== state.q) return false;
     return true;
   }
-  /* The list itself is rendered by Liquid, above. Filtering only toggles what is
+  /* The list itself is rendered by Astro, above. Filtering only toggles what is
      already in the document: an entry is hidden, never destroyed and rebuilt, so
      the outbound-click bindings survive and the record stays in the markup. */
   function render(){
@@ -203,10 +203,13 @@ var PUBS = __PUBS__;
       /* The table of contents follows the sections it points at, and disappears
          once a filter leaves a single group — a one-entry list navigates nothing. */
       var tocItem = document.getElementById("toc-" + g.dataset.group);
-      if (tocItem) tocItem.hidden = count === 0;
+      if (tocItem){
+        tocItem.hidden = count === 0;
+        tocItem.textContent = tocItem.textContent.replace(/^\d+/, String(count));
+      }
     });
     $("#pubToc").hidden = groups < 2;
-    if (window.initTocHighlight) window.initTocHighlight();
+
     $("#pubEmpty").hidden = shown !== 0;
     $("#pubCount").textContent = "Showing " + shown + " of " + PUBS.length;
     var isDefault = state.type === "all" && state.year === "all" && state.q === "all";

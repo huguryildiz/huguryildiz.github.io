@@ -28,52 +28,23 @@ const pubs = readData<any[]>('publications.yml');
   <div class="obs-copy">
     <div class="shell obs-copy-in">
       <div class="obs-idrow">
-      <figure class="portrait">
-        <img src={portrait} decoding="sync" alt="Portrait of Hüseyin Uğur Yıldız" width="126" height="126">
-        <svg class="orn" viewBox="0 0 160 160" aria-hidden="true" focusable="false">
-          <g class="oarc" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round">
-            <path d="M17.6 116 A72 72 0 0 0 147.7 104.6"/>
-            <path d="M55.4 12.3 A72 72 0 0 1 135.2 33.7"/>
-          </g>
-          <g class="oping" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round">
-            <path opacity=".35" d="M144.2 118.3 A6 6 0 0 1 138 127.2"/>
-            <path opacity=".22" d="M148.1 116.1 A10.5 10.5 0 0 1 137.2 131.6"/>
-            <path opacity=".12" d="M152 113.8 A15 15 0 0 1 136.4 136.1"/>
-          </g>
-          <g fill="currentColor">
-            <circle class="on" cx="17.6" cy="116" r="1.8"/>
-            <circle class="on" cx="55.4" cy="12.3" r="1.8"/>
-            <circle class="on" cx="135.2" cy="33.7" r="1.8"/>
-            <circle class="on onx" cx="139" cy="121.3" r="2.2"/>
-          </g>
-          <g class="osig">
-            <circle cx="80" cy="8" r="2.6" fill="currentColor"/>
-          </g>
-        </svg>
-      </figure>
+        <figure class="portrait">
+          <img src={portrait} decoding="sync" alt="Portrait of Hüseyin Uğur Yıldız" width="126" height="126">
+        </figure>
         <div class="obs-idtext">
-      <h1 id="home-h1">{person.name_display}</h1>
-      <p class="obs-role">
-        <span class="obs-role-line">{current.roles[0].title} and {person.membership}</span>
-        <span class="obs-role-line">{current.unit.replace(" and ", " & ")},
-          <a href="https://www.tedu.edu.tr/en/huseyin-ugur-yildiz" target="_blank" rel="noopener">{current.org}<span class="sr-only"> (external)</span></a></span>
-        <a class="obs-addr" href="https://share.google/AFFkStDzjSsudiC1V" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-map-pin"/></svg>
-          <span>{person.location}<span class="sr-only"> — campus location on the map (external)</span></span></a></p>
+          <a class="obs-affiliation" href="https://www.tedu.edu.tr/en/huseyin-ugur-yildiz" target="_blank" rel="noopener">
+            {current.org}<span class="sr-only"> (external)</span>
+          </a>
+          <h1 id="home-h1">{person.name_display}</h1>
+          <p class="obs-role">
+            <span class="obs-role-line">{current.roles[0].title}</span>
+            {current.unit.replace(/^Department of /, "")}
+          </p>
         </div>
       </div>
-      <p class="obs-prop">{headline.discipline} &amp; {headline.method} for Communication&nbsp;Networks</p>
       <div class="obs-cta">
-        <a class="btn btn-paper" href="/files/Yildiz_HuseyinUgur_CV.pdf" target="_blank" rel="noopener"
-          data-goatcounter-click="cv-pdf" data-goatcounter-title="CV (PDF), from the home page">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-download"/></svg>
-          View CV<span class="sr-only"> (PDF, opens in a new tab)</span></a>
-        <a class="btn btn-line" href="#home-selected">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-book"/></svg>
-          Selected publications</a>
-        <a class="btn btn-line" href="mailto:hugur.yildiz@tedu.edu.tr">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mail"/></svg>
-          Contact</a>
+        <a class="btn btn-paper" href="/research/">Explore research <span aria-hidden="true">→</span></a>
+        <a class="btn btn-line" href="#home-selected">Publications <span aria-hidden="true">→</span></a>
       </div>
       <a class="obs-skip" href="#home-record">Skip the scene <span aria-hidden="true">↓</span></a>
     </div>
@@ -99,22 +70,25 @@ const pubs = readData<any[]>('publications.yml');
 <div class="shell" id="home-record" tabindex="-1">
   <section class="idband" aria-label="Research focus and academic profiles">
     <div class="idband-cols">
-      <p class="supporting">I develop optimization models and learning algorithms for routing and resource allocation
-        in wireless, underwater, and aerial networks. My current work also covers entanglement scheduling
-        in quantum networks and molecular communication in algae.
-        <a href="/research/" style="white-space:nowrap">Explore my research
-          <svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" style="vertical-align:-.15em"
-            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M4 12h16m-7-7 7 7-7 7"/>
-          </svg></a></p>
+      <div>
+        <p class="profiles-label">Research focus</p>
+        <h2>Network optimization and learning</h2>
+        <p class="supporting">I develop optimization models and learning algorithms for routing and resource allocation
+          in wireless, underwater, and aerial networks. My current work also covers entanglement scheduling
+          in quantum networks and molecular communication in algae.</p>
+        <div class="home-contact">
+          <a href="/files/Yildiz_HuseyinUgur_CV.pdf" target="_blank" rel="noopener"
+            data-goatcounter-click="cv-pdf" data-goatcounter-title="CV (PDF), from the home page">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-download"/></svg>
+            View CV<span class="sr-only"> (PDF, opens in a new tab)</span></a>
+          <a href={`mailto:${person.email}`}><svg aria-hidden="true"><use href="#i-mail"/></svg>Contact</a>
+          <a href="https://share.google/AFFkStDzjSsudiC1V" target="_blank" rel="noopener">
+            <svg aria-hidden="true"><use href="#i-map-pin"/></svg>{person.location}<span class="sr-only"> (campus map, external)</span></a>
+        </div>
+      </div>
       <div class="profiles">
-        <p class="profiles-label">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-link"/></svg>
-          Academic profiles</p>
+        <h2 class="profiles-label">Academic profiles</h2>
         <ul class="profilelinks">
-          <li><a href="https://www.tedu.edu.tr/en/huseyin-ugur-yildiz" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tedu"/></svg>
-            TED University<span class="sr-only"> (external)</span></a></li>
           <li><a href="https://scholar.google.com/citations?user=nQwHS1gAAAAJ" target="_blank" rel="noopener">
             <i class="ai ai-google-scholar" aria-hidden="true"></i>
             Google Scholar<span class="sr-only"> (external)</span></a></li>

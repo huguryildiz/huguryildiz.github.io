@@ -81,13 +81,13 @@
   </div>
 </div>
 
-<div class="uw-plaque" id="uw-plaque">
+<div class="uw-plaque is-minimized" id="uw-plaque">
   <div class="ptop">
     <span class="ptag live">SIMULATED OBSERVATORY</span>
     <span class="ptitle" id="uw-plq-title">Acoustic sensor network</span>
     <button type="button" class="uw-plq-minimize" id="uw-plq-minimize"
-      aria-expanded="true" aria-controls="uw-plaque-body" aria-label="Minimize observatory panel"
-      title="Minimize observatory panel"><svg class="licon" aria-hidden="true"><use href="#i-chevron-up"/></svg></button>
+      aria-expanded="false" aria-controls="uw-plq-title uw-plq-text" aria-label="Expand observatory panel"
+      title="Expand observatory panel"><svg class="licon" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
   </div>
   <div id="uw-plaque-body">
     <p class="ptext" id="uw-plq-text">A concept demonstration of underwater routing, habitat observations, and seismic monitoring. All data are simulated.</p>
@@ -96,7 +96,7 @@
         aria-hidden="true"><use href="#i-pause"/></svg><span>Pause</span></button>
       <button type="button" id="uw-plq-explore" aria-pressed="false" aria-expanded="false"
         aria-controls="uwsn-hero"><svg class="licon"
-        aria-hidden="true"><use href="#i-layers"/></svg><span>Explore the scene</span></button>
+        aria-hidden="true"><use href="#i-layers"/></svg><span>Explore scene</span></button>
       <span class="psim">Simulated scenario · symbols not to scale</span>
     </div>
   </div>
@@ -2632,7 +2632,7 @@ function setExplore(value){
   if(obs)obs.classList.toggle('obs-explore',exploring);
   btnPlqExplore.setAttribute('aria-pressed',String(exploring));
   btnPlqExplore.setAttribute('aria-expanded',String(exploring));
-  btnPlqExplore.querySelector('span').textContent=exploring?'Exit Explore':'Explore the scene';
+  btnPlqExplore.querySelector('span').textContent=exploring?'Exit Explore':'Explore scene';
   if(exploring){anchorT=0.5;spotIdx=-1;em=0;}
   else if(homeScene){select(null);presentationCamera();}
   host.dispatchEvent(new Event('uw-explore-change'));

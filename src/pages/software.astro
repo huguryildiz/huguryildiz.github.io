@@ -9,54 +9,65 @@ interface Project {
   subtitle?: string;
   image: string;
   github: string;
-  doi?: string;
   website?: string;
+  doi?: string;
+  description_cv: string;
   description_web: string;
   collaborator?: { name: string; url: string };
 }
 
 const projects = readData<Project[]>('software.yml')
   .sort((a, b) => a.title.localeCompare(b.title, 'en', { sensitivity: 'base' }));
-const categories = [...new Set(projects.map(p => p.category))];
+const groups = [
+  { label: 'Research tools', id: 'research-tools', icon: 'layers' },
+  { label: 'Communication simulators', id: 'simulators', icon: 'wave' },
+  { label: 'Academic administration', id: 'administration', icon: 'landmark' },
+  { label: 'Code & learning resources', id: 'resources', icon: 'code' },
+].map(group => ({ ...group, items: projects.filter(p => p.category === group.label) }));
+
+/* Decorative mesh, sampled at build time. */
+function point(u: number, v: number) {
+  const peak = Math.exp(-((u - .63) ** 2 * 31 + (v - .43) ** 2 * 5));
+  return [470*u + 120*v, 86 + 72*v - 98*peak + 22*Math.cos(12*u + 3*v)];
+}
+const mesh = [false, true].map(cross => Array.from({length: cross ? 45 : 21}, (_, i) => {
+  const t = i / (cross ? 44 : 20);
+  return 'M' + Array.from({length: 41}, (_, j) =>
+    (cross ? point(t,j/40) : point(j/40,t)).map(Math.round).join(',')
+  ).join(' ');
+}).join('')).join('');
 const names = new Intl.ListFormat('en').format(projects.map(project => project.title));
 ---
 <Academic
   title="Software – Hüseyin Uğur Yıldız"
   description={`Research software by Hüseyin Uğur Yıldız: ${names}, plus code and learning resources.`}>
 
-<div class="shell">
-  <header class="pagehead">
-    <h1 id="software-h1">Software</h1>
-    <p class="lede">I develop open-source software for scientific research, engineering education, and academic workflows. My recent work also includes agentic AI tools for reproducible research.</p>
+<div class="shell sw-catalog">
+  <header class="sw-intro">
+    <div>
+      <h1 id="software-h1">Software</h1>
+      <p>I develop open-source software for scientific research, engineering education, and academic workflows.</p>
+    </div>
+    <svg viewBox="0 0 590 190" aria-hidden="true">
+      <path d={mesh} fill="none" stroke="currentColor" stroke-width=".65" opacity=".45"/>
+      {[[.25,.3],[.5,.9],[.7,.6],[.85,.1]].map(([u,v]) => {
+        const [cx,cy] = point(u,v);
+        return <circle cx={cx} cy={cy} r="3.5" fill="var(--accent)"/>;
+      })}
+    </svg>
   </header>
-
-  {categories.map(category => (
-    <section>
-      <h2 class="sec">{category}</h2>
-      {projects.filter(p => p.category === category).map(project => (
-        <article class="swproject">
-          <img src={project.image} alt={project.title + ' GitHub social preview'} width="1280" height="640" loading="lazy" decoding="async">
-          <div>
-            <h3>{project.title}{project.subtitle && ' — ' + project.subtitle}</h3>
-            <p>{project.description_web}{project.collaborator && (
-              <> Developed in collaboration with <a href={project.collaborator.url} target="_blank" rel="noopener">{project.collaborator.name}</a>.</>
-            )}</p>
-            <div class="links">
-              {project.website && (
-                <a class="ext" href={project.website} target="_blank" rel="noopener"><svg class="licon" aria-hidden="true"><use href="#i-globe"/></svg> {new URL(project.website).hostname}</a>
-              )}
-              <a class="ext" href={project.github} target="_blank" rel="noopener"><svg class="licon" aria-hidden="true"><use href="#i-github"/></svg> GitHub repository</a>
-              {project.doi && (
-                <a class="ext" href={`https://doi.org/${project.doi}`} target="_blank" rel="noopener"><svg class="licon" aria-hidden="true"><use href="#i-book"/></svg> Cite this software (DOI)<span class="sr-only"> — {project.title}, Zenodo</span></a>
-              )}
-            </div>
-          </div>
-        </article>
-      ))}
-    </section>
-  ))}
-
-  <h2 class="sec"><svg class="hicon" aria-hidden="true"><use href="#i-book"/></svg>Code &amp; learning resources</h2>
+  <nav class="sw-nav" aria-label="Software categories">
+    {groups.map(({label,id,icon,items}) => (
+      <a href={`#${id}`}>
+        <svg class="licon" aria-hidden="true"><use href={`#i-${icon}`}/></svg>
+        {label} {items.length > 0 && <small>{String(items.length).padStart(2,'0')}</small>}
+      </a>
+    ))}
+  </nav>
+  {groups.map(({id,label,items}) => (
+    <section id={id} class="sw-group" aria-label={label}>
+      <h2 class="sec">{label}</h2>
+      {id === 'resources' ? (
   <ul class="resourcelist">
     <li><span class="n">ALETHEIA</span> — agent skills for documenting decisions and verifying computational results.
       <a class="ext" href="https://github.com/huguryildiz/ALETHEIA" target="_blank" rel="noopener">GitHub</a> ·
@@ -71,5 +82,51 @@ const names = new Intl.ListFormat('en').format(projects.map(project => project.t
       principles of underwater acoustic communication and sensor networks.
       <a class="ext" href="https://huguryildiz.com/files/underwater_networks_basics.pdf" target="_blank" rel="noopener"><svg class="licon" aria-hidden="true"><use href="#i-file"/></svg> PDF<span class="sr-only"> (opens in a new tab)</span></a></li>
   </ul>
+      ) : (
+        <div class="sw-grid">
+          {items.map(project => {
+            const featured = project.title === 'DEIXIS';
+            return (
+              <article class:list={['sw-card', {'sw-feature': featured}]}>
+                <img src={project.image} alt={project.title + ' project preview'} width="1280" height="640" loading={featured ? 'eager' : 'lazy'}/>
+                <div>
+                  {featured && <strong>Featured project</strong>}
+                  <h3>{project.title}{featured && <span>{project.subtitle}</span>}</h3>
+                  <p>{project.description_cv}</p>
+                  {featured && <div class="sw-os">macOS <span>Windows</span> Linux</div>}
+                  {project.collaborator && <p>Developed with <a href={project.collaborator.url} target="_blank" rel="noopener">{project.collaborator.name}</a>.</p>}
+                  <div class="sw-links">
+                    {project.website && <a class="ext" href={project.website} target="_blank" rel="noopener">
+                      {!featured && <svg class="licon" aria-hidden="true"><use href="#i-link"/></svg>}
+                      {featured ? 'Visit website' : 'Website'}</a>}
+                    <a class="ext" href={project.github} target="_blank" rel="noopener"><svg class="licon" aria-hidden="true"><use href="#i-github"/></svg> GitHub</a>
+                    {project.doi && <a class="ext" href={`https://doi.org/${project.doi}`} target="_blank" rel="noopener"><svg class="licon" aria-hidden="true"><use href="#i-book"/></svg> Cite (DOI)</a>}
+                  </div>
+                  <details>
+                    <summary>Project details<span class="sr-only"> for {project.title}</span></summary>
+                    <p>{project.description_web}</p>
+                  </details>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      )}
+    </section>
+  ))}
 </div>
+<script>
+  const links = document.querySelectorAll<HTMLAnchorElement>('.sw-nav a');
+  function showCategory() {
+    const current = Array.from(links).find(link => link.hash === location.hash) ?? links[0];
+    for (const link of links) {
+      const panel = document.getElementById(link.hash.slice(1));
+      if (!panel) continue;
+      panel.hidden = link !== current;
+      link.setAttribute('aria-current', link === current ? 'location' : 'false');
+    }
+  }
+  showCategory();
+  window.addEventListener('hashchange', showCategory);
+</script>
 </Academic>

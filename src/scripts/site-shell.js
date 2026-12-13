@@ -53,7 +53,7 @@
       var queued=0;
       function mark(){
         queued=0;
-        var line=window.innerHeight*0.28, cur=null;
+        var line=window.innerHeight*0.28, cur=pairs[0].sec.id==='cv-summary' ? pairs[0] : null;
         pairs.forEach(function(p){
           if(p.sec.getBoundingClientRect().top<=line)cur=p;
         });
@@ -61,7 +61,11 @@
            reaches them, so the end of the page claims the final entry. */
         if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-2)
           cur=pairs[pairs.length-1];
-        pairs.forEach(function(p){p.a.classList.toggle('current',p===cur);});
+        pairs.forEach(function(p){
+          p.a.classList.toggle('current',p===cur);
+          if(p===cur)p.a.setAttribute('aria-current','location');
+          else p.a.removeAttribute('aria-current');
+        });
       }
       function onScroll(){
         if(!queued)queued=requestAnimationFrame(mark);

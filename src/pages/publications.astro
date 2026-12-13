@@ -12,13 +12,16 @@ const sm = readData<any>('metrics/scholar_metrics.json');
 
 // Section order, headings, icons and table-of-contents labels per publication type
 const groups = [
-  { type: 'journal', heading: 'Journal articles', icon: 'book', toc: 'Journal articles' },
-  { type: 'editorial', heading: 'Editorial', icon: 'pen', toc: 'Editorial' },
-  { type: 'confint', heading: 'Conference papers (international)', icon: 'globe', toc: 'Conf. (international)' },
-  { type: 'confnat', heading: 'Conference papers (national, in Turkish)', icon: 'flag', toc: 'Conf. (national)' },
+  { type: 'journal', label: 'Journal', heading: 'Journal articles', icon: 'book', toc: 'Journal articles' },
+  { type: 'editorial', label: 'Editorial', heading: 'Editorial', icon: 'pen', toc: 'Editorial' },
+  { type: 'confint', label: 'Conf. (Intl.)', heading: 'Conference papers (international)', icon: 'globe', toc: 'International conference papers' },
+  { type: 'confnat', label: 'Conf. (Natl.)', heading: 'Conference papers (national, in Turkish)', icon: 'flag', toc: 'National conference papers' },
 ].map((g) => ({ ...g, items: pubs.filter((p) => p.type === g.type) }))
  .filter((g) => g.items.length > 0);
-const count = (type: string) => pubs.filter((p) => p.type === type).length;
+const journals = pubs.filter((p) => p.type === 'journal');
+const q1Share = journals.length
+  ? (100 * journals.filter((p) => p.q === 'Q1').length / journals.length).toFixed(1)
+  : null;
 
 // Author list with the **emphasised** name in bold: odd split segments are emphasised
 const authorChunks = (a: string) => a.split('**');
@@ -71,50 +74,58 @@ const pubsJs = pubsJsRaw.replace(/__(PUBS|CITES|CITATIONS)__/g, (t) => tokens[t]
   title="Publications & Papers – Hüseyin Uğur Yıldız"
   description="Peer-reviewed journal articles, an editorial, and international and national conference papers by Hüseyin Uğur Yıldız. Metrics from Google Scholar, refreshed weekly.">
 <script is:inline type="application/ld+json" set:html={ldJson(pubLd)}></script>
-<div class="shell">
+<div class="shell pub-overview">
   <header class="pagehead">
-    <h1 id="pubs-h1">Publications</h1>
-    <p class="lede">My publications reflect my research in network optimization, communication systems, and machine learning. The collection includes journal articles, conference papers, and an editorial.</p>
-    <a class="publink" download="Yildiz-publications.bib" href="/publications/all.bib">Download all {pubs.length} records (.bib)</a>
+    <div>
+      <h1 id="pubs-h1">Publications</h1>
+      <p class="lede">Research in network optimization, communication systems, and machine learning.</p>
+    </div>
+    <a class="publink" download="Yildiz-publications.bib" href="/publications/all.bib">
+      <svg class="licon" aria-hidden="true"><use href="#i-download"/></svg>
+      Download BibTeX<span class="sr-only"> for all {pubs.length} publications</span>
+    </a>
   </header>
 
-  <div class="statgrid" role="group" aria-label="Publication metrics">
-    <div class="stat"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg><b>{sm.citations_display}</b><span>Citations</span></div>
-    <div class="stat"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg><b>{sm.h_index}</b><span>h-index</span></div>
-    <div class="stat"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg><b>{pubs.length}</b><span>Publications listed</span></div>
-    <div class="stat"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg><b>{count('journal')}</b><span>Journal articles</span></div>
-    <div class="stat"><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg><b>{count('editorial')}</b><span>Editorial</span></div>
-    <div class="stat"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg><b>{count('confint')}</b><span>Conf. papers (intl.)</span></div>
-    <div class="stat"><svg class="ic" aria-hidden="true"><use href="#i-flag"/></svg><b>{count('confnat')}</b><span>Conf. papers (natl.)</span></div>
-    <div class="stat wide">
+  <div class="pub-summary">
+    <dl class="kpi-strip">
+      <div><dt>Citations</dt><dd>{sm.citations_display}</dd></div>
+      <div><dt>h-index</dt><dd>{sm.h_index}</dd></div>
+      <div><dt>Publications</dt><dd>{pubs.length}</dd></div>
+    </dl>
+    <nav id="pubToc" aria-label="Publication sections">
+      {groups.map((g) => <a id={`toc-${g.type}`} href={`#pub-${g.type}`}>{g.items.length} {g.toc}</a>)}
+    </nav>
+  </div>
+
+  <div class="pub-charts">
+    <div>
+      <h2>Journal quartiles</h2>
+      {q1Share && <p class="pub-share">{q1Share}% <small>Q1</small></p>}
       <div class="qchart" id="qChart"></div>
     </div>
-    <div class="stat wide">
-      <div class="yearchart" id="yearChart"></div>
-    </div>
+    <div><h2>Publications</h2><div class="yearchart" id="yearChart"></div></div>
     {sm.citations_per_year && (
-    <div class="stat wide">
-      <div class="yearchart static" id="citeChart"></div>
-    </div>
+      <div><h2>Citations</h2><div class="yearchart static" id="citeChart"></div></div>
     )}
   </div>
-  <p class="statnote">
-    Citation counts and the h-index come from
-    <a href={sm.profile_url} target="_blank" rel="noopener">Google Scholar<span class="sr-only"> (external)</span></a>
-    and are refreshed weekly (last updated {updated}). The current year's citation count is provisional.
-    Scholar indexes {sm.works} works, including my M.Sc. and Ph.D. theses. This list excludes both theses and contains {pubs.length} publications.
-  </p>
-  <p class="statnote">Journal quartiles reflect the journal's rank in the publication year. Select a publication-year bar or a quartile to filter the list.</p>
+  <div class="pub-source">
+    <span><a href={sm.profile_url} target="_blank" rel="noopener">Google Scholar</a> · Updated {updated}</span>
+    <details>
+      <summary>About these metrics</summary>
+      <p>Google Scholar citation counts and the h-index are refreshed weekly. The current year's citation count is provisional.
+        Scholar indexes {sm.works} works, including my M.Sc. and Ph.D. theses. This list excludes both theses and contains {pubs.length} publications.</p>
+      <p>Quartiles reflect journal rankings in the publication year. The chart counts journal articles only. The quartile filter also includes editorials published in ranked journals. Select a quartile or a publication bar in the per-year view to filter the list.</p>
+    </details>
+  </div>
 </div>
 
 <div class="filters">
   <div class="shell rows">
     <fieldset class="seg" aria-label="Filter by publication type" id="typeSeg">
-      <button type="button" data-type="all" aria-pressed="true">All</button>
-      <button type="button" data-type="journal" aria-pressed="false">Journal</button>
-      <button type="button" data-type="editorial" aria-pressed="false">Editorial</button>
-      <button type="button" data-type="confint" aria-pressed="false">Conf. (Intl.)</button>
-      <button type="button" data-type="confnat" aria-pressed="false">Conf. (Natl.)</button>
+      <button type="button" data-type="all" aria-pressed="true">All {pubs.length}</button>
+      {groups.map((g) => (
+        <button type="button" data-type={g.type} aria-pressed="false">{g.label} {g.items.length}</button>
+      ))}
     </fieldset>
     <div class="selects">
       <label class="selectwrap">Year
@@ -135,8 +146,7 @@ const pubsJs = pubsJsRaw.replace(/__(PUBS|CITES|CITATIONS)__/g, (t) => tokens[t]
 </div>
 
 <div class="shell">
-  <div class="cvlayout">
-    <div>
+
       <!-- The list is rendered here from data/publications.yml, so it exists without
            JavaScript. The script only filters: it hides list items, it never builds them.
            data-type/-year/-q are what it filters on. -->
@@ -184,15 +194,6 @@ const pubsJs = pubsJsRaw.replace(/__(PUBS|CITES|CITATIONS)__/g, (t) => tokens[t]
           For example, there are no national conference papers ranked Q1 — quartiles apply to journals only.</p>
         <button class="btn btn-quiet" type="button" id="emptyResetBtn">Clear all filters</button>
       </div>
-    </div>
-
-    <nav class="cvtoc" id="pubToc" aria-label="Publication sections">
-      <div class="toctitle">On this page</div>
-      <ul>
-        {groups.map((g) => <li id={`toc-${g.type}`}><a href={`#pub-${g.type}`}>{g.toc}</a></li>)}
-      </ul>
-    </nav>
-  </div>
 </div>
 
 <div class="sr-only" role="status" id="bib-status"></div>

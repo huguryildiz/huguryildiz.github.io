@@ -49,7 +49,7 @@
     obs.classList.toggle('obs-story',enabled);
     start=obs.getBoundingClientRect().top+window.scrollY;
     distance=Math.max(1,obs.offsetHeight-stage.offsetHeight);
-    host.style.setProperty('--uw-plaque-height',plaque.offsetHeight+'px');
+    obs.style.setProperty('--uw-plaque-height',plaque.offsetHeight+'px');
     /* On a phone held vertically, let the underwater scene begin at the masthead
        and sit behind the identity copy. Landscape and text-zoom layouts retain
        the reserved copy band so their controls remain readable. */
@@ -70,9 +70,5 @@
     var geometry=new ResizeObserver(layout);
     geometry.observe(copy.firstElementChild);geometry.observe(masthead);geometry.observe(plaque);
   }
-  var portraitFigure=obs.querySelector('.portrait');
-  if(portraitFigure&&window.IntersectionObserver)new IntersectionObserver(function(entries){
-    portraitFigure.classList.toggle('orn-off',!entries[0].isIntersecting);
-  }).observe(portraitFigure);
   layout();
 })();
