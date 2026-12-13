@@ -130,3 +130,17 @@
   description_cv: >-
     Web platform for capstone project evaluation. Jurors score projects using configurable
     rubrics, and administrators generate rankings and reports for accreditation.
+
+- title: Wireless sensor network simulator
+  category: Communication simulators
+  github: https://github.com/huguryildiz/huguryildiz.github.io/blob/main/src/pages/software/wsn.astro
+  simulator: /software/wsn/
+  image: /assets/images/headers/wsn.webp
+  description_web: >-
+    HiGHS computes routes in the browser to maximize the time until the first sensor
+    runs out of energy. Set an outgoing link limit, inspect individual flows, and
+    replay the simulation to track battery levels.
+  include_in_cv: false
+  description_cv: >-
+    Move sensors, adjust individual batteries and data rates, and see how routing
+    decisions affect network lifetime.
