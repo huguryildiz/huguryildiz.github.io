@@ -789,6 +789,23 @@
   function renderCountries(key){
     var host = document.getElementById('reachCountries');
     var info = breakdown(key, 'countries');
+    var dates = bounds(key);
+    var note = document.getElementById('worldScope');
+    note.hidden = true;
+    if (!info.exact) {
+      /* Never blend partial days into the selected range. */
+      ['30d', '7d', 'yesterday', 'today'].some(function(range){
+        var recent = breakdown(range, 'countries');
+        if (!recent.exact || !recent.rows.length) return false;
+        dates = bounds(range);
+        info = recent;
+        note.textContent = 'Country data is incomplete for the selection. This map and ranking show the recent period dated above.';
+        note.hidden = false;
+        return true;
+      });
+    }
+    document.getElementById('worldRange').textContent = shortDate(dates.start)
+      + (dates.start === dates.end ? '' : ' – ' + shortDate(dates.end)) + (DATA.report_timezone ? ' · UTC' : '');
     barList(host, info.rows.slice(0, 10), { label:'Countries with the most page views',
       emptyTitle:info.exact ? 'No geographic activity in this range' : 'No geographic aggregate available',
       emptyBody:info.exact ? 'No country-level page views were recorded in the selected date range.'
@@ -796,8 +813,7 @@
     staleNote(host, info);
     coverageNote(host, info, 'Country was recorded',
       'Views without a resolved country are excluded from the map and ranking.');
-    document.getElementById('worldMap').hidden = !info.rows.length;
-    document.getElementById('mapCredit').hidden = !info.rows.length || !worldMap.loaded();
+    document.getElementById('mapCredit').hidden = !worldMap.loaded();
     worldMap.paint(info.rows);
     /* A one- or two-country range leaves the ranked column almost empty; a
        full-height world map beside it reads as a layout accident rather than
@@ -940,41 +956,22 @@
     'The province snapshot map could not be loaded.');
 
   function renderTurkeySnapshot(){
-    var panel = document.getElementById('turkeySnapshot');
-    var block = windowBlock('7d');
-    if (!panel || !block || !Array.isArray(block.regions)) return;
-    var rows = block.regions.filter(function(r){
+    var block = DATA.schema === 3 && windowBlock('7d');
+    var dates = bounds('7d');
+    var rows = ((block && block.regions) || []).filter(function(r){
       return r.country_code === 'TR' && r.code && Number(r.count) > 0;
     });
-    if (!rows.length) return;
-
-    var country = (block.countries || []).find(function(r){ return r.code === 'TR'; });
-    var observed = rowTotal(rows), expected = country ? Number(country.count) || 0 : 0;
-    var range = document.getElementById('turkeySnapshotRange');
-    if (range) range.textContent = shortDate(block.start) + ' – ' + shortDate(block.end);
-    var note = document.getElementById('turkeySnapshotNote');
-    if (note) {
-      var coverage;
-      if (expected && observed >= expected) {
-        coverage = 'Province detail was recorded for all ' + fmt(expected) + ' Turkey page views in this window.';
-      } else if (expected) {
-        coverage = 'Province detail was recorded for ' + fmt(observed) + ' of ' + fmt(expected) +
-          ' Turkey page views in this window (' + (observed / expected * 100).toFixed(1) + '%).';
-      } else {
-        coverage = 'Province detail was recorded for ' + fmt(observed) + ' Turkey page views in this window.';
-      }
-      note.textContent = 'Fixed seven-day snapshot; it does not follow the date filter above. ' + coverage;
-    }
-    var maps = document.getElementById('reachMaps');
-    maps.hidden = false;
-    maps.querySelectorAll('button').forEach(function(btn){
-      btn.addEventListener('click', function(){
-        maps.querySelectorAll('button').forEach(function(other){
-          other.setAttribute('aria-pressed', String(other === btn));
-          document.getElementById(other.getAttribute('aria-controls')).hidden = other !== btn;
-        });
-      });
-    });
+    var country = ((block && block.countries) || []).find(function(r){ return r.code === 'TR'; });
+    var observed = rowTotal(rows), expected = country ? Number(country.count) : 0;
+    if (observed > expected) rows = [];
+    document.getElementById('turkeySnapshotRange').textContent = 'Fixed period · ' +
+      shortDate(dates.start) + ' – ' + shortDate(dates.end) + (DATA.report_timezone ? ' · UTC' : '');
+    var host = document.getElementById('reachProvinces');
+    if (rows.length) barList(host, rows.slice(0, 7), { label:'Provinces with the most page views' });
+    document.getElementById('turkeySnapshotNote').textContent = (rows.length
+      ? 'Province recorded for ' + fmt(observed) + ' of ' + fmt(expected) + ' views from Türkiye.'
+      : 'No verified province counts are available for this period.') +
+      ' This map always shows the latest seven days.';
     turkeySnapshotMap.load(function(){ turkeySnapshotMap.paint(rows); });
   }
 
@@ -1425,7 +1422,7 @@
     renderPages(current);
     var pending = !breakdown(current, 'countries').exact;
     document.getElementById('reachPending').hidden = !pending;
-    ['geography','discovery','environment'].forEach(function(name){
+    ['discovery','environment'].forEach(function(name){
       document.querySelector('.reach-' + name).hidden = pending;
     });
     renderCountries(current);
@@ -1439,5 +1436,5 @@
   toolbar.hidden = false;
   apply();
   worldMap.load(function(){ renderCountries(current); });
-  if (DATA.schema === 3) renderTurkeySnapshot();
+  renderTurkeySnapshot();
 })();

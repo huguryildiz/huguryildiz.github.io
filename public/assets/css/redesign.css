@@ -1607,7 +1607,9 @@ footer.site a:hover .licon.spotify{color:var(--accent);}
 /* Province map: full width under the region list, and shorter than the world
    map because Türkiye's outline is roughly 2.4:1 rather than 1.5:1. */
 .worldmap-tr{min-height:0;}
-.worldmap-tr .worldmap-svg{max-height:150px;}
+.worldmap-tr .worldmap-svg{max-height:300px;}
+#worldScope{margin:0 0 1rem;}
+.reach-geography .worldmap-svg path:not(.wm-on){fill:color-mix(in srgb,var(--ink-faint) 20%,var(--surface)); stroke:var(--surface-raise); stroke-width:.6px;}
 .reach-map-fallback{margin:0; color:var(--ink-faint); font-size:.84rem; text-align:center;}
 
 /* Reading environment — part-to-whole stacked bars. Hue slots are fixed per
