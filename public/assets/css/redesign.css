@@ -615,7 +615,10 @@ html.obs-over .masthead :focus-visible{outline-color:#EBB289;}
 .idband .profilelinks{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 1.2rem;}
 .idband .profilelinks a{display:flex; padding:.85rem .2rem; gap:.6rem; border:0; border-radius:0;
   border-top:1px solid var(--hairline); color:var(--head); font-size:.95rem;}
-.idband .profilelinks a::after{content:"↗"; margin-left:auto; font-weight:400;}
+.idband .profilelinks a::after{content:""; flex:none; align-self:center; width:.7em; height:.7em; margin-left:auto;
+  background-color:var(--ink-faint);
+  -webkit-mask:var(--ext-arrow) no-repeat center/contain; mask:var(--ext-arrow) no-repeat center/contain;}
+.idband .profilelinks a:hover::after{background-color:currentColor;}
 .idband .profilelinks a:hover{color:var(--accent);}
 .idband .more-profiles{border-top:1px solid var(--hairline);}
 @media (min-width:861px){
