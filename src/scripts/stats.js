@@ -38,7 +38,7 @@
     '12m':       { days:365,  offset:0 },
     'all':       { days:null, offset:0 }
   };
-  var WINDOW_LABELS = { 'today':'Today', 'yesterday':'Yesterday', '7d':'Last 7 days',
+  var WINDOW_LABELS = { 'today':'Latest day', 'yesterday':'Previous day', '7d':'Last 7 days',
                         '30d':'Last 30 days', '90d':'Last 90 days',
                         '12m':'Last 12 months', 'all':'All time' };
   var PRESET_ORDER = ['today', 'yesterday', '7d', '30d', '90d', '12m', 'all'];
@@ -78,7 +78,7 @@
 
   /* ---- window arithmetic; every total is derived from the one daily series --- */
   var customRange = null;
-  var chartMode = 'raw';  /* 'raw' | 'cumulative' */
+  var chartMode = 'raw';  /* 'raw' | 'mean' | 'cumulative' */
   var lastBounds = null, lastPoints = null;
 
   function dayCount(start, end){
@@ -199,10 +199,11 @@
        publishing different country, referrer, or environment totals. */
     if (name !== 'regions') {
       var blocks = dailyBlocks(b.start, b.end);
-      var rows = blocks && mergeBreakdown(blocks, name);
+      var trusted = DATA.schema === 2 || name === 'pages' || name === 'events';
+      var rows = trusted && blocks && mergeBreakdown(blocks, name);
       /* "(unknown)" is a missing value, not a category: drop it so shares cover known values only */
       if (rows && name !== 'pages') rows = rows.filter(function(r){ return r.name !== '(unknown)'; });
-      if (rows && breakdownMatchesViews(name, rows, expected)) {
+      if (rows && (name === "events" || rowTotal(rows) <= expected) && breakdownMatchesViews(name, rows, expected)) {
         if (name === 'pages') rows = attachPresetPageRefs(key, rows);
         return breakdownInfo(rows, expected, 'daily');
       }
@@ -239,7 +240,11 @@
      only hold <dt> and <dd>, and a stray <p> there is what made the list invalid. */
   function metric(label, value, sub){
     var wrap = el('div');
-    wrap.appendChild(el('dt', null, label));
+    var dt = el('dt', null, label);
+    var icon = svgEl('svg', { 'aria-hidden':'true', width:16, height:16 });
+    icon.appendChild(svgEl('use', { href:'#i-' + ({'Page views':'chart','Countries reached':'globe','Daily average':'calendar','Tracked clicks':'link'})[label] }));
+    dt.prepend(icon);
+    wrap.appendChild(dt);
     var dd = el('dd');
     dd.appendChild(el('span', 'reach-metric-value', value));
     if (sub) dd.appendChild(sub);
@@ -263,21 +268,24 @@
   function renderMetrics(b, points){
     var host = document.getElementById('reachMetrics');
     var views = total(points);
-    var peak = points.length
-      ? points.reduce(function(best, p){ return p.views > best.views ? p : best; }, points[0])
-      : { date:b.start, views:0 };
-    var avg = points.length ? views / points.length : 0;
     var countries = breakdown(b.key, 'countries');
-
+    var clicks = breakdown(b.key, 'events');
+    var note = function(text){ return el('p', 'reach-delta', text); };
     var nodes = [
       metric('Page views', fmt(views), deltaNode(views, previousTotal(b))),
-      metric('Daily average', avg >= 10 ? fmt(Math.round(avg)) : avg.toFixed(1),
-             el('p', 'reach-delta reach-delta-none', 'Across ' + plural(points.length, 'day'))),
-      metric('Busiest day', fmt(peak.views),
-             el('p', 'reach-delta reach-delta-none', peak.views ? shortDate(peak.date) : 'No activity recorded')),
-      metric('Countries reached', countries.exact ? fmt(countries.count) : (countries.count ? fmt(countries.count) : '—'),
-             el('p', 'reach-delta reach-delta-none', countries.exact ? 'With recorded location' : 'Unavailable for this range'))
+      metric('Countries reached', countries.exact ? fmt(countries.count) : '—',
+             note(countries.exact ? fmt(countries.observed) + ' views with location' : 'Awaiting verification')),
+      metric('Daily average', (views / Math.max(1, points.length)).toFixed(1), note('Across ' + plural(points.length, 'day'))),
+      metric('Tracked clicks', clicks.exact ? fmt(clicks.observed) : '—', note('PDFs and links'))
     ];
+    if (points.length > 1 && views) {
+      var spark = svgEl('svg', {viewBox:'0 0 78 24', class:'reach-spark', 'aria-hidden':'true'});
+      var max = Math.max.apply(null, points.map(function(p){ return p.views; }));
+      spark.appendChild(svgEl('polyline', {points:points.map(function(p,i){
+        return (1 + i * 76 / (points.length - 1)) + ',' + (22 - p.views * 20 / max);
+      }).join(' ')}));
+      nodes[0].querySelector('dd').appendChild(spark);
+    }
     host.replaceChildren.apply(host, nodes);
   }
 
@@ -290,6 +298,7 @@
       var monday = new Date(d);
       monday.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7));
       var key = toKey(monday);
+      if (key < points[0].date) key = points[0].date;
       var last = out[out.length - 1];
       if (!last || last.date !== key) out.push({ date:key, views:p.views });
       else last.views += p.views;
@@ -301,11 +310,19 @@
     var summary = document.getElementById('reachChartSummary');
     var weekly = b.days > 92;
     var rawRows = bucket(points, weekly);
+    var meanButton = modeGroup.querySelector('[data-mode="mean"]');
+    meanButton.hidden = weekly || points.length < 7;
+    if (meanButton.hidden && chartMode === 'mean') chartMode = 'raw';
+    modeGroup.querySelector('[data-mode="raw"]').textContent = weekly ? 'Weekly' : 'Daily';
+    modeGroup.querySelectorAll('button').forEach(function(btn){ btn.setAttribute('aria-pressed', String(btn.dataset.mode === chartMode)); });
+    var mean = chartMode === 'mean';
     var cumulative = chartMode === 'cumulative';
     var bucketWord = weekly ? 'week' : 'day';
     /* Cumulative runs within the selected range, so the last point equals the
        "Page views" figure above and the two can always be reconciled. */
-    var rows = rawRows;
+    var rows = mean ? points.slice(6).map(function(p,i){
+      return { date:p.date, views:total(points.slice(i,i+7)) / 7 };
+    }) : rawRows;
     if (cumulative) {
       var run = 0;
       rows = rawRows.map(function(r){ run += r.views; return { date:r.date, views:run }; });
@@ -317,27 +334,27 @@
       return;
     }
 
-    var W = 720, H = 260, left = 48, right = 16, top = 28, bottom = 42;
+    var W = Math.max(300, host.clientWidth), H = W < 540 ? 215 : 280, left = 43, right = 16, top = 42, bottom = 42;
     var plotW = W - left - right, plotH = H - top - bottom;
-    var peakValue = Math.max.apply(null, rows.map(function(r){ return r.views; })) || 1;
+    var peakValue = Math.max.apply(null, rows.map(function(r){ return r.views; }));
     /* Round the axis up to a clean step so the ticks read 0/5/10 rather than 0/6.5/13. */
     var step = (function(v){
       var target = v / 5, mag = Math.pow(10, Math.floor(Math.log(target) / Math.LN10));
-      return [1, 2, 2.5, 5, 10].map(function(m){ return m * mag; })
-        .filter(function(s){ return s >= target; })[0] || mag * 10;
-    })(peakValue);
-    var max = Math.ceil(peakValue / step) * step;
+      return [1, 2, 5, 10].map(function(m){ return m * mag; })
+        .filter(function(s){ return s >= Math.max(1, target); })[0] || mag * 10;
+    })(Math.max(1, peakValue));
+    var max = Math.max(1, Math.ceil(peakValue / step)) * step;
     var tickCount = Math.round(max / step);
     var peak = rawRows.reduce(function(best, r){ return r.views > best.views ? r : best; }, rawRows[0]);
     var sum = total(rawRows);
-    var unitText = cumulative ? 'cumulative page views' : 'page views / ' + bucketWord;
+    var unitText = mean ? '7-day mean · views / day' : cumulative ? 'cumulative page views' : 'page views / ' + bucketWord;
 
     var svg = svgEl('svg', { viewBox:'0 0 ' + W + ' ' + H, role:'img',
                              'aria-labelledby':'reachChartTitle reachChartDesc' });
     svg.appendChild(svgEl('title', { id:'reachChartTitle' },
-      (cumulative ? 'Cumulative page views' : (weekly ? 'Weekly' : 'Daily') + ' page views')));
+      (mean ? 'Seven-day moving average' : cumulative ? 'Cumulative page views' : (weekly ? 'Weekly' : 'Daily') + ' page views')));
     svg.appendChild(svgEl('desc', { id:'reachChartDesc' },
-      'From ' + shortDate(rawRows[0].date) + ' to ' + shortDate(rawRows[rawRows.length - 1].date) + ', ' + fmt(sum) +
+      'From ' + shortDate(b.start) + ' to ' + shortDate(b.end) + ', ' + fmt(sum) +
       ' page views in total' + (cumulative ? ', accumulating across the range.'
         : '. Busiest ' + bucketWord + ': ' + shortDate(peak.date) + ', ' + fmt(peak.views) + '.')));
     /* Name the y unit on the axis itself, not only in the panel header. */
@@ -356,11 +373,17 @@
     svg.appendChild(svgEl('path', { class:'reach-chart-area',
       d:line + ' L' + pts[pts.length - 1][0].toFixed(1) + ' ' + (top + plotH) + ' L' + pts[0][0].toFixed(1) + ' ' + (top + plotH) + ' Z' }));
     svg.appendChild(svgEl('path', { class:'reach-chart-line', d:line, 'vector-effect':'non-scaling-stroke' }));
-    /* A single-day range has no line to draw, so mark the one value instead. */
-    if (pts.length === 1) svg.appendChild(svgEl('circle', { class:'reach-chart-dot', r:4.5, cx:pts[0][0], cy:pts[0][1] }));
+    var best = rows.findIndex(function(r){ return r.views === peakValue; });
+    if (best >= 0) {
+      var x = xAt(best), yPeak = yAt(peakValue);
+      svg.appendChild(svgEl('circle', { class:'reach-chart-dot', r:4.5, cx:x, cy:yPeak }));
+      svg.appendChild(svgEl('text', {class:'reach-peak', x:x, y:yPeak-9,
+        'text-anchor':x < left+30 ? 'start' : x > W-45 ? 'end' : 'middle'}, mean ? peakValue.toFixed(1) : fmt(peakValue)));
+    }
 
     var ticks = [0, Math.round((rows.length - 1) / 3), Math.round((rows.length - 1) * 2 / 3), rows.length - 1]
       .filter(function(v, i, a){ return a.indexOf(v) === i; });
+    if (W < 460 && rows.length > 1) ticks = [0, rows.length-1];
     ticks.forEach(function(i){
       svg.appendChild(svgEl('text', { class:'reach-chart-x', x:xAt(i), y:H - 13,
         'text-anchor':i === 0 ? 'start' : (i === rows.length - 1 ? 'end' : 'middle') }, tickDate(rows[i].date)));
@@ -387,7 +410,7 @@
       var i = pick(clientX), r = rows[i];
       cross.setAttribute('x1', xAt(i)); cross.setAttribute('x2', xAt(i)); cross.setAttribute('opacity', '1');
       dot.setAttribute('cx', xAt(i)); dot.setAttribute('cy', yAt(r.views)); dot.setAttribute('opacity', '1');
-      tip.replaceChildren(el('strong', null, plural(r.views, 'view')),
+      tip.replaceChildren(el('strong', null, mean ? r.views.toFixed(1) + ' views / day' : plural(r.views, 'view')),
                           el('span', null, cumulative
                             ? 'total by ' + shortDate(r.date)
                             : (weekly ? 'Week of ' : '') + shortDate(r.date)));
@@ -400,7 +423,7 @@
     svg.addEventListener('pointermove', function(e){ show(e.clientX); });
     svg.addEventListener('pointerleave', hide);
 
-    summary.textContent = rows.length === 1
+    summary.textContent = mean ? 'Trailing seven-day mean · ' + fmt(sum) + ' total views · Busiest day ' + shortDate(peak.date) + ': ' + fmt(peak.views) : rows.length === 1
       ? fmt(sum) + ' views on ' + shortDate(rows[0].date)
       : fmt(sum) + ' views across ' + plural(rows.length, bucketWord) +
         (cumulative ? ' · Running total, reset at the start of the range'
@@ -443,7 +466,12 @@
       li.appendChild(strong);
       /* An optional second line under the bar — used for the per-page
          referrer split, which qualifies the row it sits under. */
-      if (row.refs && row.refs.length) li.appendChild(sourceStrip(row.refs));
+      if (row.refs && row.refs.length) {
+        var detail = el('details', 'reach-ref-detail');
+        detail.appendChild(el('summary', null, 'Sources'));
+        detail.appendChild(sourceStrip(row.refs));
+        li.appendChild(detail);
+      }
       list.appendChild(li);
     });
     host.replaceChildren(list);
@@ -575,7 +603,7 @@
       });
     }
     var sum = hours.reduce(function(t, v){ return t + (Number(v) || 0); }, 0);
-    if (hours.length !== 24 || !sum) { panel.hidden = true; return; }
+    if (hours.length !== 24 || !sum || sum !== total(lastPoints)) { panel.hidden = true; return; }
     panel.hidden = false;
 
     var zone = (DATA.site || {}).timezone;
@@ -660,13 +688,14 @@
     var panel = document.getElementById('reachTrailsPanel');
     var host = document.getElementById('reachTrails');
     if (!panel || !host) return;
-    var series = (DATA.page_series || []).map(function(s){
-      var stats = (s.stats || []).filter(function(p){ return p.date >= b.start && p.date <= b.end; });
-      return { path:s.path, title:s.title, stats:stats,
-               count:stats.reduce(function(sum, p){ return sum + (Number(p.views) || 0); }, 0) };
-    }).filter(function(s){
-      return s.stats.length && !HIDDEN_PAGES[s.path];
-    });
+    var days = dailyBlocks(b.start, b.end);
+    var series = days ? Object.keys(PAGE_LABELS).filter(function(path){ return !HIDDEN_PAGES[path]; }).map(function(path){
+      var stats = days.map(function(day,i){
+        var row = day.pages.find(function(r){ return r.path === path; });
+        return { date:lastPoints[i].date, views:row ? row.count : 0 };
+      });
+      return { path:path, title:PAGE_LABELS[path], stats:stats, count:total(stats) };
+    }).filter(function(s){ return s.count; }) : [];
     if (!series.length) { panel.hidden = true; return; }
     panel.hidden = false;
     var range = document.getElementById('reachTrailsRange');
@@ -760,13 +789,15 @@
   function renderCountries(key){
     var host = document.getElementById('reachCountries');
     var info = breakdown(key, 'countries');
-    barList(host, info.rows.slice(0, 5), { label:'Countries with the most page views',
+    barList(host, info.rows.slice(0, 10), { label:'Countries with the most page views',
       emptyTitle:info.exact ? 'No geographic activity in this range' : 'No geographic aggregate available',
       emptyBody:info.exact ? 'No country-level page views were recorded in the selected date range.'
                            : 'The report does not currently contain country-level data.' });
     staleNote(host, info);
     coverageNote(host, info, 'Country was recorded',
       'Views without a resolved country are excluded from the map and ranking.');
+    document.getElementById('worldMap').hidden = !info.rows.length;
+    document.getElementById('mapCredit').hidden = !info.rows.length || !worldMap.loaded();
     worldMap.paint(info.rows);
     /* A one- or two-country range leaves the ranked column almost empty; a
        full-height world map beside it reads as a layout accident rather than
@@ -795,7 +826,7 @@
 
     function paint(rows, pickable){
       if (!svg) return;
-      var byCode = {}, max = 0;
+      var byCode = {}, max = 0, observed = rowTotal(rows);
       rows.forEach(function(r){
         if (!r.code) return;
         byCode[String(r.code).toLowerCase()] = r;
@@ -828,6 +859,8 @@
           path.setAttribute('aria-label', name + ', ' + fmt(row.count) + ' page views');
         }
         path.__reach = row;
+        path.__share = (100 * row.count / observed).toFixed(1) + '%';
+        path.setAttribute('aria-label', path.getAttribute('aria-label') + ', ' + path.__share + ' of mapped records');
       });
     }
 
@@ -860,7 +893,7 @@
         var show = function(e){
           var path = e.currentTarget, row = path.__reach;
           if (!row) return;
-          tip.textContent = (path.getAttribute('data-name') || row.name) + ' · ' + fmt(row.count) + ' views';
+          tip.textContent = (path.getAttribute('data-name') || row.name) + ' · ' + fmt(row.count) + ' views · ' + path.__share;
           tip.hidden = false;
           var box = host.getBoundingClientRect(), mark = path.getBoundingClientRect();
           tip.style.left = ((e && Number.isFinite(e.clientX) ? e.clientX - box.left : mark.left - box.left + mark.width / 2)) + 'px';
@@ -932,7 +965,16 @@
       }
       note.textContent = 'Fixed seven-day snapshot; it does not follow the date filter above. ' + coverage;
     }
-    panel.hidden = false;
+    var maps = document.getElementById('reachMaps');
+    maps.hidden = false;
+    maps.querySelectorAll('button').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        maps.querySelectorAll('button').forEach(function(other){
+          other.setAttribute('aria-pressed', String(other === btn));
+          document.getElementById(other.getAttribute('aria-controls')).hidden = other !== btn;
+        });
+      });
+    });
     turkeySnapshotMap.load(function(){ turkeySnapshotMap.paint(rows); });
   }
 
@@ -1054,12 +1096,11 @@
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeStackTips(); });
   window.addEventListener('resize', closeStackTips);   /* a placed tip would otherwise drift */
 
-  /* The hour profile sizes its viewBox from the rendered width, so it is the
-     one panel that has to be redrawn when that width changes. */
+  /* Both plots size their viewBox from the rendered width. */
   var hoursRedraw = null;
   window.addEventListener('resize', function(){
     clearTimeout(hoursRedraw);
-    hoursRedraw = setTimeout(function(){ renderHours(current); }, 150);
+    hoursRedraw = setTimeout(function(){ if (lastBounds) renderChart(lastBounds, lastPoints); renderHours(current); }, 150);
   });
 
   /* ---- date-range picker: presets first, calendar behind the hairline ------ */
@@ -1382,6 +1423,11 @@
     renderMetrics(b, points);
     renderChart(b, points);
     renderPages(current);
+    var pending = !breakdown(current, 'countries').exact;
+    document.getElementById('reachPending').hidden = !pending;
+    ['geography','discovery','environment'].forEach(function(name){
+      document.querySelector('.reach-' + name).hidden = pending;
+    });
     renderCountries(current);
     renderReferrers(current);
     renderStacks(current);
@@ -1393,5 +1439,5 @@
   toolbar.hidden = false;
   apply();
   worldMap.load(function(){ renderCountries(current); });
-  renderTurkeySnapshot();
+  if (DATA.schema === 2) renderTurkeySnapshot();
 })();

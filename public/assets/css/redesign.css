@@ -1449,7 +1449,7 @@ footer.site a:hover .licon.spotify{color:var(--accent);}
 /* The qualifier sits inside the dd (a dl grouping div may hold nothing else), so the
    display face is set on the value span rather than on the dd itself. */
 .reach-metrics dd{margin:.25rem 0 0;}
-.reach-metric-value{display:block; color:var(--head); font-family:var(--serif); font-size:clamp(1.6rem,2.8vw,2.2rem);
+.reach-metric-value{display:block; color:var(--head); font-family:var(--serif); font-size:clamp(1.95rem,3.5vw,2.9rem);
   font-weight:600; font-variant-numeric:tabular-nums; letter-spacing:-.025em; line-height:1;}
 /* Direction is carried by the glyph and the wording, never by hue alone. */
 .reach-delta{display:flex; gap:.35rem; align-items:baseline; margin:.35rem 0 0;
@@ -1462,12 +1462,32 @@ footer.site a:hover .licon.spotify{color:var(--accent);}
 .reach-panel{min-width:0; grid-column:span 4; padding:1rem 1.15rem 1.1rem;
   border:1px solid var(--hairline); border-radius:8px; background:var(--surface-raise);}
 .reach-panel[hidden]{display:none;}
-.reach-traffic{grid-column:span 8;}
-.reach-geography{grid-column:span 6;}
-.reach-discovery,.reach-environment{grid-column:span 3;}
-.reach-trails{grid-column:1/-1;}
+.reach-traffic,.reach-geography,.reach-events,.reach-trails{grid-column:1/-1;}
+.reach-pages{grid-column:span 7;}
+.reach-discovery{grid-column:span 5;}
+.reach-environment,.reach-hours{grid-column:span 6;}
+.reach-report [hidden]{display:none !important;}
+.reach-report:has(#reachPending:not([hidden])) :is(.reach-pages,.reach-hours){grid-column:1/-1;}
+.reach-metrics dt{display:flex; gap:.45rem; align-items:center;}
+.reach-metrics dt svg{color:var(--accent); fill:none; stroke:currentColor; stroke-width:1.6; flex:none;}
+.reach-metrics dd{position:relative;}
+.reach-spark{position:absolute; top:.8rem; right:0; width:34%; fill:none; stroke:var(--accent); stroke-width:1.4;}
+.reach-peak{fill:var(--head); font:650 12px var(--sans); font-variant-numeric:tabular-nums;}
+.reach-ref-detail{grid-column:2/-1; margin:-.4rem 0 .4rem; font-size:.75rem; color:var(--ink-soft);}
+.reach-ref-detail summary,.reach-trails summary{cursor:pointer;}
+.reach-ref-detail summary:hover,.reach-trails summary:hover h2{color:var(--accent);}
+.reach-ref-detail .reach-srcs{margin:.4rem 0;}
+.reach-trails:not([open]) summary{margin:0;}
+.reach-trails summary::after{content:"+"; color:var(--accent);}
+.reach-trails[open] summary::after{content:"−";}
+.reach-trails .reach-unit{margin-left:auto;}
+.reach-pages .reach-bars li{padding-top:.45rem;}
+#reachPending{margin:0 0 1rem; color:var(--ink-soft); font-size:.85rem;}
+#reachCountries .reach-bars li{min-height:2.1rem;}
+#worldSnapshot .worldmap-svg{max-height:400px;}
+#worldSnapshot .reach-map-sparse .worldmap-svg{max-height:260px;}
 .reach-section-head{display:flex; justify-content:space-between; gap:1rem; align-items:center; margin-bottom:.8rem;}
-.reach-section-head h2{margin:0; font-family:var(--sans); font-size:.95rem; font-weight:650; letter-spacing:0;}
+.reach-section-head h2{margin:0; font-family:var(--serif); font-size:clamp(1.15rem,1.65vw,1.38rem); font-weight:650; letter-spacing:0;}
 .reach-unit{color:var(--ink-faint); font-size:.74rem; white-space:nowrap;}
 
 .reach-empty{display:flex; gap:1.25rem; align-items:center; min-height:clamp(13rem,25vw,18rem); padding:clamp(1.4rem,3vw,2.2rem);
@@ -1560,7 +1580,7 @@ footer.site a:hover .licon.spotify{color:var(--accent);}
 .reach-tip strong{font-size:.88rem; font-weight:650; font-variant-numeric:tabular-nums;}
 .reach-tip span{opacity:.75;}
 
-.reach-map-layout{display:grid; grid-template-columns:minmax(0,1.25fr) minmax(11rem,1fr); gap:1.2rem; align-items:center;}
+.reach-map-layout{display:grid; grid-template-columns:minmax(0,2.25fr) minmax(17rem,1fr); gap:1.2rem; align-items:center;}
 .worldmap{position:relative; min-height:9rem; display:grid; place-items:center; margin:0;}
 .worldmap-svg{display:block; width:100%; height:auto; max-height:230px;}
 .reach-map-sparse .worldmap-svg{max-height:200px;}
@@ -1635,7 +1655,8 @@ footer.site a:hover .licon.spotify{color:var(--accent);}
 
 @container (max-width:1060px){
   .reach-board>.reach-panel{grid-column:span 6;}
-  .reach-traffic,.reach-trails{grid-column:1/-1 !important;}
+  .reach-traffic,.reach-geography,.reach-events,.reach-trails{grid-column:1/-1 !important;}
+  .reach-spark{display:none;}
 }
 @container (max-width:760px){
   .reach-head{grid-template-columns:1fr;}
@@ -1648,7 +1669,11 @@ footer.site a:hover .licon.spotify{color:var(--accent);}
 @container (max-width:560px){
   .reach-metrics div{padding:.8rem .9rem;}
   .reach-head .lede{font-size:.84rem;}
-  .reach-section-head{align-items:flex-start;}
+  .reach-section-head{align-items:flex-start; flex-wrap:wrap; gap:.65rem;}
+  .reach-panel{padding:.9rem;}
+  .reach-toggle button{min-height:36px; padding:.25rem .45rem;}
+  .reach-metrics dt{font-size:.63rem; letter-spacing:.02em;}
+  .reach-metrics dt svg{width:13px;}
   .reach-unit{white-space:normal; text-align:right;}
   .reach-bars li{grid-template-columns:1.4rem minmax(0,1fr) auto; gap:.55rem; padding:.45rem 0;}
   .reach-bars .reach-rank{grid-column:1; grid-row:1;}

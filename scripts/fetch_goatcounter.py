@@ -34,13 +34,10 @@ except ZoneInfoNotFoundError:
     sys.exit(f"ERROR: unknown GOATCOUNTER_SITE_TIMEZONE: {SITE_TIMEZONE}")
 TODAY = datetime.now(SITE_ZONE).date()
 
-# A clean first run needs seven API calls per tracked day: hits plus six
-# dimension lists. Keep the bootstrap batch below the provider's rate-limit
-# window; each successful run commits the batch, so later runs can continue
-# from the remaining gap instead of repeating an uncommitted full backfill.
+# Limit daily backfill work. Days with both clicks and views require one
+# query per page per dimension. Store progress for the following run.
+SCHEMA = 2
 DAILY_CALL_BUDGET = int(os.getenv("GOATCOUNTER_DAILY_CALL_BUDGET", "280"))
-DAILY_CALLS_PER_DAY = 1 + 6
-DAILY_REFRESH_DAYS = 2
 REQUEST_DELAY_SECONDS = float(os.getenv("GOATCOUNTER_REQUEST_DELAY_SECONDS", "0.5"))
 
 # key, label, length in days (None = everything since TRACKING_START), and how
@@ -75,12 +72,6 @@ DIMENSIONS = [
 COMPLETE_PAGEVIEW_DIMENSIONS = ("pages",)
 OPTIONAL_PAGEVIEW_DIMENSIONS = ("sizes",)
 
-# Ranked lists remain complete in the snapshot; the page itself decides how
-# many rows to display. Keeping the tail is what lets a merged custom range
-# produce a correct ranking and distinct-country count.
-LIST_CAP = 12
-UNCAPPED = {key for key, _ in DIMENSIONS}
-# How many of the busiest countries get a region lookup (one request each).
 REGION_COUNTRIES = 5
 
 # Turkish provinces, keyed by the licence-plate number that doubles as the
@@ -253,18 +244,27 @@ def normalize(key, items):
     return rows
 
 
-def pageview_path_filter(pages):
-    """Limit dimension endpoints to non-event paths from /stats/hits.
+def merge_rows(rows, field):
+    merged = {}
+    for row in rows:
+        key = row[field]
+        if key not in merged:
+            merged[key] = dict(row, count=0)
+        merged[key]["count"] += row["count"]
+    return sorted(merged.values(), key=lambda r: r["count"], reverse=True)
 
-    GoatCounter's browser, system, location, language, size, and referrer
-    endpoints include tracked events unless ``include_paths`` is supplied.
-    Returning None for a malformed hit row prevents an unfiltered request from
-    silently mixing event clicks into a page-view breakdown.
-    """
-    ids = [page.get("path_id") for page in pages]
-    if any(path_id is None for path_id in ids):
-        return None
-    return {"include_paths": [str(path_id) for path_id in ids]}
+
+def dimension_filters(pages, events):
+    # A repeated include_paths key previously returned just the leading
+    # page. A complete event-free day needs no filter. Otherwise query each
+    # non-event path separately so the API never has to decode an array.
+    if not pages:
+        return []
+    if not events:
+        return [(None, sum(p["count"] for p in pages))]
+    if any(not p.get("path_id") for p in pages):
+        raise ValueError("Missing path ID on a day with events")
+    return [({"include_paths": [str(p["path_id"])]}, p["count"]) for p in pages]
 
 
 def province_key(name):
@@ -326,39 +326,26 @@ def attach_refs(pages, start, end):
                 if r.get("name")]
         refs.sort(key=lambda r: r["count"], reverse=True)
         refs = [r for r in refs if r["count"]][:5]
-        if refs:
+        if refs and sum(r["count"] for r in refs) <= page["count"]:
             page["refs"] = refs
     return pages
 
 
-def fetch_page_series(start, end):
-    """Daily series per page, stored once for the all-time window.
-
-    The site-wide trend says when the site was busy; this says which page was
-    busy then, which is what makes a spike interpretable. Requested with
-    `group=day` because the default hourly buckets would be ~24x the rows for
-    a resolution the chart never draws.
-    """
+def page_series(blocks):
+    """Keep the legacy series in sync with the ranked daily data."""
     out = []
-    hits = stats_list("/stats/hits", start, end, extra={"group": "day"}, strict=True)
-    if hits is None:
-        return out
-    for hit in hits:
-        if hit.get("event") or not hit.get("path"):
-            continue
-        points = [{"date": d.get("day"), "views": int(d.get("daily") or 0)}
-                  for d in (hit.get("stats") or []) if d.get("day")]
-        if not points:
-            continue
-        first = next((i for i, point in enumerate(points) if point["views"] > 0), len(points))
-        if first == len(points):
-            continue
-        points = points[first:]
-        out.append({"path": hit["path"], "title": (hit.get("title") or "").strip(),
-                    "count": int(hit.get("count") or 0), "stats": points})
-    order = {path: i for i, path in enumerate(SERIES_PAGES)}
-    out = [r for r in out if r["path"] in order]
-    out.sort(key=lambda r: order[r["path"]])
+    for path in SERIES_PAGES:
+        points = []
+        title = ""
+        for day, block in blocks.items():
+            row = next((p for p in block["pages"] if p["path"] == path), None)
+            if row:
+                title = row["title"]
+            if row or points:
+                points.append({"date": day, "views": row["count"] if row else 0})
+        if points:
+            out.append({"path": path, "title": title, "stats": points,
+                        "count": sum(p["views"] for p in points)})
     return out
 
 
@@ -371,7 +358,9 @@ def daily_series_from_hits(hits):
         for point in hit.get("stats") or []:
             day = point.get("day")
             if day:
-                by_day[day] = by_day.get(day, 0) + int(point.get("daily") or 0)
+                hours = point.get("hourly") or []
+                count = sum(int(v or 0) for v in hours) if hours else int(point.get("daily") or 0)
+                by_day[day] = by_day.get(day, 0) + count
     return [{"date": day, "views": by_day[day]} for day in sorted(by_day)]
 
 
@@ -448,28 +437,12 @@ def fetch_window(label, days, offset):
     rows = normalize("pages", hits)
     pages = [r for r in rows if not r["event"]]
     events = [r for r in rows if r["event"]]
-    page_filter = pageview_path_filter(pages)
-    if pages and page_filter is None:
-        return None, None, None
     block["pages_total"] = len(pages)
     block["pages"] = attach_refs(pages, start, end)
     block["events_total"] = len(events)
     block["events"] = events
     block["pageviews"] = sum(r["count"] for r in pages)
     block["hourly"] = hour_profile(hits)
-
-    for key, path in DIMENSIONS:
-        rows = normalize(key, stats_list(path, start, end, extra=page_filter)) if pages else []
-        block[key + "_total"] = len(rows)
-        block[key] = rows if key in UNCAPPED else rows[:LIST_CAP]
-
-    regions, unmatched = fetch_regions(block["countries"], start, end, page_filter)
-    block["regions_total"] = len(regions)
-    # Turkish rows are kept in full because the province map paints every one of
-    # them; the rest of the world stays capped, as only the ranked list reads it.
-    block["regions"] = regions[:LIST_CAP] + [
-        r for r in regions[LIST_CAP:] if r["country_code"] == "TR" and r["code"]]
-    block["regions_unmatched"] = unmatched
 
     return block, total, hits
 
@@ -482,24 +455,62 @@ def fetch_daily_breakdown(day):
     rows = normalize("pages", hits)
     pages = [r for r in rows if not r["event"]]
     events = [r for r in rows if r["event"]]
-    page_filter = pageview_path_filter(pages)
-    if pages and page_filter is None:
-        return None
     block = {
         "pageviews": sum(r["count"] for r in pages),
         "pages": pages,
         "events": events,
         "hourly": hour_profile(hits),
     }
+    return add_dimensions(block, day)
+
+
+def add_dimensions(block, day):
+    result = block.copy()
+    filters = dimension_filters(block["pages"], block["events"])
     for key, path in DIMENSIONS:
-        if not pages:
-            block[key] = []
-            continue
-        items = stats_list(path, day, day, extra=page_filter, strict=True)
-        if items is None:
-            return None
-        block[key] = normalize(key, items)
-    return block
+        rows = []
+        for params, limit in filters:
+            items = stats_list(path, day, day, extra=params, strict=True)
+            if items is None:
+                return None
+            part = normalize(key, items)
+            if sum(r["count"] for r in part) > limit:
+                print(f"[WARN] {day} {key} exceeds its page count")
+                return None
+            rows.extend(part)
+        result[key] = merge_rows(rows, "code" if key == "countries" else "name")
+    return result
+
+
+def temporal_blocks(hits, start, end):
+    """All days, paths and hours from one /hits response, including revisions."""
+    blocks = {}
+    while start <= end:
+        blocks[start.isoformat()] = dict(pages=[], events=[], pageviews=0, hourly=[0]*24)
+        start += timedelta(days=1)
+    for hit in hits:
+        count = 0
+        for point in hit.get("stats") or []:
+            if point.get("day") not in blocks:
+                continue
+            hours = [int(v or 0) for v in point.get("hourly") or []]
+            n = sum(hours)
+            if not n:
+                continue
+            if len(hours) != 24:
+                raise ValueError("Incomplete hourly buckets")
+            count += n
+            block = blocks[point["day"]]
+            row = normalize("pages", [dict(hit, count=n)])[0]
+            if row["event"]:
+                block["events"].append(row)
+            else:
+                block["pages"].append(row)
+                block["pageviews"] += n
+                block["hourly"] = [a+b for a,b in zip(block["hourly"], hours)]
+        if count != int(hit["count"]):
+            raise ValueError("Incomplete hit series, keeping the previous snapshot")
+    return blocks
 
 
 def pageview_breakdown_mismatches(block):
@@ -522,66 +533,60 @@ def load_daily_cache():
             old = json.load(f)
     except (OSError, ValueError):
         return {}
+    if old.get("schema") != SCHEMA:
+        return {}
     cache = old.get("daily_breakdowns")
     return cache if isinstance(cache, dict) else {}
 
 
-def refresh_daily_cache(cache, first_day, last_day, force_ranges=None):
-    """Fill missing days and refresh selected days within a hard call cap.
-
-    ``force_ranges`` is used when a preset total no longer agrees with a
-    previously cached daily block. GoatCounter can revise historical aggregates
-    after a snapshot was written, so refreshing the affected short range gives
-    the cache a chance to catch up without turning every scheduled run into a
-    full backfill.
-    """
-    forced_days = set()
-    for range_start, range_end in force_ranges or []:
-        cursor = max(first_day, range_start)
-        end = min(last_day, range_end)
-        while cursor <= end:
-            forced_days.add(cursor)
-            cursor += timedelta(days=1)
-
-    wanted = []
-    cursor = first_day
-    while cursor <= last_day:
-        key = cursor.isoformat()
-        if (key not in cache
-                or cursor in forced_days
-                or (last_day - cursor).days < DAILY_REFRESH_DAYS):
-            wanted.append(cursor)
-        cursor += timedelta(days=1)
-
-    max_days = DAILY_CALL_BUDGET // DAILY_CALLS_PER_DAY
-    if len(wanted) > max_days:
-        # Prefer recent dates: they are the most likely custom ranges and the
-        # oldest missing dates can be filled by subsequent scheduled runs.
-        print(f"[WARN] daily backfill needs {len(wanted) * DAILY_CALLS_PER_DAY} calls; "
-              f"budget is {DAILY_CALL_BUDGET}. Fetching the newest {max_days} days.")
-        wanted = wanted[-max_days:]
-
-    for i, day in enumerate(wanted, 1):
-        print(f"[..] daily {day.isoformat()} ({i}/{len(wanted)})")
-        block = fetch_daily_breakdown(day)
-        # A day is cached only as a complete unit; an endpoint failure leaves
-        # the date absent, so the browser shows "unavailable" rather than a
-        # partial result as though it were exact.
-        if block is None:
-            print(f"[WARN] daily {day}: incomplete endpoint set; not caching")
+def enrich_days(blocks, cache):
+    remaining = DAILY_CALL_BUDGET
+    for day in reversed(blocks):
+        block = blocks[day]
+        old = cache.get(day, {})
+        if (day != TODAY.isoformat() and all(old.get(k) == v for k, v in block.items())
+                and all(isinstance(old.get(k), list) for k, _ in DIMENSIONS)):
+            blocks[day] = old
             continue
-        if sum(block["hourly"]) != block["pageviews"]:
-            print(f"[WARN] daily {day}: hourly/page-view mismatch; not caching")
+        cost = len(DIMENSIONS) * len(dimension_filters(block["pages"], block["events"]))
+        if cost > remaining:
             continue
-        mismatches = pageview_breakdown_mismatches(block)
-        if mismatches:
-            # GoatCounter may omit a dimension value (or report a different
-            # visitor/page-view basis) even when the page-view-only hourly
-            # series is complete. Keep the exact temporal/page/event block;
-            # the browser will mark only the affected breakdown unavailable.
-            print(f"[WARN] daily {day}: breakdown/page-view mismatch {mismatches}; caching temporal block")
-        cache[day.isoformat()] = block
-    return {key: cache[key] for key in sorted(cache) if first_day.isoformat() <= key <= last_day.isoformat()}
+        remaining -= cost
+        updated = add_dimensions(block, date.fromisoformat(day))
+        if updated is not None:
+            blocks[day] = updated
+
+
+def assemble_window(window, blocks, provinces=False):
+    days = [v for k,v in blocks.items() if window["start"] <= k <= window["end"]]
+    original = {r["path"]: r for r in window["pages"]}
+    window["pageviews"] = sum(d["pageviews"] for d in days)
+    window["hourly"] = [sum(d["hourly"][i] for d in days) for i in range(24)]
+    for key, field in [("pages", "path"), ("events", "path")] + [
+            (k, "code" if k == "countries" else "name") for k, _ in DIMENSIONS]:
+        complete = all(key in d for d in days)
+        rows = merge_rows((r for d in days for r in d[key]), field) if complete else []
+        window[key] = rows
+        window[key+"_total"] = len(rows) if complete else None
+    for row in window["pages"]:
+        prev = original.get(row["path"], {})
+        if prev.get("count") == row["count"] and prev.get("refs"):
+            row["refs"] = prev["refs"]
+    window.update(regions=[], regions_total=0, regions_unmatched=[])
+    if not provinces:
+        return
+    tr = [r for r in window["countries"] if r["code"] == "TR"]
+    if not tr:
+        return
+    rows = []
+    start, end = date.fromisoformat(window["start"]), date.fromisoformat(window["end"])
+    for params, _ in dimension_filters(window["pages"], window["events"]):
+        part, unknown = fetch_regions(tr, start, end, params)
+        rows.extend(r for r in part if r["code"])
+        window["regions_unmatched"].extend(unknown)
+    if sum(r["count"] for r in rows) <= tr[0]["count"]:
+        window["regions"] = merge_rows(rows, "code")
+        window["regions_total"] = len(window["regions"])
 
 
 def window_daily_sum_mismatches(windows, daily_breakdowns, tracked_since):
@@ -670,31 +675,25 @@ def main():
     timeseries = series[first:]
     tracked_since = timeseries[0]["date"] if timeseries else TRACKING_START.isoformat()
 
-    # Backfill the exact daily blocks once, then refresh just the newest two on
-    # ordinary scheduled runs. A fully covered cache becomes the authoritative
-    # site-calendar daily series used by the KPI row and custom-range breakdowns.
-    tracked_start = date.fromisoformat(tracked_since)
-    daily_cache = load_daily_cache()
-    daily_breakdowns = refresh_daily_cache(daily_cache, tracked_start, TODAY)
-    expected_days = (TODAY - tracked_start).days + 1
-    if len(daily_breakdowns) == expected_days:
-        timeseries = [{"date": day, "views": int(block.get("pageviews") or 0)}
-                      for day, block in daily_breakdowns.items()]
-    else:
-        print(f"[WARN] daily detail covers {len(daily_breakdowns)}/{expected_days} days; "
-              "custom detailed panels remain unavailable across gaps")
+    blocks = temporal_blocks(all_hits, date.fromisoformat(tracked_since), TODAY)
+    if sum(b["pageviews"] for b in blocks.values()) != windows["all"]["pageviews"]:
+        sys.exit("ERROR: daily totals disagree with the all-time hit list.")
+    enrich_days(blocks, load_daily_cache())
+    daily_breakdowns = blocks
+    timeseries = [{"date": day, "views": b["pageviews"]} for day, b in blocks.items()]
+    for key, window in windows.items():
+        assemble_window(window, blocks, provinces=key == "7d")
 
     all_win = windows["all"]
     out = {
+        "schema": SCHEMA,
         "updated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "range": {"start": tracked_since, "end": TODAY.isoformat()},
         "window_order": [key for key, _, _, _ in WINDOWS if key in windows],
         "windows": windows,
         "timeseries": timeseries,
         "daily_breakdowns": daily_breakdowns,
-        # Per-page daily series is stored once; the panel always plots the full
-        # tracked period, so a copy per window would be dead weight.
-        "page_series": fetch_page_series(*window_bounds(None, 0)),
+        "page_series": page_series(blocks),
         "site": site_meta,
         # Flat mirror of all-time data for older readers of this file.
         "totals": {"pageviews": all_win["pageviews"], "visitors": None},
@@ -717,34 +716,8 @@ def main():
             print(f"[WARN] {key} breakdown totals {mismatches} do not equal page-view total "
                   f"{block['pageviews']}; affected breakdowns will be unavailable")
 
-    # When every day is available, preset totals should equal the sum of those
-    # same daily blocks. Historical aggregates can be revised after a snapshot
-    # is written, so repair short affected ranges before deciding whether the
-    # discrepancy is persistent. The browser already treats a mismatch as
-    # unavailable; the collector should not discard every other valid window.
-    if len(daily_breakdowns) == expected_days:
-        mismatches = window_daily_sum_mismatches(windows, daily_breakdowns, tracked_since)
-        if mismatches:
-            max_repair_days = DAILY_CALL_BUDGET // DAILY_CALLS_PER_DAY
-            repair_ranges = []
-            for key, _, days, offset in WINDOWS:
-                if key not in mismatches or days is None or days > max_repair_days:
-                    continue
-                start, end = window_bounds(days, offset)
-                repair_ranges.append((max(start, tracked_start), end))
-            if repair_ranges:
-                print(f"[WARN] preset totals disagree with cached daily blocks {mismatches}; "
-                      "refreshing affected short ranges")
-                daily_breakdowns = refresh_daily_cache(
-                    daily_cache, tracked_start, TODAY, force_ranges=repair_ranges)
-                if len(daily_breakdowns) == expected_days:
-                    timeseries = [{"date": day, "views": int(block.get("pageviews") or 0)}
-                                  for day, block in daily_breakdowns.items()]
-                mismatches = window_daily_sum_mismatches(
-                    windows, daily_breakdowns, tracked_since)
-            if mismatches:
-                print(f"[WARN] preset totals still disagree with daily blocks {mismatches}; "
-                      "affected ranges will be unavailable in the report")
+    if window_daily_sum_mismatches(windows, blocks, tracked_since):
+        sys.exit("ERROR: inconsistent daily totals, snapshot not written.")
 
     os.makedirs("data/metrics", exist_ok=True)
     with open("data/metrics/site_stats.json", "w", encoding="utf-8") as f:
@@ -757,7 +730,8 @@ def main():
               f"browsers={w['browsers_total']} systems={w['systems_total']} sizes={w['sizes_total']} "
               f"langs={w['languages_total']}")
     print(f"[OK] tracked since {tracked_since}, {len(timeseries)} days of series")
-    print(f"[OK] daily detail for {len(daily_breakdowns)}/{expected_days} tracked days")
+    complete = sum("countries" in b for b in blocks.values())
+    print(f"[OK] daily detail for {complete}/{len(blocks)} tracked days")
     print(f"[OK] per-page series for {len(out['page_series'])} pages; site meta: {out['site'] or 'unavailable'}")
     print("[OK] Saved data/metrics/site_stats.json")
 
