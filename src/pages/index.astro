@@ -17,10 +17,6 @@ const { person, headline, appointments } = readData('cv.yml');
 const current = appointments[0];
 const sm = readData('metrics/scholar_metrics.json');
 const pubs = readData<any[]>('publications.yml');
-// Scholar's refresh date as a UTC calendar day, "Dec 7, 2026"
-const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-const [uy, um, ud] = String(sm.updated_utc).slice(0, 10).split('-').map(Number);
-const updated = `${MON[um - 1]} ${ud}, ${uy}`;
 ---
 <Academic
   home
@@ -165,44 +161,24 @@ const updated = `${MON[um - 1]} ${ud}, ${uy}`;
     <h2 class="sec" id="home-bio"><svg class="hicon" aria-hidden="true"><use href="#i-user"/></svg>Biography</h2>
     <div class="fullw">
         <p>I am an Associate Professor of Electrical and Electronics Engineering at
-          <a href="https://www.tedu.edu.tr/en" target="_blank" rel="noopener">TED University<span class="sr-only"> (external)</span></a>
-          in Ankara and a Senior Member of the IEEE. My research addresses routing, resource allocation, energy
-          efficiency, and reliability in wireless ad hoc networks, underwater acoustic sensor networks, and
-          UAV-assisted Internet of Things (IoT) networks. I build mathematical optimization models, including network
-          flow, mixed-integer, multi-objective, and constraint programming formulations, to study trade-offs among
-          network lifetime, energy consumption, delay, and reliability. I also combine exact and heuristic
-          optimization with machine learning, both to speed up combinatorial solvers and to learn control policies
-          through reinforcement learning.</p>
-        <p>My work now extends to quantum networks and molecular communications. In quantum networks, I study
-          entanglement distribution scheduling, including underwater links, with Markov decision processes and linear
-          programming. In molecular communications, I am developing digital twins of algae-based signaling, the
-          Internet of Algae, that combine channel and modulation models with machine-learning surrogates for
-          experiment design. The models are built so that they can be calibrated once experimental data become
-          available. This work is part of
-          <a href="https://algaentia.com" target="_blank" rel="noopener">Algaentia BioTech Labs<span class="sr-only"> (external)</span></a>,
-          a non-profit research initiative I co-founded in 2026.</p>
-        <p>I also write <a href="/software/">open-source research software</a>: agentic AI tools for reproducible
-          research, such as paper-lector for literature search and prior-work checks and research-graph for tracing
-          results back to their sources, together with the Internet of Algae Lab simulator, the KAIROS timetabling
-          tool, and the VERA accreditation platform.</p>
-        <p>I received the B.Sc. degree from
-          <a href="https://w3.bilkent.edu.tr/bilkent/" target="_blank" rel="noopener">Bilkent University<span class="sr-only"> (external)</span></a>
-          in 2009 and the M.Sc. and Ph.D. degrees from
-          <a href="https://www.etu.edu.tr/en" target="_blank" rel="noopener">TOBB University of Economics and Technology<span class="sr-only"> (external)</span></a>
-          in 2013 and 2016. Before joining TED University in 2016, I worked at
-          <a href="https://www.turktelekom.com.tr/en" target="_blank" rel="noopener">Türk Telekom<span class="sr-only"> (external)</span></a>
-          (2010–2015) on the
-          <a href="https://www.btk.gov.tr/en/haberler/guvenli-internet-gunu-btk-da-kutlandi" target="_blank" rel="noopener">Safer Internet Service<span class="sr-only"> (external)</span></a>,
-          a nationwide content-filtering platform with more than five million subscribers, and at
-          <a href="https://www.tusas.com/en" target="_blank" rel="noopener">Turkish Aerospace<span class="sr-only"> (external)</span></a>
-          (2015–2016) on the communication and network architecture of the
-          <a href="https://www.tusas.com/en/products/uav/operative-strategic-uav-systems/anka" target="_blank" rel="noopener">ANKA<span class="sr-only"> (external)</span></a>
-          UAV. I chaired the department from 2021 to 2024. I serve as an Associate Editor for the
-          <i>IEEE Internet of Things Journal</i> and as an Area Editor for
-          <a href="https://www.sciencedirect.com/journal/ad-hoc-networks" target="_blank" rel="noopener"><i>Ad Hoc Networks</i><span class="sr-only"> (external)</span></a>
-          (Elsevier). I have published more than 40 peer-reviewed journal and conference papers, cited more than
-          1,000 times, and received a Best Paper Award (third place) at
-          <a href="https://doi.org/10.1109/MENACOMM46666.2019.8988521" target="_blank" rel="noopener">IEEE MENACOMM 2019<span class="sr-only"> (external)</span></a>.</p>
+          <a href="https://www.tedu.edu.tr/en" target="_blank" rel="noopener">TED University<span class="sr-only"> (external)</span></a> in Ankara and a Senior Member of the IEEE.
+          I use mathematical optimization and machine learning to study how routing and resource allocation
+          affect energy consumption, delay, and reliability in wireless ad hoc, underwater acoustic, and
+          UAV-assisted IoT networks. I combine exact and heuristic optimization with machine learning
+          to accelerate combinatorial solvers and develop control policies through reinforcement learning.</p>
+        <p>I use Markov decision processes and linear programming to study how to schedule
+          entanglement distribution in quantum networks with underwater links. I also develop digital twins of algae-based signaling for the
+          Internet of Algae at <a href="https://algaentia.com" target="_blank" rel="noopener">Algaentia BioTech Labs<span class="sr-only"> (external)</span></a>, a nonprofit research initiative I co-founded in 2026.
+          These digital twins combine channel and modulation models with machine-learning surrogates for experiment design.</p>
+        <p>I develop <a href="/software/">open-source research software</a>, including agentic AI tools for reproducible research,
+          and build applications for university timetabling and engineering accreditation.</p>
+        <p>I earned my B.Sc. from <a href="https://w3.bilkent.edu.tr/bilkent/" target="_blank" rel="noopener">Bilkent University<span class="sr-only"> (external)</span></a> in 2009 and my M.Sc. and Ph.D. from
+          <a href="https://www.etu.edu.tr/en" target="_blank" rel="noopener">TOBB University of Economics and Technology<span class="sr-only"> (external)</span></a> in 2013 and 2016, respectively. Before joining TED University in 2016,
+          I worked on the <a href="https://www.btk.gov.tr/en/haberler/guvenli-internet-gunu-btk-da-kutlandi" target="_blank" rel="noopener">Safer Internet Service<span class="sr-only"> (external)</span></a> at <a href="https://www.turktelekom.com.tr/en" target="_blank" rel="noopener">Türk Telekom<span class="sr-only"> (external)</span></a> and on the communication and network architecture
+          of the <a href="https://www.tusas.com/en/products/uav/operative-strategic-uav-systems/anka" target="_blank" rel="noopener">ANKA<span class="sr-only"> (external)</span></a> UAV at <a href="https://www.tusas.com/en" target="_blank" rel="noopener">Turkish Aerospace<span class="sr-only"> (external)</span></a>.</p>
+        <p>I chaired the department from 2021 to 2024. I serve as an Associate Editor for the
+          <i>IEEE Internet of Things Journal</i> and an Area Editor for <a href="https://www.sciencedirect.com/journal/ad-hoc-networks" target="_blank" rel="noopener"><i>Ad Hoc Networks</i><span class="sr-only"> (external)</span></a>.
+          I received a Best Paper Award (third place) at <a href="https://doi.org/10.1109/MENACOMM46666.2019.8988521" target="_blank" rel="noopener">IEEE MENACOMM 2019<span class="sr-only"> (external)</span></a>.</p>
         <p>I welcome research collaborations, enquiries from prospective graduate students, and industry problems
           with well-defined constraints.</p>
     </div>
@@ -211,13 +187,11 @@ const updated = `${MON[um - 1]} ${ud}, ${uy}`;
   <section class="scholar-kpi" aria-labelledby="kpi-heading">
     <h2 class="sr-only" id="kpi-heading">Research metrics</h2>
     <dl class="kpi-row kpi-row-3">
+      <div><dt>Publications</dt><dd data-kpi={pubs.length}>{pubs.length}</dd></div>
       <div><dt>Citations</dt><dd data-kpi={sm.citations}>{sm.citations_display}</dd></div>
       <div><dt>h-index</dt><dd data-kpi={sm.h_index}>{sm.h_index}</dd></div>
-      <div><dt>Publications</dt><dd data-kpi={pubs.length}>{pubs.length}</dd></div>
     </dl>
-    <p class="kpi-src">Citations and h-index: <a href={sm.profile_url} target="_blank" rel="noopener">Google Scholar<span class="sr-only"> (opens in a new tab)</span></a>, updated {updated} and refreshed weekly. Catalogue total:
-      <a href="/publications/">{pubs.length} publications</a>;
-      Scholar's {sm.works} works also include my M.Sc. and Ph.D. theses.</p>
+    <p class="kpi-src">Citations and h-index from <a href={sm.profile_url} target="_blank" rel="noopener">Google Scholar<span class="sr-only"> (opens in a new tab)</span></a> · Updated weekly</p>
   </section>
   <script is:inline>
   /* Count-up for the Scholar metrics. Values are already rendered server-side,
@@ -251,39 +225,6 @@ const updated = `${MON[um - 1]} ${ud}, ${uy}`;
     io.observe(row);
   })();
   </script>
-
-  <h2 class="sec" id="home-selected"><svg class="hicon" aria-hidden="true"><use href="#i-book"/></svg>Selected publications</h2>
-  <article class="homepub">
-    <p class="t"><a href="https://doi.org/10.1109/TIE.2016.2619319" target="_blank" rel="noopener">Packet size optimization in wireless sensor networks for smart grid applications<span class="sr-only"> (external)</span></a></p>
-    <p class="m">Kurt, S., <b>Yildiz, H. U.</b>, Yigit, M., Tavli, B., &amp; Gungor, V. C. ·
-      <i>IEEE Transactions on Industrial Electronics</i>, 2017
-      <span class="tags"><span class="tag-q q1">Q1</span><span class="tag tag-award">Most cited</span></span></p>
-  </article>
-  <article class="homepub">
-    <p class="t"><a href="https://doi.org/10.1109/MENACOMM46666.2019.8988521" target="_blank" rel="noopener">Utilization of multi-sink architectures for lifetime maximization in underwater sensor networks<span class="sr-only"> (external)</span></a></p>
-    <p class="m"><b>Yildiz, H. U.</b> · <i>IEEE MENACOMM</i>, 2019
-      <span class="tags"><span class="tag tag-award">Best Paper Award (third place)</span></span></p>
-  </article>
-  <article class="homepub">
-    <p class="t"><a href="https://doi.org/10.1109/TII.2019.2892866" target="_blank" rel="noopener">Maximization of underwater sensor networks lifetime via fountain codes<span class="sr-only"> (external)</span></a></p>
-    <p class="m"><b>Yildiz, H. U.</b> · <i>IEEE Transactions on Industrial Informatics</i>, 2019
-      <span class="tags"><span class="tag-q q1">Q1</span></span></p>
-  </article>
-  <article class="homepub">
-    <p class="t"><a href="https://doi.org/10.1109/JIOT.2025.3603829" target="_blank" rel="noopener">Mitigating energy cost of connection reliability in UWSNs through non-uniform k-connectivity<span class="sr-only"> (external)</span></a></p>
-    <p class="m">Tantur Karagul, C., Akgun, M. B., <b>Yildiz, H. U.</b>, &amp; Tavli, B. ·
-      <i>IEEE Internet of Things Journal</i>, 2025
-      <span class="tags"><span class="tag-q q1">Q1</span></span></p>
-  </article>
-  <p class="more"><a href="/publications/">All {pubs.length} publications →</a></p>
-
-  <h2 class="sec" id="home-software"><svg class="hicon" aria-hidden="true"><use href="#i-code"/></svg>Featured software</h2>
-  <ul class="software-strip">
-    <li><img class="ico" src="/assets/images/icons/ieee-acm-paper-writing.svg" alt="" width="22" height="22"><span class="n">IEEE / ACM Paper Writing Skills</span><span class="d">Evidence-aware drafting, rewriting, and auditing for engineering manuscripts.</span><a class="ext" href="https://ieee-acm-paper-writing.vercel.app" target="_blank" rel="noopener">ieee-acm-paper-writing.vercel.app</a></li>
-    <li><img class="ico" src="/assets/images/icons/kairos-mark.png" alt="" width="22" height="22"><span class="n">KAIROS</span><span class="d">Conflict-free university course timetabling on OR-Tools CP-SAT.</span><a class="ext" href="https://kairos.huguryildiz.com" target="_blank" rel="noopener">kairos.huguryildiz.com</a></li>
-    <li><img class="ico" src="/assets/images/icons/research-graph.svg" alt="" width="22" height="22"><span class="n">research-graph</span><span class="d">Contract-gated workflow verification, provenance, and staleness checks for multi-agent research pipelines.</span><a class="ext" href="https://research-graph.huguryildiz.com/" target="_blank" rel="noopener">research-graph.huguryildiz.com</a></li>
-  </ul>
-  <p class="more" style="margin-top:.7rem;"><a href="/software/">All software →</a></p>
 
   <h2 class="sec" id="home-focus"><svg class="hicon" aria-hidden="true"><use href="#i-target"/></svg>Current research program</h2>
   <div class="focusgrid">
@@ -340,6 +281,39 @@ const updated = `${MON[um - 1]} ${ud}, ${uy}`;
       </ul>
     </div>
   </div>
+
+  <h2 class="sec" id="home-selected"><svg class="hicon" aria-hidden="true"><use href="#i-book"/></svg>Selected publications</h2>
+  <article class="homepub">
+    <p class="t"><a href="https://doi.org/10.1109/TIE.2016.2619319" target="_blank" rel="noopener">Packet size optimization in wireless sensor networks for smart grid applications<span class="sr-only"> (external)</span></a></p>
+    <p class="m">Kurt, S., <b>Yildiz, H. U.</b>, Yigit, M., Tavli, B., &amp; Gungor, V. C. ·
+      <i>IEEE Transactions on Industrial Electronics</i>, 2017
+      <span class="tags"><span class="tag-q q1">Q1</span><span class="tag tag-award">Most cited</span></span></p>
+  </article>
+  <article class="homepub">
+    <p class="t"><a href="https://doi.org/10.1109/MENACOMM46666.2019.8988521" target="_blank" rel="noopener">Utilization of multi-sink architectures for lifetime maximization in underwater sensor networks<span class="sr-only"> (external)</span></a></p>
+    <p class="m"><b>Yildiz, H. U.</b> · <i>IEEE MENACOMM</i>, 2019
+      <span class="tags"><span class="tag tag-award">Best Paper Award (third place)</span></span></p>
+  </article>
+  <article class="homepub">
+    <p class="t"><a href="https://doi.org/10.1109/TII.2019.2892866" target="_blank" rel="noopener">Maximization of underwater sensor networks lifetime via fountain codes<span class="sr-only"> (external)</span></a></p>
+    <p class="m"><b>Yildiz, H. U.</b> · <i>IEEE Transactions on Industrial Informatics</i>, 2019
+      <span class="tags"><span class="tag-q q1">Q1</span></span></p>
+  </article>
+  <article class="homepub">
+    <p class="t"><a href="https://doi.org/10.1109/JIOT.2025.3603829" target="_blank" rel="noopener">Mitigating energy cost of connection reliability in UWSNs through non-uniform k-connectivity<span class="sr-only"> (external)</span></a></p>
+    <p class="m">Tantur Karagul, C., Akgun, M. B., <b>Yildiz, H. U.</b>, &amp; Tavli, B. ·
+      <i>IEEE Internet of Things Journal</i>, 2025
+      <span class="tags"><span class="tag-q q1">Q1</span></span></p>
+  </article>
+  <p class="more"><a href="/publications/">All {pubs.length} publications →</a></p>
+
+  <h2 class="sec" id="home-software"><svg class="hicon" aria-hidden="true"><use href="#i-code"/></svg>Featured software</h2>
+  <ul class="software-strip">
+    <li><img class="ico" src="/assets/images/icons/ieee-acm-paper-writing.svg" alt="" width="22" height="22"><span class="n">IEEE / ACM Paper Writing Skills</span><span class="d">Evidence-aware drafting, rewriting, and auditing for engineering manuscripts.</span><a class="ext" href="https://ieee-acm-paper-writing.vercel.app" target="_blank" rel="noopener">ieee-acm-paper-writing.vercel.app</a></li>
+    <li><img class="ico" src="/assets/images/icons/kairos-mark.png" alt="" width="22" height="22"><span class="n">KAIROS</span><span class="d">Conflict-free university course timetabling on OR-Tools CP-SAT.</span><a class="ext" href="https://kairos.huguryildiz.com" target="_blank" rel="noopener">kairos.huguryildiz.com</a></li>
+    <li><img class="ico" src="/assets/images/icons/research-graph.svg" alt="" width="22" height="22"><span class="n">research-graph</span><span class="d">Contract-gated workflow verification, provenance, and staleness checks for multi-agent research pipelines.</span><a class="ext" href="https://research-graph.huguryildiz.com/" target="_blank" rel="noopener">research-graph.huguryildiz.com</a></li>
+  </ul>
+  <p class="more" style="margin-top:.7rem;"><a href="/software/">All software →</a></p>
 
   {latest.length > 0 && <>
     <h2 class="sec" id="home-writing"><svg class="hicon" aria-hidden="true"><use href="#i-pen"/></svg>Latest writing</h2>
