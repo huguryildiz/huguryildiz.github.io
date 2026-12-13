@@ -49,13 +49,15 @@ section > .hero { z-index: -1 }
 #bar button:focus-visible { outline: 2px solid #67D4E0; outline-offset: 2px; }
 #count { min-width: 64px; text-align: center; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* the first slide shows without entrance animation, so it never depends on an animation running */
+#stage.still .r, #stage.still .f, #stage.still .d { animation: none !important; }
 @media (prefers-reduced-motion: reduce) {
   #stage * { animation: none !important; transition: none !important; }
 }
 </style>
 </head>
 <body>
-<main id="stage" aria-label="Underwater Channel and Energy Models">
+<main id="stage" class="still" aria-label="Underwater Channel and Energy Models">
 <section role="group" aria-roledescription="slide" aria-label="Slide 1 of 35: Underwater Channel and Energy Models" hidden id="cover" class="dark" data-transition="fade">
 <svg class="hero" width="1920" height="1080" viewBox="0 0 1920 1080" aria-label="Deep-sea scene: sensor nodes on the seafloor send acoustic pulses up to a surface buoy.">
 <defs>
@@ -1287,10 +1289,11 @@ section > .hero { z-index: -1 }
     history.replaceState(null, '', '#' + (i + 1));
   }
   function next() {
+    stage.classList.remove('still');
     var f = slides[cur].querySelector('.fragment:not(.visible)');
     if (f) f.classList.add('visible'); else if (cur < slides.length - 1) show(cur + 1, false);
   }
-  function prev() { if (cur > 0) show(cur - 1, true); }
+  function prev() { stage.classList.remove('still'); if (cur > 0) show(cur - 1, true); }
   document.getElementById('next').onclick = next;
   document.getElementById('prev').onclick = prev;
   document.getElementById('full').onclick = function () {
@@ -1301,8 +1304,8 @@ section > .hero { z-index: -1 }
     var k = e.key;
     if (k === 'ArrowRight' || k === 'PageDown' || k === ' ') { next(); e.preventDefault(); }
     else if (k === 'ArrowLeft' || k === 'PageUp') { prev(); e.preventDefault(); }
-    else if (k === 'Home') show(0, false);
-    else if (k === 'End') show(slides.length - 1, true);
+    else if (k === 'Home') { stage.classList.remove('still'); show(0, false); }
+    else if (k === 'End') { stage.classList.remove('still'); show(slides.length - 1, true); }
     else if (k === 'f') document.getElementById('full').click();
   });
   /* click on the slide advances; links keep working */
