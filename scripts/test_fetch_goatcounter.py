@@ -44,6 +44,7 @@ class GoatCounterAggregationTests(unittest.TestCase):
         self.assertEqual("2026-08-05T23:59:59+00:00", query["end"])
 
     def test_get_does_not_retry_rate_limit_response(self):
+        self.addCleanup(setattr, stats, "RATE_LIMITED", False)
         response = Response()
         response.status_code = 429
         response.text = "rate limited"
@@ -51,6 +52,7 @@ class GoatCounterAggregationTests(unittest.TestCase):
         with mock.patch.object(stats.requests, "get", return_value=response) as get, \
              mock.patch.object(stats.time, "sleep"):
             result = stats.get("/stats/hits", date(2026, 8, 5), date(2026, 8, 5))
+            self.assertIsNone(stats.get("/stats/locations", stats.TODAY, stats.TODAY))
 
         self.assertIsNone(result)
         self.assertEqual(1, get.call_count)
@@ -143,7 +145,7 @@ class GoatCounterAggregationTests(unittest.TestCase):
         self.assertEqual([], unmatched)
         fetch.assert_called_once_with(
             "/stats/locations/TR", date(2026, 8, 5), date(2026, 8, 5),
-            extra=page_filter)
+            extra=page_filter, strict=True)
 
     def test_dimension_breakdowns_can_exclude_unidentified_pageviews(self):
         block = {
@@ -284,6 +286,18 @@ class GoatCounterAggregationTests(unittest.TestCase):
         self.assertEqual(3, data["timeseries"][0]["views"])
         self.assertNotIn("countries", data["daily_breakdowns"][str(stats.TODAY)])
         self.assertIsNone(data["windows"]["all"]["countries_total"])
+
+    def test_partial_province_response_is_never_published(self):
+        block = {"pages": [{"path": "/", "path_id": 1, "count": 1},
+                           {"path": "/cv", "path_id": 2, "count": 1}],
+                 "pageviews": 2, "events": [{"path": "pdf", "count": 1}],
+                 "countries": [{"code": "TR", "count": 2}], "hourly": [2]+[0]*23}
+        day = str(stats.TODAY)
+        window = dict(start=day, end=day, pages=[])
+        with mock.patch.object(stats, "fetch_regions", side_effect=[
+                ([{"code": "06", "count": 1}], []), (None, [])]):
+            stats.assemble_window(window, {day: block}, provinces=True)
+        self.assertEqual([], window["regions"])
 
     def test_legacy_cache_is_discarded(self):
         with mock.patch("builtins.open", mock.mock_open(read_data='{"daily_breakdowns":{"day":{}}}')):

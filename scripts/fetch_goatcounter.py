@@ -37,7 +37,8 @@ TODAY = datetime.now(timezone.utc).date()
 # Limit daily backfill work. Days with both clicks and views require one
 # query per page per dimension. Store progress for the following run.
 SCHEMA = 3
-DAILY_CALL_BUDGET = int(os.getenv("GOATCOUNTER_DAILY_CALL_BUDGET", "480"))
+DAILY_CALL_BUDGET = int(os.getenv("GOATCOUNTER_DAILY_CALL_BUDGET", "280"))
+RATE_LIMITED = False
 REQUEST_DELAY_SECONDS = float(os.getenv("GOATCOUNTER_REQUEST_DELAY_SECONDS", "0.32"))
 
 # key, label, length in days (None = everything since TRACKING_START), and how
@@ -126,6 +127,9 @@ def get(path, start, end, params=None):
     a single blip used to abort the whole run and skip that day's snapshot.
     A 4xx is a request we got wrong, so it is not retried.
     """
+    global RATE_LIMITED
+    if RATE_LIMITED:
+        return None
     # /hits and /total read instants. Dimension endpoints use the calendar
     # labels in the account zone to select UTC day aggregates.
     zone = timezone.utc if path in ("/stats/hits", "/stats/total") else SITE_ZONE
@@ -155,6 +159,7 @@ def get(path, start, end, params=None):
                 return None
         print(f"[WARN] {path} [{start}..{end}]: HTTP {r.status_code} - {r.text[:200]}")
         if r.status_code == 429:
+            RATE_LIMITED = True
             reset = r.headers.get("X-Rate-Limit-Reset") or r.headers.get("Retry-After")
             if reset:
                 print(f"[WARN] GoatCounter rate limit reset hint: {reset}; skipping this request")
@@ -537,8 +542,9 @@ def load_daily_cache():
     return cache if isinstance(cache, dict) else {}
 
 
-def enrich_days(blocks, cache):
-    remaining = DAILY_CALL_BUDGET
+def enrich_days(blocks, cache, remaining=None):
+    if remaining is None:
+        remaining = DAILY_CALL_BUDGET
     for day in reversed(blocks):
         block = blocks[day]
         old = cache.get(day, {})
@@ -553,6 +559,7 @@ def enrich_days(blocks, cache):
         updated = add_dimensions(block, date.fromisoformat(day))
         if updated is not None:
             blocks[day] = updated
+    return remaining
 
 
 def assemble_window(window, blocks, provinces=False):
@@ -580,6 +587,8 @@ def assemble_window(window, blocks, provinces=False):
     start, end = date.fromisoformat(window["start"]), date.fromisoformat(window["end"])
     for params, _ in dimension_filters(window["pages"], window["events"]):
         part, unknown = fetch_regions(tr, start, end, params)
+        if part is None:
+            return
         rows.extend(r for r in part if r["code"])
         window["regions_unmatched"].extend(unknown)
     if sum(r["count"] for r in rows) <= tr[0]["count"]:
@@ -611,7 +620,7 @@ def fetch_regions(countries, start, end, page_filter):
     region — it has no city data at all (upstream request: arp242/goatcounter
     issue 850). For Turkey a region is a province, which is the closest this
     source gets to a city breakdown. The detail endpoint is best-effort: if it
-    returns nothing, the report simply omits the panel.
+    returns nothing, the map is displayed without province shading.
 
     Returns (rows, unmatched). GoatCounter sends no ISO code for a region, only
     a name, so Turkish rows are matched to a province code by name; whatever
@@ -624,7 +633,10 @@ def fetch_regions(countries, start, end, page_filter):
         cc = country.get("code")
         if not cc:
             continue
-        for item in stats_list(f"/stats/locations/{cc}", start, end, extra=page_filter):
+        items = stats_list(f"/stats/locations/{cc}", start, end, extra=page_filter, strict=True)
+        if items is None:
+            return None, []
+        for item in items:
             name = (item.get("name") or item.get("id") or "").strip()
             count = int(item.get("count") or 0)
             if not name or not count:
@@ -673,11 +685,22 @@ def main():
     blocks = {day: b for day, b in blocks.items() if day >= tracked_since}
     if sum(b["pageviews"] for b in blocks.values()) != windows["all"]["pageviews"]:
         sys.exit("ERROR: daily totals disagree with the all-time hit list.")
-    enrich_days(blocks, load_daily_cache())
+    # Resolve the current province map before spending quota on older days.
+    cache = load_daily_cache()
+    recent_start = (TODAY - timedelta(days=6)).isoformat()
+    recent = {day: b for day, b in blocks.items() if day >= recent_start}
+    older = {day: b for day, b in blocks.items() if day < recent_start}
+    remaining = enrich_days(recent, cache)
+    if "7d" in windows:
+        assemble_window(windows["7d"], recent, provinces=True)
+    enrich_days(older, cache, remaining)
+    blocks.update(recent)
+    blocks.update(older)
     daily_breakdowns = blocks
     timeseries = [{"date": day, "views": b["pageviews"]} for day, b in blocks.items()]
     for key, window in windows.items():
-        assemble_window(window, blocks, provinces=key == "7d")
+        if key != "7d":
+            assemble_window(window, blocks)
 
     all_win = windows["all"]
     out = {

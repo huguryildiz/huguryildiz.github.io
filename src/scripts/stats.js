@@ -970,7 +970,8 @@
     if (rows.length) barList(host, rows.slice(0, 7), { label:'Provinces with the most page views' });
     document.getElementById('turkeySnapshotNote').textContent = (rows.length
       ? 'Province recorded for ' + fmt(observed) + ' of ' + fmt(expected) + ' views from Türkiye.'
-      : 'No verified province counts are available for this period.') +
+      : expected ? plural(expected, 'page view') + ' from Türkiye. Province details are unavailable.'
+                 : 'No verified province counts are available for this period.') +
       ' This map always shows the latest seven days.';
     turkeySnapshotMap.load(function(){ turkeySnapshotMap.paint(rows); });
   }
