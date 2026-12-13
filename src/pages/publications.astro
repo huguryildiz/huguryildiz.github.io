@@ -74,11 +74,7 @@ const pubsJs = pubsJsRaw.replace(/__(PUBS|CITES|CITATIONS)__/g, (t) => tokens[t]
 <div class="shell">
   <header class="pagehead">
     <h1 id="pubs-h1">Publications</h1>
-    <p class="lede">Peer-reviewed journal articles, an editorial, and international and national
-      conference papers. Metrics are sourced from
-      <a href={sm.profile_url} target="_blank" rel="noopener">Google Scholar<span class="sr-only"> (external)</span></a> and refreshed weekly.
-      Scholar indexes {sm.works} records; the {pubs.length} below are all of
-      them except my own M.Sc. and Ph.D. theses.</p>
+    <p class="lede">My publications reflect my research in network optimization, communication systems, and machine learning. The collection includes journal articles, conference papers, and an editorial.</p>
     <a class="publink" download="Yildiz-publications.bib" href="/publications/all.bib">Download all {pubs.length} records (.bib)</a>
   </header>
 
@@ -102,7 +98,13 @@ const pubsJs = pubsJsRaw.replace(/__(PUBS|CITES|CITATIONS)__/g, (t) => tokens[t]
     </div>
     )}
   </div>
-  <p class="statnote">Journal quartiles reflect the journal's rank in the publication year. Citations, h-index, and the per-year citation counts: Google Scholar, updated {updated} — refreshed weekly; the current year is still accruing. Select a publication-year bar or a quartile below to filter the list.</p>
+  <p class="statnote">
+    Citation counts and the h-index come from
+    <a href={sm.profile_url} target="_blank" rel="noopener">Google Scholar<span class="sr-only"> (external)</span></a>
+    and are refreshed weekly (last updated {updated}). The current year's citation count is provisional.
+    Scholar indexes {sm.works} works, including my M.Sc. and Ph.D. theses. This list excludes both theses and contains {pubs.length} publications.
+  </p>
+  <p class="statnote">Journal quartiles reflect the journal's rank in the publication year. Select a publication-year bar or a quartile to filter the list.</p>
 </div>
 
 <div class="filters">

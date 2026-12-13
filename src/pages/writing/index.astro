@@ -26,10 +26,11 @@ const posts = (await getCollection('writing', isLive)).sort((a, b) => b.data.dat
 <div class="shell">
   <header class="pagehead">
     <h1 id="writing-h1">Writing</h1>
-    <p class="lede">Notes, announcements, and longer pieces — shared first on LinkedIn, kept here for the record.</p>
+    <p class="lede">I write about research, artificial intelligence, engineering, and academic life, sharing technical insights and personal perspectives on developments in these fields.</p>
   </header>
 
   {posts.length > 0 ? (
+  <>
   <ul class="post-list">
     {posts.map((post) => (
     <li class="post-card">
@@ -57,6 +58,8 @@ const posts = (await getCollection('writing', isLive)).sort((a, b) => b.data.dat
     </li>
     ))}
   </ul>
+  <p class="statnote">I first shared these posts on <a href="https://www.linkedin.com/in/huguryildiz/">LinkedIn</a>.</p>
+  </>
   ) : (
   <p class="lede" style="margin-top:2rem;">No posts yet — check back soon.</p>
   )}

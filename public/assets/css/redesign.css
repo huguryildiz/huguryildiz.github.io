@@ -683,7 +683,7 @@ html.obs-over .masthead :focus-visible{outline-color:#EBB289;}
    .kpi-strip is the same strip reused outside the home page (supervision counts). */
 .scholar-kpi,.kpi-strip{border-block:1px solid var(--hairline); padding:clamp(1.1rem,2.6vw,1.75rem) 0 clamp(.95rem,2vw,1.35rem);}
 #home-record .scholar-kpi{border-bottom:0;}
-.kpi-strip{margin-top:1.5rem;}
+.kpi-strip{margin-top:1.5rem; border-bottom:0;}
 .kpi-row{display:grid; grid-template-columns:repeat(var(--kpi-cols,4),minmax(0,1fr)); margin:0;}
 .kpi-row-3{--kpi-cols:3;}
 .kpi-row > div{padding:0 clamp(1rem,3vw,2.4rem); border-right:1px solid var(--hairline);}
