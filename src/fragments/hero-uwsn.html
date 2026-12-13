@@ -2328,7 +2328,8 @@ function habValue(id){
 function habTrend(id){
   var a=habValueAt(id,simT),b=habValueAt(id,simT-8);
   var d=a-b;
-  return d>0.08?'↗ rising':d<-0.08?'↘ falling':'→ stable';
+  /* \uFE0E keeps the arrows as text; iOS would otherwise draw them as emoji */
+  return d>0.08?'\u2197\uFE0E rising':d<-0.08?'\u2198\uFE0E falling':'\u2192 stable';
 }
 function habValueAt(id,st){
   if(id==='H-301'){return 13.6+0.5*Math.sin(st*0.021);}
