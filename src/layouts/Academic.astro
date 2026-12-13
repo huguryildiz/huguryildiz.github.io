@@ -1,12 +1,19 @@
 ---
 // Shared page shell: head metadata, masthead, footer and site-wide scripts
-import { SITE, siteUpdated, xmlschema, isoDay, longDate, liquidLite, smartify, ldJson, readData, absUrl } from '../lib/site';
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { REPO_ROOT, SITE, siteUpdated, xmlschema, isoDay, longDate, liquidLite, smartify, ldJson, readData, absUrl } from '../lib/site';
 // The SVG symbols and head fragments live in src/fragments
 import iconsRaw from '../fragments/icons.html?raw';
 import faviconRaw from '../fragments/shared/site-favicon.html?raw';
 import analyticsRaw from '../fragments/shared/site-analytics.html?raw';
 // Site-wide behaviour, inlined at the end of <body> as before
 import shellJs from '../scripts/site-shell.js?raw';
+
+// Refresh cached layouts only when the shared stylesheet changes.
+const cssVersion = createHash('sha256')
+  .update(readFileSync(`${REPO_ROOT}/public/assets/css/redesign.css`))
+  .digest('hex').slice(0, 12);
 
 interface Props {
   title: string;               // page title as written in front matter
@@ -147,7 +154,7 @@ const year = new Date().getFullYear();
   document.documentElement.setAttribute('data-statcount','');})();
   </script>
 
-  <link rel="stylesheet" href="/assets/css/redesign.min.css">
+  <link rel="stylesheet" href={`/assets/css/redesign.min.css?v=${cssVersion}`}>
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/stix_normal_latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/sans_normal_latin.woff2" crossorigin>
 
