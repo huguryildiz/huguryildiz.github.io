@@ -1,0 +1,66 @@
+---
+import Academic from '../../layouts/Academic.astro';
+---
+<Academic title="Wireless sensor network simulator – Hüseyin Uğur Yıldız"
+  description="Explore how routing, battery capacity and sensing rate affect wireless sensor network lifetime.">
+<div class="shell wsn">
+  <header class="pagehead">
+    <a href="/software/">← Software</a>
+    <h1>Wireless sensor network simulator</h1>
+    <p class="lede">Follow data to the base station. The network reaches its lifetime when the first sensor runs out of energy.</p>
+  </header>
+  <noscript>Enable JavaScript to run this simulation.</noscript>
+  <section class="wsn-panel" aria-label="Network simulation">
+    <div class="wsn-map">
+      <div class="wsn-row"><strong>Network topology</strong><span id="wsn-state" role="status">Ready</span></div>
+      <svg id="wsn-field" viewBox="-234 -234 468 468" role="img" aria-label="Sensor routes to the central base station. The table below lists all flows and remaining batteries.">
+        { [50,100,150,200].map(r => <circle r={r} fill="none" stroke="var(--hairline-strong)" stroke-dasharray={r===200 ? 'none':'3 5'}/>) }
+        <path d="M-200 0H200 M0 -200V200" stroke="var(--hairline)" stroke-dasharray="4 5"/>
+        <g id="wsn-network"></g>
+      </svg>
+      <div class="wsn-key"><span>● Sensor</span><span>◆ Base station</span><span>→ Data flow</span><span>Radius 100 m</span></div>
+    </div>
+    <div class="wsn-settings">
+      <div class="wsn-row"><strong>Parameters</strong><button id="wsn-reset">Reset</button></div>
+      <label class="wsn-row">Deployment
+        <select id="wsn-seed">{[147,91,373].map(s => <option value={s}>Seed {s}</option>)}</select>
+      </label>
+      <label class="wsn-row">Outgoing links per sensor
+        <select id="wsn-limit">{[2,1,7].map(k => <option value={k}>Up to {k}</option>)}</select>
+      </label>
+      {[
+        ['count','Sensors',8,16,4,12,''],
+        ['energy','Battery per sensor',1,20,1,10,' J'],
+        ['rate','Data per sensor',1,10,1,1,' B/s']
+      ].map(([key,label,min,max,step,value,unit]) =>
+        <label><span class="wsn-row">{label}<b data-unit={unit}>{value}{unit}</b></span>
+          <input id={'wsn-'+key} type="range" min={min} max={max} step={step} value={value}/>
+        </label>)}
+      <div class="wsn-results">
+        <div>Network lifetime<strong id="wsn-life"></strong></div>
+        <div>Data received<strong id="wsn-total"></strong></div>
+      </div>
+    </div>
+    <div class="wsn-play">
+      <button class="btn btn-primary" id="wsn-run">Run</button>
+      <span id="wsn-clock"></span>
+      <input id="wsn-time" type="range" min="0" max="1000" value="0" aria-label="Simulation time"/>
+      <select id="wsn-speed" aria-label="Playback speed">{[50,100,250,500].map(x => <option value={x} selected={x===250}>{x}×</option>)}</select>
+    </div>
+  </section>
+  <p id="wsn-note" role="status"></p>
+  <details><summary>Sensor batteries and outgoing flows</summary>
+    <table><thead><tr><th>Sensor</th><th>Battery</th><th>Destination → rate (B/s)</th></tr></thead><tbody id="wsn-table"></tbody></table>
+  </details>
+  <details><summary>Model and assumptions</summary>
+    <p>Gurobi solved 27 routing scenarios in advance using the
+      <a href="https://github.com/huguryildiz/wsn-opt-python/blob/e3d4a95453f4525ad9c32ba8917cd608196c47c6/main.py" rel="noopener">Python lifetime model</a>.
+      The three seeds were selected for visual clarity. Each deployment uses a 100 m disc and a central, externally powered base station.</p>
+    <p>Sending one byte over a distance of <i>d</i> metres costs 50 + 0.1<i>d</i>⁴ nJ. Receiving one byte costs 50 nJ.
+      Each sensor forwards all incoming data and generates its own. The model assumes continuous, lossless flows and ignores idle power.</p>
+    <p>For equal batteries and uniform generation rates, doubling capacity doubles lifetime and doubling the rate halves it.
+      The browser rescales the solved flows and energy use accordingly. Moving dots indicate direction. Line width indicates relative traffic. Playback at 250× advances 250 simulated seconds per second.</p>
+  </details>
+</div>
+<script>import '../../scripts/wsn.js';</script>
+</Academic>

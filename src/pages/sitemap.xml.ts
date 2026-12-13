@@ -4,7 +4,7 @@ import path from 'node:path';
 import { SITE, REPO_ROOT, livePosts, postDate, xmlschema, xmlEscape } from '../lib/site';
 
 // Pages in source-file order; 404 is left out as it was (sitemap: false)
-const PAGES = ['/cv/', '/', '/publications/', '/research/', '/service/', '/software/',
+const PAGES = ['/cv/', '/', '/publications/', '/research/', '/service/', '/software/', '/software/wsn/',
   '/stats/', '/students/', '/teaching/', '/terms/', '/writing/'];
 
 // Every PDF under public/files/, without unreliable checkout timestamps

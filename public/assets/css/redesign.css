@@ -1968,3 +1968,45 @@ html:not([data-js]) #themeToggle,html:not([data-js]) #navToggle{display:none;}
 .bib-copy{font-family:inherit; color:var(--accent); background:none; border:0;
   padding:0; min-height:32px; cursor:pointer;}
 .bib-copy:hover{text-decoration:underline;}
+
+/* Wireless sensor network simulator */
+.wsn .pagehead a{display:inline-block;font-size:.93rem;margin-bottom:.55rem}
+.wsn-panel{display:grid;grid-template-columns:1.65fr 1fr;margin-top:1.4rem;background:var(--surface-raise);border:1px solid var(--hairline-strong);border-radius:10px;overflow:hidden}
+.wsn-map,.wsn-settings{padding:1.3rem 1.65rem;min-width:0}
+.wsn-map{background:var(--surface);display:flex;flex-direction:column;justify-content:space-between}
+.wsn-row,.wsn-key,.wsn-play,.wsn-results{display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+.wsn-row>strong,.wsn-results strong{font:600 1.35rem/1.2 var(--serif);color:var(--head);display:block}
+.wsn-row b,#wsn-state,#wsn-reset,.wsn-key span:nth-child(2){color:var(--accent);font-weight:600}
+#wsn-reset{border:0;background:none;cursor:pointer;font-size:1rem;padding:.3rem}
+#wsn-field{width:100%;height:auto;max-width:440px;display:block;margin:auto;color:var(--cc-net)}
+.wsn-key{justify-content:center;flex-wrap:wrap;gap:.25rem 1.2rem;color:var(--cc-net);font-size:.88rem}
+.wsn-key span:last-child{color:var(--ink-soft)}
+.wsn-settings{display:grid;gap:1rem;border-left:1px solid var(--hairline)}
+.wsn select{font:inherit;color:var(--head);background:var(--bg);border:1px solid var(--hairline-strong);padding:.35rem;border-radius:5px}
+.wsn input{accent-color:var(--accent);width:100%;min-width:0;margin:0;cursor:pointer;height:1.6rem;display:block}
+.wsn-results{border-top:1px solid var(--hairline);padding-top:1rem;font-size:.94rem;color:var(--ink-soft)}
+.wsn-results strong{margin-top:.3rem;font-size:1.5rem}
+.wsn-play{grid-column:1/-1;border-top:1px solid var(--hairline);padding:1rem 1.65rem;gap:1rem}
+#wsn-run{min-width:6rem;justify-content:center}
+#wsn-clock{min-width:5em;text-align:center}
+.wsn{font-variant-numeric:tabular-nums}
+.wsn details{border-top:1px solid var(--hairline);padding:.8rem 0}
+.wsn summary{color:var(--head);font-weight:600;cursor:pointer}
+.wsn table{width:100%;text-align:left;font-size:.94rem}
+.wsn td,.wsn th{padding:.35rem;border-bottom:1px solid var(--hairline)}
+.wsn p{color:var(--ink-soft);margin:1rem 0}
+@media(max-width:800px){
+  .wsn-panel{grid-template-columns:1fr}
+  .wsn-map,.wsn-settings,.wsn-play{padding:1rem}
+  .wsn-play{grid-row:2;flex-wrap:wrap;gap:.5rem}
+  #wsn-time{order:1}
+  .wsn-settings{border:0;border-top:1px solid var(--hairline)}
+  .wsn-results strong{font-size:1.22rem}
+}
+@media(max-width:420px){
+  .wsn-map,.wsn-play,.wsn-settings{padding:.75rem}
+  .wsn-play{gap:.25rem}
+  #wsn-run{min-width:4.8rem;padding-inline:.6rem}
+  #wsn-clock{min-width:0;font-size:.88rem}
+  .wsn-row>strong{font-size:1.16rem}
+}
