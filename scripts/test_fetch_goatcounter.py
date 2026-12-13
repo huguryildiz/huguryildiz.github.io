@@ -33,15 +33,15 @@ class Response:
 
 
 class GoatCounterAggregationTests(unittest.TestCase):
-    def test_get_sends_a_complete_site_calendar_day(self):
+    def test_get_sends_a_complete_utc_day_for_hits(self):
         with mock.patch.object(stats.requests, "get", return_value=Response()) as get, \
              mock.patch.object(stats.time, "sleep"):
             result = stats.get("/stats/hits", date(2026, 8, 5), date(2026, 8, 5))
 
         self.assertEqual({"ok": True}, result)
         query = get.call_args.kwargs["params"]
-        self.assertEqual("2026-08-05T00:00:00+03:00", query["start"])
-        self.assertEqual("2026-08-05T23:59:59+03:00", query["end"])
+        self.assertEqual("2026-08-05T00:00:00+00:00", query["start"])
+        self.assertEqual("2026-08-05T23:59:59+00:00", query["end"])
 
     def test_get_does_not_retry_rate_limit_response(self):
         response = Response()
@@ -241,7 +241,7 @@ class GoatCounterAggregationTests(unittest.TestCase):
     def test_temporal_reconciliation_and_missing_detail(self):
         day = date(2026, 8, 4)
         hits = [dict(path=path, event=event, count=n, stats=[
-            dict(day=str(day), hourly=[n]+[0]*23)]) for path,event,n in [
+            dict(day=str(day), hourly=[0]*3+[n]+[0]*20)]) for path,event,n in [
                 ("/", False, 5), ("/cv", False, 2), ("pdf", True, 1)]]
         daily = stats.temporal_blocks(hits, day, day)
         window = dict(start=str(day), end=str(day), pages=[], pageviews=6)
@@ -254,9 +254,17 @@ class GoatCounterAggregationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             stats.temporal_blocks(hits, day, day)
 
+    def test_midnight_counts_move_to_previous_utc_date(self):
+        hit = dict(path="/", event=False, count=4, stats=[
+            dict(day="2026-12-08", hourly=[1, 0, 2, 1] + [0]*20)])
+        days = stats.temporal_blocks([hit], date(2026, 12, 7), date(2026, 12, 8))
+        self.assertEqual([1, 0, 2], days["2026-12-07"]["hourly"][-3:])
+        self.assertEqual(3, days["2026-12-07"]["pages"][0]["count"])
+        self.assertEqual(1, days["2026-12-08"]["pageviews"])
+
     def test_snapshot_uses_one_hit_series_even_during_backfill(self):
         hits = [{"path": "/", "count": 3, "path_id": 1, "event": False,
-                 "stats": [{"day": str(stats.TODAY), "hourly": [3] + [0]*23}]}]
+                 "stats": [{"day": str(stats.TODAY), "hourly": [0]*3 + [3] + [0]*20}]}]
         def fake_list(path, *_args, **_kwargs):
             return hits if path == "/stats/hits" else []
 

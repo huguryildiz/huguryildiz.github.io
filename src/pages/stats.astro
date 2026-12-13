@@ -165,7 +165,7 @@ const utcMonth = (s: string) => { const x = parts(s); return `${x.mon} ${x.year}
     <summary><h2 id="method-title">Data and methodology</h2></summary>
     <div>
       <p>GoatCounter records page views and link clicks separately. Views may include repeated visits. A click on a PDF, DOI or external link records an action, not a completed download. Blocked scripts can leave activity unrecorded.</p>
-      <p>Dates follow the site clock in Istanbul. The latest day can be incomplete. Comparisons use the preceding period of equal length when fully covered. Weekly totals start on Monday and include only the selected dates. The seven-day mean uses complete groups of seven consecutive days within the selection.</p>
+      <p>Dates and hourly counts follow {stats.report_timezone || "Europe/Istanbul"}. The latest day can be incomplete. Comparisons use the preceding period of equal length when fully covered. Weekly totals start on Monday and include only the selected dates. The seven-day mean uses complete groups of seven consecutive days within the selection.</p>
       <p>Location and browser percentages use known values only. The Türkiye map always covers the latest seven days. Discovery sources include named external referrals. Individual page details may also include internal links. The content ranking excludes the report and error pages.</p>
       <p>Totals, rankings and charts use the same daily records. A missing day of detail suppresses the affected breakdown for the whole selection. Data refreshes are scheduled daily.</p>
     </div>

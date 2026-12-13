@@ -199,7 +199,7 @@
        publishing different country, referrer, or environment totals. */
     if (name !== 'regions') {
       var blocks = dailyBlocks(b.start, b.end);
-      var trusted = DATA.schema === 2 || name === 'pages' || name === 'events';
+      var trusted = DATA.schema === 3 || name === 'pages' || name === 'events';
       var rows = trusted && blocks && mergeBreakdown(blocks, name);
       /* "(unknown)" is a missing value, not a category: drop it so shares cover known values only */
       if (rows && name !== 'pages') rows = rows.filter(function(r){ return r.name !== '(unknown)'; });
@@ -606,7 +606,7 @@
     if (hours.length !== 24 || !sum || sum !== total(lastPoints)) { panel.hidden = true; return; }
     panel.hidden = false;
 
-    var zone = (DATA.site || {}).timezone;
+    var zone = DATA.report_timezone || (DATA.site || {}).timezone || 'Europe/Istanbul';
     var zoneLabel = document.getElementById('reachHoursZone');
     if (zoneLabel) zoneLabel.textContent = zone ? 'Hours, ' + zone : 'By hour of day';
 
@@ -1419,7 +1419,7 @@
     lastBounds = b; lastPoints = points;
     pickValue.textContent = currentLabel();
     scope.textContent = (b.start === b.end ? shortDate(b.start) : shortDate(b.start) + ' – ' + shortDate(b.end))
-      + ' · ' + plural(points.length, 'day');
+      + ' · ' + plural(points.length, 'day') + (DATA.report_timezone ? ' · UTC' : '');
     renderMetrics(b, points);
     renderChart(b, points);
     renderPages(current);
@@ -1439,5 +1439,5 @@
   toolbar.hidden = false;
   apply();
   worldMap.load(function(){ renderCountries(current); });
-  if (DATA.schema === 2) renderTurkeySnapshot();
+  if (DATA.schema === 3) renderTurkeySnapshot();
 })();

@@ -32,13 +32,13 @@ try:
     SITE_ZONE = ZoneInfo(SITE_TIMEZONE)
 except ZoneInfoNotFoundError:
     sys.exit(f"ERROR: unknown GOATCOUNTER_SITE_TIMEZONE: {SITE_TIMEZONE}")
-TODAY = datetime.now(SITE_ZONE).date()
+TODAY = datetime.now(timezone.utc).date()
 
 # Limit daily backfill work. Days with both clicks and views require one
 # query per page per dimension. Store progress for the following run.
-SCHEMA = 2
-DAILY_CALL_BUDGET = int(os.getenv("GOATCOUNTER_DAILY_CALL_BUDGET", "280"))
-REQUEST_DELAY_SECONDS = float(os.getenv("GOATCOUNTER_REQUEST_DELAY_SECONDS", "0.5"))
+SCHEMA = 3
+DAILY_CALL_BUDGET = int(os.getenv("GOATCOUNTER_DAILY_CALL_BUDGET", "480"))
+REQUEST_DELAY_SECONDS = float(os.getenv("GOATCOUNTER_REQUEST_DELAY_SECONDS", "0.32"))
 
 # key, label, length in days (None = everything since TRACKING_START), and how
 # many days back the window ends. The offset is what lets "yesterday" be a
@@ -126,15 +126,11 @@ def get(path, start, end, params=None):
     a single blip used to abort the whole run and skip that day's snapshot.
     A 4xx is a request we got wrong, so it is not retried.
     """
-    # The API accepts timestamps, and its end bound is a time rather than an
-    # inclusive calendar date. Sending the same bare YYYY-MM-DD for both ends
-    # produces an empty interval on /stats/total and /stats/hits. The dimension
-    # endpoints then convert these timestamps back to the site's calendar date,
-    # so UTC 23:59 would become the next day in Istanbul and silently widen
-    # only those endpoints. Site-zone boundaries keep both endpoint families
-    # on one interval.
-    start_at = datetime.combine(start, datetime.min.time(), SITE_ZONE)
-    end_at = datetime.combine(end, datetime.max.time().replace(microsecond=0), SITE_ZONE)
+    # /hits and /total read instants. Dimension endpoints use the calendar
+    # labels in the account zone to select UTC day aggregates.
+    zone = timezone.utc if path in ("/stats/hits", "/stats/total") else SITE_ZONE
+    start_at = datetime.combine(start, datetime.min.time(), zone)
+    end_at = datetime.combine(end, datetime.max.time().replace(microsecond=0), zone)
     q = {
         "start": start_at.isoformat(timespec="seconds"),
         "end": end_at.isoformat(timespec="seconds"),
@@ -483,33 +479,35 @@ def add_dimensions(block, day):
 
 
 def temporal_blocks(hits, start, end):
-    """All days, paths and hours from one /hits response, including revisions."""
+    """Regroup site-local hourly buckets by UTC day before joining dimensions."""
     blocks = {}
     while start <= end:
         blocks[start.isoformat()] = dict(pages=[], events=[], pageviews=0, hourly=[0]*24)
         start += timedelta(days=1)
     for hit in hits:
-        count = 0
+        counts = {}
         for point in hit.get("stats") or []:
-            if point.get("day") not in blocks:
-                continue
-            hours = [int(v or 0) for v in point.get("hourly") or []]
-            n = sum(hours)
-            if not n:
+            hours = point.get("hourly") or []
+            if not any(hours):
                 continue
             if len(hours) != 24:
                 raise ValueError("Incomplete hourly buckets")
-            count += n
-            block = blocks[point["day"]]
-            row = normalize("pages", [dict(hit, count=n)])[0]
-            if row["event"]:
-                block["events"].append(row)
-            else:
-                block["pages"].append(row)
-                block["pageviews"] += n
-                block["hourly"] = [a+b for a,b in zip(block["hourly"], hours)]
-        if count != int(hit["count"]):
+            midnight = datetime.combine(date.fromisoformat(point["day"]), datetime.min.time(), SITE_ZONE)
+            for hour, value in enumerate(hours):
+                if not value:
+                    continue
+                utc = (midnight + timedelta(hours=hour)).astimezone(timezone.utc)
+                day = utc.date().isoformat()
+                n = int(value)
+                counts[day] = counts.get(day, 0) + n
+                if not hit.get("event"):
+                    blocks[day]["hourly"][utc.hour] += n
+                    blocks[day]["pageviews"] += n
+        if sum(counts.values()) != int(hit["count"]):
             raise ValueError("Incomplete hit series, keeping the previous snapshot")
+        for day, count in counts.items():
+            row = normalize("pages", [dict(hit, count=count)])[0]
+            blocks[day]["events" if row["event"] else "pages"].append(row)
     return blocks
 
 
@@ -668,14 +666,11 @@ def main():
         if key == "all":
             all_hits = hits
 
-    # The API's total series includes tracked events. Merge only non-event hit
-    # rows, then trim the empty prefix from before the first real page view.
-    series = daily_series_from_hits(all_hits or [])
-    first = next((i for i, p in enumerate(series) if p["views"] > 0), 0)
-    timeseries = series[first:]
-    tracked_since = timeseries[0]["date"] if timeseries else TRACKING_START.isoformat()
-
-    blocks = temporal_blocks(all_hits, date.fromisoformat(tracked_since), TODAY)
+    blocks = temporal_blocks(all_hits, TRACKING_START, TODAY)
+    tracked_since = next((day for day, b in blocks.items() if b["pageviews"]), None)
+    if not tracked_since:
+        sys.exit("ERROR: no page views returned.")
+    blocks = {day: b for day, b in blocks.items() if day >= tracked_since}
     if sum(b["pageviews"] for b in blocks.values()) != windows["all"]["pageviews"]:
         sys.exit("ERROR: daily totals disagree with the all-time hit list.")
     enrich_days(blocks, load_daily_cache())
@@ -687,6 +682,7 @@ def main():
     all_win = windows["all"]
     out = {
         "schema": SCHEMA,
+        "report_timezone": "UTC",
         "updated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "range": {"start": tracked_since, "end": TODAY.isoformat()},
         "window_order": [key for key, _, _, _ in WINDOWS if key in windows],
