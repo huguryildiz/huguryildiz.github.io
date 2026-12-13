@@ -14,7 +14,6 @@ interface Project {
   simulator?: string;
   doi?: string;
   description_cv: string;
-  description_web: string;
   collaborator?: { name: string; url: string };
 }
 
@@ -145,10 +144,6 @@ const names = new Intl.ListFormat('en').format(projects.map(project => project.t
                     <a class="ext" href={project.github} target="_blank" rel="noopener"><svg class="licon" aria-hidden="true"><use href="#i-github"/></svg> GitHub</a>
                     {project.doi && <a class="ext" href={`https://doi.org/${project.doi}`} target="_blank" rel="noopener"><svg class="licon" aria-hidden="true"><use href="#i-book"/></svg> Cite (DOI)</a>}
                   </div>
-                  <details>
-                    <summary>Project details<span class="sr-only"> for {project.title}</span></summary>
-                    <p>{project.description_web}</p>
-                  </details>
                 </div>
               </article>
             );
