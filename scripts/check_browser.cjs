@@ -26,12 +26,6 @@ async function audit() {
       await page.setViewport({ width, height: 844 });
       for (const path of [...urls, '/404.html']) {
         await page.goto(origin + path, { waitUntil: 'load' });
-        if (path.startsWith('/talks/')) {
-          // Standalone slide pages have no site layout or theme toggle: check overflow only
-          const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
-          assert(overflow <= 1, path + ' overflows at ' + width);
-          continue;
-        }
         for (let i = 0; i < 2; i++) {
           await page.click('#themeToggle');
           const layout = await page.evaluate(() => ({
