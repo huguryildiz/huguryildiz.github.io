@@ -64,10 +64,64 @@ const names = new Intl.ListFormat('en').format(projects.map(project => project.t
       principles of underwater acoustic communication and sensor networks.
       <a class="ext" href="https://claude.ai/artifact/JDwwKDwNx92eDGGVhte8RS#slide-8affcfde92d1" target="_blank" rel="noopener"><svg class="licon" aria-hidden="true"><use href="#i-slides"/></svg> Slides<span class="sr-only"> (opens in a new tab)</span></a>
       <a class="talk-card" href="https://claude.ai/artifact/JDwwKDwNx92eDGGVhte8RS#slide-8affcfde92d1" target="_blank" rel="noopener">
-        <img src="/assets/images/software/underwater-channel-slides.webp" width="1600" height="900" loading="lazy" decoding="async"
-          alt="Title slide of the lecture deck Underwater Channel and Energy Models">
+        <svg class="talk-hero" viewBox="0 0 1920 1080" role="img" aria-label="Animated title slide of the lecture deck Underwater Channel and Energy Models: seafloor sensor nodes send acoustic pulses up to a surface buoy">
+          <defs>
+            <linearGradient id="uwc-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14395A"/><stop offset="0.55" stop-color="#0A1B2E"/><stop offset="1" stop-color="#050E18"/></linearGradient>
+            <radialGradient id="uwc-glow" cx="0.78" cy="0.82" r="0.45"><stop offset="0" stop-color="#67D4E0" stop-opacity="0.16"/><stop offset="1" stop-color="#67D4E0" stop-opacity="0"/></radialGradient>
+            <linearGradient id="uwc-ray" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9FE7EF" stop-opacity="0.10"/><stop offset="1" stop-color="#9FE7EF" stop-opacity="0"/></linearGradient>
+          </defs>
+          <!-- sea background, glow and light rays -->
+          <rect width="1920" height="1080" fill="url(#uwc-sea)"/>
+          <rect width="1920" height="1080" fill="url(#uwc-glow)"/>
+          <polygon points="1180,0 1300,0 1050,1080 820,1080" fill="url(#uwc-ray)"/>
+          <polygon points="1420,0 1480,0 1380,1080 1250,1080" fill="url(#uwc-ray)"/>
+          <polygon points="1640,0 1760,0 1800,1080 1600,1080" fill="url(#uwc-ray)"/>
+          <!-- sea surface -->
+          <path d="M0 92 Q 120 80 240 92 T 480 92 T 720 92 T 960 92 T 1200 92 T 1440 92 T 1680 92 T 1920 92" fill="none" stroke="#67D4E0" stroke-opacity="0.35" stroke-width="2"/>
+          <!-- suspended particles -->
+          <g fill="#A9C1CE" fill-opacity="0.35">
+            <circle cx="1210" cy="260" r="2"/><circle cx="1330" cy="410" r="1.6"/><circle cx="1475" cy="300" r="2.2"/><circle cx="1690" cy="420" r="1.6"/><circle cx="1820" cy="250" r="2"/><circle cx="1120" cy="560" r="1.6"/><circle cx="1580" cy="610" r="2"/><circle cx="1760" cy="690" r="1.6"/><circle cx="1260" cy="720" r="2"/><circle cx="1880" cy="520" r="1.6"/><circle cx="980" cy="380" r="1.6"/><circle cx="1400" cy="170" r="1.6"/>
+          </g>
+          <!-- expanding acoustic wavefronts -->
+          <g fill="none" stroke="#67D4E0" stroke-width="2.5">
+            <circle cx="1500" cy="902" r="160" opacity="0.32"><animate attributeName="r" from="24" to="620" dur="5s" begin="0s" repeatCount="indefinite"/><animate attributeName="opacity" from="0.55" to="0" dur="5s" begin="0s" repeatCount="indefinite"/></circle>
+            <circle cx="1500" cy="902" r="320" opacity="0.2"><animate attributeName="r" from="24" to="620" dur="5s" begin="1.25s" repeatCount="indefinite"/><animate attributeName="opacity" from="0.55" to="0" dur="5s" begin="1.25s" repeatCount="indefinite"/></circle>
+            <circle cx="1500" cy="902" r="470" opacity="0.1"><animate attributeName="r" from="24" to="620" dur="5s" begin="2.5s" repeatCount="indefinite"/><animate attributeName="opacity" from="0.55" to="0" dur="5s" begin="2.5s" repeatCount="indefinite"/></circle>
+            <circle cx="1500" cy="902" r="80" opacity="0.45"><animate attributeName="r" from="24" to="620" dur="5s" begin="3.75s" repeatCount="indefinite"/><animate attributeName="opacity" from="0.55" to="0" dur="5s" begin="3.75s" repeatCount="indefinite"/></circle>
+          </g>
+          <!-- seafloor -->
+          <path d="M0 968 C 260 940 420 990 700 960 C 980 930 1160 905 1400 920 C 1620 934 1780 900 1920 912 L1920 1080 L0 1080 Z" fill="#06111C"/>
+          <path d="M0 968 C 260 940 420 990 700 960 C 980 930 1160 905 1400 920 C 1620 934 1780 900 1920 912" fill="none" stroke="#1F4E70" stroke-width="2"/>
+          <!-- links from nodes to the buoy -->
+          <g stroke="#67D4E0" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="6 10" fill="none">
+            <line x1="1240" y1="900" x2="1650" y2="128"/><line x1="1500" y1="890" x2="1650" y2="128"/><line x1="1760" y1="882" x2="1650" y2="128"/>
+          </g>
+          <!-- packets travelling up the links -->
+          <g fill="#67D4E0">
+            <circle cx="1240" cy="900" r="6"><animateMotion path="M0 0 L410 -772" dur="3.2s" begin="0s" repeatCount="indefinite"/></circle>
+            <circle cx="1500" cy="890" r="6"><animateMotion path="M0 0 L150 -762" dur="3.2s" begin="1.1s" repeatCount="indefinite"/></circle>
+            <circle cx="1760" cy="882" r="6"><animateMotion path="M0 0 L-110 -754" dur="3.2s" begin="2.1s" repeatCount="indefinite"/></circle>
+          </g>
+          <!-- seafloor sensor nodes -->
+          <g>
+            <rect x="1228" y="898" width="24" height="30" rx="5" fill="#1C4566" stroke="#67D4E0" stroke-width="2"/>
+            <rect x="1488" y="888" width="24" height="30" rx="5" fill="#1C4566" stroke="#67D4E0" stroke-width="2"/>
+            <rect x="1748" y="880" width="24" height="30" rx="5" fill="#1C4566" stroke="#67D4E0" stroke-width="2"/>
+            <rect x="1088" y="912" width="20" height="26" rx="5" fill="#1C4566" stroke="#3E7EA3" stroke-width="2"/>
+            <rect x="1858" y="884" width="20" height="26" rx="5" fill="#1C4566" stroke="#3E7EA3" stroke-width="2"/>
+          </g>
+          <!-- surface buoy -->
+          <g>
+            <line x1="1650" y1="96" x2="1650" y2="52" stroke="#EEF3F6" stroke-width="3"/>
+            <rect x="1632" y="92" width="36" height="30" rx="8" fill="#D97706"/>
+            <path d="M1636 46 Q1650 30 1664 46" fill="none" stroke="#EEF3F6" stroke-width="3"/>
+            <path d="M1626 38 Q1650 12 1674 38" fill="none" stroke="#EEF3F6" stroke-opacity="0.6" stroke-width="3"/>
+          </g>
+          <!-- title text, pre-rendered in the deck's fonts -->
+          <image href="/assets/images/software/underwater-channel-cover-text.webp" width="1920" height="1080"/>
+        </svg>
         <span class="talk-meta"><svg class="licon" aria-hidden="true"><use href="#i-slides"/></svg>
-          <span>Underwater Channel and Energy Models · 35 slides</span><span class="talk-open">Open slides</span><span class="sr-only"> (opens in a new tab)</span></span>
+          <span>Underwater Channel and Energy Models · 36 slides</span><span class="talk-open">Open slides</span><span class="sr-only"> (opens in a new tab)</span></span>
       </a></li>
   </ul>
       ) : (
@@ -105,6 +159,10 @@ const names = new Intl.ListFormat('en').format(projects.map(project => project.t
   ))}
 </div>
 <script>
+  // Freeze the animated deck cover for visitors who prefer reduced motion
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll<SVGSVGElement>('svg.talk-hero').forEach(svg => svg.pauseAnimations());
+  }
   const links = document.querySelectorAll<HTMLAnchorElement>('.sw-nav a');
   function showCategory() {
     const current = Array.from(links).find(link => link.hash === location.hash) ?? links[0];
