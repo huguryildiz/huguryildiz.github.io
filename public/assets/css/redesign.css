@@ -1302,6 +1302,10 @@ ol.publist{list-style:none; margin:0; padding:0;}
 .sw-os span{border-inline:1px solid var(--hairline-strong); padding:0 .8rem; margin:0 .55rem;}
 .sw-feature .sw-links{font-size:.95rem; gap:.5rem 1rem;}
 .sw-feature .sw-links a:first-child{background:var(--head); color:var(--bg); border-radius:6px; padding:.42rem 1rem;}
+/* Animated preview: wider column that fills the card height */
+.sw-card:has(.sw-anim){grid-template-columns:50% minmax(0,1fr); align-items:stretch;}
+.sw-anim{display:block;}
+.sw-anim img{height:100%; object-fit:cover;}
 @media(max-width:1100px){
   .sw-card:not(.sw-feature){grid-template-columns:1fr;}
   .sw-feature{grid-template-columns:46% minmax(0,1fr); gap:1.25rem;}
