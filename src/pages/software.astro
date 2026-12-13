@@ -1,4 +1,5 @@
 ---
+import PageHeader from '../components/PageHeader.astro';
 // Software page: research software projects, alphabetically within each category
 import Academic from '../layouts/Academic.astro';
 import { readData } from '../lib/site';
@@ -25,17 +26,6 @@ const groups = [
   { label: 'Code & learning resources', id: 'resources', icon: 'code' },
 ].map(group => ({ ...group, items: projects.filter(p => p.category === group.label) }));
 
-/* Decorative mesh, sampled at build time. */
-function point(u: number, v: number) {
-  const peak = Math.exp(-((u - .63) ** 2 * 31 + (v - .43) ** 2 * 5));
-  return [470*u + 120*v, 86 + 72*v - 98*peak + 22*Math.cos(12*u + 3*v)];
-}
-const mesh = [false, true].map(cross => Array.from({length: cross ? 45 : 21}, (_, i) => {
-  const t = i / (cross ? 44 : 20);
-  return 'M' + Array.from({length: 41}, (_, j) =>
-    (cross ? point(t,j/40) : point(j/40,t)).map(Math.round).join(',')
-  ).join(' ');
-}).join('')).join('');
 const names = new Intl.ListFormat('en').format(projects.map(project => project.title));
 ---
 <Academic
@@ -43,19 +33,10 @@ const names = new Intl.ListFormat('en').format(projects.map(project => project.t
   description={`Research software by Hüseyin Uğur Yıldız: ${names}, plus code and learning resources.`}>
 
 <div class="shell sw-catalog">
-  <header class="sw-intro">
-    <div>
-      <h1 id="software-h1">Software</h1>
-      <p>I develop open-source software for scientific research, engineering education, and academic workflows.</p>
-    </div>
-    <svg viewBox="0 0 590 190" aria-hidden="true">
-      <path d={mesh} fill="none" stroke="currentColor" stroke-width=".65" opacity=".45"/>
-      {[[.25,.3],[.5,.9],[.7,.6],[.85,.1]].map(([u,v]) => {
-        const [cx,cy] = point(u,v);
-        return <circle cx={cx} cy={cy} r="3.5" fill="var(--accent)"/>;
-      })}
-    </svg>
-  </header>
+  <PageHeader art="software" kicker="Tools & simulators">
+    <h1 id="software-h1">Software</h1>
+    <p class="lede">I develop open-source software for scientific research, engineering education, and academic workflows.</p>
+  </PageHeader>
   <nav class="sw-nav" aria-label="Software categories">
     {groups.map(({label,id,icon,items}) => (
       <a href={`#${id}`}>

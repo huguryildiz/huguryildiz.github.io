@@ -1,4 +1,5 @@
 ---
+import PageHeader from '../components/PageHeader.astro';
 // Teaching page: courses with names and terms from data/cv.yml
 import Academic from '../layouts/Academic.astro';
 import { readData } from '../lib/site';
@@ -47,10 +48,10 @@ const groups = [
   modified="2026-12-13">
 
 <div class="shell teaching-page">
-  <header class="pagehead">
+  <PageHeader art="teaching" kicker="Courses & learning">
     <h1 id="teaching-h1">Teaching</h1>
     <p class="lede">I combine mathematical foundations with interactive simulations and computational experiments in electrical and electronics engineering.</p>
-  </header>
+  </PageHeader>
   <nav class="course-nav" aria-label="Course sections">
     {groups.map(group => <a href={`#${group.id}`}>{group.label}</a>)}
   </nav>

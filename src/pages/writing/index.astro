@@ -1,4 +1,5 @@
 ---
+import PageHeader from '../../components/PageHeader.astro';
 // Writing index: every post, newest first
 import { getCollection } from 'astro:content';
 import Academic from '../../layouts/Academic.astro';
@@ -40,10 +41,10 @@ const filters = [
 ---
 <Academic title="Writing & Essays – Hüseyin Uğur Yıldız" description={intro}>
   <div class="shell writing-index">
-    <header class="pagehead">
+    <PageHeader art="writing" kicker="Essays & notes">
       <h1 id="writing-h1">Writing</h1>
       <p class="lede">{intro}</p>
-    </header>
+    </PageHeader>
 
     {entries.length === 0 && <p>No posts yet — check back soon.</p>}
     {entries.map(({ post, date, image, groups }, index) => (

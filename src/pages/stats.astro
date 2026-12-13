@@ -1,4 +1,5 @@
 ---
+import PageHeader from '../components/PageHeader.astro';
 // Site analytics report; data from data/metrics/site_stats.json (GoatCounter snapshot)
 import Academic from '../layouts/Academic.astro';
 import { readData } from '../lib/site';
@@ -27,13 +28,10 @@ const utcMonth = (s: string) => { const x = parts(s); return `${x.mon} ${x.year}
   title="Site Analytics – huguryildiz.com"
   description="An aggregated public report of page views, geographic reach and reading environment for huguryildiz.com.">
 <article class="shell reach-report">
-  <header class="pagehead reach-head">
-    <div class="reach-title">
-      <p class="reach-kicker">Public analytics report</p>
-      <h1>Site Reach</h1>
-    </div>
+  <PageHeader art="stats" kicker="Public analytics report">
+    <h1>Site Reach</h1>
     <p class="lede">How people discover and explore my academic work.</p>
-  </header>
+  </PageHeader>
 
   <div class="reach-bar-top">
     <div class="reach-toolbar" id="reachToolbar" hidden>

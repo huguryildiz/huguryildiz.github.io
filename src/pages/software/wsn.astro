@@ -1,4 +1,5 @@
 ---
+import PageHeader from '../../components/PageHeader.astro';
 import scenarios from '../../../data/wsn.json';
 const deployments = scenarios.filter(s => s.points.length === 17 && s.limit === 1).map(({seed, points}) => ({seed, points}));
 import katex from 'katex';
@@ -17,11 +18,11 @@ const typeset = (tex: string) => katex.renderToString(tex, {displayMode:true, ou
 <Academic title="Wireless sensor network simulator – Hüseyin Uğur Yıldız"
   description="Explore how routing, battery capacity and sensing rate affect wireless sensor network lifetime.">
 <div class="shell wsn" data-deployments={JSON.stringify(deployments)}>
-  <header class="pagehead">
+  <PageHeader art="wsn">
     <a href="/software/">← Software</a>
     <h1>Wireless sensor network simulator</h1>
     <p class="lede">Drag a sensor to reroute the network, or select it to adjust its battery and data rate. Run the simulation until the first battery runs out.</p>
-  </header>
+  </PageHeader>
   <noscript>Enable JavaScript to run this simulation.</noscript>
   <section class="wsn-panel" aria-label="Network simulation">
     <div class="wsn-map">

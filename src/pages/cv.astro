@@ -1,4 +1,5 @@
 ---
+import PageHeader from '../components/PageHeader.astro';
 // Web CV, rendered from data/cv.yml and the Scholar snapshot
 import Academic from '../layouts/Academic.astro';
 import fs from 'node:fs';
@@ -57,22 +58,14 @@ const LANG_SEP = ' \u00a0·\u00a0 ';
   description="Curriculum vitae of Hüseyin Uğur Yıldız — appointments, education, theses, honors, technical toolbox, and professional development.">
 
 <div class="shell cv-page">
-  <header class="cv-hero">
-    <div>
-      <h1 id="cv-h1"><span>Curriculum Vitae</span> {cv.person.name_display}</h1>
-      <div class="cv-title">{cv.person.title}</div>
-      <div>{cv.appointments[0].org} · {cv.person.location}</div>
-      <ul class="cv-badges">
-        <li>{cv.person.membership}</li>
-        {currentEditors.map((entry: any) => <li>{entry.role}</li>)}
-      </ul>
-    </div>
-    <svg class="cv-contours" viewBox="0 0 600 280" preserveAspectRatio="none" aria-hidden="true">
-      {Array.from({ length: 24 }, (_, i) => (
-        <path transform={`translate(0 ${-i * 16})`}
-          d="M-40 505 C90 340 137 530 240 393 S365 432 470 290 S560 305 680 154"/>
-      ))}
-    </svg>
+  <PageHeader art="cv" kicker="Curriculum Vitae">
+    <h1 id="cv-h1">{cv.person.name_display}</h1>
+    <div class="cv-title">{cv.person.title}</div>
+    <div>{cv.appointments[0].org} · {cv.person.location}</div>
+    <ul class="cv-badges">
+      <li>{cv.person.membership}</li>
+      {currentEditors.map((entry: any) => <li>{entry.role}</li>)}
+    </ul>
     <div class="cvhead-actions">
       <a class="btn btn-primary" href="/files/Yildiz_HuseyinUgur_CV.pdf" target="_blank" rel="noopener"
         data-goatcounter-click="cv-pdf" data-goatcounter-title="CV (PDF), from the CV page">
@@ -80,7 +73,7 @@ const LANG_SEP = ' \u00a0·\u00a0 ';
         Download CV (PDF)<span class="sr-only"> (opens in a new tab)</span></a>
       <a class="cv-publications" href="/publications/">Publication list <span aria-hidden="true">→</span></a>
     </div>
-  </header>
+  </PageHeader>
 
   <div class="cv-metrics" role="group" aria-label="At a glance">
     {metrics.map(([icon, value, label, href]) => (

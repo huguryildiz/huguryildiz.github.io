@@ -1,4 +1,5 @@
 ---
+import PageHeader from '../components/PageHeader.astro';
 // Publications: metrics, charts, filters and the full list
 import { bibtex, parseAuthors, pubKey } from '../lib/publications';
 import Academic from '../layouts/Academic.astro';
@@ -75,16 +76,14 @@ const pubsJs = pubsJsRaw.replace(/__(PUBS|CITES|CITATIONS)__/g, (t) => tokens[t]
   description="Peer-reviewed journal articles, an editorial, and international and national conference papers by Hüseyin Uğur Yıldız. Metrics from Google Scholar, refreshed weekly.">
 <script is:inline type="application/ld+json" set:html={ldJson(pubLd)}></script>
 <div class="shell pub-overview">
-  <header class="pagehead">
-    <div>
-      <h1 id="pubs-h1">Publications</h1>
-      <p class="lede">Research in network optimization, communication systems, and machine learning.</p>
-    </div>
+  <PageHeader art="publications" kicker="Scholarly record">
+    <h1 id="pubs-h1">Publications</h1>
+    <p class="lede">Research in network optimization, communication systems, and machine learning.</p>
     <a class="publink" download="Yildiz-publications.bib" href="/publications/all.bib">
       <svg class="licon" aria-hidden="true"><use href="#i-download"/></svg>
       Download BibTeX<span class="sr-only"> for all {pubs.length} publications</span>
     </a>
-  </header>
+  </PageHeader>
 
   <div class="pub-summary">
     <dl class="kpi-strip">

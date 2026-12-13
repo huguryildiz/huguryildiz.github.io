@@ -1,0 +1,17 @@
+---
+interface Props {
+  art: 'research' | 'publications' | 'teaching' | 'students' | 'software' | 'service'
+    | 'writing' | 'essay' | 'cv' | 'stats' | 'terms' | 'compass' | 'wsn';
+  kicker?: string;
+}
+const { art, kicker } = Astro.props;
+const book = art === 'students';
+---
+<header class="pagehead" data-art={art}>
+  <div>
+    {kicker && <p class="page-kicker">{kicker}</p>}
+    <slot />
+  </div>
+  <img src={book ? '/assets/images/students-book.webp' : `/assets/images/headers/${art}.webp`}
+    width={book ? 1440 : 512} height={book ? 576 : 256} alt="" />
+</header>

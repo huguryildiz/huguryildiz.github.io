@@ -1,4 +1,5 @@
 ---
+import PageHeader from '../components/PageHeader.astro';
 // Privacy and terms page
 import Academic from '../layouts/Academic.astro';
 ---
@@ -8,12 +9,11 @@ import Academic from '../layouts/Academic.astro';
   modified="2026-09-30">
 
 <div class="shell terms">
-  <header class="pagehead">
-    <p class="terms-eyebrow">Privacy &amp; Terms</p>
+  <PageHeader art="terms" kicker="Site policies">
     <h1>Terms and Privacy Policy</h1>
     <p class="lede">This page explains what limited information is collected on this site and how it is used. Your personal information is never sold or shared.</p>
     <p class="terms-updated">Last updated <time datetime="2026-09-30">30 September 2026</time></p>
-  </header>
+  </PageHeader>
 
   <!-- Summary of the policy below -->
   <dl class="terms-glance" aria-label="Summary">

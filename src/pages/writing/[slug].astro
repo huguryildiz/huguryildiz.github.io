@@ -1,4 +1,5 @@
 ---
+import PageHeader from '../../components/PageHeader.astro';
 // One Writing post at /writing/<slug>/
 import { getCollection, render } from 'astro:content';
 import Academic from '../../layouts/Academic.astro';
@@ -24,7 +25,7 @@ const image = d.image ?? SITE.ogImage;
   article={{ published: date, modified: d.last_modified_at }}>
 <div class="shell">
   <article class="post">
-    <header class="post-head">
+    <PageHeader art="essay">
       <p class="post-back"><a href="/writing/"><svg class="hicon" aria-hidden="true"><use href="#i-pen"/></svg>Writing</a></p>
       <h1>{d.title}</h1>
       <div class="post-meta">
@@ -37,7 +38,7 @@ const image = d.image ?? SITE.ogImage;
         {d.tags.map((tag) => <li class="chip">{tag}</li>)}
       </ul>
       )}
-    </header>
+    </PageHeader>
 
     <div class="post-body">
       <Content />

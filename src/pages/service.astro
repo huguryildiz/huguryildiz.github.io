@@ -1,4 +1,5 @@
 ---
+import PageHeader from '../components/PageHeader.astro';
 // Professional service page, rendered from data/cv.yml
 import Academic from '../layouts/Academic.astro';
 import { readData } from '../lib/site';
@@ -39,10 +40,10 @@ const current = new Date().getFullYear();
   title="Professional Service – Hüseyin Uğur Yıldız"
   description="Professional service of Hüseyin Uğur Yıldız — technical program committees, chairing, peer review, memberships, institutional service, and invited talks.">
 <div class="shell service">
-  <header class="pagehead">
+  <PageHeader art="service" kicker="Review & leadership">
     <h1 id="service-h1">Service</h1>
     <p class="lede">My academic service includes journal editing, peer review, conference committees, and university administration.</p>
-  </header>
+  </PageHeader>
 
   <ul class="svc-metrics" role="list">
     {metrics.map(([icon, count, label]) => (
