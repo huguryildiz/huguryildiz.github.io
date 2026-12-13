@@ -2,6 +2,8 @@
 const status = document.getElementById('bib-status');
 if (navigator.clipboard?.writeText && status) {
   document.querySelectorAll('button[data-bib]').forEach(button => {
+    const label = button.querySelector('span');
+    if (!label) return;
     button.hidden = false;
     let timer;
     button.addEventListener('click', async () => {
@@ -9,13 +11,13 @@ if (navigator.clipboard?.writeText && status) {
       status.textContent = '';
       try {
         await navigator.clipboard.writeText(button.dataset.bib);
-        button.textContent = 'Copied';
+        label.textContent = 'Copied';
         status.textContent = 'BibTeX copied to clipboard.';
       } catch {
-        button.textContent = 'Copy failed';
+        label.textContent = 'Copy failed';
         status.textContent = 'Copy failed. Use the Download .bib link instead.';
       }
-      timer = setTimeout(() => { button.textContent = 'Copy BibTeX'; }, 2500);
+      timer = setTimeout(() => { label.textContent = 'Copy BibTeX'; }, 2500);
     });
   });
 }

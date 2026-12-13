@@ -632,7 +632,9 @@ html.obs-over .masthead :focus-visible{outline-color:#EBB289;}
 @media (max-width:860px){ .idband-cols{grid-template-columns:1fr;} }
 
 .home-biography .fullw{color:var(--ink-soft);}
-.home-biography p,.program > p,.swproject p{max-width:78ch;}
+#home-record .home-biography h2.sec{margin-top:0;}
+.home-biography{padding-bottom:1rem;}
+.program > p,.swproject p{max-width:78ch;}
 
 /* Spotlight plaque of the observatory scene (markup in src/fragments/hero-uwsn.html) */
 .uw-plaque{
@@ -871,7 +873,7 @@ ol.publist{list-style:none; margin:0; padding:0;}
 .pub .row .tag{font-variant-numeric:tabular-nums;}
 /* Standalone link row (DOI · PDF · Slides), not links inside a sentence, so the
    inline exception does not apply: at .86rem the line box lands on 23.1px. */
-.publink{font-size:.86rem; font-weight:650; display:inline-flex; align-items:center; min-height:24px;}
+.publink{gap:.3em; font-size:.86rem; font-weight:650; display:inline-flex; align-items:center; min-height:24px;}
 .emptystate{
   border:1px dashed var(--hairline-strong); border-radius:10px;
   padding:2.4rem 1.5rem; text-align:center; margin:2.2rem 0; color:var(--ink-soft);
