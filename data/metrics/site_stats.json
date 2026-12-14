@@ -1,10 +1,10 @@
 {
   "schema": 3,
   "report_timezone": "UTC",
-  "updated": "2026-12-13T17:14:39Z",
+  "updated": "2026-12-14T18:48:10Z",
   "range": {
     "start": "2026-02-05",
-    "end": "2026-12-13"
+    "end": "2026-12-14"
   },
   "window_order": [
     "today",
@@ -18,17 +18,205 @@
   "windows": {
     "today": {
       "label": "Today",
-      "start": "2026-12-13",
-      "end": "2026-12-13",
-      "pageviews": 8,
-      "pages_total": 8,
+      "start": "2026-12-14",
+      "end": "2026-12-14",
+      "pageviews": 7,
+      "pages_total": 5,
       "pages": [
         {
           "path": "/",
           "title": "Home | Huseyin Ugur Yildiz",
           "path_id": 80749188,
           "event": false,
+          "count": 3,
+          "refs": [
+            {
+              "name": "Google",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "path": "/cv",
+          "title": "Curriculum Vitae | Huseyin Ugur Yildiz",
+          "path_id": 80749912,
+          "event": false,
+          "count": 1,
+          "refs": [
+            {
+              "name": "huguryildiz.com",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "path": "/teaching",
+          "title": "Huseyin Ugur Yildiz",
+          "path_id": 80750338,
+          "event": false,
+          "count": 1,
+          "refs": [
+            {
+              "name": "huguryildiz.com/writing",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "path": "/writing",
+          "title": "Writing | Huseyin Ugur Yildiz",
+          "path_id": 96360100,
+          "event": false,
+          "count": 1,
+          "refs": [
+            {
+              "name": "huguryildiz.com",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "path": "/writing/ieee-iot-journal-associate-editor",
+          "title": "Associate Editor, IEEE Internet of Things Journal | Huseyin Ugur Yildiz",
+          "path_id": 134429296,
+          "event": false,
           "count": 1
+        }
+      ],
+      "events_total": 1,
+      "events": [
+        {
+          "path": "outbound/github.com/huguryildiz",
+          "title": "GitHub (external) (/)",
+          "path_id": 135730507,
+          "event": true,
+          "count": 1
+        }
+      ],
+      "hourly": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "countries": [
+        {
+          "code": "TR",
+          "name": "Turkey",
+          "count": 4
+        },
+        {
+          "code": "US",
+          "name": "United States",
+          "count": 2
+        },
+        {
+          "code": "BR",
+          "name": "Brazil",
+          "count": 1
+        }
+      ],
+      "countries_total": 3,
+      "referrers": [
+        {
+          "name": "Google",
+          "count": 2
+        }
+      ],
+      "referrers_total": 1,
+      "browsers": [
+        {
+          "name": "Safari",
+          "count": 5
+        },
+        {
+          "name": "Chrome",
+          "count": 2
+        }
+      ],
+      "browsers_total": 2,
+      "systems": [
+        {
+          "name": "iOS",
+          "count": 3
+        },
+        {
+          "name": "macOS",
+          "count": 2
+        },
+        {
+          "name": "Android",
+          "count": 1
+        },
+        {
+          "name": "Windows",
+          "count": 1
+        }
+      ],
+      "systems_total": 4,
+      "sizes": [],
+      "sizes_total": 0,
+      "languages": [
+        {
+          "name": "English",
+          "count": 6
+        },
+        {
+          "name": "Turkish",
+          "count": 1
+        }
+      ],
+      "languages_total": 2,
+      "regions": [],
+      "regions_total": 0,
+      "regions_unmatched": []
+    },
+    "yesterday": {
+      "label": "Yesterday",
+      "start": "2026-12-13",
+      "end": "2026-12-13",
+      "pageviews": 11,
+      "pages_total": 8,
+      "pages": [
+        {
+          "path": "/software",
+          "title": "Software – Hüseyin Uğur Yıldız | Huseyin Ugur Yildiz",
+          "path_id": 109093284,
+          "event": false,
+          "count": 3,
+          "refs": [
+            {
+              "name": "huguryildiz.com",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "path": "/",
+          "title": "Home | Huseyin Ugur Yildiz",
+          "path_id": 80749188,
+          "event": false,
+          "count": 2
         },
         {
           "path": "/writing",
@@ -42,13 +230,7 @@
           "title": "Still uploading your .tex files to Overleaf’s servers? | Huseyin Ugur Yildiz",
           "path_id": 98713527,
           "event": false,
-          "count": 1,
-          "refs": [
-            {
-              "name": "Google",
-              "count": 1
-            }
-          ]
+          "count": 1
         },
         {
           "path": "/writing/claude-watermark-academic-misconduct",
@@ -59,19 +241,6 @@
           "refs": [
             {
               "name": "www.ecosia.org",
-              "count": 1
-            }
-          ]
-        },
-        {
-          "path": "/software",
-          "title": "Software – Hüseyin Uğur Yıldız | Huseyin Ugur Yildiz",
-          "path_id": 109093284,
-          "event": false,
-          "count": 1,
-          "refs": [
-            {
-              "name": "huguryildiz.com",
               "count": 1
             }
           ]
@@ -110,8 +279,22 @@
           ]
         }
       ],
-      "events_total": 2,
+      "events_total": 4,
       "events": [
+        {
+          "path": "outbound/claude.ai/artifact/JDwwKDwNx92eDGGVhte8RS",
+          "title": "Underwater Channel and Energy Models · 35 slidesOpen slides (opens in a new tab) (/software/)",
+          "path_id": 135566844,
+          "event": true,
+          "count": 1
+        },
+        {
+          "path": "outbound/claude.ai/u/huguryildiz",
+          "title": "Claude (external) (/)",
+          "path_id": 135566272,
+          "event": true,
+          "count": 1
+        },
         {
           "path": "outbound/openai.com/index/perplexity-and-intelligence/",
           "title": "Perplexity and intelligence (/writing/perplexity-as-ai-safety-threshold/)",
@@ -148,8 +331,8 @@
         0,
         0,
         0,
-        0,
-        0,
+        1,
+        2,
         0,
         0
       ],
@@ -157,7 +340,7 @@
         {
           "code": "TR",
           "name": "Turkey",
-          "count": 6
+          "count": 9
         },
         {
           "code": "DE",
@@ -185,11 +368,11 @@
       "browsers": [
         {
           "name": "Safari",
-          "count": 5
+          "count": 7
         },
         {
           "name": "Chrome",
-          "count": 2
+          "count": 3
         },
         {
           "name": "Firefox",
@@ -200,7 +383,7 @@
       "systems": [
         {
           "name": "iOS",
-          "count": 5
+          "count": 7
         },
         {
           "name": "Windows",
@@ -208,7 +391,7 @@
         },
         {
           "name": "macOS",
-          "count": 1
+          "count": 2
         }
       ],
       "systems_total": 3,
@@ -217,7 +400,7 @@
       "languages": [
         {
           "name": "English",
-          "count": 7
+          "count": 10
         },
         {
           "name": "German",
@@ -229,27 +412,27 @@
       "regions_total": 0,
       "regions_unmatched": []
     },
-    "yesterday": {
-      "label": "Yesterday",
-      "start": "2026-12-12",
-      "end": "2026-12-12",
-      "pageviews": 11,
-      "pages_total": 7,
+    "7d": {
+      "label": "Last 7 days",
+      "start": "2026-12-08",
+      "end": "2026-12-14",
+      "pageviews": 70,
+      "pages_total": 24,
       "pages": [
         {
           "path": "/",
           "title": "Home | Huseyin Ugur Yildiz",
           "path_id": 80749188,
           "event": false,
-          "count": 4,
+          "count": 15,
           "refs": [
             {
               "name": "Google",
-              "count": 1
+              "count": 3
             },
             {
               "name": "com.linkedin.android",
-              "count": 1
+              "count": 2
             }
           ]
         },
@@ -258,37 +441,14 @@
           "title": "Would you fail a student based on a Claude watermark alone? | Huseyin Ugur Yildiz",
           "path_id": 106047814,
           "event": false,
-          "count": 2,
+          "count": 7,
           "refs": [
             {
               "name": "Google",
-              "count": 2
-            }
-          ]
-        },
-        {
-          "path": "/publications",
-          "title": "Publications | Huseyin Ugur Yildiz",
-          "path_id": 80750273,
-          "event": false,
-          "count": 1
-        },
-        {
-          "path": "/writing/iclr-2027-submission-volume-peer-review",
-          "title": "ICLR 2027 registrations and the peer-review workload | Huseyin Ugur Yildiz",
-          "path_id": 116031638,
-          "event": false,
-          "count": 1
-        },
-        {
-          "path": "/writing",
-          "title": "Writing | Huseyin Ugur Yildiz",
-          "path_id": 96360100,
-          "event": false,
-          "count": 1,
-          "refs": [
+              "count": 5
+            },
             {
-              "name": "huguryildiz.com",
+              "name": "www.ecosia.org",
               "count": 1
             }
           ]
@@ -298,193 +458,14 @@
           "title": "Software – Hüseyin Uğur Yıldız | Huseyin Ugur Yildiz",
           "path_id": 109093284,
           "event": false,
-          "count": 1,
+          "count": 6,
           "refs": [
             {
-              "name": "Google",
-              "count": 1
-            }
-          ]
-        },
-        {
-          "path": "/stats",
-          "title": "Site Stats | Huseyin Ugur Yildiz",
-          "path_id": 95945764,
-          "event": false,
-          "count": 1
-        }
-      ],
-      "events_total": 1,
-      "events": [
-        {
-          "path": "outbound/github.com/huguryildiz/internet-of-algae-lab",
-          "title": "GitHub repository (/software/)",
-          "path_id": 135200291,
-          "event": true,
-          "count": 1
-        }
-      ],
-      "hourly": [
-        2,
-        0,
-        0,
-        1,
-        0,
-        0,
-        1,
-        0,
-        1,
-        0,
-        1,
-        0,
-        0,
-        0,
-        0,
-        2,
-        0,
-        0,
-        1,
-        0,
-        2,
-        0,
-        0,
-        0
-      ],
-      "countries": [
-        {
-          "code": "TR",
-          "name": "Turkey",
-          "count": 6
-        },
-        {
-          "code": "US",
-          "name": "United States",
-          "count": 2
-        },
-        {
-          "code": "IN",
-          "name": "India",
-          "count": 1
-        },
-        {
-          "code": "AR",
-          "name": "Argentina",
-          "count": 1
-        },
-        {
-          "code": "DE",
-          "name": "Germany",
-          "count": 1
-        }
-      ],
-      "countries_total": 5,
-      "referrers": [
-        {
-          "name": "Google",
-          "count": 4
-        },
-        {
-          "name": "com.linkedin.android",
-          "count": 1
-        }
-      ],
-      "referrers_total": 2,
-      "browsers": [
-        {
-          "name": "Chrome",
-          "count": 9
-        },
-        {
-          "name": "Safari",
-          "count": 2
-        }
-      ],
-      "browsers_total": 2,
-      "systems": [
-        {
-          "name": "Windows",
-          "count": 3
-        },
-        {
-          "name": "macOS",
-          "count": 3
-        },
-        {
-          "name": "Android",
-          "count": 2
-        },
-        {
-          "name": "iOS",
-          "count": 2
-        },
-        {
-          "name": "Linux",
-          "count": 1
-        }
-      ],
-      "systems_total": 5,
-      "sizes": [],
-      "sizes_total": 0,
-      "languages": [
-        {
-          "name": "English",
-          "count": 8
-        },
-        {
-          "name": "(unknown)",
-          "count": 1
-        },
-        {
-          "name": "German",
-          "count": 1
-        },
-        {
-          "name": "Turkish",
-          "count": 1
-        }
-      ],
-      "languages_total": 4,
-      "regions": [],
-      "regions_total": 0,
-      "regions_unmatched": []
-    },
-    "7d": {
-      "label": "Last 7 days",
-      "start": "2026-12-07",
-      "end": "2026-12-13",
-      "pageviews": 86,
-      "pages_total": 25,
-      "pages": [
-        {
-          "path": "/",
-          "title": "Home | Huseyin Ugur Yildiz",
-          "path_id": 80749188,
-          "event": false,
-          "count": 13,
-          "refs": [
-            {
-              "name": "Google",
+              "name": "huguryildiz.com",
               "count": 2
             },
             {
-              "name": "com.linkedin.android",
-              "count": 2
-            }
-          ]
-        },
-        {
-          "path": "/writing/claude-watermark-academic-misconduct",
-          "title": "Would you fail a student based on a Claude watermark alone? | Huseyin Ugur Yildiz",
-          "path_id": 106047814,
-          "event": false,
-          "count": 8,
-          "refs": [
-            {
               "name": "Google",
-              "count": 6
-            },
-            {
-              "name": "www.ecosia.org",
               "count": 1
             }
           ]
@@ -494,19 +475,11 @@
           "title": "Writing | Huseyin Ugur Yildiz",
           "path_id": 96360100,
           "event": false,
-          "count": 6,
+          "count": 4,
           "refs": [
             {
               "name": "huguryildiz.com",
-              "count": 1
-            },
-            {
-              "name": "huguryildiz.com/teaching",
-              "count": 1
-            },
-            {
-              "name": "huguryildiz.com/software",
-              "count": 1
+              "count": 2
             },
             {
               "name": "huguryildiz.com/software/wsn",
@@ -519,31 +492,32 @@
           "title": "arXivisual: interactive visual explanations for research papers | Huseyin Ugur Yildiz",
           "path_id": 106826525,
           "event": false,
-          "count": 5,
-          "refs": [
-            {
-              "name": "Google",
-              "count": 5
-            }
-          ]
+          "count": 3
         },
         {
-          "path": "/software",
-          "title": "Software – Hüseyin Uğur Yıldız | Huseyin Ugur Yildiz",
-          "path_id": 109093284,
+          "path": "/service",
+          "title": "Service | Huseyin Ugur Yildiz",
+          "path_id": 80843167,
           "event": false,
-          "count": 5,
+          "count": 3
+        },
+        {
+          "path": "/writing/perplexity-as-ai-safety-threshold",
+          "title": "Perplexity as an AI safety threshold: a good thermometer, not yet a thermostat | Huseyin Ugur Yildiz",
+          "path_id": 130737928,
+          "event": false,
+          "count": 3,
           "refs": [
             {
               "name": "Google",
               "count": 1
             },
             {
-              "name": "huguryildiz.com",
+              "name": "ucs-widget.corp.google.com",
               "count": 1
             },
             {
-              "name": "huguryildiz.com/publications",
+              "name": "huguryildiz.com/writing",
               "count": 1
             }
           ]
@@ -553,82 +527,12 @@
           "title": "Curriculum Vitae | Huseyin Ugur Yildiz",
           "path_id": 80749912,
           "event": false,
-          "count": 4
+          "count": 3
         },
         {
           "path": "/students",
           "title": "Students | Huseyin Ugur Yildiz",
           "path_id": 80840367,
-          "event": false,
-          "count": 4
-        },
-        {
-          "path": "/service",
-          "title": "Service | Huseyin Ugur Yildiz",
-          "path_id": 80843167,
-          "event": false,
-          "count": 4
-        },
-        {
-          "path": "/publications",
-          "title": "Publications | Huseyin Ugur Yildiz",
-          "path_id": 80750273,
-          "event": false,
-          "count": 3
-        },
-        {
-          "path": "/research",
-          "title": "Research | Huseyin Ugur Yildiz",
-          "path_id": 80750374,
-          "event": false,
-          "count": 3
-        },
-        {
-          "path": "/teaching",
-          "title": "Huseyin Ugur Yildiz",
-          "path_id": 80750338,
-          "event": false,
-          "count": 3
-        },
-        {
-          "path": "/writing/chatgpt-pro-research-workflow",
-          "title": "Where ChatGPT Pro reasoning fits in a research workflow | Huseyin Ugur Yildiz",
-          "path_id": 113231349,
-          "event": false,
-          "count": 3
-        },
-        {
-          "path": "/writing/frontierphysics-ai-agents-physics-research",
-          "title": "Can AI agents do physics research end to end? FrontierPhysics says not yet | Huseyin Ugur Yildiz",
-          "path_id": 132527602,
-          "event": false,
-          "count": 3
-        },
-        {
-          "path": "/writing/riemann-hypothesis-two-unverified-claims",
-          "title": "Two claimed proofs of the Riemann Hypothesis, neither verified | Huseyin Ugur Yildiz",
-          "path_id": 127715865,
-          "event": false,
-          "count": 3
-        },
-        {
-          "path": "/writing/perplexity-as-ai-safety-threshold",
-          "title": "Perplexity as an AI safety threshold: a good thermometer, not yet a thermostat | Huseyin Ugur Yildiz",
-          "path_id": 130737928,
-          "event": false,
-          "count": 3
-        },
-        {
-          "path": "/writing/local-first-latex-workflow",
-          "title": "Still uploading your .tex files to Overleaf’s servers? | Huseyin Ugur Yildiz",
-          "path_id": 98713527,
-          "event": false,
-          "count": 2
-        },
-        {
-          "path": "/writing/ai-layoff-trap",
-          "title": "The AI Layoff Trap | Huseyin Ugur Yildiz",
-          "path_id": 110093766,
           "event": false,
           "count": 2
         },
@@ -640,9 +544,37 @@
           "count": 2
         },
         {
+          "path": "/writing/frontierphysics-ai-agents-physics-research",
+          "title": "Can AI agents do physics research end to end? FrontierPhysics says not yet | Huseyin Ugur Yildiz",
+          "path_id": 132527602,
+          "event": false,
+          "count": 2
+        },
+        {
+          "path": "/research",
+          "title": "Research | Huseyin Ugur Yildiz",
+          "path_id": 80750374,
+          "event": false,
+          "count": 2
+        },
+        {
           "path": "/writing/iclr-2027-submission-volume-peer-review",
           "title": "ICLR 2027 registrations and the peer-review workload | Huseyin Ugur Yildiz",
           "path_id": 116031638,
+          "event": false,
+          "count": 2
+        },
+        {
+          "path": "/writing/chatgpt-pro-research-workflow",
+          "title": "Where ChatGPT Pro reasoning fits in a research workflow | Huseyin Ugur Yildiz",
+          "path_id": 113231349,
+          "event": false,
+          "count": 2
+        },
+        {
+          "path": "/writing/riemann-hypothesis-two-unverified-claims",
+          "title": "Two claimed proofs of the Riemann Hypothesis, neither verified | Huseyin Ugur Yildiz",
+          "path_id": 127715865,
           "event": false,
           "count": 2
         },
@@ -654,18 +586,18 @@
           "count": 2
         },
         {
+          "path": "/writing/ieee-iot-journal-associate-editor",
+          "title": "Associate Editor, IEEE Internet of Things Journal | Huseyin Ugur Yildiz",
+          "path_id": 134429296,
+          "event": false,
+          "count": 2
+        },
+        {
           "path": "/stats",
           "title": "Site Stats | Huseyin Ugur Yildiz",
           "path_id": 95945764,
           "event": false,
           "count": 2
-        },
-        {
-          "path": "/404.html",
-          "title": "Page Not Found Huseyin Ugur Yildiz",
-          "path_id": 80992097,
-          "event": false,
-          "count": 1
         },
         {
           "path": "/writing/google-antigravity-science-program",
@@ -675,9 +607,23 @@
           "count": 1
         },
         {
-          "path": "/writing/ieee-iot-journal-associate-editor",
-          "title": "Associate Editor, IEEE Internet of Things Journal | Huseyin Ugur Yildiz",
-          "path_id": 134429296,
+          "path": "/writing/ai-layoff-trap",
+          "title": "The AI Layoff Trap | Huseyin Ugur Yildiz",
+          "path_id": 110093766,
+          "event": false,
+          "count": 1
+        },
+        {
+          "path": "/publications",
+          "title": "Publications | Huseyin Ugur Yildiz",
+          "path_id": 80750273,
+          "event": false,
+          "count": 1
+        },
+        {
+          "path": "/writing/local-first-latex-workflow",
+          "title": "Still uploading your .tex files to Overleaf’s servers? | Huseyin Ugur Yildiz",
+          "path_id": 98713527,
           "event": false,
           "count": 1
         },
@@ -687,9 +633,16 @@
           "path_id": 135481753,
           "event": false,
           "count": 1
+        },
+        {
+          "path": "/teaching",
+          "title": "Huseyin Ugur Yildiz",
+          "path_id": 80750338,
+          "event": false,
+          "count": 1
         }
       ],
-      "events_total": 4,
+      "events_total": 7,
       "events": [
         {
           "path": "cv-pdf",
@@ -706,6 +659,20 @@
           "count": 1
         },
         {
+          "path": "outbound/claude.ai/artifact/JDwwKDwNx92eDGGVhte8RS",
+          "title": "Underwater Channel and Energy Models · 35 slidesOpen slides (opens in a new tab) (/software/)",
+          "path_id": 135566844,
+          "event": true,
+          "count": 1
+        },
+        {
+          "path": "outbound/claude.ai/u/huguryildiz",
+          "title": "Claude (external) (/)",
+          "path_id": 135566272,
+          "event": true,
+          "count": 1
+        },
+        {
           "path": "outbound/openai.com/index/perplexity-and-intelligence/",
           "title": "Perplexity and intelligence (/writing/perplexity-as-ai-safety-threshold/)",
           "path_id": 135481901,
@@ -718,59 +685,56 @@
           "path_id": 135396531,
           "event": true,
           "count": 1
+        },
+        {
+          "path": "outbound/github.com/huguryildiz",
+          "title": "GitHub (external) (/)",
+          "path_id": 135730507,
+          "event": true,
+          "count": 1
         }
       ],
       "hourly": [
         10,
         0,
         0,
+        3,
+        1,
+        2,
+        3,
         4,
         1,
-        2,
-        3,
+        1,
         4,
-        1,
-        2,
-        4,
-        3,
         2,
         2,
         1,
-        10,
-        3,
         1,
-        2,
-        3,
         9,
+        2,
+        3,
         5,
+        3,
+        4,
+        6,
         1,
-        13
+        2
       ],
       "countries": [
         {
-          "code": "US",
-          "name": "United States",
-          "count": 35
-        },
-        {
           "code": "TR",
           "name": "Turkey",
-          "count": 21
+          "count": 28
+        },
+        {
+          "code": "US",
+          "name": "United States",
+          "count": 17
         },
         {
           "code": "SG",
           "name": "Singapore",
-          "count": 6
-        },
-        {
-          "code": "IN",
-          "name": "India",
-          "count": 4
-        },
-        {
-          "code": "DE",
-          "name": "Germany",
-          "count": 4
+          "count": 5
         },
         {
           "code": "GB",
@@ -778,14 +742,14 @@
           "count": 4
         },
         {
+          "code": "DE",
+          "name": "Germany",
+          "count": 3
+        },
+        {
           "code": "AU",
           "name": "Australia",
           "count": 2
-        },
-        {
-          "code": "KR",
-          "name": "South Korea",
-          "count": 1
         },
         {
           "code": "SE",
@@ -828,8 +792,18 @@
           "count": 1
         },
         {
+          "code": "IN",
+          "name": "India",
+          "count": 1
+        },
+        {
           "code": "AR",
           "name": "Argentina",
+          "count": 1
+        },
+        {
+          "code": "BR",
+          "name": "Brazil",
           "count": 1
         }
       ],
@@ -837,7 +811,7 @@
       "referrers": [
         {
           "name": "Google",
-          "count": 26
+          "count": 20
         },
         {
           "name": "com.linkedin.android",
@@ -856,38 +830,38 @@
       "browsers": [
         {
           "name": "Chrome",
-          "count": 55
+          "count": 39
         },
         {
           "name": "Safari",
-          "count": 21
+          "count": 27
         },
         {
           "name": "Firefox",
-          "count": 10
+          "count": 4
         }
       ],
       "browsers_total": 3,
       "systems": [
         {
-          "name": "Windows",
-          "count": 29
+          "name": "iOS",
+          "count": 21
         },
         {
           "name": "macOS",
-          "count": 25
+          "count": 19
         },
         {
-          "name": "iOS",
-          "count": 17
-        },
-        {
-          "name": "Linux",
-          "count": 7
+          "name": "Windows",
+          "count": 18
         },
         {
           "name": "Android",
           "count": 7
+        },
+        {
+          "name": "Linux",
+          "count": 4
         },
         {
           "name": "Chrome OS",
@@ -900,19 +874,15 @@
       "languages": [
         {
           "name": "English",
-          "count": 76
+          "count": 61
         },
         {
           "name": "German",
-          "count": 4
+          "count": 3
         },
         {
           "name": "Turkish",
-          "count": 2
-        },
-        {
-          "name": "Korean",
-          "count": 1
+          "count": 3
         },
         {
           "name": "Modern Greek (1453-)",
@@ -927,14 +897,14 @@
           "count": 1
         }
       ],
-      "languages_total": 7,
+      "languages_total": 6,
       "regions": [
         {
           "name": "Ankara",
           "country": "Turkey",
           "country_code": "TR",
           "code": "06",
-          "count": 20
+          "count": 27
         },
         {
           "name": "Gaziantep",
@@ -949,38 +919,21 @@
     },
     "30d": {
       "label": "Last 30 days",
-      "start": "2026-11-14",
-      "end": "2026-12-13",
-      "pageviews": 312,
-      "pages_total": 35,
+      "start": "2026-11-15",
+      "end": "2026-12-14",
+      "pageviews": 316,
+      "pages_total": 34,
       "pages": [
-        {
-          "path": "/writing/arxivisual-interactive-research-papers",
-          "title": "arXivisual: interactive visual explanations for research papers | Huseyin Ugur Yildiz",
-          "path_id": 106826525,
-          "event": false,
-          "count": 40,
-          "refs": [
-            {
-              "name": "Google",
-              "count": 36
-            },
-            {
-              "name": "www.bing.com",
-              "count": 1
-            }
-          ]
-        },
         {
           "path": "/",
           "title": "Home | Huseyin Ugur Yildiz",
           "path_id": 80749188,
           "event": false,
-          "count": 39,
+          "count": 43,
           "refs": [
             {
               "name": "Google",
-              "count": 5
+              "count": 7
             },
             {
               "name": "com.linkedin.android",
@@ -997,6 +950,19 @@
             {
               "name": "scholar.google.co.za",
               "count": 1
+            }
+          ]
+        },
+        {
+          "path": "/writing/arxivisual-interactive-research-papers",
+          "title": "arXivisual: interactive visual explanations for research papers | Huseyin Ugur Yildiz",
+          "path_id": 106826525,
+          "event": false,
+          "count": 38,
+          "refs": [
+            {
+              "name": "Google",
+              "count": 35
             }
           ]
         },
@@ -1064,26 +1030,33 @@
           "title": "Writing | Huseyin Ugur Yildiz",
           "path_id": 96360100,
           "event": false,
-          "count": 14
+          "count": 15
         },
         {
           "path": "/cv",
           "title": "Curriculum Vitae | Huseyin Ugur Yildiz",
           "path_id": 80749912,
           "event": false,
-          "count": 12
-        },
-        {
-          "path": "/research",
-          "title": "Research | Huseyin Ugur Yildiz",
-          "path_id": 80750374,
-          "event": false,
-          "count": 11
+          "count": 13
         },
         {
           "path": "/teaching",
           "title": "Huseyin Ugur Yildiz",
           "path_id": 80750338,
+          "event": false,
+          "count": 11
+        },
+        {
+          "path": "/software",
+          "title": "Software – Hüseyin Uğur Yıldız | Huseyin Ugur Yildiz",
+          "path_id": 109093284,
+          "event": false,
+          "count": 11
+        },
+        {
+          "path": "/research",
+          "title": "Research | Huseyin Ugur Yildiz",
+          "path_id": 80750374,
           "event": false,
           "count": 10
         },
@@ -1100,13 +1073,6 @@
           "path_id": 80843167,
           "event": false,
           "count": 10
-        },
-        {
-          "path": "/software",
-          "title": "Software – Hüseyin Uğur Yıldız | Huseyin Ugur Yildiz",
-          "path_id": 109093284,
-          "event": false,
-          "count": 9
         },
         {
           "path": "/writing/local-first-latex-workflow",
@@ -1179,25 +1145,11 @@
           "count": 4
         },
         {
-          "path": "/writing/ieee-twc-submission-cap",
-          "title": "An academic rate limiter: IEEE TWC now caps authors at 36 new manuscripts a year | Huseyin Ugur Yildiz",
-          "path_id": 96633631,
-          "event": false,
-          "count": 3
-        },
-        {
           "path": "/stats",
           "title": "Site Stats | Huseyin Ugur Yildiz",
           "path_id": 95945764,
           "event": false,
           "count": 3
-        },
-        {
-          "path": "/writing/submission-caps-ieee-twc-iclr-arxiv",
-          "title": "IEEE TWC, ICLR and arXiv now all cap submission volume | Huseyin Ugur Yildiz",
-          "path_id": 116297660,
-          "event": false,
-          "count": 2
         },
         {
           "path": "/writing/asd-ste100-controlled-english-for-llms",
@@ -1214,11 +1166,18 @@
           "count": 2
         },
         {
-          "path": "/writing/formalizing-fermats-last-theorem",
-          "title": "Fermat’s Last Theorem, formalized and checked by Lean | Huseyin Ugur Yildiz",
-          "path_id": 122458352,
+          "path": "/writing/ieee-twc-submission-cap",
+          "title": "An academic rate limiter: IEEE TWC now caps authors at 36 new manuscripts a year | Huseyin Ugur Yildiz",
+          "path_id": 96633631,
           "event": false,
-          "count": 1
+          "count": 2
+        },
+        {
+          "path": "/writing/ieee-iot-journal-associate-editor",
+          "title": "Associate Editor, IEEE Internet of Things Journal | Huseyin Ugur Yildiz",
+          "path_id": 134429296,
+          "event": false,
+          "count": 2
         },
         {
           "path": "/writing/internet-of-algae-lab",
@@ -1242,6 +1201,13 @@
           "count": 1
         },
         {
+          "path": "/writing/submission-caps-ieee-twc-iclr-arxiv",
+          "title": "IEEE TWC, ICLR and arXiv now all cap submission volume | Huseyin Ugur Yildiz",
+          "path_id": 116297660,
+          "event": false,
+          "count": 1
+        },
+        {
           "path": "/writing/airport-gate-assignment-multiobjective",
           "title": "Airport gate assignment, revisited as a multi-objective mixed-integer program | Huseyin Ugur Yildiz",
           "path_id": 104130835,
@@ -1256,13 +1222,6 @@
           "count": 1
         },
         {
-          "path": "/writing/ieee-iot-journal-associate-editor",
-          "title": "Associate Editor, IEEE Internet of Things Journal | Huseyin Ugur Yildiz",
-          "path_id": 134429296,
-          "event": false,
-          "count": 1
-        },
-        {
           "path": "/software/wsn",
           "title": "Wireless sensor network simulator – Hüseyin Uğur Yıldız",
           "path_id": 135481753,
@@ -1270,7 +1229,7 @@
           "count": 1
         }
       ],
-      "events_total": 5,
+      "events_total": 8,
       "events": [
         {
           "path": "doi/tantur2025mitigating",
@@ -1294,6 +1253,20 @@
           "count": 1
         },
         {
+          "path": "outbound/claude.ai/artifact/JDwwKDwNx92eDGGVhte8RS",
+          "title": "Underwater Channel and Energy Models · 35 slidesOpen slides (opens in a new tab) (/software/)",
+          "path_id": 135566844,
+          "event": true,
+          "count": 1
+        },
+        {
+          "path": "outbound/claude.ai/u/huguryildiz",
+          "title": "Claude (external) (/)",
+          "path_id": 135566272,
+          "event": true,
+          "count": 1
+        },
+        {
           "path": "outbound/openai.com/index/perplexity-and-intelligence/",
           "title": "Perplexity and intelligence (/writing/perplexity-as-ai-safety-threshold/)",
           "path_id": 135481901,
@@ -1304,6 +1277,13 @@
           "path": "outbound/claudeprism.delibae.dev/",
           "title": "ClaudePrism (/writing/local-first-latex-workflow/)",
           "path_id": 135396531,
+          "event": true,
+          "count": 1
+        },
+        {
+          "path": "outbound/github.com/huguryildiz",
+          "title": "GitHub (external) (/)",
+          "path_id": 135730507,
           "event": true,
           "count": 1
         }
@@ -1319,20 +1299,20 @@
         9,
         13,
         4,
-        10,
-        20,
+        11,
+        18,
         8,
         9,
         9,
         20,
         17,
-        12,
-        13,
-        19,
-        17,
+        14,
         16,
-        6,
-        20
+        18,
+        18,
+        18,
+        5,
+        19
       ],
       "countries": [
         {
@@ -1343,7 +1323,7 @@
         {
           "code": "TR",
           "name": "Turkey",
-          "count": 45
+          "count": 52
         },
         {
           "code": "IN",
@@ -1353,7 +1333,7 @@
         {
           "code": "SG",
           "name": "Singapore",
-          "count": 15
+          "count": 14
         },
         {
           "code": "GB",
@@ -1361,24 +1341,19 @@
           "count": 13
         },
         {
-          "code": "KR",
-          "name": "South Korea",
-          "count": 12
-        },
-        {
           "code": "DE",
           "name": "Germany",
           "count": 11
         },
         {
+          "code": "KR",
+          "name": "South Korea",
+          "count": 10
+        },
+        {
           "code": "NL",
           "name": "Netherlands",
           "count": 8
-        },
-        {
-          "code": "PL",
-          "name": "Poland",
-          "count": 6
         },
         {
           "code": "CA",
@@ -1408,6 +1383,11 @@
         {
           "code": "CH",
           "name": "Switzerland",
+          "count": 5
+        },
+        {
+          "code": "PL",
+          "name": "Poland",
           "count": 5
         },
         {
@@ -1471,6 +1451,11 @@
           "count": 2
         },
         {
+          "code": "BR",
+          "name": "Brazil",
+          "count": 2
+        },
+        {
           "code": "UA",
           "name": "Ukraine",
           "count": 1
@@ -1503,11 +1488,6 @@
         {
           "code": "TW",
           "name": "Taiwan",
-          "count": 1
-        },
-        {
-          "code": "BR",
-          "name": "Brazil",
           "count": 1
         },
         {
@@ -1550,10 +1530,6 @@
           "count": 2
         },
         {
-          "name": "www.bing.com",
-          "count": 1
-        },
-        {
           "name": "scholar.google.co.za",
           "count": 1
         },
@@ -1578,15 +1554,15 @@
           "count": 1
         }
       ],
-      "referrers_total": 11,
+      "referrers_total": 10,
       "browsers": [
         {
           "name": "Chrome",
-          "count": 231
+          "count": 229
         },
         {
           "name": "Safari",
-          "count": 62
+          "count": 68
         },
         {
           "name": "Firefox",
@@ -1597,15 +1573,15 @@
       "systems": [
         {
           "name": "Windows",
-          "count": 122
+          "count": 120
         },
         {
           "name": "macOS",
-          "count": 99
+          "count": 100
         },
         {
           "name": "iOS",
-          "count": 42
+          "count": 46
         },
         {
           "name": "Linux",
@@ -1613,7 +1589,7 @@
         },
         {
           "name": "Android",
-          "count": 21
+          "count": 22
         },
         {
           "name": "Chrome OS",
@@ -1626,11 +1602,11 @@
       "languages": [
         {
           "name": "English",
-          "count": 260
+          "count": 266
         },
         {
           "name": "Korean",
-          "count": 11
+          "count": 9
         },
         {
           "name": "Chinese",
@@ -1645,16 +1621,16 @@
           "count": 5
         },
         {
+          "name": "Turkish",
+          "count": 5
+        },
+        {
           "name": "German",
           "count": 5
         },
         {
           "name": "Polish",
-          "count": 4
-        },
-        {
-          "name": "Turkish",
-          "count": 4
+          "count": 3
         },
         {
           "name": "Spanish",
@@ -1704,9 +1680,9 @@
     },
     "90d": {
       "label": "Last 90 days",
-      "start": "2026-09-15",
-      "end": "2026-12-13",
-      "pageviews": 759,
+      "start": "2026-09-16",
+      "end": "2026-12-14",
+      "pageviews": 765,
       "pages_total": 39,
       "pages": [
         {
@@ -1714,15 +1690,15 @@
           "title": "Home | Huseyin Ugur Yildiz",
           "path_id": 80749188,
           "event": false,
-          "count": 143,
+          "count": 146,
           "refs": [
             {
               "name": "Google",
-              "count": 20
+              "count": 22
             },
             {
               "name": "www.linkedin.com",
-              "count": 17
+              "count": 16
             },
             {
               "name": "scholar.google.com",
@@ -1785,11 +1761,11 @@
             },
             {
               "name": "huguryildiz.com",
-              "count": 8
+              "count": 7
             },
             {
               "name": "huguryildiz.com/writing",
-              "count": 6
+              "count": 7
             },
             {
               "name": "huguryildiz.com/students",
@@ -1838,7 +1814,14 @@
           "title": "Students | Huseyin Ugur Yildiz",
           "path_id": 80840367,
           "event": false,
-          "count": 35
+          "count": 34
+        },
+        {
+          "path": "/writing",
+          "title": "Writing | Huseyin Ugur Yildiz",
+          "path_id": 96360100,
+          "event": false,
+          "count": 30
         },
         {
           "path": "/writing/local-first-latex-workflow",
@@ -1848,11 +1831,11 @@
           "count": 29
         },
         {
-          "path": "/writing",
-          "title": "Writing | Huseyin Ugur Yildiz",
-          "path_id": 96360100,
+          "path": "/cv",
+          "title": "Curriculum Vitae | Huseyin Ugur Yildiz",
+          "path_id": 80749912,
           "event": false,
-          "count": 29
+          "count": 28
         },
         {
           "path": "/research",
@@ -1860,13 +1843,6 @@
           "path_id": 80750374,
           "event": false,
           "count": 28
-        },
-        {
-          "path": "/cv",
-          "title": "Curriculum Vitae | Huseyin Ugur Yildiz",
-          "path_id": 80749912,
-          "event": false,
-          "count": 27
         },
         {
           "path": "/writing/claude-watermark-academic-misconduct",
@@ -1880,7 +1856,7 @@
           "title": "Software – Hüseyin Uğur Yıldız | Huseyin Ugur Yildiz",
           "path_id": 109093284,
           "event": false,
-          "count": 20
+          "count": 22
         },
         {
           "path": "/service",
@@ -1908,7 +1884,7 @@
           "title": "Page Not Found Huseyin Ugur Yildiz",
           "path_id": 80992097,
           "event": false,
-          "count": 11
+          "count": 10
         },
         {
           "path": "/writing/ai-layoff-trap",
@@ -2002,6 +1978,13 @@
           "count": 2
         },
         {
+          "path": "/writing/ieee-iot-journal-associate-editor",
+          "title": "Associate Editor, IEEE Internet of Things Journal | Huseyin Ugur Yildiz",
+          "path_id": 134429296,
+          "event": false,
+          "count": 2
+        },
+        {
           "path": "/writing/forced-euler-blowup-lean-verification",
           "title": "What a Lean-verified forced Euler blow-up does — and does not — show | Huseyin Ugur Yildiz",
           "path_id": 106131609,
@@ -2051,13 +2034,6 @@
           "count": 1
         },
         {
-          "path": "/writing/ieee-iot-journal-associate-editor",
-          "title": "Associate Editor, IEEE Internet of Things Journal | Huseyin Ugur Yildiz",
-          "path_id": 134429296,
-          "event": false,
-          "count": 1
-        },
-        {
           "path": "/software/wsn",
           "title": "Wireless sensor network simulator – Hüseyin Uğur Yıldız",
           "path_id": 135481753,
@@ -2065,14 +2041,14 @@
           "count": 1
         }
       ],
-      "events_total": 6,
+      "events_total": 9,
       "events": [
         {
           "path": "cv-pdf",
           "title": "CV (PDF), from the CV page",
           "path_id": 96697209,
           "event": true,
-          "count": 12
+          "count": 11
         },
         {
           "path": "doi/tantur2025mitigating",
@@ -2096,6 +2072,20 @@
           "count": 1
         },
         {
+          "path": "outbound/claude.ai/artifact/JDwwKDwNx92eDGGVhte8RS",
+          "title": "Underwater Channel and Energy Models · 35 slidesOpen slides (opens in a new tab) (/software/)",
+          "path_id": 135566844,
+          "event": true,
+          "count": 1
+        },
+        {
+          "path": "outbound/claude.ai/u/huguryildiz",
+          "title": "Claude (external) (/)",
+          "path_id": 135566272,
+          "event": true,
+          "count": 1
+        },
+        {
           "path": "outbound/openai.com/index/perplexity-and-intelligence/",
           "title": "Perplexity and intelligence (/writing/perplexity-as-ai-safety-threshold/)",
           "path_id": 135481901,
@@ -2108,6 +2098,13 @@
           "path_id": 135396531,
           "event": true,
           "count": 1
+        },
+        {
+          "path": "outbound/github.com/huguryildiz",
+          "title": "GitHub (external) (/)",
+          "path_id": 135730507,
+          "event": true,
+          "count": 1
         }
       ],
       "hourly": [
@@ -2117,22 +2114,22 @@
         21,
         13,
         29,
-        22,
+        23,
         39,
-        33,
+        32,
         22,
-        37,
+        38,
         34,
         44,
         35,
         27,
-        41,
+        38,
         45,
-        27,
-        36,
+        29,
+        39,
         32,
-        41,
-        24,
+        42,
+        26,
         33,
         34
       ],
@@ -2154,9 +2151,9 @@
     },
     "12m": {
       "label": "Last 12 months",
-      "start": "2025-12-14",
-      "end": "2026-12-13",
-      "pageviews": 1903,
+      "start": "2025-12-15",
+      "end": "2026-12-14",
+      "pageviews": 1913,
       "pages_total": 46,
       "pages": [
         {
@@ -2164,11 +2161,11 @@
           "title": "Home | Huseyin Ugur Yildiz",
           "path_id": 80749188,
           "event": false,
-          "count": 592,
+          "count": 596,
           "refs": [
             {
               "name": "Google",
-              "count": 78
+              "count": 80
             },
             {
               "name": "www.linkedin.com",
@@ -2222,7 +2219,7 @@
           "title": "Curriculum Vitae | Huseyin Ugur Yildiz",
           "path_id": 80749912,
           "event": false,
-          "count": 172,
+          "count": 173,
           "refs": [
             {
               "name": "Google",
@@ -2230,7 +2227,7 @@
             },
             {
               "name": "huguryildiz.com",
-              "count": 44
+              "count": 45
             },
             {
               "name": "huguryildiz.com/publications",
@@ -2280,7 +2277,7 @@
           "title": "Huseyin Ugur Yildiz",
           "path_id": 80750338,
           "event": false,
-          "count": 123,
+          "count": 124,
           "refs": [
             {
               "name": "huguryildiz.com/students",
@@ -2296,7 +2293,7 @@
             },
             {
               "name": "huguryildiz.com/writing",
-              "count": 11
+              "count": 12
             },
             {
               "name": "huguryildiz.github.io",
@@ -2337,7 +2334,7 @@
           "title": "Writing | Huseyin Ugur Yildiz",
           "path_id": 96360100,
           "event": false,
-          "count": 42
+          "count": 43
         },
         {
           "path": "/writing/openai-math-release-citations-withdrawals",
@@ -2372,7 +2369,7 @@
           "title": "Software – Hüseyin Uğur Yıldız | Huseyin Ugur Yildiz",
           "path_id": 109093284,
           "event": false,
-          "count": 20
+          "count": 22
         },
         {
           "path": "/writing/can-llms-jump-scientific-discovery",
@@ -2550,6 +2547,13 @@
           "count": 2
         },
         {
+          "path": "/writing/ieee-iot-journal-associate-editor",
+          "title": "Associate Editor, IEEE Internet of Things Journal | Huseyin Ugur Yildiz",
+          "path_id": 134429296,
+          "event": false,
+          "count": 2
+        },
+        {
           "path": "/writing/llm-simulations-numerical-fidelity",
           "title": "Visually convincing LLM simulations can conceal substantial differences in numerical fidelity | Huseyin Ugur Yildiz",
           "path_id": 102215395,
@@ -2578,13 +2582,6 @@
           "count": 1
         },
         {
-          "path": "/writing/ieee-iot-journal-associate-editor",
-          "title": "Associate Editor, IEEE Internet of Things Journal | Huseyin Ugur Yildiz",
-          "path_id": 134429296,
-          "event": false,
-          "count": 1
-        },
-        {
           "path": "/software/wsn",
           "title": "Wireless sensor network simulator – Hüseyin Uğur Yıldız",
           "path_id": 135481753,
@@ -2592,7 +2589,7 @@
           "count": 1
         }
       ],
-      "events_total": 9,
+      "events_total": 12,
       "events": [
         {
           "path": "cv-pdf",
@@ -2644,6 +2641,20 @@
           "count": 1
         },
         {
+          "path": "outbound/claude.ai/artifact/JDwwKDwNx92eDGGVhte8RS",
+          "title": "Underwater Channel and Energy Models · 35 slidesOpen slides (opens in a new tab) (/software/)",
+          "path_id": 135566844,
+          "event": true,
+          "count": 1
+        },
+        {
+          "path": "outbound/claude.ai/u/huguryildiz",
+          "title": "Claude (external) (/)",
+          "path_id": 135566272,
+          "event": true,
+          "count": 1
+        },
+        {
           "path": "outbound/openai.com/index/perplexity-and-intelligence/",
           "title": "Perplexity and intelligence (/writing/perplexity-as-ai-safety-threshold/)",
           "path_id": 135481901,
@@ -2656,6 +2667,13 @@
           "path_id": 135396531,
           "event": true,
           "count": 1
+        },
+        {
+          "path": "outbound/github.com/huguryildiz",
+          "title": "GitHub (external) (/)",
+          "path_id": 135730507,
+          "event": true,
+          "count": 1
         }
       ],
       "hourly": [
@@ -2665,22 +2683,22 @@
         28,
         33,
         40,
-        50,
+        51,
         66,
         91,
         59,
-        105,
+        106,
         113,
         111,
         114,
         75,
         125,
         99,
-        72,
-        80,
+        74,
+        83,
         97,
-        112,
-        65,
+        113,
+        67,
         89,
         93
       ],
@@ -2703,8 +2721,8 @@
     "all": {
       "label": "All time",
       "start": "2019-01-01",
-      "end": "2026-12-13",
-      "pageviews": 1903,
+      "end": "2026-12-14",
+      "pageviews": 1913,
       "pages_total": 46,
       "pages": [
         {
@@ -2712,11 +2730,11 @@
           "title": "Home | Huseyin Ugur Yildiz",
           "path_id": 80749188,
           "event": false,
-          "count": 592,
+          "count": 596,
           "refs": [
             {
               "name": "Google",
-              "count": 78
+              "count": 80
             },
             {
               "name": "www.linkedin.com",
@@ -2770,7 +2788,7 @@
           "title": "Curriculum Vitae | Huseyin Ugur Yildiz",
           "path_id": 80749912,
           "event": false,
-          "count": 172,
+          "count": 173,
           "refs": [
             {
               "name": "Google",
@@ -2778,7 +2796,7 @@
             },
             {
               "name": "huguryildiz.com",
-              "count": 44
+              "count": 45
             },
             {
               "name": "huguryildiz.com/publications",
@@ -2828,7 +2846,7 @@
           "title": "Huseyin Ugur Yildiz",
           "path_id": 80750338,
           "event": false,
-          "count": 123,
+          "count": 124,
           "refs": [
             {
               "name": "huguryildiz.com/students",
@@ -2844,7 +2862,7 @@
             },
             {
               "name": "huguryildiz.com/writing",
-              "count": 11
+              "count": 12
             },
             {
               "name": "huguryildiz.github.io",
@@ -2885,7 +2903,7 @@
           "title": "Writing | Huseyin Ugur Yildiz",
           "path_id": 96360100,
           "event": false,
-          "count": 42
+          "count": 43
         },
         {
           "path": "/writing/openai-math-release-citations-withdrawals",
@@ -2920,7 +2938,7 @@
           "title": "Software – Hüseyin Uğur Yıldız | Huseyin Ugur Yildiz",
           "path_id": 109093284,
           "event": false,
-          "count": 20
+          "count": 22
         },
         {
           "path": "/writing/can-llms-jump-scientific-discovery",
@@ -3098,6 +3116,13 @@
           "count": 2
         },
         {
+          "path": "/writing/ieee-iot-journal-associate-editor",
+          "title": "Associate Editor, IEEE Internet of Things Journal | Huseyin Ugur Yildiz",
+          "path_id": 134429296,
+          "event": false,
+          "count": 2
+        },
+        {
           "path": "/writing/llm-simulations-numerical-fidelity",
           "title": "Visually convincing LLM simulations can conceal substantial differences in numerical fidelity | Huseyin Ugur Yildiz",
           "path_id": 102215395,
@@ -3126,13 +3151,6 @@
           "count": 1
         },
         {
-          "path": "/writing/ieee-iot-journal-associate-editor",
-          "title": "Associate Editor, IEEE Internet of Things Journal | Huseyin Ugur Yildiz",
-          "path_id": 134429296,
-          "event": false,
-          "count": 1
-        },
-        {
           "path": "/software/wsn",
           "title": "Wireless sensor network simulator – Hüseyin Uğur Yıldız",
           "path_id": 135481753,
@@ -3140,7 +3158,7 @@
           "count": 1
         }
       ],
-      "events_total": 9,
+      "events_total": 12,
       "events": [
         {
           "path": "cv-pdf",
@@ -3192,6 +3210,20 @@
           "count": 1
         },
         {
+          "path": "outbound/claude.ai/artifact/JDwwKDwNx92eDGGVhte8RS",
+          "title": "Underwater Channel and Energy Models · 35 slidesOpen slides (opens in a new tab) (/software/)",
+          "path_id": 135566844,
+          "event": true,
+          "count": 1
+        },
+        {
+          "path": "outbound/claude.ai/u/huguryildiz",
+          "title": "Claude (external) (/)",
+          "path_id": 135566272,
+          "event": true,
+          "count": 1
+        },
+        {
           "path": "outbound/openai.com/index/perplexity-and-intelligence/",
           "title": "Perplexity and intelligence (/writing/perplexity-as-ai-safety-threshold/)",
           "path_id": 135481901,
@@ -3204,6 +3236,13 @@
           "path_id": 135396531,
           "event": true,
           "count": 1
+        },
+        {
+          "path": "outbound/github.com/huguryildiz",
+          "title": "GitHub (external) (/)",
+          "path_id": 135730507,
+          "event": true,
+          "count": 1
         }
       ],
       "hourly": [
@@ -3213,22 +3252,22 @@
         28,
         33,
         40,
-        50,
+        51,
         66,
         91,
         59,
-        105,
+        106,
         113,
         111,
         114,
         75,
         125,
         99,
-        72,
-        80,
+        74,
+        83,
         97,
-        112,
-        65,
+        113,
+        67,
         89,
         93
       ],
@@ -4496,7 +4535,11 @@
     },
     {
       "date": "2026-12-13",
-      "views": 8
+      "views": 11
+    },
+    {
+      "date": "2026-12-14",
+      "views": 7
     }
   ],
   "daily_breakdowns": {
@@ -17135,6 +17178,55 @@
         0,
         0,
         0
+      ],
+      "countries": [
+        {
+          "code": "CL",
+          "name": "Chile",
+          "count": 1
+        },
+        {
+          "code": "ES",
+          "name": "Spain",
+          "count": 1
+        }
+      ],
+      "referrers": [
+        {
+          "name": "Google",
+          "count": 1
+        },
+        {
+          "name": "www.bing.com",
+          "count": 1
+        }
+      ],
+      "browsers": [
+        {
+          "name": "Chrome",
+          "count": 2
+        }
+      ],
+      "systems": [
+        {
+          "name": "Android",
+          "count": 1
+        },
+        {
+          "name": "Windows",
+          "count": 1
+        }
+      ],
+      "sizes": [],
+      "languages": [
+        {
+          "name": "English",
+          "count": 1
+        },
+        {
+          "name": "Spanish",
+          "count": 1
+        }
       ]
     },
     "2026-10-05": {
@@ -17277,6 +17369,64 @@
         0,
         0,
         0
+      ],
+      "countries": [
+        {
+          "code": "TR",
+          "name": "Turkey",
+          "count": 4
+        },
+        {
+          "code": "US",
+          "name": "United States",
+          "count": 2
+        },
+        {
+          "code": "CR",
+          "name": "Costa Rica",
+          "count": 1
+        }
+      ],
+      "referrers": [
+        {
+          "name": "Google",
+          "count": 1
+        }
+      ],
+      "browsers": [
+        {
+          "name": "Chrome",
+          "count": 7
+        }
+      ],
+      "systems": [
+        {
+          "name": "Windows",
+          "count": 5
+        },
+        {
+          "name": "Android",
+          "count": 1
+        },
+        {
+          "name": "macOS",
+          "count": 1
+        }
+      ],
+      "sizes": [],
+      "languages": [
+        {
+          "name": "Turkish",
+          "count": 4
+        },
+        {
+          "name": "English",
+          "count": 2
+        },
+        {
+          "name": "Spanish",
+          "count": 1
+        }
       ]
     },
     "2026-10-07": {
@@ -17419,6 +17569,81 @@
         0,
         0,
         0
+      ],
+      "countries": [
+        {
+          "code": "TR",
+          "name": "Turkey",
+          "count": 4
+        },
+        {
+          "code": "US",
+          "name": "United States",
+          "count": 4
+        },
+        {
+          "code": "JP",
+          "name": "Japan",
+          "count": 1
+        },
+        {
+          "code": "KR",
+          "name": "South Korea",
+          "count": 1
+        }
+      ],
+      "referrers": [
+        {
+          "name": "bing.com",
+          "count": 2
+        },
+        {
+          "name": "Google",
+          "count": 1
+        },
+        {
+          "name": "github.com",
+          "count": 1
+        },
+        {
+          "name": "avesis.tedu.edu.tr",
+          "count": 1
+        }
+      ],
+      "browsers": [
+        {
+          "name": "Chrome",
+          "count": 8
+        },
+        {
+          "name": "Safari",
+          "count": 2
+        }
+      ],
+      "systems": [
+        {
+          "name": "Windows",
+          "count": 7
+        },
+        {
+          "name": "iOS",
+          "count": 2
+        },
+        {
+          "name": "Android",
+          "count": 1
+        }
+      ],
+      "sizes": [],
+      "languages": [
+        {
+          "name": "English",
+          "count": 6
+        },
+        {
+          "name": "Turkish",
+          "count": 4
+        }
       ]
     },
     "2026-10-09": {
@@ -17493,6 +17718,65 @@
         0,
         0,
         0
+      ],
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States",
+          "count": 5
+        },
+        {
+          "code": "CL",
+          "name": "Chile",
+          "count": 1
+        },
+        {
+          "code": "GB",
+          "name": "United Kingdom",
+          "count": 1
+        },
+        {
+          "code": "JP",
+          "name": "Japan",
+          "count": 1
+        }
+      ],
+      "referrers": [
+        {
+          "name": "Google",
+          "count": 2
+        },
+        {
+          "name": "duckduckgo.com",
+          "count": 1
+        }
+      ],
+      "browsers": [
+        {
+          "name": "Chrome",
+          "count": 8
+        }
+      ],
+      "systems": [
+        {
+          "name": "Windows",
+          "count": 4
+        },
+        {
+          "name": "Linux",
+          "count": 2
+        },
+        {
+          "name": "macOS",
+          "count": 2
+        }
+      ],
+      "sizes": [],
+      "languages": [
+        {
+          "name": "English",
+          "count": 8
+        }
       ]
     },
     "2026-10-10": {
@@ -17539,6 +17823,43 @@
         0,
         0,
         0
+      ],
+      "countries": [
+        {
+          "code": "HK",
+          "name": "Hong Kong",
+          "count": 1
+        },
+        {
+          "code": "NL",
+          "name": "Netherlands",
+          "count": 1
+        }
+      ],
+      "referrers": [
+        {
+          "name": "www.bing.com",
+          "count": 1
+        }
+      ],
+      "browsers": [
+        {
+          "name": "Chrome",
+          "count": 2
+        }
+      ],
+      "systems": [
+        {
+          "name": "Windows",
+          "count": 2
+        }
+      ],
+      "sizes": [],
+      "languages": [
+        {
+          "name": "English",
+          "count": 2
+        }
       ]
     },
     "2026-10-11": {
@@ -17599,6 +17920,78 @@
         0,
         0,
         1
+      ],
+      "countries": [
+        {
+          "code": "TR",
+          "name": "Turkey",
+          "count": 3
+        },
+        {
+          "code": "US",
+          "name": "United States",
+          "count": 2
+        },
+        {
+          "code": "GB",
+          "name": "United Kingdom",
+          "count": 1
+        },
+        {
+          "code": "KR",
+          "name": "South Korea",
+          "count": 1
+        },
+        {
+          "code": "SG",
+          "name": "Singapore",
+          "count": 1
+        }
+      ],
+      "referrers": [
+        {
+          "name": "Google",
+          "count": 1
+        },
+        {
+          "name": "www.linkedin.com",
+          "count": 1
+        }
+      ],
+      "browsers": [
+        {
+          "name": "Safari",
+          "count": 5
+        },
+        {
+          "name": "Chrome",
+          "count": 3
+        }
+      ],
+      "systems": [
+        {
+          "name": "iOS",
+          "count": 5
+        },
+        {
+          "name": "Windows",
+          "count": 2
+        },
+        {
+          "name": "Android",
+          "count": 1
+        }
+      ],
+      "sizes": [],
+      "languages": [
+        {
+          "name": "English",
+          "count": 6
+        },
+        {
+          "name": "Turkish",
+          "count": 2
+        }
       ]
     },
     "2026-10-12": {
@@ -17659,6 +18052,77 @@
         0,
         0,
         0
+      ],
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States",
+          "count": 3
+        },
+        {
+          "code": "GB",
+          "name": "United Kingdom",
+          "count": 1
+        },
+        {
+          "code": "SG",
+          "name": "Singapore",
+          "count": 1
+        },
+        {
+          "code": "TR",
+          "name": "Turkey",
+          "count": 1
+        }
+      ],
+      "referrers": [
+        {
+          "name": "Google",
+          "count": 1
+        },
+        {
+          "name": "scholar.google.com.tr",
+          "count": 1
+        }
+      ],
+      "browsers": [
+        {
+          "name": "Chrome",
+          "count": 4
+        },
+        {
+          "name": "Safari",
+          "count": 2
+        }
+      ],
+      "systems": [
+        {
+          "name": "Windows",
+          "count": 3
+        },
+        {
+          "name": "macOS",
+          "count": 2
+        },
+        {
+          "name": "Linux",
+          "count": 1
+        }
+      ],
+      "sizes": [],
+      "languages": [
+        {
+          "name": "English",
+          "count": 4
+        },
+        {
+          "name": "Turkish",
+          "count": 1
+        },
+        {
+          "name": "Chinese",
+          "count": 1
+        }
       ]
     },
     "2026-10-13": {
@@ -17740,6 +18204,86 @@
         0,
         1,
         1
+      ],
+      "countries": [
+        {
+          "code": "TR",
+          "name": "Turkey",
+          "count": 4
+        },
+        {
+          "code": "DE",
+          "name": "Germany",
+          "count": 2
+        },
+        {
+          "code": "SG",
+          "name": "Singapore",
+          "count": 2
+        },
+        {
+          "code": "FR",
+          "name": "France",
+          "count": 1
+        },
+        {
+          "code": "GB",
+          "name": "United Kingdom",
+          "count": 1
+        }
+      ],
+      "referrers": [
+        {
+          "name": "Google",
+          "count": 2
+        },
+        {
+          "name": "www.linkedin.com",
+          "count": 1
+        }
+      ],
+      "browsers": [
+        {
+          "name": "Chrome",
+          "count": 7
+        },
+        {
+          "name": "Safari",
+          "count": 3
+        }
+      ],
+      "systems": [
+        {
+          "name": "Windows",
+          "count": 5
+        },
+        {
+          "name": "iOS",
+          "count": 2
+        },
+        {
+          "name": "macOS",
+          "count": 2
+        },
+        {
+          "name": "Linux",
+          "count": 1
+        }
+      ],
+      "sizes": [],
+      "languages": [
+        {
+          "name": "English",
+          "count": 5
+        },
+        {
+          "name": "Turkish",
+          "count": 4
+        },
+        {
+          "name": "Italian",
+          "count": 1
+        }
       ]
     },
     "2026-10-14": {
@@ -17807,6 +18351,82 @@
         1,
         0,
         0
+      ],
+      "countries": [
+        {
+          "code": "TR",
+          "name": "Turkey",
+          "count": 3
+        },
+        {
+          "code": "DE",
+          "name": "Germany",
+          "count": 1
+        },
+        {
+          "code": "IN",
+          "name": "India",
+          "count": 1
+        },
+        {
+          "code": "PL",
+          "name": "Poland",
+          "count": 1
+        },
+        {
+          "code": "US",
+          "name": "United States",
+          "count": 1
+        }
+      ],
+      "referrers": [
+        {
+          "name": "Google",
+          "count": 5
+        }
+      ],
+      "browsers": [
+        {
+          "name": "Chrome",
+          "count": 4
+        },
+        {
+          "name": "Safari",
+          "count": 2
+        },
+        {
+          "name": "Firefox",
+          "count": 1
+        }
+      ],
+      "systems": [
+        {
+          "name": "Windows",
+          "count": 4
+        },
+        {
+          "name": "macOS",
+          "count": 2
+        },
+        {
+          "name": "Linux",
+          "count": 1
+        }
+      ],
+      "sizes": [],
+      "languages": [
+        {
+          "name": "English",
+          "count": 3
+        },
+        {
+          "name": "Turkish",
+          "count": 3
+        },
+        {
+          "name": "German",
+          "count": 1
+        }
       ]
     },
     "2026-10-15": {
@@ -18002,6 +18622,82 @@
         0,
         1,
         0
+      ],
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States",
+          "count": 14
+        },
+        {
+          "code": "GB",
+          "name": "United Kingdom",
+          "count": 2
+        },
+        {
+          "code": "BR",
+          "name": "Brazil",
+          "count": 1
+        },
+        {
+          "code": "IE",
+          "name": "Ireland",
+          "count": 1
+        },
+        {
+          "code": "CA",
+          "name": "Canada",
+          "count": 1
+        }
+      ],
+      "referrers": [
+        {
+          "name": "Google",
+          "count": 6
+        }
+      ],
+      "browsers": [
+        {
+          "name": "Chrome",
+          "count": 16
+        },
+        {
+          "name": "Safari",
+          "count": 2
+        },
+        {
+          "name": "Firefox",
+          "count": 1
+        }
+      ],
+      "systems": [
+        {
+          "name": "macOS",
+          "count": 13
+        },
+        {
+          "name": "Windows",
+          "count": 4
+        },
+        {
+          "name": "iOS",
+          "count": 2
+        }
+      ],
+      "sizes": [],
+      "languages": [
+        {
+          "name": "English",
+          "count": 17
+        },
+        {
+          "name": "German",
+          "count": 1
+        },
+        {
+          "name": "Portuguese",
+          "count": 1
+        }
       ]
     },
     "2026-10-17": {
@@ -18314,6 +19010,98 @@
         1,
         1,
         1
+      ],
+      "countries": [
+        {
+          "code": "TR",
+          "name": "Turkey",
+          "count": 11
+        },
+        {
+          "code": "US",
+          "name": "United States",
+          "count": 5
+        },
+        {
+          "code": "CA",
+          "name": "Canada",
+          "count": 1
+        },
+        {
+          "code": "DE",
+          "name": "Germany",
+          "count": 1
+        },
+        {
+          "code": "SG",
+          "name": "Singapore",
+          "count": 1
+        },
+        {
+          "code": "KZ",
+          "name": "Kazakhstan",
+          "count": 1
+        },
+        {
+          "code": "SE",
+          "name": "Sweden",
+          "count": 1
+        },
+        {
+          "code": "IT",
+          "name": "Italy",
+          "count": 1
+        },
+        {
+          "code": "NL",
+          "name": "Netherlands",
+          "count": 1
+        }
+      ],
+      "referrers": [
+        {
+          "name": "Google",
+          "count": 5
+        }
+      ],
+      "browsers": [
+        {
+          "name": "Chrome",
+          "count": 18
+        },
+        {
+          "name": "Firefox",
+          "count": 1
+        },
+        {
+          "name": "Safari",
+          "count": 1
+        }
+      ],
+      "systems": [
+        {
+          "name": "macOS",
+          "count": 10
+        },
+        {
+          "name": "Windows",
+          "count": 8
+        },
+        {
+          "name": "Linux",
+          "count": 2
+        }
+      ],
+      "sizes": [],
+      "languages": [
+        {
+          "name": "English",
+          "count": 22
+        },
+        {
+          "name": "Portuguese",
+          "count": 1
+        }
       ]
     },
     "2026-10-20": {
@@ -26962,7 +27750,7 @@
           "title": "Home | Huseyin Ugur Yildiz",
           "path_id": 80749188,
           "event": false,
-          "count": 1
+          "count": 2
         },
         {
           "path": "/writing",
@@ -26990,7 +27778,7 @@
           "title": "Software – Hüseyin Uğur Yıldız | Huseyin Ugur Yildiz",
           "path_id": 109093284,
           "event": false,
-          "count": 1
+          "count": 3
         },
         {
           "path": "/stats",
@@ -27016,6 +27804,20 @@
       ],
       "events": [
         {
+          "path": "outbound/claude.ai/artifact/JDwwKDwNx92eDGGVhte8RS",
+          "title": "Underwater Channel and Energy Models · 35 slidesOpen slides (opens in a new tab) (/software/)",
+          "path_id": 135566844,
+          "event": true,
+          "count": 1
+        },
+        {
+          "path": "outbound/claude.ai/u/huguryildiz",
+          "title": "Claude (external) (/)",
+          "path_id": 135566272,
+          "event": true,
+          "count": 1
+        },
+        {
           "path": "outbound/openai.com/index/perplexity-and-intelligence/",
           "title": "Perplexity and intelligence (/writing/perplexity-as-ai-safety-threshold/)",
           "path_id": 135481901,
@@ -27030,7 +27832,7 @@
           "count": 1
         }
       ],
-      "pageviews": 8,
+      "pageviews": 11,
       "hourly": [
         0,
         0,
@@ -27052,8 +27854,8 @@
         0,
         0,
         0,
-        0,
-        0,
+        1,
+        2,
         0,
         0
       ],
@@ -27061,7 +27863,7 @@
         {
           "code": "TR",
           "name": "Turkey",
-          "count": 6
+          "count": 9
         },
         {
           "code": "DE",
@@ -27087,11 +27889,11 @@
       "browsers": [
         {
           "name": "Safari",
-          "count": 5
+          "count": 7
         },
         {
           "name": "Chrome",
-          "count": 2
+          "count": 3
         },
         {
           "name": "Firefox",
@@ -27101,7 +27903,7 @@
       "systems": [
         {
           "name": "iOS",
-          "count": 5
+          "count": 7
         },
         {
           "name": "Windows",
@@ -27109,6 +27911,143 @@
         },
         {
           "name": "macOS",
+          "count": 2
+        }
+      ],
+      "sizes": [],
+      "languages": [
+        {
+          "name": "English",
+          "count": 10
+        },
+        {
+          "name": "German",
+          "count": 1
+        }
+      ]
+    },
+    "2026-12-14": {
+      "pages": [
+        {
+          "path": "/",
+          "title": "Home | Huseyin Ugur Yildiz",
+          "path_id": 80749188,
+          "event": false,
+          "count": 3
+        },
+        {
+          "path": "/cv",
+          "title": "Curriculum Vitae | Huseyin Ugur Yildiz",
+          "path_id": 80749912,
+          "event": false,
+          "count": 1
+        },
+        {
+          "path": "/teaching",
+          "title": "Huseyin Ugur Yildiz",
+          "path_id": 80750338,
+          "event": false,
+          "count": 1
+        },
+        {
+          "path": "/writing",
+          "title": "Writing | Huseyin Ugur Yildiz",
+          "path_id": 96360100,
+          "event": false,
+          "count": 1
+        },
+        {
+          "path": "/writing/ieee-iot-journal-associate-editor",
+          "title": "Associate Editor, IEEE Internet of Things Journal | Huseyin Ugur Yildiz",
+          "path_id": 134429296,
+          "event": false,
+          "count": 1
+        }
+      ],
+      "events": [
+        {
+          "path": "outbound/github.com/huguryildiz",
+          "title": "GitHub (external) (/)",
+          "path_id": 135730507,
+          "event": true,
+          "count": 1
+        }
+      ],
+      "pageviews": 7,
+      "hourly": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "countries": [
+        {
+          "code": "TR",
+          "name": "Turkey",
+          "count": 4
+        },
+        {
+          "code": "US",
+          "name": "United States",
+          "count": 2
+        },
+        {
+          "code": "BR",
+          "name": "Brazil",
+          "count": 1
+        }
+      ],
+      "referrers": [
+        {
+          "name": "Google",
+          "count": 2
+        }
+      ],
+      "browsers": [
+        {
+          "name": "Safari",
+          "count": 5
+        },
+        {
+          "name": "Chrome",
+          "count": 2
+        }
+      ],
+      "systems": [
+        {
+          "name": "iOS",
+          "count": 3
+        },
+        {
+          "name": "macOS",
+          "count": 2
+        },
+        {
+          "name": "Android",
+          "count": 1
+        },
+        {
+          "name": "Windows",
           "count": 1
         }
       ],
@@ -27116,10 +28055,10 @@
       "languages": [
         {
           "name": "English",
-          "count": 7
+          "count": 6
         },
         {
-          "name": "German",
+          "name": "Turkish",
           "count": 1
         }
       ]
@@ -28376,10 +29315,14 @@
         },
         {
           "date": "2026-12-13",
-          "views": 1
+          "views": 2
+        },
+        {
+          "date": "2026-12-14",
+          "views": 3
         }
       ],
-      "count": 592
+      "count": 596
     },
     {
       "path": "/research",
@@ -29631,6 +30574,10 @@
         },
         {
           "date": "2026-12-13",
+          "views": 0
+        },
+        {
+          "date": "2026-12-14",
           "views": 0
         }
       ],
@@ -30887,6 +31834,10 @@
         {
           "date": "2026-12-13",
           "views": 0
+        },
+        {
+          "date": "2026-12-14",
+          "views": 0
         }
       ],
       "count": 174
@@ -31189,10 +32140,14 @@
         },
         {
           "date": "2026-12-13",
-          "views": 1
+          "views": 3
+        },
+        {
+          "date": "2026-12-14",
+          "views": 0
         }
       ],
-      "count": 20
+      "count": 22
     },
     {
       "path": "/writing",
@@ -31769,9 +32724,13 @@
         {
           "date": "2026-12-13",
           "views": 1
+        },
+        {
+          "date": "2026-12-14",
+          "views": 1
         }
       ],
-      "count": 42
+      "count": 43
     },
     {
       "path": "/teaching",
@@ -33024,9 +33983,13 @@
         {
           "date": "2026-12-13",
           "views": 0
+        },
+        {
+          "date": "2026-12-14",
+          "views": 1
         }
       ],
-      "count": 123
+      "count": 124
     },
     {
       "path": "/students",
@@ -34278,6 +35241,10 @@
         },
         {
           "date": "2026-12-13",
+          "views": 0
+        },
+        {
+          "date": "2026-12-14",
           "views": 0
         }
       ],
@@ -35533,6 +36500,10 @@
         },
         {
           "date": "2026-12-13",
+          "views": 0
+        },
+        {
+          "date": "2026-12-14",
           "views": 0
         }
       ],
@@ -36789,18 +37760,18 @@
         {
           "date": "2026-12-13",
           "views": 0
+        },
+        {
+          "date": "2026-12-14",
+          "views": 1
         }
       ],
-      "count": 172
+      "count": 173
     }
   ],
-  "site": {
-    "timezone": "Europe/Istanbul",
-    "first_hit_at": "2026-02-05T12:24:02.263206Z",
-    "data_retention_days": 0
-  },
+  "site": {},
   "totals": {
-    "pageviews": 1903,
+    "pageviews": 1913,
     "visitors": null
   },
   "pages": [
@@ -36809,11 +37780,11 @@
       "title": "Home | Huseyin Ugur Yildiz",
       "path_id": 80749188,
       "event": false,
-      "count": 592,
+      "count": 596,
       "refs": [
         {
           "name": "Google",
-          "count": 78
+          "count": 80
         },
         {
           "name": "www.linkedin.com",
@@ -36867,7 +37838,7 @@
       "title": "Curriculum Vitae | Huseyin Ugur Yildiz",
       "path_id": 80749912,
       "event": false,
-      "count": 172,
+      "count": 173,
       "refs": [
         {
           "name": "Google",
@@ -36875,7 +37846,7 @@
         },
         {
           "name": "huguryildiz.com",
-          "count": 44
+          "count": 45
         },
         {
           "name": "huguryildiz.com/publications",
@@ -36925,7 +37896,7 @@
       "title": "Huseyin Ugur Yildiz",
       "path_id": 80750338,
       "event": false,
-      "count": 123,
+      "count": 124,
       "refs": [
         {
           "name": "huguryildiz.com/students",
@@ -36941,7 +37912,7 @@
         },
         {
           "name": "huguryildiz.com/writing",
-          "count": 11
+          "count": 12
         },
         {
           "name": "huguryildiz.github.io",
@@ -36982,7 +37953,7 @@
       "title": "Writing | Huseyin Ugur Yildiz",
       "path_id": 96360100,
       "event": false,
-      "count": 42
+      "count": 43
     },
     {
       "path": "/writing/openai-math-release-citations-withdrawals",
@@ -37017,7 +37988,7 @@
       "title": "Software – Hüseyin Uğur Yıldız | Huseyin Ugur Yildiz",
       "path_id": 109093284,
       "event": false,
-      "count": 20
+      "count": 22
     },
     {
       "path": "/writing/can-llms-jump-scientific-discovery",
@@ -37195,6 +38166,13 @@
       "count": 2
     },
     {
+      "path": "/writing/ieee-iot-journal-associate-editor",
+      "title": "Associate Editor, IEEE Internet of Things Journal | Huseyin Ugur Yildiz",
+      "path_id": 134429296,
+      "event": false,
+      "count": 2
+    },
+    {
       "path": "/writing/llm-simulations-numerical-fidelity",
       "title": "Visually convincing LLM simulations can conceal substantial differences in numerical fidelity | Huseyin Ugur Yildiz",
       "path_id": 102215395,
@@ -37219,13 +38197,6 @@
       "path": "/writing/research-graph-provenance",
       "title": "Tracing AI-assisted research with research-graph | Huseyin Ugur Yildiz",
       "path_id": 124108342,
-      "event": false,
-      "count": 1
-    },
-    {
-      "path": "/writing/ieee-iot-journal-associate-editor",
-      "title": "Associate Editor, IEEE Internet of Things Journal | Huseyin Ugur Yildiz",
-      "path_id": 134429296,
       "event": false,
       "count": 1
     },
