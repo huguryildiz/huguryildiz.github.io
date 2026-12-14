@@ -1633,7 +1633,7 @@ footer.site a:hover .licon.spotify{color:var(--accent);}
 .reach-discovery{grid-column:span 5;}
 .reach-environment,.reach-hours{grid-column:span 6;}
 .reach-report [hidden]{display:none !important;}
-.reach-report:has(#reachPending:not([hidden])) :is(.reach-pages,.reach-hours){grid-column:1/-1;}
+.reach-report:has(#reachPending.is-blocked:not([hidden])) :is(.reach-pages,.reach-hours){grid-column:1/-1;}
 .reach-metrics dt{display:flex; gap:.45rem; align-items:center;}
 .reach-metrics dt svg{color:var(--accent); fill:none; stroke:currentColor; stroke-width:1.6; flex:none;}
 .reach-metrics dd{position:relative;}
@@ -1820,6 +1820,56 @@ footer.site a:hover .licon.spotify{color:var(--accent);}
 .reach-method>div{columns:2 22rem; column-gap:2.5rem; padding:0 1.15rem 1rem;}
 .reach-method p{margin:0 0 .8rem; break-inside:avoid; color:var(--ink-soft); font-size:.84rem; line-height:1.6;}
 .reach-method code{font-size:.82em; color:var(--ink); background:var(--surface); padding:.06em .28em; border-radius:2px;}
+
+/* Report finish: raised cards with one shared depth, icon chips on the KPI
+   strip, a hairline under each panel title, rounded bars and a map key. */
+.reach-report{--reach-radius:10px;
+  --reach-lift:0 1px 0 rgba(var(--shadow-ink),.04), 0 14px 30px -22px rgba(var(--shadow-ink),.45);}
+.reach-bar-top{padding:.75rem 1.1rem; border:1px solid var(--hairline); border-radius:var(--reach-radius);
+  background:var(--surface-raise); box-shadow:var(--reach-lift);}
+.reach-metrics{gap:1rem; border:0; background:none;}
+.reach-metrics>div{position:relative; padding:1.1rem 1.25rem 1.15rem; border:1px solid var(--hairline);
+  border-radius:var(--reach-radius); background:var(--surface-raise); box-shadow:var(--reach-lift); overflow:hidden;}
+.reach-metrics>div:last-child{border-right:1px solid var(--hairline);}
+.reach-metrics>div::before{content:""; position:absolute; inset:0 0 auto; height:2px;
+  background:linear-gradient(90deg,var(--accent),color-mix(in srgb,var(--accent) 0%,transparent));}
+.reach-metrics dt svg{box-sizing:content-box; width:15px; height:15px; padding:.38rem; border-radius:50%;
+  background:var(--accent-wash);}
+.reach-metrics dd{margin-top:.6rem;}
+.reach-board{gap:1.1rem;}
+.reach-panel{padding:1.15rem 1.35rem 1.25rem; border-radius:var(--reach-radius); box-shadow:var(--reach-lift);}
+.reach-panel>.reach-section-head{margin:0 0 1rem; padding-bottom:.75rem; border-bottom:1px solid var(--hairline);}
+.reach-trails:not([open])>.reach-section-head{margin:0; padding-bottom:0; border-bottom:0;}
+.reach-method{border-radius:var(--reach-radius); box-shadow:var(--reach-lift);}
+.reach-bar{height:4px; border-radius:999px; background:color-mix(in srgb,var(--hairline) 70%,transparent);}
+.reach-bar i{border-radius:inherit;}
+.reach-bars li:first-child .reach-bar i{background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 70%,var(--surface)),var(--accent));}
+.reach-bars li:first-child>span:nth-child(2),.reach-bars li:first-child>a{color:var(--head); font-weight:650;}
+.reach-rank{display:inline-grid; place-items:center; width:1.4rem; height:1.4rem; border-radius:50%;
+  background:var(--surface); font-weight:650;}
+.reach-bars li:first-child .reach-rank{background:var(--accent); color:var(--btn-ink);}
+.reach-map-layout{align-items:center;}
+#reachPending{padding:.65rem .9rem; border:1px solid var(--hairline); border-left:3px solid var(--accent);
+  border-radius:6px; background:var(--accent-wash); color:var(--ink-soft);}
+#worldScope{padding:.55rem .8rem; border-left-color:var(--accent); border-radius:0 6px 6px 0; background:var(--accent-wash); color:var(--ink-soft);}
+/* Map key: the five log-scale shades, read left to right. */
+.reach-map-key{display:flex; gap:.45rem; align-items:center; margin:.7rem 0 0; color:var(--ink-faint);
+  font-size:.72rem;}
+.reach-map-key i{display:block; width:1.6rem; height:.5rem;}
+.reach-map-key i:first-of-type{border-radius:3px 0 0 3px;}
+.reach-map-key i:last-of-type{border-radius:0 3px 3px 0;}
+.reach-map-key span{display:flex; gap:1px;}
+.reach-map-key .k1{background:color-mix(in srgb,var(--accent) 24%,var(--surface));}
+.reach-map-key .k2{background:color-mix(in srgb,var(--accent) 42%,var(--surface));}
+.reach-map-key .k3{background:color-mix(in srgb,var(--accent) 62%,var(--surface));}
+.reach-map-key .k4{background:color-mix(in srgb,var(--accent) 82%,var(--surface));}
+.reach-map-key .k5{background:var(--accent);}
+/* Province summary: the national total as a figure above the ranked list. */
+.reach-province-total{display:flex; gap:.6rem; align-items:baseline; margin:0 0 .9rem; padding-bottom:.8rem;
+  border-bottom:1px solid var(--hairline);}
+.reach-province-total b{color:var(--head); font-family:var(--serif); font-size:2.2rem; font-weight:600;
+  line-height:1; letter-spacing:-.02em; font-variant-numeric:tabular-nums;}
+.reach-province-total span{color:var(--ink-soft); font-size:.84rem; line-height:1.35;}
 
 @container (max-width:1060px){
   .reach-board>.reach-panel{grid-column:span 6;}

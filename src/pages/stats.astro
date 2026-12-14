@@ -94,6 +94,7 @@ const utcMonth = (s: string) => { const x = parts(s); return `${x.mon} ${x.year}
           </div>
           <div id="reachCountries"></div>
         </div>
+        <div class="reach-map-key" aria-hidden="true">Fewer <span><i class="k1"></i><i class="k2"></i><i class="k3"></i><i class="k4"></i><i class="k5"></i></span> More views</div>
         <p class="reach-note worldmap-credit" id="mapCredit" hidden>Map geometry: <a href="https://github.com/VictorCazanave/svg-maps" target="_blank" rel="noopener">@svg-maps/world<span class="sr-only"> (opens in a new tab)</span></a>, CC BY 4.0. Shading uses a logarithmic scale. Focus a country for its count and share of known locations. The list shows the top ten.</p>
       </div>
     </section>
@@ -108,10 +109,12 @@ const utcMonth = (s: string) => { const x = parts(s); return `${x.mon} ${x.year}
           <p class="reach-map-fallback">The province map is loading.</p>
         </div>
         <div>
+          <p class="reach-province-total" id="turkeyTotal" hidden></p>
           <div id="reachProvinces"></div>
           <p class="reach-note reach-coverage" id="turkeySnapshotNote"></p>
         </div>
       </div>
+<div class="reach-map-key" aria-hidden="true">Fewer <span><i class="k1"></i><i class="k2"></i><i class="k3"></i><i class="k4"></i><i class="k5"></i></span> More views</div>
       <p class="reach-note worldmap-credit">Map geometry by <a href="https://simplemaps.com/svg/country/tr" target="_blank" rel="noopener">simplemaps.com<span class="sr-only"> (opens in a new tab)</span></a>. Focus a shaded province for details.</p>
     </section>
 
@@ -126,6 +129,7 @@ const utcMonth = (s: string) => { const x = parts(s); return `${x.mon} ${x.year}
     <section class="reach-panel reach-discovery" aria-labelledby="discovery-title">
       <header class="reach-section-head">
         <h2 id="discovery-title">Discovery sources</h2>
+        <span class="reach-unit" id="discoveryRange"></span>
       </header>
       <div id="reachReferrers"></div>
     </section>
@@ -141,7 +145,7 @@ const utcMonth = (s: string) => { const x = parts(s); return `${x.mon} ${x.year}
     <section class="reach-panel reach-environment" aria-labelledby="environment-title">
       <header class="reach-section-head">
         <h2 id="environment-title">How the site was read</h2>
-        <span class="reach-unit">Share of recorded data</span>
+        <span class="reach-unit" id="environmentRange">Share of recorded data</span>
       </header>
       <div class="reach-stacks" id="reachEnvironment"></div>
     </section>

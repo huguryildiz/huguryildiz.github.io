@@ -78,6 +78,9 @@
 
   /* ---- window arithmetic; every total is derived from the one daily series --- */
   var customRange = null;
+  /* The newest stretch of the selection whose days all carry location,
+     referral and environment detail; set by detailKey(), read by bounds(). */
+  var coveredRange = null;
   var chartMode = 'raw';  /* 'raw' | 'mean' | 'cumulative' */
   var lastBounds = null, lastPoints = null;
 
@@ -88,6 +91,10 @@
     if (key === 'custom' && customRange) {
       return { key:key, start:customRange.start, end:customRange.end,
                days:dayCount(customRange.start, customRange.end) };
+    }
+    if (key === 'covered' && coveredRange) {
+      return { key:key, start:coveredRange.start, end:coveredRange.end,
+               days:dayCount(coveredRange.start, coveredRange.end) };
     }
     var spec = WINDOW_SPEC[key] || WINDOW_SPEC.all;
     if (spec.days == null) return { key:key, start:FIRST, end:LAST, days:SERIES.length };
@@ -223,6 +230,30 @@
     }
     return { rows:[], count:0, observed:0, expected:expected, exact:false, source:null };
   }
+  /* Detail panels follow the selection when every selected day is stored.
+     Otherwise they use the newest run of fully stored days inside it, so a
+     long range still shows exact, separately dated figures and never blends
+     partial days. Returns null when no day at the end of the range qualifies. */
+  function detailKey(key){
+    if (breakdown(key, 'countries').exact) return key;
+    var b = bounds(key), stored = DATA.daily_breakdowns || {};
+    var dims = ['countries', 'referrers', 'browsers', 'systems', 'languages'];
+    var full = function(day){
+      var block = stored[toKey(day)];
+      return !!block && dims.every(function(d){ return Array.isArray(block[d]); });
+    };
+    /* Step back past unstored days, then collect the run of stored ones. */
+    var first = toDate(b.start), cursor = toDate(b.end), end = null, start = null;
+    while (cursor >= first && !full(cursor)) cursor = new Date(cursor.getTime() - DAY);
+    while (cursor >= first && full(cursor)) {
+      if (!end) end = toKey(cursor);
+      start = toKey(cursor);
+      cursor = new Date(cursor.getTime() - DAY);
+    }
+    if (!start) return null;
+    coveredRange = { start:start, end:end };
+    return breakdown('covered', 'countries').exact ? 'covered' : null;
+  }
   function staleNote(host, info){
     if (info.exact) return;
     var note = el('p', 'reach-flag', 'Complete daily detail is not stored for this range, so no broader or partial figures are shown.');
@@ -268,13 +299,16 @@
   function renderMetrics(b, points){
     var host = document.getElementById('reachMetrics');
     var views = total(points);
-    var countries = breakdown(b.key, 'countries');
+    /* Countries follow the same stored stretch as the map, and say so. */
+    var dk = detailKey(b.key);
+    var countries = breakdown(dk || b.key, 'countries');
+    var since = dk && dk !== b.key ? shortDate(bounds(dk).start) + ' – ' + shortDate(bounds(dk).end) + ' · ' : '';
     var clicks = breakdown(b.key, 'events');
     var note = function(text){ return el('p', 'reach-delta', text); };
     var nodes = [
       metric('Page views', fmt(views), deltaNode(views, previousTotal(b))),
       metric('Countries reached', countries.exact ? fmt(countries.count) : '—',
-             note(countries.exact ? fmt(countries.observed) + ' views with location' : 'Awaiting verification')),
+             note(countries.exact ? since + fmt(countries.observed) + ' views with location' : 'Awaiting verification')),
       metric('Daily average', (views / Math.max(1, points.length)).toFixed(1), note('Across ' + plural(points.length, 'day'))),
       metric('Tracked clicks', clicks.exact ? fmt(clicks.observed) : '—', note('PDFs and links'))
     ];
@@ -788,10 +822,13 @@
 
   function renderCountries(key){
     var host = document.getElementById('reachCountries');
-    var info = breakdown(key, 'countries');
-    var dates = bounds(key);
     var note = document.getElementById('worldScope');
     note.hidden = true;
+    /* Prefer the stored part of the selection itself over an unrelated preset. */
+    var dk = detailKey(key);
+    var info = breakdown(dk || key, 'countries');
+    var dates = bounds(dk || key);
+    /* A covered stretch is explained once, in the flag above the board. */
     if (!info.exact) {
       /* Never blend partial days into the selected range. */
       ['30d', '7d', 'yesterday', 'today'].some(function(range){
@@ -967,6 +1004,14 @@
     document.getElementById('turkeySnapshotRange').textContent = 'Fixed period · ' +
       shortDate(dates.start) + ' – ' + shortDate(dates.end) + (DATA.report_timezone ? ' · UTC' : '');
     var host = document.getElementById('reachProvinces');
+    /* National total as a headline figure above the province ranking. */
+    var head = document.getElementById('turkeyTotal');
+    if (expected) {
+      head.replaceChildren(el('b', null, fmt(expected)),
+        el('span', null, (expected === 1 ? 'page view' : 'page views') + ' from Türkiye'
+          + (rows.length ? ' · ' + plural(rows.length, 'province') : '')));
+      head.hidden = false;
+    }
     if (rows.length) barList(host, rows.slice(0, 7), { label:'Provinces with the most page views' });
     document.getElementById('turkeySnapshotNote').textContent = (rows.length
       ? 'Province recorded for ' + fmt(observed) + ' of ' + fmt(expected) + ' views from Türkiye.'
@@ -989,7 +1034,13 @@
      assigned once from the daily all-time ordering, so filtering never repaints. */
   var slotIndex = {};
   STACKS.forEach(function(stack){
-    var rows = breakdown('all', stack.key).rows;
+    /* Every stored day that carries this dimension, whether or not the
+       full history is complete, so colours exist from the first refresh. */
+    var stored = DATA.daily_breakdowns || {};
+    var days = Object.keys(stored).map(function(d){ return stored[d]; })
+      .filter(function(d){ return Array.isArray(d[stack.key]); });
+    var rows = (mergeBreakdown(days, stack.key) || [])
+      .filter(function(r){ return r.name !== '(unknown)'; });
     slotIndex[stack.key] = {};
     rows.slice(0, SLOTS).forEach(function(r, i){ slotIndex[stack.key][r.name] = i + 1; });
   });
@@ -1421,14 +1472,25 @@
     renderMetrics(b, points);
     renderChart(b, points);
     renderPages(current);
-    var pending = !breakdown(current, 'countries').exact;
-    document.getElementById('reachPending').hidden = !pending;
+    /* Detail panels use the selection, or its newest fully stored stretch. */
+    var dk = detailKey(current);
+    var flag = document.getElementById('reachPending');
+    flag.hidden = dk === current;
+    flag.classList.toggle('is-blocked', !dk);
+    flag.textContent = dk ? 'Location, referral and browser details are complete for '
+        + shortDate(bounds(dk).start) + ' – ' + shortDate(bounds(dk).end)
+        + ' only, the latest such period in this selection. Those panels cover it; totals, trends and pages cover the full range.'
+      : 'Country, referral and browser breakdowns are unavailable until all selected days have been verified.';
     ['discovery','environment'].forEach(function(name){
-      document.querySelector('.reach-' + name).hidden = pending;
+      document.querySelector('.reach-' + name).hidden = !dk;
     });
+    var detailUnit = dk && dk !== current
+      ? shortDate(bounds(dk).start) + ' – ' + shortDate(bounds(dk).end) : '';
+    document.getElementById('discoveryRange').textContent = detailUnit;
+    document.getElementById('environmentRange').textContent = detailUnit || 'Share of recorded data';
     renderCountries(current);
-    renderReferrers(current);
-    renderStacks(current);
+    renderReferrers(dk || current);
+    renderStacks(dk || current);
     renderEvents(current);
     renderHours(current);
     renderTrails(b);
