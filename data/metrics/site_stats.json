@@ -1,7 +1,7 @@
 {
   "schema": 3,
   "report_timezone": "UTC",
-  "updated": "2026-12-15T00:44:22Z",
+  "updated": "2026-12-15T09:56:07Z",
   "range": {
     "start": "2026-02-05",
     "end": "2026-12-15"
@@ -20,16 +20,77 @@
       "label": "Today",
       "start": "2026-12-15",
       "end": "2026-12-15",
-      "pageviews": 0,
-      "pages_total": 0,
-      "pages": [],
-      "events_total": 0,
-      "events": [],
+      "pageviews": 4,
+      "pages_total": 4,
+      "pages": [
+        {
+          "path": "/",
+          "title": "Home | Huseyin Ugur Yildiz",
+          "path_id": 80749188,
+          "event": false,
+          "count": 1,
+          "refs": [
+            {
+              "name": "Google",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "path": "/publications",
+          "title": "Publications | Huseyin Ugur Yildiz",
+          "path_id": 80750273,
+          "event": false,
+          "count": 1,
+          "refs": [
+            {
+              "name": "huguryildiz.com/research",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "path": "/research",
+          "title": "Research | Huseyin Ugur Yildiz",
+          "path_id": 80750374,
+          "event": false,
+          "count": 1,
+          "refs": [
+            {
+              "name": "huguryildiz.com",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "path": "/writing/ai-assisted-proof-derivative-free-optimization",
+          "title": "A 30-year gap in derivative-free convex optimization, closed with AI assistance and verified in Lean 4 | Huseyin Ugur Yildiz",
+          "path_id": 97138454,
+          "event": false,
+          "count": 1,
+          "refs": [
+            {
+              "name": "Google",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "events_total": 1,
+      "events": [
+        {
+          "path": "doi/gultekin2023exploring",
+          "title": "Exploring the tradeoff between energy dissipation, delay, and the number of backbones for broadcasting in wireless sensor networks through goal programming",
+          "path_id": 103890124,
+          "event": true,
+          "count": 1
+        }
+      ],
       "hourly": [
         0,
         0,
-        0,
-        0,
+        1,
+        3,
         0,
         0,
         0,
@@ -51,18 +112,48 @@
         0,
         0
       ],
-      "countries": [],
-      "countries_total": 0,
-      "referrers": [],
-      "referrers_total": 0,
-      "browsers": [],
-      "browsers_total": 0,
-      "systems": [],
-      "systems_total": 0,
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States",
+          "count": 4
+        }
+      ],
+      "countries_total": 1,
+      "referrers": [
+        {
+          "name": "Google",
+          "count": 2
+        }
+      ],
+      "referrers_total": 1,
+      "browsers": [
+        {
+          "name": "Chrome",
+          "count": 3
+        },
+        {
+          "name": "Firefox",
+          "count": 1
+        }
+      ],
+      "browsers_total": 2,
+      "systems": [
+        {
+          "name": "macOS",
+          "count": 4
+        }
+      ],
+      "systems_total": 1,
       "sizes": [],
       "sizes_total": 0,
-      "languages": [],
-      "languages_total": 0,
+      "languages": [
+        {
+          "name": "English",
+          "count": 4
+        }
+      ],
+      "languages_total": 1,
       "regions": [],
       "regions_total": 0,
       "regions_unmatched": []
@@ -246,19 +337,19 @@
       "label": "Last 7 days",
       "start": "2026-12-09",
       "end": "2026-12-15",
-      "pageviews": 61,
-      "pages_total": 24,
+      "pageviews": 65,
+      "pages_total": 25,
       "pages": [
         {
           "path": "/",
           "title": "Home | Huseyin Ugur Yildiz",
           "path_id": 80749188,
           "event": false,
-          "count": 15,
+          "count": 16,
           "refs": [
             {
               "name": "Google",
-              "count": 3
+              "count": 4
             },
             {
               "name": "com.linkedin.android",
@@ -301,21 +392,24 @@
           ]
         },
         {
-          "path": "/cv",
-          "title": "Curriculum Vitae | Huseyin Ugur Yildiz",
-          "path_id": 80749912,
+          "path": "/research",
+          "title": "Research | Huseyin Ugur Yildiz",
+          "path_id": 80750374,
           "event": false,
           "count": 3,
           "refs": [
             {
               "name": "huguryildiz.com",
-              "count": 1
-            },
-            {
-              "name": "huguryildiz.com/service",
-              "count": 1
+              "count": 2
             }
           ]
+        },
+        {
+          "path": "/cv",
+          "title": "Curriculum Vitae | Huseyin Ugur Yildiz",
+          "path_id": 80749912,
+          "event": false,
+          "count": 3
         },
         {
           "path": "/writing",
@@ -333,13 +427,6 @@
               "count": 1
             }
           ]
-        },
-        {
-          "path": "/research",
-          "title": "Research | Huseyin Ugur Yildiz",
-          "path_id": 80750374,
-          "event": false,
-          "count": 2
         },
         {
           "path": "/writing/iclr-2027-submission-volume-peer-review",
@@ -391,6 +478,13 @@
           "count": 2
         },
         {
+          "path": "/publications",
+          "title": "Publications | Huseyin Ugur Yildiz",
+          "path_id": 80750273,
+          "event": false,
+          "count": 2
+        },
+        {
           "path": "/stats",
           "title": "Site Stats | Huseyin Ugur Yildiz",
           "path_id": 95945764,
@@ -433,13 +527,6 @@
           "count": 1
         },
         {
-          "path": "/publications",
-          "title": "Publications | Huseyin Ugur Yildiz",
-          "path_id": 80750273,
-          "event": false,
-          "count": 1
-        },
-        {
           "path": "/writing/local-first-latex-workflow",
           "title": "Still uploading your .tex files to Overleaf’s servers? | Huseyin Ugur Yildiz",
           "path_id": 98713527,
@@ -466,9 +553,16 @@
           "path_id": 80750338,
           "event": false,
           "count": 1
+        },
+        {
+          "path": "/writing/ai-assisted-proof-derivative-free-optimization",
+          "title": "A 30-year gap in derivative-free convex optimization, closed with AI assistance and verified in Lean 4 | Huseyin Ugur Yildiz",
+          "path_id": 97138454,
+          "event": false,
+          "count": 1
         }
       ],
-      "events_total": 7,
+      "events_total": 8,
       "events": [
         {
           "path": "cv-pdf",
@@ -518,13 +612,20 @@
           "path_id": 135730507,
           "event": true,
           "count": 1
+        },
+        {
+          "path": "doi/gultekin2023exploring",
+          "title": "Exploring the tradeoff between energy dissipation, delay, and the number of backbones for broadcasting in wireless sensor networks through goal programming",
+          "path_id": 103890124,
+          "event": true,
+          "count": 1
         }
       ],
       "hourly": [
         10,
         0,
-        0,
-        2,
+        1,
+        5,
         1,
         2,
         3,
@@ -555,7 +656,7 @@
         {
           "code": "US",
           "name": "United States",
-          "count": 15
+          "count": 19
         },
         {
           "code": "SG",
@@ -632,7 +733,7 @@
       "referrers": [
         {
           "name": "Google",
-          "count": 17
+          "count": 19
         },
         {
           "name": "com.linkedin.android",
@@ -647,7 +748,7 @@
       "browsers": [
         {
           "name": "Chrome",
-          "count": 33
+          "count": 36
         },
         {
           "name": "Safari",
@@ -655,18 +756,18 @@
         },
         {
           "name": "Firefox",
-          "count": 4
+          "count": 5
         }
       ],
       "browsers_total": 3,
       "systems": [
         {
-          "name": "iOS",
-          "count": 19
+          "name": "macOS",
+          "count": 21
         },
         {
-          "name": "macOS",
-          "count": 17
+          "name": "iOS",
+          "count": 19
         },
         {
           "name": "Windows",
@@ -687,7 +788,7 @@
       "languages": [
         {
           "name": "English",
-          "count": 53
+          "count": 57
         },
         {
           "name": "Turkish",
@@ -734,7 +835,7 @@
       "label": "Last 30 days",
       "start": "2026-11-16",
       "end": "2026-12-15",
-      "pageviews": 302,
+      "pageviews": 306,
       "pages_total": 33,
       "pages": [
         {
@@ -742,11 +843,11 @@
           "title": "Home | Huseyin Ugur Yildiz",
           "path_id": 80749188,
           "event": false,
-          "count": 42,
+          "count": 43,
           "refs": [
             {
               "name": "Google",
-              "count": 7
+              "count": 8
             },
             {
               "name": "com.linkedin.android",
@@ -810,38 +911,38 @@
           ]
         },
         {
-          "path": "/writing",
-          "title": "Writing | Huseyin Ugur Yildiz",
-          "path_id": 96360100,
+          "path": "/publications",
+          "title": "Publications | Huseyin Ugur Yildiz",
+          "path_id": 80750273,
           "event": false,
-          "count": 14,
+          "count": 15,
           "refs": [
+            {
+              "name": "huguryildiz.com/research",
+              "count": 5
+            },
             {
               "name": "huguryildiz.com",
               "count": 3
             },
             {
-              "name": "huguryildiz.com/software",
-              "count": 3
-            },
-            {
-              "name": "huguryildiz.com/teaching",
+              "name": "huguryildiz.com/service",
               "count": 1
             },
             {
-              "name": "huguryildiz.com/publications",
+              "name": "huguryildiz.com/cv",
               "count": 1
             },
             {
-              "name": "huguryildiz.com/writing/ai-second-brain-can-remember-everything-and-still-be-wrong",
+              "name": "huguryildiz.com/writing",
               "count": 1
             }
           ]
         },
         {
-          "path": "/publications",
-          "title": "Publications | Huseyin Ugur Yildiz",
-          "path_id": 80750273,
+          "path": "/writing",
+          "title": "Writing | Huseyin Ugur Yildiz",
+          "path_id": 96360100,
           "event": false,
           "count": 14
         },
@@ -851,6 +952,13 @@
           "path_id": 80749912,
           "event": false,
           "count": 12
+        },
+        {
+          "path": "/research",
+          "title": "Research | Huseyin Ugur Yildiz",
+          "path_id": 80750374,
+          "event": false,
+          "count": 10
         },
         {
           "path": "/teaching",
@@ -870,13 +978,6 @@
           "path": "/service",
           "title": "Service | Huseyin Ugur Yildiz",
           "path_id": 80843167,
-          "event": false,
-          "count": 9
-        },
-        {
-          "path": "/research",
-          "title": "Research | Huseyin Ugur Yildiz",
-          "path_id": 80750374,
           "event": false,
           "count": 9
         },
@@ -972,6 +1073,13 @@
           "count": 2
         },
         {
+          "path": "/writing/ai-assisted-proof-derivative-free-optimization",
+          "title": "A 30-year gap in derivative-free convex optimization, closed with AI assistance and verified in Lean 4 | Huseyin Ugur Yildiz",
+          "path_id": 97138454,
+          "event": false,
+          "count": 2
+        },
+        {
           "path": "/writing/ieee-twc-submission-cap",
           "title": "An academic rate limiter: IEEE TWC now caps authors at 36 new manuscripts a year | Huseyin Ugur Yildiz",
           "path_id": 96633631,
@@ -1021,13 +1129,6 @@
           "count": 1
         },
         {
-          "path": "/writing/ai-assisted-proof-derivative-free-optimization",
-          "title": "A 30-year gap in derivative-free convex optimization, closed with AI assistance and verified in Lean 4 | Huseyin Ugur Yildiz",
-          "path_id": 97138454,
-          "event": false,
-          "count": 1
-        },
-        {
           "path": "/software/wsn",
           "title": "Wireless sensor network simulator – Hüseyin Uğur Yıldız",
           "path_id": 135481753,
@@ -1035,7 +1136,7 @@
           "count": 1
         }
       ],
-      "events_total": 8,
+      "events_total": 9,
       "events": [
         {
           "path": "doi/tantur2025mitigating",
@@ -1092,13 +1193,20 @@
           "path_id": 135730507,
           "event": true,
           "count": 1
+        },
+        {
+          "path": "doi/gultekin2023exploring",
+          "title": "Exploring the tradeoff between energy dissipation, delay, and the number of backbones for broadcasting in wireless sensor networks through goal programming",
+          "path_id": 103890124,
+          "event": true,
+          "count": 1
         }
       ],
       "hourly": [
         14,
         15,
-        13,
-        13,
+        14,
+        16,
         6,
         8,
         10,
@@ -1124,7 +1232,7 @@
         {
           "code": "US",
           "name": "United States",
-          "count": 103
+          "count": 107
         },
         {
           "code": "TR",
@@ -1316,7 +1424,7 @@
       "referrers": [
         {
           "name": "Google",
-          "count": 119
+          "count": 121
         },
         {
           "name": "com.linkedin.android",
@@ -1359,7 +1467,7 @@
       "browsers": [
         {
           "name": "Chrome",
-          "count": 216
+          "count": 219
         },
         {
           "name": "Safari",
@@ -1367,7 +1475,7 @@
         },
         {
           "name": "Firefox",
-          "count": 19
+          "count": 20
         }
       ],
       "browsers_total": 3,
@@ -1378,7 +1486,7 @@
         },
         {
           "name": "macOS",
-          "count": 89
+          "count": 93
         },
         {
           "name": "iOS",
@@ -1403,7 +1511,7 @@
       "languages": [
         {
           "name": "English",
-          "count": 252
+          "count": 256
         },
         {
           "name": "Korean",
@@ -1483,7 +1591,7 @@
       "label": "Last 90 days",
       "start": "2026-09-17",
       "end": "2026-12-15",
-      "pageviews": 762,
+      "pageviews": 766,
       "pages_total": 39,
       "pages": [
         {
@@ -1491,11 +1599,11 @@
           "title": "Home | Huseyin Ugur Yildiz",
           "path_id": 80749188,
           "event": false,
-          "count": 146,
+          "count": 147,
           "refs": [
             {
               "name": "Google",
-              "count": 22
+              "count": 23
             },
             {
               "name": "www.linkedin.com",
@@ -1579,6 +1687,13 @@
           ]
         },
         {
+          "path": "/publications",
+          "title": "Publications | Huseyin Ugur Yildiz",
+          "path_id": 80750273,
+          "event": false,
+          "count": 40
+        },
+        {
           "path": "/writing/openai-math-release-citations-withdrawals",
           "title": "OpenAI’s 722 mathematics manuscripts: citations, withdrawals, and proof dependencies | Huseyin Ugur Yildiz",
           "path_id": 112277958,
@@ -1604,13 +1719,6 @@
           ]
         },
         {
-          "path": "/publications",
-          "title": "Publications | Huseyin Ugur Yildiz",
-          "path_id": 80750273,
-          "event": false,
-          "count": 39
-        },
-        {
           "path": "/students",
           "title": "Students | Huseyin Ugur Yildiz",
           "path_id": 80840367,
@@ -1632,16 +1740,16 @@
           "count": 29
         },
         {
-          "path": "/cv",
-          "title": "Curriculum Vitae | Huseyin Ugur Yildiz",
-          "path_id": 80749912,
-          "event": false,
-          "count": 28
-        },
-        {
           "path": "/research",
           "title": "Research | Huseyin Ugur Yildiz",
           "path_id": 80750374,
+          "event": false,
+          "count": 29
+        },
+        {
+          "path": "/cv",
+          "title": "Curriculum Vitae | Huseyin Ugur Yildiz",
+          "path_id": 80749912,
           "event": false,
           "count": 28
         },
@@ -1779,6 +1887,13 @@
           "count": 2
         },
         {
+          "path": "/writing/ai-assisted-proof-derivative-free-optimization",
+          "title": "A 30-year gap in derivative-free convex optimization, closed with AI assistance and verified in Lean 4 | Huseyin Ugur Yildiz",
+          "path_id": 97138454,
+          "event": false,
+          "count": 2
+        },
+        {
           "path": "/writing/ieee-iot-journal-associate-editor",
           "title": "Associate Editor, IEEE Internet of Things Journal | Huseyin Ugur Yildiz",
           "path_id": 134429296,
@@ -1828,13 +1943,6 @@
           "count": 1
         },
         {
-          "path": "/writing/ai-assisted-proof-derivative-free-optimization",
-          "title": "A 30-year gap in derivative-free convex optimization, closed with AI assistance and verified in Lean 4 | Huseyin Ugur Yildiz",
-          "path_id": 97138454,
-          "event": false,
-          "count": 1
-        },
-        {
           "path": "/software/wsn",
           "title": "Wireless sensor network simulator – Hüseyin Uğur Yıldız",
           "path_id": 135481753,
@@ -1842,7 +1950,7 @@
           "count": 1
         }
       ],
-      "events_total": 9,
+      "events_total": 10,
       "events": [
         {
           "path": "cv-pdf",
@@ -1906,13 +2014,20 @@
           "path_id": 135730507,
           "event": true,
           "count": 1
+        },
+        {
+          "path": "doi/gultekin2023exploring",
+          "title": "Exploring the tradeoff between energy dissipation, delay, and the number of backbones for broadcasting in wireless sensor networks through goal programming",
+          "path_id": 103890124,
+          "event": true,
+          "count": 1
         }
       ],
       "hourly": [
         25,
         36,
-        28,
-        21,
+        29,
+        24,
         12,
         29,
         23,
@@ -1938,7 +2053,7 @@
         {
           "code": "US",
           "name": "United States",
-          "count": 222
+          "count": 226
         },
         {
           "code": "TR",
@@ -2235,7 +2350,7 @@
       "referrers": [
         {
           "name": "Google",
-          "count": 291
+          "count": 293
         },
         {
           "name": "www.linkedin.com",
@@ -2314,7 +2429,7 @@
       "browsers": [
         {
           "name": "Chrome",
-          "count": 548
+          "count": 551
         },
         {
           "name": "Safari",
@@ -2322,7 +2437,7 @@
         },
         {
           "name": "Firefox",
-          "count": 45
+          "count": 46
         }
       ],
       "browsers_total": 3,
@@ -2333,7 +2448,7 @@
         },
         {
           "name": "macOS",
-          "count": 209
+          "count": 213
         },
         {
           "name": "iOS",
@@ -2362,7 +2477,7 @@
       "languages": [
         {
           "name": "English",
-          "count": 579
+          "count": 583
         },
         {
           "name": "Turkish",
@@ -2458,7 +2573,7 @@
       "label": "Last 12 months",
       "start": "2025-12-16",
       "end": "2026-12-15",
-      "pageviews": 1913,
+      "pageviews": 1917,
       "pages_total": 46,
       "pages": [
         {
@@ -2466,11 +2581,11 @@
           "title": "Home | Huseyin Ugur Yildiz",
           "path_id": 80749188,
           "event": false,
-          "count": 596,
+          "count": 597,
           "refs": [
             {
               "name": "Google",
-              "count": 80
+              "count": 81
             },
             {
               "name": "www.linkedin.com",
@@ -2495,7 +2610,7 @@
           "title": "Publications | Huseyin Ugur Yildiz",
           "path_id": 80750273,
           "event": false,
-          "count": 174,
+          "count": 175,
           "refs": [
             {
               "name": "huguryildiz.com",
@@ -2507,7 +2622,7 @@
             },
             {
               "name": "huguryildiz.com/research",
-              "count": 23
+              "count": 24
             },
             {
               "name": "huguryildiz.github.io/research",
@@ -2553,11 +2668,11 @@
           "title": "Research | Huseyin Ugur Yildiz",
           "path_id": 80750374,
           "event": false,
-          "count": 128,
+          "count": 129,
           "refs": [
             {
               "name": "huguryildiz.com",
-              "count": 40
+              "count": 41
             },
             {
               "name": "huguryildiz.com/publications",
@@ -2740,6 +2855,13 @@
           "count": 8
         },
         {
+          "path": "/writing/ai-assisted-proof-derivative-free-optimization",
+          "title": "A 30-year gap in derivative-free convex optimization, closed with AI assistance and verified in Lean 4 | Huseyin Ugur Yildiz",
+          "path_id": 97138454,
+          "event": false,
+          "count": 6
+        },
+        {
           "path": "/writing/ai-second-brain-can-remember-everything-and-still-be-wrong",
           "title": "An AI second brain can remember everything and still be wrong | Huseyin Ugur Yildiz",
           "path_id": 99994300,
@@ -2764,13 +2886,6 @@
           "path": "/terms",
           "title": "Terms and Privacy Policy | Huseyin Ugur Yildiz",
           "path_id": 96451161,
-          "event": false,
-          "count": 5
-        },
-        {
-          "path": "/writing/ai-assisted-proof-derivative-free-optimization",
-          "title": "A 30-year gap in derivative-free convex optimization, closed with AI assistance and verified in Lean 4 | Huseyin Ugur Yildiz",
-          "path_id": 97138454,
           "event": false,
           "count": 5
         },
@@ -2904,6 +3019,13 @@
           "count": 18
         },
         {
+          "path": "doi/gultekin2023exploring",
+          "title": "Exploring the tradeoff between energy dissipation, delay, and the number of backbones for broadcasting in wireless sensor networks through goal programming",
+          "path_id": 103890124,
+          "event": true,
+          "count": 2
+        },
+        {
           "path": "doi/tantur2025mitigating",
           "title": "Mitigating energy cost of connection reliability in UWSNs through non-uniform k-connectivity",
           "path_id": 108177093,
@@ -2914,13 +3036,6 @@
           "path": "pdf/tantur2025mitigating",
           "title": "Mitigating energy cost of connection reliability in UWSNs through non-uniform k-connectivity",
           "path_id": 99994783,
-          "event": true,
-          "count": 1
-        },
-        {
-          "path": "doi/gultekin2023exploring",
-          "title": "Exploring the tradeoff between energy dissipation, delay, and the number of backbones for broadcasting in wireless sensor networks through goal programming",
-          "path_id": 103890124,
           "event": true,
           "count": 1
         },
@@ -2984,8 +3099,8 @@
       "hourly": [
         78,
         69,
-        39,
-        28,
+        40,
+        31,
         33,
         40,
         51,
@@ -3016,7 +3131,7 @@
         {
           "code": "US",
           "name": "United States",
-          "count": 368
+          "count": 372
         },
         {
           "code": "GB",
@@ -3358,7 +3473,7 @@
       "referrers": [
         {
           "name": "Google",
-          "count": 431
+          "count": 433
         },
         {
           "name": "www.linkedin.com",
@@ -3449,7 +3564,7 @@
       "browsers": [
         {
           "name": "Chrome",
-          "count": 1233
+          "count": 1236
         },
         {
           "name": "Safari",
@@ -3457,7 +3572,7 @@
         },
         {
           "name": "Firefox",
-          "count": 55
+          "count": 56
         },
         {
           "name": "Edge",
@@ -3468,7 +3583,7 @@
       "systems": [
         {
           "name": "macOS",
-          "count": 578
+          "count": 582
         },
         {
           "name": "Windows",
@@ -3505,7 +3620,7 @@
         },
         {
           "name": "English",
-          "count": 747
+          "count": 751
         },
         {
           "name": "Turkish",
@@ -3597,7 +3712,7 @@
       "label": "All time",
       "start": "2019-01-01",
       "end": "2026-12-15",
-      "pageviews": 1913,
+      "pageviews": 1917,
       "pages_total": 46,
       "pages": [
         {
@@ -3605,11 +3720,11 @@
           "title": "Home | Huseyin Ugur Yildiz",
           "path_id": 80749188,
           "event": false,
-          "count": 596,
+          "count": 597,
           "refs": [
             {
               "name": "Google",
-              "count": 80
+              "count": 81
             },
             {
               "name": "www.linkedin.com",
@@ -3634,7 +3749,7 @@
           "title": "Publications | Huseyin Ugur Yildiz",
           "path_id": 80750273,
           "event": false,
-          "count": 174,
+          "count": 175,
           "refs": [
             {
               "name": "huguryildiz.com",
@@ -3646,7 +3761,7 @@
             },
             {
               "name": "huguryildiz.com/research",
-              "count": 23
+              "count": 24
             },
             {
               "name": "huguryildiz.github.io/research",
@@ -3692,11 +3807,11 @@
           "title": "Research | Huseyin Ugur Yildiz",
           "path_id": 80750374,
           "event": false,
-          "count": 128,
+          "count": 129,
           "refs": [
             {
               "name": "huguryildiz.com",
-              "count": 40
+              "count": 41
             },
             {
               "name": "huguryildiz.com/publications",
@@ -3879,6 +3994,13 @@
           "count": 8
         },
         {
+          "path": "/writing/ai-assisted-proof-derivative-free-optimization",
+          "title": "A 30-year gap in derivative-free convex optimization, closed with AI assistance and verified in Lean 4 | Huseyin Ugur Yildiz",
+          "path_id": 97138454,
+          "event": false,
+          "count": 6
+        },
+        {
           "path": "/writing/ai-second-brain-can-remember-everything-and-still-be-wrong",
           "title": "An AI second brain can remember everything and still be wrong | Huseyin Ugur Yildiz",
           "path_id": 99994300,
@@ -3903,13 +4025,6 @@
           "path": "/terms",
           "title": "Terms and Privacy Policy | Huseyin Ugur Yildiz",
           "path_id": 96451161,
-          "event": false,
-          "count": 5
-        },
-        {
-          "path": "/writing/ai-assisted-proof-derivative-free-optimization",
-          "title": "A 30-year gap in derivative-free convex optimization, closed with AI assistance and verified in Lean 4 | Huseyin Ugur Yildiz",
-          "path_id": 97138454,
           "event": false,
           "count": 5
         },
@@ -4043,6 +4158,13 @@
           "count": 18
         },
         {
+          "path": "doi/gultekin2023exploring",
+          "title": "Exploring the tradeoff between energy dissipation, delay, and the number of backbones for broadcasting in wireless sensor networks through goal programming",
+          "path_id": 103890124,
+          "event": true,
+          "count": 2
+        },
+        {
           "path": "doi/tantur2025mitigating",
           "title": "Mitigating energy cost of connection reliability in UWSNs through non-uniform k-connectivity",
           "path_id": 108177093,
@@ -4053,13 +4175,6 @@
           "path": "pdf/tantur2025mitigating",
           "title": "Mitigating energy cost of connection reliability in UWSNs through non-uniform k-connectivity",
           "path_id": 99994783,
-          "event": true,
-          "count": 1
-        },
-        {
-          "path": "doi/gultekin2023exploring",
-          "title": "Exploring the tradeoff between energy dissipation, delay, and the number of backbones for broadcasting in wireless sensor networks through goal programming",
-          "path_id": 103890124,
           "event": true,
           "count": 1
         },
@@ -4123,8 +4238,8 @@
       "hourly": [
         78,
         69,
-        39,
-        28,
+        40,
+        31,
         33,
         40,
         51,
@@ -4155,7 +4270,7 @@
         {
           "code": "US",
           "name": "United States",
-          "count": 368
+          "count": 372
         },
         {
           "code": "GB",
@@ -4497,7 +4612,7 @@
       "referrers": [
         {
           "name": "Google",
-          "count": 431
+          "count": 433
         },
         {
           "name": "www.linkedin.com",
@@ -4588,7 +4703,7 @@
       "browsers": [
         {
           "name": "Chrome",
-          "count": 1233
+          "count": 1236
         },
         {
           "name": "Safari",
@@ -4596,7 +4711,7 @@
         },
         {
           "name": "Firefox",
-          "count": 55
+          "count": 56
         },
         {
           "name": "Edge",
@@ -4607,7 +4722,7 @@
       "systems": [
         {
           "name": "macOS",
-          "count": 578
+          "count": 582
         },
         {
           "name": "Windows",
@@ -4644,7 +4759,7 @@
         },
         {
           "name": "English",
-          "count": 747
+          "count": 751
         },
         {
           "name": "Turkish",
@@ -5988,7 +6103,7 @@
     },
     {
       "date": "2026-12-15",
-      "views": 0
+      "views": 4
     }
   ],
   "daily_breakdowns": {
@@ -8113,7 +8228,8 @@
       "browsers": [],
       "systems": [],
       "sizes": [],
-      "languages": []
+      "languages": [],
+      "regions": []
     },
     "2026-02-24": {
       "pages": [
@@ -8531,7 +8647,8 @@
       "browsers": [],
       "systems": [],
       "sizes": [],
-      "languages": []
+      "languages": [],
+      "regions": []
     },
     "2026-03-01": {
       "pages": [
@@ -8763,7 +8880,8 @@
       "browsers": [],
       "systems": [],
       "sizes": [],
-      "languages": []
+      "languages": [],
+      "regions": []
     },
     "2026-03-04": {
       "pages": [
@@ -9273,7 +9391,8 @@
           "name": "(unknown)",
           "count": 4
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-03-09": {
       "pages": [
@@ -9533,7 +9652,8 @@
       "browsers": [],
       "systems": [],
       "sizes": [],
-      "languages": []
+      "languages": [],
+      "regions": []
     },
     "2026-03-13": {
       "pages": [],
@@ -9570,7 +9690,8 @@
       "browsers": [],
       "systems": [],
       "sizes": [],
-      "languages": []
+      "languages": [],
+      "regions": []
     },
     "2026-03-14": {
       "pages": [],
@@ -9607,7 +9728,8 @@
       "browsers": [],
       "systems": [],
       "sizes": [],
-      "languages": []
+      "languages": [],
+      "regions": []
     },
     "2026-03-15": {
       "pages": [
@@ -9983,7 +10105,8 @@
       "browsers": [],
       "systems": [],
       "sizes": [],
-      "languages": []
+      "languages": [],
+      "regions": []
     },
     "2026-03-20": {
       "pages": [
@@ -10049,7 +10172,8 @@
           "name": "(unknown)",
           "count": 1
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-03-21": {
       "pages": [
@@ -10415,7 +10539,8 @@
           "name": "(unknown)",
           "count": 4
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-03-26": {
       "pages": [
@@ -10485,7 +10610,8 @@
           "name": "(unknown)",
           "count": 3
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-03-27": {
       "pages": [
@@ -10638,7 +10764,8 @@
           "name": "(unknown)",
           "count": 1
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-03-29": {
       "pages": [],
@@ -10675,7 +10802,8 @@
       "browsers": [],
       "systems": [],
       "sizes": [],
-      "languages": []
+      "languages": [],
+      "regions": []
     },
     "2026-03-30": {
       "pages": [],
@@ -10712,7 +10840,8 @@
       "browsers": [],
       "systems": [],
       "sizes": [],
-      "languages": []
+      "languages": [],
+      "regions": []
     },
     "2026-03-31": {
       "pages": [
@@ -11014,7 +11143,8 @@
           "name": "(unknown)",
           "count": 12
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-04-03": {
       "pages": [
@@ -11080,7 +11210,8 @@
           "name": "(unknown)",
           "count": 1
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-04-04": {
       "pages": [],
@@ -11117,7 +11248,8 @@
       "browsers": [],
       "systems": [],
       "sizes": [],
-      "languages": []
+      "languages": [],
+      "regions": []
     },
     "2026-04-05": {
       "pages": [
@@ -11188,7 +11320,8 @@
           "name": "(unknown)",
           "count": 1
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-04-06": {
       "pages": [],
@@ -11225,7 +11358,8 @@
       "browsers": [],
       "systems": [],
       "sizes": [],
-      "languages": []
+      "languages": [],
+      "regions": []
     },
     "2026-04-07": {
       "pages": [],
@@ -11262,7 +11396,8 @@
       "browsers": [],
       "systems": [],
       "sizes": [],
-      "languages": []
+      "languages": [],
+      "regions": []
     },
     "2026-04-08": {
       "pages": [],
@@ -11299,7 +11434,8 @@
       "browsers": [],
       "systems": [],
       "sizes": [],
-      "languages": []
+      "languages": [],
+      "regions": []
     },
     "2026-04-09": {
       "pages": [],
@@ -11336,7 +11472,8 @@
       "browsers": [],
       "systems": [],
       "sizes": [],
-      "languages": []
+      "languages": [],
+      "regions": []
     },
     "2026-04-10": {
       "pages": [
@@ -11409,7 +11546,8 @@
           "name": "(unknown)",
           "count": 2
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-04-11": {
       "pages": [
@@ -11489,7 +11627,8 @@
           "name": "(unknown)",
           "count": 3
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-04-12": {
       "pages": [
@@ -11555,7 +11694,8 @@
           "name": "(unknown)",
           "count": 1
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-04-13": {
       "pages": [
@@ -11633,7 +11773,8 @@
           "name": "(unknown)",
           "count": 2
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-04-14": {
       "pages": [
@@ -11730,7 +11871,8 @@
           "name": "(unknown)",
           "count": 4
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-04-15": {
       "pages": [
@@ -11815,7 +11957,8 @@
           "name": "(unknown)",
           "count": 3
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-04-16": {
       "pages": [
@@ -11905,7 +12048,8 @@
           "name": "(unknown)",
           "count": 4
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-04-17": {
       "pages": [
@@ -11976,7 +12120,8 @@
           "name": "(unknown)",
           "count": 1
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-04-18": {
       "pages": [],
@@ -12013,7 +12158,8 @@
       "browsers": [],
       "systems": [],
       "sizes": [],
-      "languages": []
+      "languages": [],
+      "regions": []
     },
     "2026-04-19": {
       "pages": [
@@ -12079,7 +12225,8 @@
           "name": "(unknown)",
           "count": 1
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-04-20": {
       "pages": [
@@ -12176,7 +12323,8 @@
           "name": "(unknown)",
           "count": 4
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-04-21": {
       "pages": [
@@ -12272,7 +12420,8 @@
           "name": "(unknown)",
           "count": 5
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-04-22": {
       "pages": [
@@ -12366,7 +12515,8 @@
           "name": "(unknown)",
           "count": 4
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-04-23": {
       "pages": [
@@ -12437,7 +12587,8 @@
           "name": "(unknown)",
           "count": 1
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-04-24": {
       "pages": [],
@@ -12474,7 +12625,8 @@
       "browsers": [],
       "systems": [],
       "sizes": [],
-      "languages": []
+      "languages": [],
+      "regions": []
     },
     "2026-04-25": {
       "pages": [],
@@ -12511,7 +12663,8 @@
       "browsers": [],
       "systems": [],
       "sizes": [],
-      "languages": []
+      "languages": [],
+      "regions": []
     },
     "2026-04-26": {
       "pages": [
@@ -12586,7 +12739,8 @@
           "name": "(unknown)",
           "count": 2
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-04-27": {
       "pages": [
@@ -12665,7 +12819,8 @@
           "name": "(unknown)",
           "count": 2
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-04-28": {
       "pages": [
@@ -12731,7 +12886,8 @@
           "name": "(unknown)",
           "count": 1
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-04-29": {
       "pages": [],
@@ -12768,7 +12924,8 @@
       "browsers": [],
       "systems": [],
       "sizes": [],
-      "languages": []
+      "languages": [],
+      "regions": []
     },
     "2026-04-30": {
       "pages": [
@@ -12866,7 +13023,8 @@
           "name": "(unknown)",
           "count": 4
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-05-01": {
       "pages": [],
@@ -12903,7 +13061,8 @@
       "browsers": [],
       "systems": [],
       "sizes": [],
-      "languages": []
+      "languages": [],
+      "regions": []
     },
     "2026-05-02": {
       "pages": [],
@@ -12940,7 +13099,8 @@
       "browsers": [],
       "systems": [],
       "sizes": [],
-      "languages": []
+      "languages": [],
+      "regions": []
     },
     "2026-05-03": {
       "pages": [],
@@ -12977,7 +13137,8 @@
       "browsers": [],
       "systems": [],
       "sizes": [],
-      "languages": []
+      "languages": [],
+      "regions": []
     },
     "2026-05-04": {
       "pages": [
@@ -13043,7 +13204,8 @@
           "name": "(unknown)",
           "count": 1
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-05-05": {
       "pages": [
@@ -13151,7 +13313,8 @@
           "name": "(unknown)",
           "count": 7
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-05-06": {
       "pages": [
@@ -13250,7 +13413,8 @@
           "name": "(unknown)",
           "count": 5
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-05-07": {
       "pages": [],
@@ -13287,7 +13451,8 @@
       "browsers": [],
       "systems": [],
       "sizes": [],
-      "languages": []
+      "languages": [],
+      "regions": []
     },
     "2026-05-08": {
       "pages": [
@@ -13353,7 +13518,8 @@
           "name": "(unknown)",
           "count": 1
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-05-09": {
       "pages": [],
@@ -13390,7 +13556,8 @@
       "browsers": [],
       "systems": [],
       "sizes": [],
-      "languages": []
+      "languages": [],
+      "regions": []
     },
     "2026-05-10": {
       "pages": [
@@ -13494,7 +13661,8 @@
           "name": "(unknown)",
           "count": 8
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-05-11": {
       "pages": [
@@ -13611,7 +13779,8 @@
           "name": "(unknown)",
           "count": 9
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-05-12": {
       "pages": [
@@ -13701,7 +13870,8 @@
           "name": "(unknown)",
           "count": 5
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-05-13": {
       "pages": [
@@ -13783,7 +13953,8 @@
           "name": "(unknown)",
           "count": 3
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-05-14": {
       "pages": [
@@ -13854,7 +14025,8 @@
           "name": "(unknown)",
           "count": 1
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-05-15": {
       "pages": [
@@ -13920,7 +14092,8 @@
           "name": "(unknown)",
           "count": 1
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-05-16": {
       "pages": [],
@@ -13957,7 +14130,8 @@
       "browsers": [],
       "systems": [],
       "sizes": [],
-      "languages": []
+      "languages": [],
+      "regions": []
     },
     "2026-05-17": {
       "pages": [
@@ -14023,7 +14197,8 @@
           "name": "(unknown)",
           "count": 1
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-05-18": {
       "pages": [
@@ -14109,7 +14284,8 @@
           "name": "(unknown)",
           "count": 3
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-05-19": {
       "pages": [],
@@ -14146,7 +14322,8 @@
       "browsers": [],
       "systems": [],
       "sizes": [],
-      "languages": []
+      "languages": [],
+      "regions": []
     },
     "2026-05-20": {
       "pages": [],
@@ -14183,7 +14360,8 @@
       "browsers": [],
       "systems": [],
       "sizes": [],
-      "languages": []
+      "languages": [],
+      "regions": []
     },
     "2026-05-21": {
       "pages": [],
@@ -14220,7 +14398,8 @@
       "browsers": [],
       "systems": [],
       "sizes": [],
-      "languages": []
+      "languages": [],
+      "regions": []
     },
     "2026-05-22": {
       "pages": [
@@ -14342,7 +14521,8 @@
           "name": "(unknown)",
           "count": 8
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-05-23": {
       "pages": [
@@ -14459,7 +14639,8 @@
           "name": "(unknown)",
           "count": 9
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-05-24": {
       "pages": [
@@ -14525,7 +14706,8 @@
           "name": "(unknown)",
           "count": 1
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-05-25": {
       "pages": [],
@@ -14562,7 +14744,8 @@
       "browsers": [],
       "systems": [],
       "sizes": [],
-      "languages": []
+      "languages": [],
+      "regions": []
     },
     "2026-05-26": {
       "pages": [],
@@ -14599,7 +14782,8 @@
       "browsers": [],
       "systems": [],
       "sizes": [],
-      "languages": []
+      "languages": [],
+      "regions": []
     },
     "2026-05-27": {
       "pages": [],
@@ -14636,7 +14820,8 @@
       "browsers": [],
       "systems": [],
       "sizes": [],
-      "languages": []
+      "languages": [],
+      "regions": []
     },
     "2026-05-28": {
       "pages": [
@@ -14719,7 +14904,8 @@
           "name": "(unknown)",
           "count": 2
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-05-29": {
       "pages": [],
@@ -14756,7 +14942,8 @@
       "browsers": [],
       "systems": [],
       "sizes": [],
-      "languages": []
+      "languages": [],
+      "regions": []
     },
     "2026-05-30": {
       "pages": [
@@ -14827,7 +15014,8 @@
           "name": "(unknown)",
           "count": 1
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-05-31": {
       "pages": [
@@ -14922,7 +15110,8 @@
           "name": "(unknown)",
           "count": 2
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-06-01": {
       "pages": [
@@ -15013,7 +15202,8 @@
           "name": "(unknown)",
           "count": 3
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-06-02": {
       "pages": [
@@ -15084,7 +15274,8 @@
           "name": "(unknown)",
           "count": 1
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-06-03": {
       "pages": [
@@ -15178,7 +15369,8 @@
           "name": "(unknown)",
           "count": 4
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-06-04": {
       "pages": [
@@ -15267,7 +15459,8 @@
           "name": "(unknown)",
           "count": 3
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-06-05": {
       "pages": [
@@ -15367,7 +15560,8 @@
           "name": "(unknown)",
           "count": 4
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-06-06": {
       "pages": [
@@ -15447,7 +15641,8 @@
           "name": "(unknown)",
           "count": 3
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-06-07": {
       "pages": [],
@@ -15484,7 +15679,8 @@
       "browsers": [],
       "systems": [],
       "sizes": [],
-      "languages": []
+      "languages": [],
+      "regions": []
     },
     "2026-06-08": {
       "pages": [
@@ -15586,7 +15782,8 @@
           "name": "(unknown)",
           "count": 7
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-06-09": {
       "pages": [
@@ -15715,7 +15912,8 @@
           "name": "(unknown)",
           "count": 10
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-06-10": {
       "pages": [
@@ -15823,7 +16021,8 @@
           "name": "(unknown)",
           "count": 7
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-06-11": {
       "pages": [],
@@ -15860,7 +16059,8 @@
       "browsers": [],
       "systems": [],
       "sizes": [],
-      "languages": []
+      "languages": [],
+      "regions": []
     },
     "2026-06-12": {
       "pages": [],
@@ -15897,7 +16097,8 @@
       "browsers": [],
       "systems": [],
       "sizes": [],
-      "languages": []
+      "languages": [],
+      "regions": []
     },
     "2026-06-13": {
       "pages": [
@@ -16049,7 +16250,8 @@
           "name": "(unknown)",
           "count": 17
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-06-14": {
       "pages": [],
@@ -16086,7 +16288,8 @@
       "browsers": [],
       "systems": [],
       "sizes": [],
-      "languages": []
+      "languages": [],
+      "regions": []
     },
     "2026-06-15": {
       "pages": [
@@ -16162,7 +16365,8 @@
           "name": "(unknown)",
           "count": 2
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-06-16": {
       "pages": [
@@ -16246,7 +16450,8 @@
           "name": "(unknown)",
           "count": 3
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-06-17": {
       "pages": [],
@@ -16283,7 +16488,8 @@
       "browsers": [],
       "systems": [],
       "sizes": [],
-      "languages": []
+      "languages": [],
+      "regions": []
     },
     "2026-06-18": {
       "pages": [],
@@ -16320,7 +16526,8 @@
       "browsers": [],
       "systems": [],
       "sizes": [],
-      "languages": []
+      "languages": [],
+      "regions": []
     },
     "2026-06-19": {
       "pages": [
@@ -16393,7 +16600,8 @@
           "name": "(unknown)",
           "count": 2
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-06-20": {
       "pages": [
@@ -16507,7 +16715,8 @@
           "name": "(unknown)",
           "count": 7
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-06-21": {
       "pages": [
@@ -16591,7 +16800,8 @@
           "name": "(unknown)",
           "count": 2
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-06-22": {
       "pages": [
@@ -16675,7 +16885,8 @@
           "name": "(unknown)",
           "count": 4
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-06-23": {
       "pages": [
@@ -16773,7 +16984,8 @@
           "name": "(unknown)",
           "count": 5
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-06-24": {
       "pages": [
@@ -16922,7 +17134,8 @@
           "name": "(unknown)",
           "count": 22
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-06-25": {
       "pages": [
@@ -17071,7 +17284,8 @@
           "name": "(unknown)",
           "count": 24
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-06-26": {
       "pages": [
@@ -17157,7 +17371,8 @@
           "name": "(unknown)",
           "count": 3
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-06-27": {
       "pages": [
@@ -17241,7 +17456,8 @@
           "name": "(unknown)",
           "count": 2
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-06-28": {
       "pages": [
@@ -17307,7 +17523,8 @@
           "name": "(unknown)",
           "count": 1
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-06-29": {
       "pages": [
@@ -17373,7 +17590,8 @@
           "name": "(unknown)",
           "count": 1
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-06-30": {
       "pages": [
@@ -17439,7 +17657,8 @@
           "name": "(unknown)",
           "count": 1
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-07-01": {
       "pages": [
@@ -17569,7 +17788,8 @@
           "name": "(unknown)",
           "count": 9
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-07-02": {
       "pages": [
@@ -17679,7 +17899,8 @@
           "name": "(unknown)",
           "count": 6
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-07-03": {
       "pages": [
@@ -17780,7 +18001,8 @@
           "name": "(unknown)",
           "count": 6
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-07-04": {
       "pages": [],
@@ -17817,7 +18039,8 @@
       "browsers": [],
       "systems": [],
       "sizes": [],
-      "languages": []
+      "languages": [],
+      "regions": []
     },
     "2026-07-05": {
       "pages": [
@@ -17911,7 +18134,8 @@
           "name": "(unknown)",
           "count": 3
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-07-06": {
       "pages": [
@@ -17977,7 +18201,8 @@
           "name": "(unknown)",
           "count": 1
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-07-07": {
       "pages": [
@@ -18064,7 +18289,8 @@
           "name": "(unknown)",
           "count": 3
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-07-08": {
       "pages": [
@@ -18130,7 +18356,8 @@
           "name": "(unknown)",
           "count": 1
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-07-09": {
       "pages": [
@@ -18196,7 +18423,8 @@
           "name": "(unknown)",
           "count": 1
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-07-10": {
       "pages": [
@@ -18267,7 +18495,8 @@
           "name": "(unknown)",
           "count": 1
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-07-11": {
       "pages": [
@@ -18374,7 +18603,8 @@
           "name": "(unknown)",
           "count": 6
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-07-12": {
       "pages": [
@@ -18496,7 +18726,8 @@
           "name": "(unknown)",
           "count": 7
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-07-13": {
       "pages": [
@@ -18574,7 +18805,8 @@
           "name": "(unknown)",
           "count": 3
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-07-14": {
       "pages": [
@@ -18683,7 +18915,8 @@
           "name": "(unknown)",
           "count": 6
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-07-15": {
       "pages": [
@@ -18783,7 +19016,8 @@
           "name": "(unknown)",
           "count": 4
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-07-16": {
       "pages": [
@@ -18854,7 +19088,8 @@
           "name": "(unknown)",
           "count": 1
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-07-17": {
       "pages": [
@@ -18925,7 +19160,8 @@
           "name": "(unknown)",
           "count": 1
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-07-18": {
       "pages": [
@@ -19033,7 +19269,8 @@
           "name": "(unknown)",
           "count": 27
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-07-19": {
       "pages": [
@@ -19114,7 +19351,8 @@
           "name": "(unknown)",
           "count": 14
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-07-20": {
       "pages": [
@@ -19190,7 +19428,8 @@
           "name": "(unknown)",
           "count": 6
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-07-21": {
       "pages": [
@@ -19340,7 +19579,8 @@
           "name": "(unknown)",
           "count": 19
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-07-22": {
       "pages": [
@@ -19446,7 +19686,8 @@
           "name": "(unknown)",
           "count": 14
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-07-23": {
       "pages": [
@@ -19576,7 +19817,8 @@
           "name": "(unknown)",
           "count": 8
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-07-24": {
       "pages": [
@@ -19722,7 +19964,8 @@
           "name": "(unknown)",
           "count": 16
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-07-25": {
       "pages": [
@@ -19872,7 +20115,8 @@
           "name": "(unknown)",
           "count": 27
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-07-26": {
       "pages": [
@@ -20012,6 +20256,15 @@
           "name": "(unknown)",
           "count": 5
         }
+      ],
+      "regions": [
+        {
+          "name": "Ankara",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "06",
+          "count": 3
+        }
       ]
     },
     "2026-07-27": {
@@ -20143,7 +20396,8 @@
           "name": "English",
           "count": 9
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-07-28": {
       "pages": [
@@ -20265,6 +20519,22 @@
         {
           "name": "Turkish",
           "count": 2
+        }
+      ],
+      "regions": [
+        {
+          "name": "Ankara",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "06",
+          "count": 3
+        },
+        {
+          "name": "İstanbul",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "34",
+          "count": 1
         }
       ]
     },
@@ -20391,7 +20661,8 @@
           "name": "Chinese",
           "count": 1
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-07-30": {
       "pages": [
@@ -20478,7 +20749,8 @@
           "name": "English",
           "count": 3
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-07-31": {
       "pages": [
@@ -20564,6 +20836,15 @@
         },
         {
           "name": "Turkish",
+          "count": 1
+        }
+      ],
+      "regions": [
+        {
+          "name": "Ankara",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "06",
           "count": 1
         }
       ]
@@ -20706,6 +20987,15 @@
           "name": "English",
           "count": 11
         }
+      ],
+      "regions": [
+        {
+          "name": "Ankara",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "06",
+          "count": 10
+        }
       ]
     },
     "2026-08-02": {
@@ -20777,7 +21067,8 @@
           "name": "English",
           "count": 1
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-08-03": {
       "pages": [
@@ -20882,6 +21173,22 @@
         },
         {
           "name": "Turkish",
+          "count": 1
+        }
+      ],
+      "regions": [
+        {
+          "name": "Ankara",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "06",
+          "count": 1
+        },
+        {
+          "name": "Mersin",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "33",
           "count": 1
         }
       ]
@@ -20992,6 +21299,15 @@
         {
           "name": "Turkish",
           "count": 1
+        }
+      ],
+      "regions": [
+        {
+          "name": "Ankara",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "06",
+          "count": 3
         }
       ]
     },
@@ -21153,6 +21469,15 @@
           "name": "Portuguese",
           "count": 1
         }
+      ],
+      "regions": [
+        {
+          "name": "Ankara",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "06",
+          "count": 2
+        }
       ]
     },
     "2026-08-06": {
@@ -21224,7 +21549,8 @@
           "name": "English",
           "count": 3
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-08-07": {
       "pages": [
@@ -21332,6 +21658,22 @@
         {
           "name": "Turkish",
           "count": 3
+        }
+      ],
+      "regions": [
+        {
+          "name": "İstanbul",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "34",
+          "count": 3
+        },
+        {
+          "name": "Ankara",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "06",
+          "count": 2
         }
       ]
     },
@@ -21448,6 +21790,15 @@
           "name": "Turkish",
           "count": 1
         }
+      ],
+      "regions": [
+        {
+          "name": "Ankara",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "06",
+          "count": 1
+        }
       ]
     },
     "2026-08-09": {
@@ -21541,6 +21892,15 @@
         },
         {
           "name": "Turkish",
+          "count": 1
+        }
+      ],
+      "regions": [
+        {
+          "name": "Ankara",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "06",
           "count": 1
         }
       ]
@@ -21653,6 +22013,15 @@
           "name": "English",
           "count": 2
         }
+      ],
+      "regions": [
+        {
+          "name": "Ankara",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "06",
+          "count": 3
+        }
       ]
     },
     "2026-08-11": {
@@ -21752,6 +22121,15 @@
         {
           "name": "English",
           "count": 3
+        }
+      ],
+      "regions": [
+        {
+          "name": "İstanbul",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "34",
+          "count": 2
         }
       ]
     },
@@ -21866,7 +22244,8 @@
           "name": "Chinese",
           "count": 7
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-08-13": {
       "pages": [
@@ -21958,7 +22337,8 @@
           "name": "Turkish",
           "count": 1
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-08-14": {
       "pages": [
@@ -22033,7 +22413,8 @@
           "name": "English",
           "count": 2
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-08-15": {
       "pages": [],
@@ -22070,7 +22451,8 @@
       "browsers": [],
       "systems": [],
       "sizes": [],
-      "languages": []
+      "languages": [],
+      "regions": []
     },
     "2026-08-16": {
       "pages": [],
@@ -22107,7 +22489,8 @@
       "browsers": [],
       "systems": [],
       "sizes": [],
-      "languages": []
+      "languages": [],
+      "regions": []
     },
     "2026-08-17": {
       "pages": [],
@@ -22144,7 +22527,8 @@
       "browsers": [],
       "systems": [],
       "sizes": [],
-      "languages": []
+      "languages": [],
+      "regions": []
     },
     "2026-08-18": {
       "pages": [
@@ -22289,6 +22673,22 @@
           "name": "Chinese",
           "count": 1
         }
+      ],
+      "regions": [
+        {
+          "name": "Ankara",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "06",
+          "count": 5
+        },
+        {
+          "name": "Antalya",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "07",
+          "count": 2
+        }
       ]
     },
     "2026-08-19": {
@@ -22326,7 +22726,8 @@
       "browsers": [],
       "systems": [],
       "sizes": [],
-      "languages": []
+      "languages": [],
+      "regions": []
     },
     "2026-08-20": {
       "pages": [
@@ -22447,7 +22848,8 @@
           "name": "(unknown)",
           "count": 3
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-08-21": {
       "pages": [
@@ -22518,7 +22920,8 @@
           "name": "English",
           "count": 1
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-08-22": {
       "pages": [
@@ -22598,6 +23001,15 @@
           "name": "English",
           "count": 3
         }
+      ],
+      "regions": [
+        {
+          "name": "Antalya",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "07",
+          "count": 3
+        }
       ]
     },
     "2026-08-23": {
@@ -22662,6 +23074,15 @@
       "languages": [
         {
           "name": "English",
+          "count": 1
+        }
+      ],
+      "regions": [
+        {
+          "name": "Antalya",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "07",
           "count": 1
         }
       ]
@@ -22789,6 +23210,29 @@
           "name": "Chinese",
           "count": 1
         }
+      ],
+      "regions": [
+        {
+          "name": "Ankara",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "06",
+          "count": 4
+        },
+        {
+          "name": "Antalya",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "07",
+          "count": 1
+        },
+        {
+          "name": "İzmir",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "35",
+          "count": 1
+        }
       ]
     },
     "2026-08-25": {
@@ -22901,7 +23345,8 @@
           "name": "English",
           "count": 6
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-08-26": {
       "pages": [
@@ -22984,7 +23429,8 @@
           "name": "English",
           "count": 2
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-08-27": {
       "pages": [
@@ -23055,7 +23501,8 @@
           "name": "English",
           "count": 1
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-08-28": {
       "pages": [],
@@ -23092,7 +23539,8 @@
       "browsers": [],
       "systems": [],
       "sizes": [],
-      "languages": []
+      "languages": [],
+      "regions": []
     },
     "2026-08-29": {
       "pages": [],
@@ -23129,7 +23577,8 @@
       "browsers": [],
       "systems": [],
       "sizes": [],
-      "languages": []
+      "languages": [],
+      "regions": []
     },
     "2026-08-30": {
       "pages": [
@@ -23195,7 +23644,8 @@
           "name": "English",
           "count": 1
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-08-31": {
       "pages": [
@@ -23302,7 +23752,8 @@
           "name": "Polish",
           "count": 2
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-09-01": {
       "pages": [
@@ -23391,6 +23842,15 @@
         },
         {
           "name": "Turkish",
+          "count": 1
+        }
+      ],
+      "regions": [
+        {
+          "name": "Ankara",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "06",
           "count": 1
         }
       ]
@@ -23527,6 +23987,15 @@
         {
           "name": "English",
           "count": 6
+        }
+      ],
+      "regions": [
+        {
+          "name": "Ankara",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "06",
+          "count": 2
         }
       ]
     },
@@ -23681,6 +24150,15 @@
           "name": "English",
           "count": 5
         }
+      ],
+      "regions": [
+        {
+          "name": "Ankara",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "06",
+          "count": 10
+        }
       ]
     },
     "2026-09-04": {
@@ -23772,6 +24250,15 @@
       "languages": [
         {
           "name": "English",
+          "count": 5
+        }
+      ],
+      "regions": [
+        {
+          "name": "Ankara",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "06",
           "count": 5
         }
       ]
@@ -23892,6 +24379,15 @@
         {
           "name": "Turkish",
           "count": 1
+        }
+      ],
+      "regions": [
+        {
+          "name": "Ankara",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "06",
+          "count": 2
         }
       ]
     },
@@ -24022,6 +24518,22 @@
           "name": "Turkish",
           "count": 1
         }
+      ],
+      "regions": [
+        {
+          "name": "İzmir",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "35",
+          "count": 5
+        },
+        {
+          "name": "Ankara",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "06",
+          "count": 1
+        }
       ]
     },
     "2026-09-07": {
@@ -24109,6 +24621,15 @@
         {
           "name": "English",
           "count": 1
+        }
+      ],
+      "regions": [
+        {
+          "name": "Ankara",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "06",
+          "count": 2
         }
       ]
     },
@@ -24212,7 +24733,8 @@
           "name": "Chinese",
           "count": 1
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-09-09": {
       "pages": [
@@ -24365,6 +24887,22 @@
           "name": "English",
           "count": 11
         }
+      ],
+      "regions": [
+        {
+          "name": "Ankara",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "06",
+          "count": 2
+        },
+        {
+          "name": "İstanbul",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "34",
+          "count": 1
+        }
       ]
     },
     "2026-09-10": {
@@ -24498,6 +25036,15 @@
           "name": "German",
           "count": 1
         }
+      ],
+      "regions": [
+        {
+          "name": "Ankara",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "06",
+          "count": 3
+        }
       ]
     },
     "2026-09-11": {
@@ -24601,6 +25148,22 @@
           "name": "English",
           "count": 4
         }
+      ],
+      "regions": [
+        {
+          "name": "Ankara",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "06",
+          "count": 1
+        },
+        {
+          "name": "İstanbul",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "34",
+          "count": 1
+        }
       ]
     },
     "2026-09-12": {
@@ -24701,7 +25264,8 @@
           "name": "English",
           "count": 4
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-09-13": {
       "pages": [
@@ -24819,6 +25383,15 @@
         {
           "name": "Russian",
           "count": 1
+        }
+      ],
+      "regions": [
+        {
+          "name": "Ankara",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "06",
+          "count": 2
         }
       ]
     },
@@ -24974,7 +25547,8 @@
           "name": "French",
           "count": 5
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-09-15": {
       "pages": [
@@ -25083,6 +25657,15 @@
           "name": "English",
           "count": 1
         }
+      ],
+      "regions": [
+        {
+          "name": "İstanbul",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "34",
+          "count": 3
+        }
       ]
     },
     "2026-09-16": {
@@ -25161,7 +25744,8 @@
           "name": "English",
           "count": 3
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-09-17": {
       "pages": [
@@ -25256,7 +25840,8 @@
           "name": "Russian",
           "count": 1
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-09-18": {
       "pages": [],
@@ -25293,7 +25878,8 @@
       "browsers": [],
       "systems": [],
       "sizes": [],
-      "languages": []
+      "languages": [],
+      "regions": []
     },
     "2026-09-19": {
       "pages": [
@@ -25359,7 +25945,8 @@
           "name": "English",
           "count": 1
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-09-20": {
       "pages": [
@@ -25488,6 +26075,15 @@
           "name": "Turkish",
           "count": 1
         }
+      ],
+      "regions": [
+        {
+          "name": "İstanbul",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "34",
+          "count": 1
+        }
       ]
     },
     "2026-09-21": {
@@ -25597,6 +26193,15 @@
         {
           "name": "English",
           "count": 4
+        }
+      ],
+      "regions": [
+        {
+          "name": "Ankara",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "06",
+          "count": 2
         }
       ]
     },
@@ -25739,7 +26344,8 @@
           "name": "Italian",
           "count": 1
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-09-23": {
       "pages": [
@@ -25887,7 +26493,8 @@
           "name": "Spanish",
           "count": 1
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-09-24": {
       "pages": [
@@ -26002,7 +26609,8 @@
           "name": "English",
           "count": 6
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-09-25": {
       "pages": [
@@ -26086,7 +26694,8 @@
           "name": "English",
           "count": 2
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-09-26": {
       "pages": [
@@ -26213,6 +26822,15 @@
           "name": "English",
           "count": 6
         }
+      ],
+      "regions": [
+        {
+          "name": "Ankara",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "06",
+          "count": 1
+        }
       ]
     },
     "2026-09-27": {
@@ -26335,6 +26953,15 @@
           "name": "Turkish",
           "count": 1
         }
+      ],
+      "regions": [
+        {
+          "name": "İzmir",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "35",
+          "count": 1
+        }
       ]
     },
     "2026-09-28": {
@@ -26430,7 +27057,8 @@
           "name": "English",
           "count": 3
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-09-29": {
       "pages": [
@@ -26552,6 +27180,22 @@
           "name": "English",
           "count": 2
         }
+      ],
+      "regions": [
+        {
+          "name": "Ankara",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "06",
+          "count": 3
+        },
+        {
+          "name": "Antalya",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "07",
+          "count": 1
+        }
       ]
     },
     "2026-09-30": {
@@ -26618,7 +27262,8 @@
           "name": "English",
           "count": 1
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-10-01": {
       "pages": [
@@ -26822,6 +27467,29 @@
           "name": "Modern Greek (1453-)",
           "count": 1
         }
+      ],
+      "regions": [
+        {
+          "name": "Çorum",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "19",
+          "count": 6
+        },
+        {
+          "name": "İstanbul",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "34",
+          "count": 2
+        },
+        {
+          "name": "Ankara",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "06",
+          "count": 1
+        }
       ]
     },
     "2026-10-02": {
@@ -26893,6 +27561,15 @@
           "name": "Turkish",
           "count": 1
         }
+      ],
+      "regions": [
+        {
+          "name": "Ankara",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "06",
+          "count": 1
+        }
       ]
     },
     "2026-10-03": {
@@ -26962,6 +27639,15 @@
       "languages": [
         {
           "name": "Turkish",
+          "count": 1
+        }
+      ],
+      "regions": [
+        {
+          "name": "Ankara",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "06",
           "count": 1
         }
       ]
@@ -27059,7 +27745,8 @@
           "name": "Spanish",
           "count": 1
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-10-05": {
       "pages": [
@@ -27198,6 +27885,15 @@
           "name": "Russian",
           "count": 1
         }
+      ],
+      "regions": [
+        {
+          "name": "Ankara",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "06",
+          "count": 2
+        }
       ]
     },
     "2026-10-06": {
@@ -27330,7 +28026,8 @@
           "name": "Spanish",
           "count": 1
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-10-07": {
       "pages": [
@@ -27477,6 +28174,15 @@
           "name": "Korean",
           "count": 1
         }
+      ],
+      "regions": [
+        {
+          "name": "İstanbul",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "34",
+          "count": 1
+        }
       ]
     },
     "2026-10-08": {
@@ -27619,6 +28325,15 @@
           "name": "Turkish",
           "count": 4
         }
+      ],
+      "regions": [
+        {
+          "name": "Ankara",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "06",
+          "count": 4
+        }
       ]
     },
     "2026-10-09": {
@@ -27752,7 +28467,8 @@
           "name": "English",
           "count": 8
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-10-10": {
       "pages": [
@@ -27835,7 +28551,8 @@
           "name": "English",
           "count": 2
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-10-11": {
       "pages": [
@@ -27967,6 +28684,15 @@
           "name": "Turkish",
           "count": 2
         }
+      ],
+      "regions": [
+        {
+          "name": "Ankara",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "06",
+          "count": 3
+        }
       ]
     },
     "2026-10-12": {
@@ -28096,6 +28822,15 @@
         },
         {
           "name": "Chinese",
+          "count": 1
+        }
+      ],
+      "regions": [
+        {
+          "name": "Ankara",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "06",
           "count": 1
         }
       ]
@@ -28259,6 +28994,15 @@
           "name": "Italian",
           "count": 1
         }
+      ],
+      "regions": [
+        {
+          "name": "Ankara",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "06",
+          "count": 4
+        }
       ]
     },
     "2026-10-14": {
@@ -28402,6 +29146,15 @@
           "name": "German",
           "count": 1
         }
+      ],
+      "regions": [
+        {
+          "name": "Ankara",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "06",
+          "count": 2
+        }
       ]
     },
     "2026-10-15": {
@@ -28480,7 +29233,8 @@
           "name": "English",
           "count": 2
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-10-16": {
       "pages": [
@@ -28673,7 +29427,8 @@
           "name": "Portuguese",
           "count": 1
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-10-17": {
       "pages": [
@@ -28739,7 +29494,8 @@
           "name": "English",
           "count": 1
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-10-18": {
       "pages": [
@@ -28852,6 +29608,15 @@
         },
         {
           "name": "Turkish",
+          "count": 1
+        }
+      ],
+      "regions": [
+        {
+          "name": "Ankara",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "06",
           "count": 1
         }
       ]
@@ -29077,6 +29842,15 @@
           "name": "Portuguese",
           "count": 1
         }
+      ],
+      "regions": [
+        {
+          "name": "Ankara",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "06",
+          "count": 11
+        }
       ]
     },
     "2026-10-20": {
@@ -29237,6 +30011,22 @@
         },
         {
           "name": "German",
+          "count": 1
+        }
+      ],
+      "regions": [
+        {
+          "name": "Ankara",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "06",
+          "count": 1
+        },
+        {
+          "name": "İstanbul",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "34",
           "count": 1
         }
       ]
@@ -29401,6 +30191,15 @@
           "name": "Turkish",
           "count": 1
         }
+      ],
+      "regions": [
+        {
+          "name": "Ankara",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "06",
+          "count": 4
+        }
       ]
     },
     "2026-10-22": {
@@ -29552,7 +30351,8 @@
           "name": "Japanese",
           "count": 1
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-10-23": {
       "pages": [
@@ -29698,6 +30498,15 @@
         },
         {
           "name": "Turkish",
+          "count": 1
+        }
+      ],
+      "regions": [
+        {
+          "name": "Ankara",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "06",
           "count": 1
         }
       ]
@@ -29856,7 +30665,8 @@
           "name": "Spanish",
           "count": 1
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-10-25": {
       "pages": [
@@ -30017,7 +30827,8 @@
           "name": "Spanish",
           "count": 1
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-10-26": {
       "pages": [
@@ -30164,6 +30975,15 @@
           "name": "Chinese",
           "count": 1
         }
+      ],
+      "regions": [
+        {
+          "name": "İstanbul",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "34",
+          "count": 1
+        }
       ]
     },
     "2026-10-27": {
@@ -30249,7 +31069,8 @@
           "name": "English",
           "count": 3
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-10-28": {
       "pages": [
@@ -30401,6 +31222,22 @@
           "name": "Korean",
           "count": 1
         }
+      ],
+      "regions": [
+        {
+          "name": "Ankara",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "06",
+          "count": 1
+        },
+        {
+          "name": "İstanbul",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "34",
+          "count": 1
+        }
       ]
     },
     "2026-10-29": {
@@ -30540,6 +31377,15 @@
         },
         {
           "name": "Turkish",
+          "count": 1
+        }
+      ],
+      "regions": [
+        {
+          "name": "Ankara",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "06",
           "count": 1
         }
       ]
@@ -30747,6 +31593,15 @@
           "name": "Turkish",
           "count": 2
         }
+      ],
+      "regions": [
+        {
+          "name": "Ankara",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "06",
+          "count": 2
+        }
       ]
     },
     "2026-10-31": {
@@ -30911,7 +31766,8 @@
           "name": "Turkish",
           "count": 1
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-11-01": {
       "pages": [
@@ -31087,6 +31943,22 @@
           "name": "English",
           "count": 3
         }
+      ],
+      "regions": [
+        {
+          "name": "Ankara",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "06",
+          "count": 8
+        },
+        {
+          "name": "Balıkesir",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "10",
+          "count": 1
+        }
       ]
     },
     "2026-11-02": {
@@ -31223,6 +32095,15 @@
           "name": "Turkish",
           "count": 1
         }
+      ],
+      "regions": [
+        {
+          "name": "Ankara",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "06",
+          "count": 1
+        }
       ]
     },
     "2026-11-03": {
@@ -31354,7 +32235,8 @@
           "name": "Russian",
           "count": 1
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-11-04": {
       "pages": [
@@ -31554,6 +32436,15 @@
         },
         {
           "name": "Chinese",
+          "count": 1
+        }
+      ],
+      "regions": [
+        {
+          "name": "Ankara",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "06",
           "count": 1
         }
       ]
@@ -31758,6 +32649,15 @@
         {
           "name": "Russian",
           "count": 1
+        }
+      ],
+      "regions": [
+        {
+          "name": "Ankara",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "06",
+          "count": 7
         }
       ]
     },
@@ -31981,6 +32881,15 @@
           "name": "French",
           "count": 1
         }
+      ],
+      "regions": [
+        {
+          "name": "Ankara",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "06",
+          "count": 2
+        }
       ]
     },
     "2026-11-07": {
@@ -32194,6 +33103,15 @@
           "name": "Korean",
           "count": 1
         }
+      ],
+      "regions": [
+        {
+          "name": "Ankara",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "06",
+          "count": 2
+        }
       ]
     },
     "2026-11-08": {
@@ -32379,6 +33297,22 @@
           "name": "Turkish",
           "count": 1
         }
+      ],
+      "regions": [
+        {
+          "name": "İstanbul",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "34",
+          "count": 2
+        },
+        {
+          "name": "Ankara",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "06",
+          "count": 1
+        }
       ]
     },
     "2026-11-09": {
@@ -32478,7 +33412,8 @@
           "name": "English",
           "count": 3
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-11-10": {
       "pages": [
@@ -32640,6 +33575,15 @@
           "name": "Turkish",
           "count": 1
         }
+      ],
+      "regions": [
+        {
+          "name": "Ankara",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "06",
+          "count": 2
+        }
       ]
     },
     "2026-11-11": {
@@ -32791,6 +33735,15 @@
           "name": "Turkish",
           "count": 2
         }
+      ],
+      "regions": [
+        {
+          "name": "İstanbul",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "34",
+          "count": 2
+        }
       ]
     },
     "2026-11-12": {
@@ -32898,7 +33851,8 @@
           "name": "English",
           "count": 2
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-11-13": {
       "pages": [
@@ -32985,7 +33939,8 @@
           "name": "English",
           "count": 2
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-11-14": {
       "pages": [
@@ -33123,7 +34078,8 @@
           "name": "Polish",
           "count": 1
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-11-15": {
       "pages": [
@@ -33293,6 +34249,15 @@
           "name": "English",
           "count": 14
         }
+      ],
+      "regions": [
+        {
+          "name": "Ankara",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "06",
+          "count": 10
+        }
       ]
     },
     "2026-11-16": {
@@ -33443,7 +34408,8 @@
           "name": "Korean",
           "count": 1
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-11-17": {
       "pages": [
@@ -33587,7 +34553,8 @@
           "name": "Korean",
           "count": 1
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-11-18": {
       "pages": [
@@ -33794,6 +34761,15 @@
           "name": "Turkish",
           "count": 1
         }
+      ],
+      "regions": [
+        {
+          "name": "Ankara",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "06",
+          "count": 1
+        }
       ]
     },
     "2026-11-19": {
@@ -33961,6 +34937,15 @@
           "name": "Chinese",
           "count": 4
         }
+      ],
+      "regions": [
+        {
+          "name": "İstanbul",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "34",
+          "count": 1
+        }
       ]
     },
     "2026-11-20": {
@@ -34088,7 +35073,8 @@
           "name": "Korean",
           "count": 2
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-11-21": {
       "pages": [
@@ -34244,7 +35230,8 @@
           "name": "French",
           "count": 1
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-11-22": {
       "pages": [
@@ -34402,7 +35389,8 @@
           "name": "Korean",
           "count": 1
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-11-23": {
       "pages": [
@@ -34625,7 +35613,8 @@
           "name": "Chinese",
           "count": 1
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-11-24": {
       "pages": [
@@ -34804,7 +35793,8 @@
           "name": "German",
           "count": 1
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-11-25": {
       "pages": [
@@ -34903,7 +35893,8 @@
           "name": "English",
           "count": 5
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-11-26": {
       "pages": [
@@ -35037,6 +36028,15 @@
           "name": "Turkish",
           "count": 1
         }
+      ],
+      "regions": [
+        {
+          "name": "Ankara",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "06",
+          "count": 3
+        }
       ]
     },
     "2026-11-27": {
@@ -35157,7 +36157,8 @@
           "name": "Danish",
           "count": 1
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-11-28": {
       "pages": [
@@ -35239,7 +36240,8 @@
           "name": "English",
           "count": 2
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-11-29": {
       "pages": [
@@ -35412,7 +36414,8 @@
           "name": "Spanish",
           "count": 1
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-11-30": {
       "pages": [
@@ -35620,6 +36623,22 @@
           "name": "Polish",
           "count": 1
         }
+      ],
+      "regions": [
+        {
+          "name": "Ankara",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "06",
+          "count": 7
+        },
+        {
+          "name": "İstanbul",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "34",
+          "count": 1
+        }
       ]
     },
     "2026-12-01": {
@@ -35762,7 +36781,8 @@
           "name": "Spanish",
           "count": 1
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-12-02": {
       "pages": [
@@ -35951,7 +36971,8 @@
           "name": "Swedish",
           "count": 1
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-12-03": {
       "pages": [
@@ -36126,7 +37147,8 @@
           "name": "Chinese",
           "count": 1
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-12-04": {
       "pages": [
@@ -36321,7 +37343,8 @@
           "name": "French",
           "count": 1
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-12-05": {
       "pages": [
@@ -36489,7 +37512,8 @@
           "name": "Polish",
           "count": 2
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-12-06": {
       "pages": [
@@ -36631,7 +37655,8 @@
           "name": "English",
           "count": 8
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-12-07": {
       "pages": [
@@ -36866,7 +37891,8 @@
           "name": "Korean",
           "count": 1
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-12-08": {
       "pages": [
@@ -37034,7 +38060,8 @@
           "name": "German",
           "count": 1
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-12-09": {
       "pages": [
@@ -37219,6 +38246,15 @@
           "name": "Turkish",
           "count": 1
         }
+      ],
+      "regions": [
+        {
+          "name": "Ankara",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "06",
+          "count": 1
+        }
       ]
     },
     "2026-12-10": {
@@ -37388,7 +38424,8 @@
           "name": "Modern Greek (1453-)",
           "count": 1
         }
-      ]
+      ],
+      "regions": []
     },
     "2026-12-11": {
       "pages": [
@@ -37538,6 +38575,15 @@
         {
           "name": "Russian",
           "count": 1
+        }
+      ],
+      "regions": [
+        {
+          "name": "Ankara",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "06",
+          "count": 8
         }
       ]
     },
@@ -37714,6 +38760,22 @@
         },
         {
           "name": "Turkish",
+          "count": 1
+        }
+      ],
+      "regions": [
+        {
+          "name": "Ankara",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "06",
+          "count": 5
+        },
+        {
+          "name": "Gaziantep",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "27",
           "count": 1
         }
       ]
@@ -37899,6 +38961,15 @@
           "name": "German",
           "count": 1
         }
+      ],
+      "regions": [
+        {
+          "name": "Ankara",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "06",
+          "count": 9
+        }
       ]
     },
     "2026-12-14": {
@@ -38036,17 +39107,63 @@
           "name": "Turkish",
           "count": 1
         }
+      ],
+      "regions": [
+        {
+          "name": "Ankara",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "06",
+          "count": 4
+        }
       ]
     },
     "2026-12-15": {
-      "pages": [],
-      "events": [],
-      "pageviews": 0,
+      "pages": [
+        {
+          "path": "/",
+          "title": "Home | Huseyin Ugur Yildiz",
+          "path_id": 80749188,
+          "event": false,
+          "count": 1
+        },
+        {
+          "path": "/publications",
+          "title": "Publications | Huseyin Ugur Yildiz",
+          "path_id": 80750273,
+          "event": false,
+          "count": 1
+        },
+        {
+          "path": "/research",
+          "title": "Research | Huseyin Ugur Yildiz",
+          "path_id": 80750374,
+          "event": false,
+          "count": 1
+        },
+        {
+          "path": "/writing/ai-assisted-proof-derivative-free-optimization",
+          "title": "A 30-year gap in derivative-free convex optimization, closed with AI assistance and verified in Lean 4 | Huseyin Ugur Yildiz",
+          "path_id": 97138454,
+          "event": false,
+          "count": 1
+        }
+      ],
+      "events": [
+        {
+          "path": "doi/gultekin2023exploring",
+          "title": "Exploring the tradeoff between energy dissipation, delay, and the number of backbones for broadcasting in wireless sensor networks through goal programming",
+          "path_id": 103890124,
+          "event": true,
+          "count": 1
+        }
+      ],
+      "pageviews": 4,
       "hourly": [
         0,
         0,
-        0,
-        0,
+        1,
+        3,
         0,
         0,
         0,
@@ -38068,12 +39185,43 @@
         0,
         0
       ],
-      "countries": [],
-      "referrers": [],
-      "browsers": [],
-      "systems": [],
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States",
+          "count": 4
+        }
+      ],
+      "referrers": [
+        {
+          "name": "Google",
+          "count": 2
+        }
+      ],
+      "browsers": [
+        {
+          "name": "Chrome",
+          "count": 3
+        },
+        {
+          "name": "Firefox",
+          "count": 1
+        }
+      ],
+      "systems": [
+        {
+          "name": "macOS",
+          "count": 4
+        }
+      ],
       "sizes": [],
-      "languages": []
+      "languages": [
+        {
+          "name": "English",
+          "count": 4
+        }
+      ],
+      "regions": []
     }
   },
   "page_series": [
@@ -39335,10 +40483,10 @@
         },
         {
           "date": "2026-12-15",
-          "views": 0
+          "views": 1
         }
       ],
-      "count": 596
+      "count": 597
     },
     {
       "path": "/research",
@@ -40598,10 +41746,10 @@
         },
         {
           "date": "2026-12-15",
-          "views": 0
+          "views": 1
         }
       ],
-      "count": 128
+      "count": 129
     },
     {
       "path": "/publications",
@@ -41861,10 +43009,10 @@
         },
         {
           "date": "2026-12-15",
-          "views": 0
+          "views": 1
         }
       ],
-      "count": 174
+      "count": 175
     },
     {
       "path": "/software",
@@ -47823,7 +48971,7 @@
     "data_retention_days": 0
   },
   "totals": {
-    "pageviews": 1913,
+    "pageviews": 1917,
     "visitors": null
   },
   "pages": [
@@ -47832,11 +48980,11 @@
       "title": "Home | Huseyin Ugur Yildiz",
       "path_id": 80749188,
       "event": false,
-      "count": 596,
+      "count": 597,
       "refs": [
         {
           "name": "Google",
-          "count": 80
+          "count": 81
         },
         {
           "name": "www.linkedin.com",
@@ -47861,7 +49009,7 @@
       "title": "Publications | Huseyin Ugur Yildiz",
       "path_id": 80750273,
       "event": false,
-      "count": 174,
+      "count": 175,
       "refs": [
         {
           "name": "huguryildiz.com",
@@ -47873,7 +49021,7 @@
         },
         {
           "name": "huguryildiz.com/research",
-          "count": 23
+          "count": 24
         },
         {
           "name": "huguryildiz.github.io/research",
@@ -47919,11 +49067,11 @@
       "title": "Research | Huseyin Ugur Yildiz",
       "path_id": 80750374,
       "event": false,
-      "count": 128,
+      "count": 129,
       "refs": [
         {
           "name": "huguryildiz.com",
-          "count": 40
+          "count": 41
         },
         {
           "name": "huguryildiz.com/publications",
@@ -48106,6 +49254,13 @@
       "count": 8
     },
     {
+      "path": "/writing/ai-assisted-proof-derivative-free-optimization",
+      "title": "A 30-year gap in derivative-free convex optimization, closed with AI assistance and verified in Lean 4 | Huseyin Ugur Yildiz",
+      "path_id": 97138454,
+      "event": false,
+      "count": 6
+    },
+    {
       "path": "/writing/ai-second-brain-can-remember-everything-and-still-be-wrong",
       "title": "An AI second brain can remember everything and still be wrong | Huseyin Ugur Yildiz",
       "path_id": 99994300,
@@ -48130,13 +49285,6 @@
       "path": "/terms",
       "title": "Terms and Privacy Policy | Huseyin Ugur Yildiz",
       "path_id": 96451161,
-      "event": false,
-      "count": 5
-    },
-    {
-      "path": "/writing/ai-assisted-proof-derivative-free-optimization",
-      "title": "A 30-year gap in derivative-free convex optimization, closed with AI assistance and verified in Lean 4 | Huseyin Ugur Yildiz",
-      "path_id": 97138454,
       "event": false,
       "count": 5
     },
@@ -48269,7 +49417,7 @@
     {
       "code": "US",
       "name": "United States",
-      "count": 368
+      "count": 372
     },
     {
       "code": "GB",
@@ -48610,7 +49758,7 @@
   "referrers": [
     {
       "name": "Google",
-      "count": 431
+      "count": 433
     },
     {
       "name": "www.linkedin.com",
@@ -48700,7 +49848,7 @@
   "browsers": [
     {
       "name": "Chrome",
-      "count": 1233
+      "count": 1236
     },
     {
       "name": "Safari",
@@ -48708,7 +49856,7 @@
     },
     {
       "name": "Firefox",
-      "count": 55
+      "count": 56
     },
     {
       "name": "Edge",
@@ -48718,7 +49866,7 @@
   "systems": [
     {
       "name": "macOS",
-      "count": 578
+      "count": 582
     },
     {
       "name": "Windows",
