@@ -1,10 +1,10 @@
 {
   "schema": 3,
   "report_timezone": "UTC",
-  "updated": "2026-12-14T18:48:10Z",
+  "updated": "2026-12-15T00:19:46Z",
   "range": {
     "start": "2026-02-05",
-    "end": "2026-12-14"
+    "end": "2026-12-15"
   },
   "window_order": [
     "today",
@@ -18,6 +18,57 @@
   "windows": {
     "today": {
       "label": "Today",
+      "start": "2026-12-15",
+      "end": "2026-12-15",
+      "pageviews": 0,
+      "pages_total": 0,
+      "pages": [],
+      "events_total": 0,
+      "events": [],
+      "hourly": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "countries": [],
+      "countries_total": 0,
+      "referrers": [],
+      "referrers_total": 0,
+      "browsers": [],
+      "browsers_total": 0,
+      "systems": [],
+      "systems_total": 0,
+      "sizes": [],
+      "sizes_total": 0,
+      "languages": [],
+      "languages_total": 0,
+      "regions": [],
+      "regions_total": 0,
+      "regions_unmatched": []
+    },
+    "yesterday": {
+      "label": "Yesterday",
       "start": "2026-12-14",
       "end": "2026-12-14",
       "pageviews": 7,
@@ -191,232 +242,11 @@
       "regions_total": 0,
       "regions_unmatched": []
     },
-    "yesterday": {
-      "label": "Yesterday",
-      "start": "2026-12-13",
-      "end": "2026-12-13",
-      "pageviews": 11,
-      "pages_total": 8,
-      "pages": [
-        {
-          "path": "/software",
-          "title": "Software – Hüseyin Uğur Yıldız | Huseyin Ugur Yildiz",
-          "path_id": 109093284,
-          "event": false,
-          "count": 3,
-          "refs": [
-            {
-              "name": "huguryildiz.com",
-              "count": 2
-            }
-          ]
-        },
-        {
-          "path": "/",
-          "title": "Home | Huseyin Ugur Yildiz",
-          "path_id": 80749188,
-          "event": false,
-          "count": 2
-        },
-        {
-          "path": "/writing",
-          "title": "Writing | Huseyin Ugur Yildiz",
-          "path_id": 96360100,
-          "event": false,
-          "count": 1
-        },
-        {
-          "path": "/writing/local-first-latex-workflow",
-          "title": "Still uploading your .tex files to Overleaf’s servers? | Huseyin Ugur Yildiz",
-          "path_id": 98713527,
-          "event": false,
-          "count": 1
-        },
-        {
-          "path": "/writing/claude-watermark-academic-misconduct",
-          "title": "Would you fail a student based on a Claude watermark alone? | Huseyin Ugur Yildiz",
-          "path_id": 106047814,
-          "event": false,
-          "count": 1,
-          "refs": [
-            {
-              "name": "www.ecosia.org",
-              "count": 1
-            }
-          ]
-        },
-        {
-          "path": "/stats",
-          "title": "Site Stats | Huseyin Ugur Yildiz",
-          "path_id": 95945764,
-          "event": false,
-          "count": 1
-        },
-        {
-          "path": "/writing/perplexity-as-ai-safety-threshold",
-          "title": "Perplexity as an AI safety threshold: a good thermometer, not yet a thermostat | Huseyin Ugur Yildiz",
-          "path_id": 130737928,
-          "event": false,
-          "count": 1,
-          "refs": [
-            {
-              "name": "huguryildiz.com/writing",
-              "count": 1
-            }
-          ]
-        },
-        {
-          "path": "/software/wsn",
-          "title": "Wireless sensor network simulator – Hüseyin Uğur Yıldız",
-          "path_id": 135481753,
-          "event": false,
-          "count": 1,
-          "refs": [
-            {
-              "name": "huguryildiz.com/software",
-              "count": 1
-            }
-          ]
-        }
-      ],
-      "events_total": 4,
-      "events": [
-        {
-          "path": "outbound/claude.ai/artifact/JDwwKDwNx92eDGGVhte8RS",
-          "title": "Underwater Channel and Energy Models · 35 slidesOpen slides (opens in a new tab) (/software/)",
-          "path_id": 135566844,
-          "event": true,
-          "count": 1
-        },
-        {
-          "path": "outbound/claude.ai/u/huguryildiz",
-          "title": "Claude (external) (/)",
-          "path_id": 135566272,
-          "event": true,
-          "count": 1
-        },
-        {
-          "path": "outbound/openai.com/index/perplexity-and-intelligence/",
-          "title": "Perplexity and intelligence (/writing/perplexity-as-ai-safety-threshold/)",
-          "path_id": 135481901,
-          "event": true,
-          "count": 1
-        },
-        {
-          "path": "outbound/claudeprism.delibae.dev/",
-          "title": "ClaudePrism (/writing/local-first-latex-workflow/)",
-          "path_id": 135396531,
-          "event": true,
-          "count": 1
-        }
-      ],
-      "hourly": [
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        1,
-        1,
-        0,
-        0,
-        0,
-        1,
-        5,
-        0,
-        0,
-        0,
-        0,
-        1,
-        2,
-        0,
-        0
-      ],
-      "countries": [
-        {
-          "code": "TR",
-          "name": "Turkey",
-          "count": 9
-        },
-        {
-          "code": "DE",
-          "name": "Germany",
-          "count": 1
-        },
-        {
-          "code": "GB",
-          "name": "United Kingdom",
-          "count": 1
-        }
-      ],
-      "countries_total": 3,
-      "referrers": [
-        {
-          "name": "Google",
-          "count": 1
-        },
-        {
-          "name": "www.ecosia.org",
-          "count": 1
-        }
-      ],
-      "referrers_total": 2,
-      "browsers": [
-        {
-          "name": "Safari",
-          "count": 7
-        },
-        {
-          "name": "Chrome",
-          "count": 3
-        },
-        {
-          "name": "Firefox",
-          "count": 1
-        }
-      ],
-      "browsers_total": 3,
-      "systems": [
-        {
-          "name": "iOS",
-          "count": 7
-        },
-        {
-          "name": "Windows",
-          "count": 2
-        },
-        {
-          "name": "macOS",
-          "count": 2
-        }
-      ],
-      "systems_total": 3,
-      "sizes": [],
-      "sizes_total": 0,
-      "languages": [
-        {
-          "name": "English",
-          "count": 10
-        },
-        {
-          "name": "German",
-          "count": 1
-        }
-      ],
-      "languages_total": 2,
-      "regions": [],
-      "regions_total": 0,
-      "regions_unmatched": []
-    },
     "7d": {
       "label": "Last 7 days",
-      "start": "2026-12-08",
-      "end": "2026-12-14",
-      "pageviews": 70,
+      "start": "2026-12-09",
+      "end": "2026-12-15",
+      "pageviews": 61,
       "pages_total": 24,
       "pages": [
         {
@@ -441,7 +271,7 @@
           "title": "Would you fail a student based on a Claude watermark alone? | Huseyin Ugur Yildiz",
           "path_id": 106047814,
           "event": false,
-          "count": 7,
+          "count": 6,
           "refs": [
             {
               "name": "Google",
@@ -471,11 +301,28 @@
           ]
         },
         {
+          "path": "/cv",
+          "title": "Curriculum Vitae | Huseyin Ugur Yildiz",
+          "path_id": 80749912,
+          "event": false,
+          "count": 3,
+          "refs": [
+            {
+              "name": "huguryildiz.com",
+              "count": 1
+            },
+            {
+              "name": "huguryildiz.com/service",
+              "count": 1
+            }
+          ]
+        },
+        {
           "path": "/writing",
           "title": "Writing | Huseyin Ugur Yildiz",
           "path_id": 96360100,
           "event": false,
-          "count": 4,
+          "count": 3,
           "refs": [
             {
               "name": "huguryildiz.com",
@@ -486,69 +333,6 @@
               "count": 1
             }
           ]
-        },
-        {
-          "path": "/writing/arxivisual-interactive-research-papers",
-          "title": "arXivisual: interactive visual explanations for research papers | Huseyin Ugur Yildiz",
-          "path_id": 106826525,
-          "event": false,
-          "count": 3
-        },
-        {
-          "path": "/service",
-          "title": "Service | Huseyin Ugur Yildiz",
-          "path_id": 80843167,
-          "event": false,
-          "count": 3
-        },
-        {
-          "path": "/writing/perplexity-as-ai-safety-threshold",
-          "title": "Perplexity as an AI safety threshold: a good thermometer, not yet a thermostat | Huseyin Ugur Yildiz",
-          "path_id": 130737928,
-          "event": false,
-          "count": 3,
-          "refs": [
-            {
-              "name": "Google",
-              "count": 1
-            },
-            {
-              "name": "ucs-widget.corp.google.com",
-              "count": 1
-            },
-            {
-              "name": "huguryildiz.com/writing",
-              "count": 1
-            }
-          ]
-        },
-        {
-          "path": "/cv",
-          "title": "Curriculum Vitae | Huseyin Ugur Yildiz",
-          "path_id": 80749912,
-          "event": false,
-          "count": 3
-        },
-        {
-          "path": "/students",
-          "title": "Students | Huseyin Ugur Yildiz",
-          "path_id": 80840367,
-          "event": false,
-          "count": 2
-        },
-        {
-          "path": "/writing/openai-math-release-citations-withdrawals",
-          "title": "OpenAI’s 722 mathematics manuscripts: citations, withdrawals, and proof dependencies | Huseyin Ugur Yildiz",
-          "path_id": 112277958,
-          "event": false,
-          "count": 2
-        },
-        {
-          "path": "/writing/frontierphysics-ai-agents-physics-research",
-          "title": "Can AI agents do physics research end to end? FrontierPhysics says not yet | Huseyin Ugur Yildiz",
-          "path_id": 132527602,
-          "event": false,
-          "count": 2
         },
         {
           "path": "/research",
@@ -579,6 +363,20 @@
           "count": 2
         },
         {
+          "path": "/writing/arxivisual-interactive-research-papers",
+          "title": "arXivisual: interactive visual explanations for research papers | Huseyin Ugur Yildiz",
+          "path_id": 106826525,
+          "event": false,
+          "count": 2
+        },
+        {
+          "path": "/service",
+          "title": "Service | Huseyin Ugur Yildiz",
+          "path_id": 80843167,
+          "event": false,
+          "count": 2
+        },
+        {
           "path": "/writing/ieee-twc-submission-cap",
           "title": "An academic rate limiter: IEEE TWC now caps authors at 36 new manuscripts a year | Huseyin Ugur Yildiz",
           "path_id": 96633631,
@@ -598,6 +396,27 @@
           "path_id": 95945764,
           "event": false,
           "count": 2
+        },
+        {
+          "path": "/students",
+          "title": "Students | Huseyin Ugur Yildiz",
+          "path_id": 80840367,
+          "event": false,
+          "count": 1
+        },
+        {
+          "path": "/writing/openai-math-release-citations-withdrawals",
+          "title": "OpenAI’s 722 mathematics manuscripts: citations, withdrawals, and proof dependencies | Huseyin Ugur Yildiz",
+          "path_id": 112277958,
+          "event": false,
+          "count": 1
+        },
+        {
+          "path": "/writing/frontierphysics-ai-agents-physics-research",
+          "title": "Can AI agents do physics research end to end? FrontierPhysics says not yet | Huseyin Ugur Yildiz",
+          "path_id": 132527602,
+          "event": false,
+          "count": 1
         },
         {
           "path": "/writing/google-antigravity-science-program",
@@ -624,6 +443,13 @@
           "path": "/writing/local-first-latex-workflow",
           "title": "Still uploading your .tex files to Overleaf’s servers? | Huseyin Ugur Yildiz",
           "path_id": 98713527,
+          "event": false,
+          "count": 1
+        },
+        {
+          "path": "/writing/perplexity-as-ai-safety-threshold",
+          "title": "Perplexity as an AI safety threshold: a good thermometer, not yet a thermostat | Huseyin Ugur Yildiz",
+          "path_id": 130737928,
           "event": false,
           "count": 1
         },
@@ -698,27 +524,27 @@
         10,
         0,
         0,
-        3,
+        2,
         1,
         2,
         3,
         4,
         1,
         1,
-        4,
-        2,
-        2,
+        3,
+        1,
+        0,
         1,
         1,
         9,
+        1,
         2,
-        3,
         5,
-        3,
+        2,
         4,
         6,
         1,
-        2
+        1
       ],
       "countries": [
         {
@@ -729,21 +555,11 @@
         {
           "code": "US",
           "name": "United States",
-          "count": 17
+          "count": 15
         },
         {
           "code": "SG",
           "name": "Singapore",
-          "count": 5
-        },
-        {
-          "code": "GB",
-          "name": "United Kingdom",
-          "count": 4
-        },
-        {
-          "code": "DE",
-          "name": "Germany",
           "count": 3
         },
         {
@@ -752,9 +568,9 @@
           "count": 2
         },
         {
-          "code": "SE",
-          "name": "Sweden",
-          "count": 1
+          "code": "DE",
+          "name": "Germany",
+          "count": 2
         },
         {
           "code": "IL",
@@ -802,39 +618,40 @@
           "count": 1
         },
         {
+          "code": "GB",
+          "name": "United Kingdom",
+          "count": 1
+        },
+        {
           "code": "BR",
           "name": "Brazil",
           "count": 1
         }
       ],
-      "countries_total": 17,
+      "countries_total": 16,
       "referrers": [
         {
           "name": "Google",
-          "count": 20
+          "count": 17
         },
         {
           "name": "com.linkedin.android",
           "count": 2
         },
         {
-          "name": "ucs-widget.corp.google.com",
-          "count": 1
-        },
-        {
           "name": "www.ecosia.org",
           "count": 1
         }
       ],
-      "referrers_total": 4,
+      "referrers_total": 3,
       "browsers": [
         {
           "name": "Chrome",
-          "count": 39
+          "count": 33
         },
         {
           "name": "Safari",
-          "count": 27
+          "count": 24
         },
         {
           "name": "Firefox",
@@ -845,15 +662,15 @@
       "systems": [
         {
           "name": "iOS",
-          "count": 21
-        },
-        {
-          "name": "macOS",
           "count": 19
         },
         {
+          "name": "macOS",
+          "count": 17
+        },
+        {
           "name": "Windows",
-          "count": 18
+          "count": 15
         },
         {
           "name": "Android",
@@ -861,28 +678,24 @@
         },
         {
           "name": "Linux",
-          "count": 4
-        },
-        {
-          "name": "Chrome OS",
-          "count": 1
+          "count": 3
         }
       ],
-      "systems_total": 6,
+      "systems_total": 5,
       "sizes": [],
       "sizes_total": 0,
       "languages": [
         {
           "name": "English",
-          "count": 61
-        },
-        {
-          "name": "German",
-          "count": 3
+          "count": 53
         },
         {
           "name": "Turkish",
           "count": 3
+        },
+        {
+          "name": "German",
+          "count": 2
         },
         {
           "name": "Modern Greek (1453-)",
@@ -919,17 +732,17 @@
     },
     "30d": {
       "label": "Last 30 days",
-      "start": "2026-11-15",
-      "end": "2026-12-14",
-      "pageviews": 316,
-      "pages_total": 34,
+      "start": "2026-11-16",
+      "end": "2026-12-15",
+      "pageviews": 302,
+      "pages_total": 33,
       "pages": [
         {
           "path": "/",
           "title": "Home | Huseyin Ugur Yildiz",
           "path_id": 80749188,
           "event": false,
-          "count": 43,
+          "count": 42,
           "refs": [
             {
               "name": "Google",
@@ -971,11 +784,11 @@
           "title": "ICLR 2027 registrations and the peer-review workload | Huseyin Ugur Yildiz",
           "path_id": 116031638,
           "event": false,
-          "count": 34,
+          "count": 32,
           "refs": [
             {
               "name": "Google",
-              "count": 26
+              "count": 24
             }
           ]
         },
@@ -997,73 +810,59 @@
           ]
         },
         {
-          "path": "/publications",
-          "title": "Publications | Huseyin Ugur Yildiz",
-          "path_id": 80750273,
+          "path": "/writing",
+          "title": "Writing | Huseyin Ugur Yildiz",
+          "path_id": 96360100,
           "event": false,
-          "count": 16,
+          "count": 14,
           "refs": [
-            {
-              "name": "huguryildiz.com/research",
-              "count": 4
-            },
             {
               "name": "huguryildiz.com",
               "count": 3
             },
             {
-              "name": "huguryildiz.com/service",
+              "name": "huguryildiz.com/software",
+              "count": 3
+            },
+            {
+              "name": "huguryildiz.com/teaching",
               "count": 1
             },
             {
-              "name": "huguryildiz.com/cv",
+              "name": "huguryildiz.com/publications",
               "count": 1
             },
             {
-              "name": "huguryildiz.com/writing",
+              "name": "huguryildiz.com/writing/ai-second-brain-can-remember-everything-and-still-be-wrong",
               "count": 1
             }
           ]
         },
         {
-          "path": "/writing",
-          "title": "Writing | Huseyin Ugur Yildiz",
-          "path_id": 96360100,
+          "path": "/publications",
+          "title": "Publications | Huseyin Ugur Yildiz",
+          "path_id": 80750273,
           "event": false,
-          "count": 15
+          "count": 14
         },
         {
           "path": "/cv",
           "title": "Curriculum Vitae | Huseyin Ugur Yildiz",
           "path_id": 80749912,
           "event": false,
-          "count": 13
+          "count": 12
         },
         {
           "path": "/teaching",
           "title": "Huseyin Ugur Yildiz",
           "path_id": 80750338,
           "event": false,
-          "count": 11
+          "count": 10
         },
         {
           "path": "/software",
           "title": "Software – Hüseyin Uğur Yıldız | Huseyin Ugur Yildiz",
           "path_id": 109093284,
-          "event": false,
-          "count": 11
-        },
-        {
-          "path": "/research",
-          "title": "Research | Huseyin Ugur Yildiz",
-          "path_id": 80750374,
-          "event": false,
-          "count": 10
-        },
-        {
-          "path": "/students",
-          "title": "Students | Huseyin Ugur Yildiz",
-          "path_id": 80840367,
           "event": false,
           "count": 10
         },
@@ -1072,7 +871,21 @@
           "title": "Service | Huseyin Ugur Yildiz",
           "path_id": 80843167,
           "event": false,
-          "count": 10
+          "count": 9
+        },
+        {
+          "path": "/research",
+          "title": "Research | Huseyin Ugur Yildiz",
+          "path_id": 80750374,
+          "event": false,
+          "count": 9
+        },
+        {
+          "path": "/students",
+          "title": "Students | Huseyin Ugur Yildiz",
+          "path_id": 80840367,
+          "event": false,
+          "count": 9
         },
         {
           "path": "/writing/local-first-latex-workflow",
@@ -1145,13 +958,6 @@
           "count": 4
         },
         {
-          "path": "/stats",
-          "title": "Site Stats | Huseyin Ugur Yildiz",
-          "path_id": 95945764,
-          "event": false,
-          "count": 3
-        },
-        {
           "path": "/writing/asd-ste100-controlled-english-for-llms",
           "title": "Andrej Karpathy on LLMs and ASD-STE100 controlled English | Huseyin Ugur Yildiz",
           "path_id": 110726689,
@@ -1180,11 +986,11 @@
           "count": 2
         },
         {
-          "path": "/writing/internet-of-algae-lab",
-          "title": "The Internet of Algae: modelling communication across four signaling channels | Huseyin Ugur Yildiz",
-          "path_id": 106190485,
+          "path": "/stats",
+          "title": "Site Stats | Huseyin Ugur Yildiz",
+          "path_id": 95945764,
           "event": false,
-          "count": 1
+          "count": 2
         },
         {
           "path": "/writing/research-graph-provenance",
@@ -1290,17 +1096,17 @@
       ],
       "hourly": [
         14,
-        25,
+        15,
         13,
         13,
-        7,
+        6,
         8,
         10,
         9,
-        13,
+        12,
         4,
         11,
-        18,
+        17,
         8,
         9,
         9,
@@ -1312,18 +1118,18 @@
         18,
         18,
         5,
-        19
+        18
       ],
       "countries": [
         {
           "code": "US",
           "name": "United States",
-          "count": 106
+          "count": 103
         },
         {
           "code": "TR",
           "name": "Turkey",
-          "count": 52
+          "count": 42
         },
         {
           "code": "IN",
@@ -1456,11 +1262,6 @@
           "count": 2
         },
         {
-          "code": "UA",
-          "name": "Ukraine",
-          "count": 1
-        },
-        {
           "code": "TH",
           "name": "Thailand",
           "count": 1
@@ -1511,11 +1312,11 @@
           "count": 1
         }
       ],
-      "countries_total": 39,
+      "countries_total": 38,
       "referrers": [
         {
           "name": "Google",
-          "count": 121
+          "count": 119
         },
         {
           "name": "com.linkedin.android",
@@ -1558,11 +1359,11 @@
       "browsers": [
         {
           "name": "Chrome",
-          "count": 229
+          "count": 216
         },
         {
           "name": "Safari",
-          "count": 68
+          "count": 67
         },
         {
           "name": "Firefox",
@@ -1573,11 +1374,11 @@
       "systems": [
         {
           "name": "Windows",
-          "count": 120
+          "count": 118
         },
         {
           "name": "macOS",
-          "count": 100
+          "count": 89
         },
         {
           "name": "iOS",
@@ -1585,7 +1386,7 @@
         },
         {
           "name": "Linux",
-          "count": 27
+          "count": 26
         },
         {
           "name": "Android",
@@ -1602,7 +1403,7 @@
       "languages": [
         {
           "name": "English",
-          "count": 266
+          "count": 252
         },
         {
           "name": "Korean",
@@ -1680,9 +1481,9 @@
     },
     "90d": {
       "label": "Last 90 days",
-      "start": "2026-09-16",
-      "end": "2026-12-14",
-      "pageviews": 765,
+      "start": "2026-09-17",
+      "end": "2026-12-15",
+      "pageviews": 762,
       "pages_total": 39,
       "pages": [
         {
@@ -1753,7 +1554,7 @@
           "title": "Huseyin Ugur Yildiz",
           "path_id": 80750338,
           "event": false,
-          "count": 49,
+          "count": 47,
           "refs": [
             {
               "name": "Google",
@@ -1814,7 +1615,7 @@
           "title": "Students | Huseyin Ugur Yildiz",
           "path_id": 80840367,
           "event": false,
-          "count": 34
+          "count": 33
         },
         {
           "path": "/writing",
@@ -2109,10 +1910,10 @@
       ],
       "hourly": [
         25,
-        37,
+        36,
         28,
         21,
-        13,
+        12,
         29,
         23,
         39,
@@ -2131,28 +1932,532 @@
         42,
         26,
         33,
-        34
+        33
       ],
-      "countries": [],
-      "countries_total": null,
-      "referrers": [],
-      "referrers_total": null,
-      "browsers": [],
-      "browsers_total": null,
-      "systems": [],
-      "systems_total": null,
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States",
+          "count": 222
+        },
+        {
+          "code": "TR",
+          "name": "Turkey",
+          "count": 158
+        },
+        {
+          "code": "SG",
+          "name": "Singapore",
+          "count": 44
+        },
+        {
+          "code": "IN",
+          "name": "India",
+          "count": 40
+        },
+        {
+          "code": "KR",
+          "name": "South Korea",
+          "count": 30
+        },
+        {
+          "code": "DE",
+          "name": "Germany",
+          "count": 30
+        },
+        {
+          "code": "GB",
+          "name": "United Kingdom",
+          "count": 28
+        },
+        {
+          "code": "IT",
+          "name": "Italy",
+          "count": 16
+        },
+        {
+          "code": "IL",
+          "name": "Israel",
+          "count": 14
+        },
+        {
+          "code": "AU",
+          "name": "Australia",
+          "count": 11
+        },
+        {
+          "code": "ES",
+          "name": "Spain",
+          "count": 11
+        },
+        {
+          "code": "NL",
+          "name": "Netherlands",
+          "count": 11
+        },
+        {
+          "code": "CA",
+          "name": "Canada",
+          "count": 11
+        },
+        {
+          "code": "SE",
+          "name": "Sweden",
+          "count": 10
+        },
+        {
+          "code": "BR",
+          "name": "Brazil",
+          "count": 9
+        },
+        {
+          "code": "HK",
+          "name": "Hong Kong",
+          "count": 9
+        },
+        {
+          "code": "FR",
+          "name": "France",
+          "count": 9
+        },
+        {
+          "code": "PL",
+          "name": "Poland",
+          "count": 8
+        },
+        {
+          "code": "JP",
+          "name": "Japan",
+          "count": 6
+        },
+        {
+          "code": "CN",
+          "name": "China",
+          "count": 6
+        },
+        {
+          "code": "IR",
+          "name": "Iran",
+          "count": 6
+        },
+        {
+          "code": "CH",
+          "name": "Switzerland",
+          "count": 5
+        },
+        {
+          "code": "CO",
+          "name": "Colombia",
+          "count": 4
+        },
+        {
+          "code": "KZ",
+          "name": "Kazakhstan",
+          "count": 3
+        },
+        {
+          "code": "AE",
+          "name": "United Arab Emirates",
+          "count": 3
+        },
+        {
+          "code": "SA",
+          "name": "Saudi Arabia",
+          "count": 3
+        },
+        {
+          "code": "GR",
+          "name": "Greece",
+          "count": 3
+        },
+        {
+          "code": "TW",
+          "name": "Taiwan",
+          "count": 3
+        },
+        {
+          "code": "BD",
+          "name": "Bangladesh",
+          "count": 3
+        },
+        {
+          "code": "EC",
+          "name": "Ecuador",
+          "count": 3
+        },
+        {
+          "code": "CZ",
+          "name": "Czechia",
+          "count": 3
+        },
+        {
+          "code": "PT",
+          "name": "Portugal",
+          "count": 2
+        },
+        {
+          "code": "RU",
+          "name": "Russia",
+          "count": 2
+        },
+        {
+          "code": "AT",
+          "name": "Austria",
+          "count": 2
+        },
+        {
+          "code": "PE",
+          "name": "Peru",
+          "count": 2
+        },
+        {
+          "code": "PK",
+          "name": "Pakistan",
+          "count": 2
+        },
+        {
+          "code": "TH",
+          "name": "Thailand",
+          "count": 2
+        },
+        {
+          "code": "CL",
+          "name": "Chile",
+          "count": 2
+        },
+        {
+          "code": "IE",
+          "name": "Ireland",
+          "count": 2
+        },
+        {
+          "code": "DK",
+          "name": "Denmark",
+          "count": 2
+        },
+        {
+          "code": "VN",
+          "name": "Vietnam",
+          "count": 2
+        },
+        {
+          "code": "NO",
+          "name": "Norway",
+          "count": 2
+        },
+        {
+          "code": "AR",
+          "name": "Argentina",
+          "count": 2
+        },
+        {
+          "code": "GE",
+          "name": "Georgia",
+          "count": 1
+        },
+        {
+          "code": "ZA",
+          "name": "South Africa",
+          "count": 1
+        },
+        {
+          "code": "CR",
+          "name": "Costa Rica",
+          "count": 1
+        },
+        {
+          "code": "HU",
+          "name": "Hungary",
+          "count": 1
+        },
+        {
+          "code": "LU",
+          "name": "Luxembourg",
+          "count": 1
+        },
+        {
+          "code": "MA",
+          "name": "Morocco",
+          "count": 1
+        },
+        {
+          "code": "SY",
+          "name": "Syria",
+          "count": 1
+        },
+        {
+          "code": "FI",
+          "name": "Finland",
+          "count": 1
+        },
+        {
+          "code": "SN",
+          "name": "Senegal",
+          "count": 1
+        },
+        {
+          "code": "UA",
+          "name": "Ukraine",
+          "count": 1
+        },
+        {
+          "code": "AM",
+          "name": "Armenia",
+          "count": 1
+        },
+        {
+          "code": "ID",
+          "name": "Indonesia",
+          "count": 1
+        },
+        {
+          "code": "BO",
+          "name": "Bolivia",
+          "count": 1
+        },
+        {
+          "code": "KE",
+          "name": "Kenya",
+          "count": 1
+        },
+        {
+          "code": "MX",
+          "name": "Mexico",
+          "count": 1
+        },
+        {
+          "code": "OM",
+          "name": "Oman",
+          "count": 1
+        }
+      ],
+      "countries_total": 59,
+      "referrers": [
+        {
+          "name": "Google",
+          "count": 291
+        },
+        {
+          "name": "www.linkedin.com",
+          "count": 16
+        },
+        {
+          "name": "scholar.google.com",
+          "count": 6
+        },
+        {
+          "name": "www.bing.com",
+          "count": 6
+        },
+        {
+          "name": "bing.com",
+          "count": 5
+        },
+        {
+          "name": "avesis.tedu.edu.tr",
+          "count": 3
+        },
+        {
+          "name": "github.com",
+          "count": 3
+        },
+        {
+          "name": "scholar.google.com.tr",
+          "count": 3
+        },
+        {
+          "name": "com.linkedin.android",
+          "count": 3
+        },
+        {
+          "name": "www.aocr.org",
+          "count": 3
+        },
+        {
+          "name": "Yandex",
+          "count": 1
+        },
+        {
+          "name": "chatgpt.com",
+          "count": 1
+        },
+        {
+          "name": "duckduckgo.com",
+          "count": 1
+        },
+        {
+          "name": "postcutoff.com",
+          "count": 1
+        },
+        {
+          "name": "localhost:8501",
+          "count": 1
+        },
+        {
+          "name": "scholar.google.co.za",
+          "count": 1
+        },
+        {
+          "name": "gemini.google.com",
+          "count": 1
+        },
+        {
+          "name": "ucs-widget.corp.google.com",
+          "count": 1
+        },
+        {
+          "name": "www.ecosia.org",
+          "count": 1
+        }
+      ],
+      "referrers_total": 19,
+      "browsers": [
+        {
+          "name": "Chrome",
+          "count": 548
+        },
+        {
+          "name": "Safari",
+          "count": 163
+        },
+        {
+          "name": "Firefox",
+          "count": 45
+        }
+      ],
+      "browsers_total": 3,
+      "systems": [
+        {
+          "name": "Windows",
+          "count": 332
+        },
+        {
+          "name": "macOS",
+          "count": 209
+        },
+        {
+          "name": "iOS",
+          "count": 98
+        },
+        {
+          "name": "Linux",
+          "count": 66
+        },
+        {
+          "name": "Android",
+          "count": 50
+        },
+        {
+          "name": "Chrome OS",
+          "count": 2
+        },
+        {
+          "name": "Windows Phone",
+          "count": 1
+        }
+      ],
+      "systems_total": 7,
       "sizes": [],
-      "sizes_total": null,
-      "languages": [],
-      "languages_total": null,
+      "sizes_total": 0,
+      "languages": [
+        {
+          "name": "English",
+          "count": 579
+        },
+        {
+          "name": "Turkish",
+          "count": 79
+        },
+        {
+          "name": "Korean",
+          "count": 19
+        },
+        {
+          "name": "Italian",
+          "count": 13
+        },
+        {
+          "name": "Chinese",
+          "count": 10
+        },
+        {
+          "name": "German",
+          "count": 10
+        },
+        {
+          "name": "French",
+          "count": 9
+        },
+        {
+          "name": "Spanish",
+          "count": 8
+        },
+        {
+          "name": "Russian",
+          "count": 7
+        },
+        {
+          "name": "Portuguese",
+          "count": 6
+        },
+        {
+          "name": "Swedish",
+          "count": 4
+        },
+        {
+          "name": "Polish",
+          "count": 4
+        },
+        {
+          "name": "Japanese",
+          "count": 3
+        },
+        {
+          "name": "Modern Greek (1453-)",
+          "count": 2
+        },
+        {
+          "name": "Danish",
+          "count": 2
+        },
+        {
+          "name": "Kazakh",
+          "count": 1
+        },
+        {
+          "name": "Hungarian",
+          "count": 1
+        },
+        {
+          "name": "Arabic",
+          "count": 1
+        },
+        {
+          "name": "Thai",
+          "count": 1
+        },
+        {
+          "name": "Vietnamese",
+          "count": 1
+        },
+        {
+          "name": "Norwegian Bokmål",
+          "count": 1
+        },
+        {
+          "name": "(unknown)",
+          "count": 1
+        }
+      ],
+      "languages_total": 22,
       "regions": [],
       "regions_total": 0,
       "regions_unmatched": []
     },
     "12m": {
       "label": "Last 12 months",
-      "start": "2025-12-15",
-      "end": "2026-12-14",
+      "start": "2025-12-16",
+      "end": "2026-12-15",
       "pageviews": 1913,
       "pages_total": 46,
       "pages": [
@@ -2721,7 +3026,7 @@
     "all": {
       "label": "All time",
       "start": "2019-01-01",
-      "end": "2026-12-14",
+      "end": "2026-12-15",
       "pageviews": 1913,
       "pages_total": 46,
       "pages": [
@@ -4540,6 +4845,10 @@
     {
       "date": "2026-12-14",
       "views": 7
+    },
+    {
+      "date": "2026-12-15",
+      "views": 0
     }
   ],
   "daily_breakdowns": {
@@ -15719,6 +16028,55 @@
         0,
         0,
         0
+      ],
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States",
+          "count": 2
+        },
+        {
+          "code": "SG",
+          "name": "Singapore",
+          "count": 1
+        }
+      ],
+      "referrers": [
+        {
+          "name": "chatgpt.com",
+          "count": 1
+        }
+      ],
+      "browsers": [
+        {
+          "name": "Chrome",
+          "count": 3
+        }
+      ],
+      "systems": [
+        {
+          "name": "Linux",
+          "count": 1
+        },
+        {
+          "name": "macOS",
+          "count": 1
+        },
+        {
+          "name": "Windows",
+          "count": 1
+        }
+      ],
+      "sizes": [],
+      "languages": [
+        {
+          "name": "English",
+          "count": 2
+        },
+        {
+          "name": "Chinese",
+          "count": 1
+        }
       ]
     },
     "2026-09-09": {
@@ -15929,6 +16287,63 @@
         0,
         0,
         0
+      ],
+      "countries": [
+        {
+          "code": "TR",
+          "name": "Turkey",
+          "count": 3
+        },
+        {
+          "code": "US",
+          "name": "United States",
+          "count": 1
+        }
+      ],
+      "referrers": [
+        {
+          "name": "Google",
+          "count": 1
+        }
+      ],
+      "browsers": [
+        {
+          "name": "Chrome",
+          "count": 2
+        },
+        {
+          "name": "Firefox",
+          "count": 1
+        },
+        {
+          "name": "Safari",
+          "count": 1
+        }
+      ],
+      "systems": [
+        {
+          "name": "Android",
+          "count": 1
+        },
+        {
+          "name": "iOS",
+          "count": 1
+        },
+        {
+          "name": "Linux",
+          "count": 1
+        },
+        {
+          "name": "Windows",
+          "count": 1
+        }
+      ],
+      "sizes": [],
+      "languages": [
+        {
+          "name": "English",
+          "count": 4
+        }
       ]
     },
     "2026-09-12": {
@@ -15975,6 +16390,60 @@
         0,
         0,
         0
+      ],
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States",
+          "count": 2
+        },
+        {
+          "code": "NL",
+          "name": "Netherlands",
+          "count": 1
+        },
+        {
+          "code": "NO",
+          "name": "Norway",
+          "count": 1
+        }
+      ],
+      "referrers": [
+        {
+          "name": "chatgpt.com",
+          "count": 1
+        }
+      ],
+      "browsers": [
+        {
+          "name": "Chrome",
+          "count": 3
+        },
+        {
+          "name": "Safari",
+          "count": 1
+        }
+      ],
+      "systems": [
+        {
+          "name": "macOS",
+          "count": 2
+        },
+        {
+          "name": "iOS",
+          "count": 1
+        },
+        {
+          "name": "Windows",
+          "count": 1
+        }
+      ],
+      "sizes": [],
+      "languages": [
+        {
+          "name": "English",
+          "count": 4
+        }
       ]
     },
     "2026-09-13": {
@@ -16028,6 +16497,72 @@
         0,
         0,
         0
+      ],
+      "countries": [
+        {
+          "code": "TR",
+          "name": "Turkey",
+          "count": 2
+        },
+        {
+          "code": "KZ",
+          "name": "Kazakhstan",
+          "count": 1
+        },
+        {
+          "code": "SG",
+          "name": "Singapore",
+          "count": 1
+        }
+      ],
+      "referrers": [
+        {
+          "name": "Google",
+          "count": 1
+        },
+        {
+          "name": "www.linkedin.com",
+          "count": 1
+        }
+      ],
+      "browsers": [
+        {
+          "name": "Chrome",
+          "count": 2
+        },
+        {
+          "name": "Safari",
+          "count": 2
+        }
+      ],
+      "systems": [
+        {
+          "name": "iOS",
+          "count": 2
+        },
+        {
+          "name": "Android",
+          "count": 1
+        },
+        {
+          "name": "Windows",
+          "count": 1
+        }
+      ],
+      "sizes": [],
+      "languages": [
+        {
+          "name": "Turkish",
+          "count": 2
+        },
+        {
+          "name": "English",
+          "count": 1
+        },
+        {
+          "name": "Russian",
+          "count": 1
+        }
       ]
     },
     "2026-09-14": {
@@ -16123,6 +16658,65 @@
         0,
         0,
         0
+      ],
+      "countries": [
+        {
+          "code": "FR",
+          "name": "France",
+          "count": 5
+        },
+        {
+          "code": "US",
+          "name": "United States",
+          "count": 3
+        },
+        {
+          "code": "CN",
+          "name": "China",
+          "count": 1
+        },
+        {
+          "code": "SG",
+          "name": "Singapore",
+          "count": 1
+        }
+      ],
+      "referrers": [
+        {
+          "name": "chatgpt.com",
+          "count": 1
+        }
+      ],
+      "browsers": [
+        {
+          "name": "Chrome",
+          "count": 9
+        },
+        {
+          "name": "Safari",
+          "count": 1
+        }
+      ],
+      "systems": [
+        {
+          "name": "Windows",
+          "count": 8
+        },
+        {
+          "name": "macOS",
+          "count": 2
+        }
+      ],
+      "sizes": [],
+      "languages": [
+        {
+          "name": "English",
+          "count": 5
+        },
+        {
+          "name": "French",
+          "count": 5
+        }
       ]
     },
     "2026-09-15": {
@@ -16191,6 +16785,47 @@
         0,
         0,
         0
+      ],
+      "countries": [
+        {
+          "code": "TR",
+          "name": "Turkey",
+          "count": 3
+        },
+        {
+          "code": "US",
+          "name": "United States",
+          "count": 1
+        }
+      ],
+      "referrers": [
+        {
+          "name": "www.linkedin.com",
+          "count": 1
+        }
+      ],
+      "browsers": [
+        {
+          "name": "Chrome",
+          "count": 4
+        }
+      ],
+      "systems": [
+        {
+          "name": "Windows",
+          "count": 4
+        }
+      ],
+      "sizes": [],
+      "languages": [
+        {
+          "name": "Turkish",
+          "count": 3
+        },
+        {
+          "name": "English",
+          "count": 1
+        }
       ]
     },
     "2026-09-16": {
@@ -16237,6 +16872,38 @@
         0,
         0,
         1
+      ],
+      "countries": [
+        {
+          "code": "SG",
+          "name": "Singapore",
+          "count": 2
+        },
+        {
+          "code": "CN",
+          "name": "China",
+          "count": 1
+        }
+      ],
+      "referrers": [],
+      "browsers": [
+        {
+          "name": "Chrome",
+          "count": 3
+        }
+      ],
+      "systems": [
+        {
+          "name": "Windows",
+          "count": 3
+        }
+      ],
+      "sizes": [],
+      "languages": [
+        {
+          "name": "English",
+          "count": 3
+        }
       ]
     },
     "2026-09-17": {
@@ -16283,6 +16950,55 @@
         0,
         0,
         0
+      ],
+      "countries": [
+        {
+          "code": "AU",
+          "name": "Australia",
+          "count": 1
+        },
+        {
+          "code": "GE",
+          "name": "Georgia",
+          "count": 1
+        }
+      ],
+      "referrers": [
+        {
+          "name": "Google",
+          "count": 1
+        }
+      ],
+      "browsers": [
+        {
+          "name": "Chrome",
+          "count": 1
+        },
+        {
+          "name": "Firefox",
+          "count": 1
+        }
+      ],
+      "systems": [
+        {
+          "name": "Android",
+          "count": 1
+        },
+        {
+          "name": "macOS",
+          "count": 1
+        }
+      ],
+      "sizes": [],
+      "languages": [
+        {
+          "name": "English",
+          "count": 1
+        },
+        {
+          "name": "Russian",
+          "count": 1
+        }
       ]
     },
     "2026-09-18": {
@@ -16359,6 +17075,33 @@
         0,
         0,
         0
+      ],
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States",
+          "count": 1
+        }
+      ],
+      "referrers": [],
+      "browsers": [
+        {
+          "name": "Chrome",
+          "count": 1
+        }
+      ],
+      "systems": [
+        {
+          "name": "Windows",
+          "count": 1
+        }
+      ],
+      "sizes": [],
+      "languages": [
+        {
+          "name": "English",
+          "count": 1
+        }
       ]
     },
     "2026-09-20": {
@@ -16412,6 +17155,82 @@
         0,
         0,
         0
+      ],
+      "countries": [
+        {
+          "code": "KZ",
+          "name": "Kazakhstan",
+          "count": 1
+        },
+        {
+          "code": "PT",
+          "name": "Portugal",
+          "count": 1
+        },
+        {
+          "code": "RU",
+          "name": "Russia",
+          "count": 1
+        },
+        {
+          "code": "SG",
+          "name": "Singapore",
+          "count": 1
+        },
+        {
+          "code": "TR",
+          "name": "Turkey",
+          "count": 1
+        }
+      ],
+      "referrers": [
+        {
+          "name": "Google",
+          "count": 1
+        }
+      ],
+      "browsers": [
+        {
+          "name": "Chrome",
+          "count": 4
+        },
+        {
+          "name": "Safari",
+          "count": 1
+        }
+      ],
+      "systems": [
+        {
+          "name": "Windows",
+          "count": 3
+        },
+        {
+          "name": "Linux",
+          "count": 1
+        },
+        {
+          "name": "macOS",
+          "count": 1
+        }
+      ],
+      "sizes": [],
+      "languages": [
+        {
+          "name": "English",
+          "count": 2
+        },
+        {
+          "name": "Kazakh",
+          "count": 1
+        },
+        {
+          "name": "Russian",
+          "count": 1
+        },
+        {
+          "name": "Turkish",
+          "count": 1
+        }
       ]
     },
     "2026-09-21": {
@@ -16472,6 +17291,56 @@
         0,
         0,
         0
+      ],
+      "countries": [
+        {
+          "code": "TR",
+          "name": "Turkey",
+          "count": 2
+        },
+        {
+          "code": "GB",
+          "name": "United Kingdom",
+          "count": 1
+        },
+        {
+          "code": "KR",
+          "name": "South Korea",
+          "count": 1
+        }
+      ],
+      "referrers": [
+        {
+          "name": "Google",
+          "count": 1
+        },
+        {
+          "name": "Yandex",
+          "count": 1
+        }
+      ],
+      "browsers": [
+        {
+          "name": "Chrome",
+          "count": 4
+        }
+      ],
+      "systems": [
+        {
+          "name": "Windows",
+          "count": 3
+        },
+        {
+          "name": "Android",
+          "count": 1
+        }
+      ],
+      "sizes": [],
+      "languages": [
+        {
+          "name": "English",
+          "count": 4
+        }
       ]
     },
     "2026-09-22": {
@@ -16533,6 +17402,86 @@
         0,
         0,
         1
+      ],
+      "countries": [
+        {
+          "code": "TR",
+          "name": "Turkey",
+          "count": 1
+        },
+        {
+          "code": "US",
+          "name": "United States",
+          "count": 1
+        },
+        {
+          "code": "IT",
+          "name": "Italy",
+          "count": 1
+        },
+        {
+          "code": "ZA",
+          "name": "South Africa",
+          "count": 1
+        },
+        {
+          "code": "SG",
+          "name": "Singapore",
+          "count": 1
+        }
+      ],
+      "referrers": [
+        {
+          "name": "Google",
+          "count": 2
+        },
+        {
+          "name": "www.linkedin.com",
+          "count": 1
+        }
+      ],
+      "browsers": [
+        {
+          "name": "Chrome",
+          "count": 4
+        },
+        {
+          "name": "Safari",
+          "count": 1
+        }
+      ],
+      "systems": [
+        {
+          "name": "Windows",
+          "count": 2
+        },
+        {
+          "name": "Linux",
+          "count": 1
+        },
+        {
+          "name": "Android",
+          "count": 1
+        },
+        {
+          "name": "iOS",
+          "count": 1
+        }
+      ],
+      "sizes": [],
+      "languages": [
+        {
+          "name": "English",
+          "count": 3
+        },
+        {
+          "name": "Turkish",
+          "count": 1
+        },
+        {
+          "name": "Italian",
+          "count": 1
+        }
       ]
     },
     "2026-09-23": {
@@ -16600,6 +17549,87 @@
         0,
         1,
         0
+      ],
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States",
+          "count": 2
+        },
+        {
+          "code": "AT",
+          "name": "Austria",
+          "count": 1
+        },
+        {
+          "code": "IN",
+          "name": "India",
+          "count": 1
+        },
+        {
+          "code": "KR",
+          "name": "South Korea",
+          "count": 1
+        },
+        {
+          "code": "PE",
+          "name": "Peru",
+          "count": 1
+        },
+        {
+          "code": "PK",
+          "name": "Pakistan",
+          "count": 1
+        }
+      ],
+      "referrers": [
+        {
+          "name": "Google",
+          "count": 4
+        },
+        {
+          "name": "chatgpt.com",
+          "count": 1
+        }
+      ],
+      "browsers": [
+        {
+          "name": "Chrome",
+          "count": 5
+        },
+        {
+          "name": "Firefox",
+          "count": 1
+        },
+        {
+          "name": "Safari",
+          "count": 1
+        }
+      ],
+      "systems": [
+        {
+          "name": "Windows",
+          "count": 5
+        },
+        {
+          "name": "iOS",
+          "count": 1
+        },
+        {
+          "name": "Linux",
+          "count": 1
+        }
+      ],
+      "sizes": [],
+      "languages": [
+        {
+          "name": "English",
+          "count": 6
+        },
+        {
+          "name": "Spanish",
+          "count": 1
+        }
       ]
     },
     "2026-09-24": {
@@ -16646,6 +17676,75 @@
         0,
         0,
         0
+      ],
+      "countries": [
+        {
+          "code": "AE",
+          "name": "United Arab Emirates",
+          "count": 1
+        },
+        {
+          "code": "AU",
+          "name": "Australia",
+          "count": 1
+        },
+        {
+          "code": "DE",
+          "name": "Germany",
+          "count": 1
+        },
+        {
+          "code": "IT",
+          "name": "Italy",
+          "count": 1
+        },
+        {
+          "code": "SA",
+          "name": "Saudi Arabia",
+          "count": 1
+        },
+        {
+          "code": "US",
+          "name": "United States",
+          "count": 1
+        }
+      ],
+      "referrers": [
+        {
+          "name": "Google",
+          "count": 5
+        }
+      ],
+      "browsers": [
+        {
+          "name": "Chrome",
+          "count": 4
+        },
+        {
+          "name": "Safari",
+          "count": 2
+        }
+      ],
+      "systems": [
+        {
+          "name": "macOS",
+          "count": 3
+        },
+        {
+          "name": "Android",
+          "count": 2
+        },
+        {
+          "name": "Windows",
+          "count": 1
+        }
+      ],
+      "sizes": [],
+      "languages": [
+        {
+          "name": "English",
+          "count": 6
+        }
       ]
     },
     "2026-09-25": {
@@ -16685,6 +17784,51 @@
         0,
         0,
         0
+      ],
+      "countries": [
+        {
+          "code": "TH",
+          "name": "Thailand",
+          "count": 1
+        },
+        {
+          "code": "US",
+          "name": "United States",
+          "count": 1
+        }
+      ],
+      "referrers": [
+        {
+          "name": "Google",
+          "count": 1
+        },
+        {
+          "name": "bing.com",
+          "count": 1
+        }
+      ],
+      "browsers": [
+        {
+          "name": "Chrome",
+          "count": 1
+        },
+        {
+          "name": "Firefox",
+          "count": 1
+        }
+      ],
+      "systems": [
+        {
+          "name": "Windows",
+          "count": 2
+        }
+      ],
+      "sizes": [],
+      "languages": [
+        {
+          "name": "English",
+          "count": 2
+        }
       ]
     },
     "2026-09-26": {
@@ -16753,6 +17897,65 @@
         0,
         1,
         0
+      ],
+      "countries": [
+        {
+          "code": "KR",
+          "name": "South Korea",
+          "count": 2
+        },
+        {
+          "code": "SG",
+          "name": "Singapore",
+          "count": 2
+        },
+        {
+          "code": "TR",
+          "name": "Turkey",
+          "count": 1
+        },
+        {
+          "code": "US",
+          "name": "United States",
+          "count": 1
+        }
+      ],
+      "referrers": [
+        {
+          "name": "www.linkedin.com",
+          "count": 1
+        },
+        {
+          "name": "Google",
+          "count": 1
+        }
+      ],
+      "browsers": [
+        {
+          "name": "Chrome",
+          "count": 5
+        },
+        {
+          "name": "Safari",
+          "count": 1
+        }
+      ],
+      "systems": [
+        {
+          "name": "Windows",
+          "count": 5
+        },
+        {
+          "name": "iOS",
+          "count": 1
+        }
+      ],
+      "sizes": [],
+      "languages": [
+        {
+          "name": "English",
+          "count": 6
+        }
       ]
     },
     "2026-09-27": {
@@ -16813,6 +18016,68 @@
         0,
         0,
         0
+      ],
+      "countries": [
+        {
+          "code": "TR",
+          "name": "Turkey",
+          "count": 3
+        },
+        {
+          "code": "BR",
+          "name": "Brazil",
+          "count": 1
+        },
+        {
+          "code": "KR",
+          "name": "South Korea",
+          "count": 1
+        }
+      ],
+      "referrers": [
+        {
+          "name": "Google",
+          "count": 2
+        }
+      ],
+      "browsers": [
+        {
+          "name": "Chrome",
+          "count": 3
+        },
+        {
+          "name": "Safari",
+          "count": 2
+        }
+      ],
+      "systems": [
+        {
+          "name": "iOS",
+          "count": 2
+        },
+        {
+          "name": "Windows",
+          "count": 2
+        },
+        {
+          "name": "Android",
+          "count": 1
+        }
+      ],
+      "sizes": [],
+      "languages": [
+        {
+          "name": "English",
+          "count": 3
+        },
+        {
+          "name": "Portuguese",
+          "count": 1
+        },
+        {
+          "name": "Turkish",
+          "count": 1
+        }
       ]
     },
     "2026-09-28": {
@@ -16866,6 +18131,48 @@
         0,
         0,
         0
+      ],
+      "countries": [
+        {
+          "code": "DE",
+          "name": "Germany",
+          "count": 1
+        },
+        {
+          "code": "HK",
+          "name": "Hong Kong",
+          "count": 1
+        },
+        {
+          "code": "KR",
+          "name": "South Korea",
+          "count": 1
+        }
+      ],
+      "referrers": [
+        {
+          "name": "Google",
+          "count": 1
+        }
+      ],
+      "browsers": [
+        {
+          "name": "Chrome",
+          "count": 3
+        }
+      ],
+      "systems": [
+        {
+          "name": "Windows",
+          "count": 3
+        }
+      ],
+      "sizes": [],
+      "languages": [
+        {
+          "name": "English",
+          "count": 3
+        }
       ]
     },
     "2026-09-29": {
@@ -16926,6 +18233,68 @@
         0,
         0,
         0
+      ],
+      "countries": [
+        {
+          "code": "TR",
+          "name": "Turkey",
+          "count": 4
+        },
+        {
+          "code": "SG",
+          "name": "Singapore",
+          "count": 1
+        },
+        {
+          "code": "US",
+          "name": "United States",
+          "count": 1
+        }
+      ],
+      "referrers": [
+        {
+          "name": "Google",
+          "count": 2
+        }
+      ],
+      "browsers": [
+        {
+          "name": "Chrome",
+          "count": 3
+        },
+        {
+          "name": "Safari",
+          "count": 3
+        }
+      ],
+      "systems": [
+        {
+          "name": "iOS",
+          "count": 3
+        },
+        {
+          "name": "Android",
+          "count": 1
+        },
+        {
+          "name": "Linux",
+          "count": 1
+        },
+        {
+          "name": "Windows",
+          "count": 1
+        }
+      ],
+      "sizes": [],
+      "languages": [
+        {
+          "name": "Turkish",
+          "count": 4
+        },
+        {
+          "name": "English",
+          "count": 2
+        }
       ]
     },
     "2026-09-30": {
@@ -16965,6 +18334,33 @@
         0,
         0,
         0
+      ],
+      "countries": [
+        {
+          "code": "SG",
+          "name": "Singapore",
+          "count": 1
+        }
+      ],
+      "referrers": [],
+      "browsers": [
+        {
+          "name": "Chrome",
+          "count": 1
+        }
+      ],
+      "systems": [
+        {
+          "name": "Windows",
+          "count": 1
+        }
+      ],
+      "sizes": [],
+      "languages": [
+        {
+          "name": "English",
+          "count": 1
+        }
       ]
     },
     "2026-10-01": {
@@ -17054,6 +18450,121 @@
         0,
         0,
         0
+      ],
+      "countries": [
+        {
+          "code": "TR",
+          "name": "Turkey",
+          "count": 10
+        },
+        {
+          "code": "IN",
+          "name": "India",
+          "count": 3
+        },
+        {
+          "code": "SE",
+          "name": "Sweden",
+          "count": 3
+        },
+        {
+          "code": "SG",
+          "name": "Singapore",
+          "count": 2
+        },
+        {
+          "code": "DE",
+          "name": "Germany",
+          "count": 1
+        },
+        {
+          "code": "RU",
+          "name": "Russia",
+          "count": 1
+        },
+        {
+          "code": "US",
+          "name": "United States",
+          "count": 1
+        },
+        {
+          "code": "GR",
+          "name": "Greece",
+          "count": 1
+        }
+      ],
+      "referrers": [
+        {
+          "name": "scholar.google.com",
+          "count": 4
+        },
+        {
+          "name": "Google",
+          "count": 3
+        },
+        {
+          "name": "www.linkedin.com",
+          "count": 2
+        }
+      ],
+      "browsers": [
+        {
+          "name": "Chrome",
+          "count": 14
+        },
+        {
+          "name": "Safari",
+          "count": 4
+        },
+        {
+          "name": "Firefox",
+          "count": 4
+        }
+      ],
+      "systems": [
+        {
+          "name": "Windows",
+          "count": 15
+        },
+        {
+          "name": "macOS",
+          "count": 3
+        },
+        {
+          "name": "Android",
+          "count": 2
+        },
+        {
+          "name": "iOS",
+          "count": 1
+        },
+        {
+          "name": "Linux",
+          "count": 1
+        }
+      ],
+      "sizes": [],
+      "languages": [
+        {
+          "name": "Turkish",
+          "count": 9
+        },
+        {
+          "name": "English",
+          "count": 8
+        },
+        {
+          "name": "Swedish",
+          "count": 3
+        },
+        {
+          "name": "Russian",
+          "count": 1
+        },
+        {
+          "name": "Modern Greek (1453-)",
+          "count": 1
+        }
       ]
     },
     "2026-10-02": {
@@ -17093,6 +18604,38 @@
         0,
         0,
         0
+      ],
+      "countries": [
+        {
+          "code": "TR",
+          "name": "Turkey",
+          "count": 1
+        }
+      ],
+      "referrers": [
+        {
+          "name": "Google",
+          "count": 1
+        }
+      ],
+      "browsers": [
+        {
+          "name": "Chrome",
+          "count": 1
+        }
+      ],
+      "systems": [
+        {
+          "name": "Windows",
+          "count": 1
+        }
+      ],
+      "sizes": [],
+      "languages": [
+        {
+          "name": "Turkish",
+          "count": 1
+        }
       ]
     },
     "2026-10-03": {
@@ -17132,6 +18675,38 @@
         0,
         0,
         0
+      ],
+      "countries": [
+        {
+          "code": "TR",
+          "name": "Turkey",
+          "count": 1
+        }
+      ],
+      "referrers": [
+        {
+          "name": "www.linkedin.com",
+          "count": 1
+        }
+      ],
+      "browsers": [
+        {
+          "name": "Chrome",
+          "count": 1
+        }
+      ],
+      "systems": [
+        {
+          "name": "Android",
+          "count": 1
+        }
+      ],
+      "sizes": [],
+      "languages": [
+        {
+          "name": "Turkish",
+          "count": 1
+        }
       ]
     },
     "2026-10-04": {
@@ -17295,6 +18870,77 @@
         0,
         0,
         0
+      ],
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States",
+          "count": 3
+        },
+        {
+          "code": "TR",
+          "name": "Turkey",
+          "count": 2
+        },
+        {
+          "code": "SG",
+          "name": "Singapore",
+          "count": 1
+        },
+        {
+          "code": "PK",
+          "name": "Pakistan",
+          "count": 1
+        }
+      ],
+      "referrers": [
+        {
+          "name": "Google",
+          "count": 1
+        },
+        {
+          "name": "avesis.tedu.edu.tr",
+          "count": 1
+        }
+      ],
+      "browsers": [
+        {
+          "name": "Chrome",
+          "count": 5
+        },
+        {
+          "name": "Safari",
+          "count": 2
+        }
+      ],
+      "systems": [
+        {
+          "name": "iOS",
+          "count": 2
+        },
+        {
+          "name": "macOS",
+          "count": 2
+        },
+        {
+          "name": "Windows",
+          "count": 2
+        },
+        {
+          "name": "Linux",
+          "count": 1
+        }
+      ],
+      "sizes": [],
+      "languages": [
+        {
+          "name": "English",
+          "count": 6
+        },
+        {
+          "name": "Russian",
+          "count": 1
+        }
       ]
     },
     "2026-10-06": {
@@ -17502,6 +19148,78 @@
         0,
         1,
         0
+      ],
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States",
+          "count": 5
+        },
+        {
+          "code": "GB",
+          "name": "United Kingdom",
+          "count": 2
+        },
+        {
+          "code": "HK",
+          "name": "Hong Kong",
+          "count": 1
+        },
+        {
+          "code": "KR",
+          "name": "South Korea",
+          "count": 1
+        },
+        {
+          "code": "TR",
+          "name": "Turkey",
+          "count": 1
+        }
+      ],
+      "referrers": [
+        {
+          "name": "Google",
+          "count": 3
+        },
+        {
+          "name": "github.com",
+          "count": 1
+        }
+      ],
+      "browsers": [
+        {
+          "name": "Chrome",
+          "count": 9
+        },
+        {
+          "name": "Safari",
+          "count": 1
+        }
+      ],
+      "systems": [
+        {
+          "name": "Windows",
+          "count": 5
+        },
+        {
+          "name": "macOS",
+          "count": 4
+        },
+        {
+          "name": "Linux",
+          "count": 1
+        }
+      ],
+      "sizes": [],
+      "languages": [
+        {
+          "name": "English",
+          "count": 9
+        },
+        {
+          "name": "Korean",
+          "count": 1
+        }
       ]
     },
     "2026-10-08": {
@@ -28062,6 +29780,43 @@
           "count": 1
         }
       ]
+    },
+    "2026-12-15": {
+      "pages": [],
+      "events": [],
+      "pageviews": 0,
+      "hourly": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "countries": [],
+      "referrers": [],
+      "browsers": [],
+      "systems": [],
+      "sizes": [],
+      "languages": []
     }
   },
   "page_series": [
@@ -29320,6 +31075,10 @@
         {
           "date": "2026-12-14",
           "views": 3
+        },
+        {
+          "date": "2026-12-15",
+          "views": 0
         }
       ],
       "count": 596
@@ -30578,6 +32337,10 @@
         },
         {
           "date": "2026-12-14",
+          "views": 0
+        },
+        {
+          "date": "2026-12-15",
           "views": 0
         }
       ],
@@ -31838,6 +33601,10 @@
         {
           "date": "2026-12-14",
           "views": 0
+        },
+        {
+          "date": "2026-12-15",
+          "views": 0
         }
       ],
       "count": 174
@@ -32144,6 +33911,10 @@
         },
         {
           "date": "2026-12-14",
+          "views": 0
+        },
+        {
+          "date": "2026-12-15",
           "views": 0
         }
       ],
@@ -32728,6 +34499,10 @@
         {
           "date": "2026-12-14",
           "views": 1
+        },
+        {
+          "date": "2026-12-15",
+          "views": 0
         }
       ],
       "count": 43
@@ -33987,6 +35762,10 @@
         {
           "date": "2026-12-14",
           "views": 1
+        },
+        {
+          "date": "2026-12-15",
+          "views": 0
         }
       ],
       "count": 124
@@ -35245,6 +37024,10 @@
         },
         {
           "date": "2026-12-14",
+          "views": 0
+        },
+        {
+          "date": "2026-12-15",
           "views": 0
         }
       ],
@@ -36505,6 +38288,10 @@
         {
           "date": "2026-12-14",
           "views": 0
+        },
+        {
+          "date": "2026-12-15",
+          "views": 0
         }
       ],
       "count": 86
@@ -37764,12 +39551,20 @@
         {
           "date": "2026-12-14",
           "views": 1
+        },
+        {
+          "date": "2026-12-15",
+          "views": 0
         }
       ],
       "count": 173
     }
   ],
-  "site": {},
+  "site": {
+    "timezone": "Europe/Istanbul",
+    "first_hit_at": "2026-02-05T12:24:02.263206Z",
+    "data_retention_days": 0
+  },
   "totals": {
     "pageviews": 1913,
     "visitors": null
