@@ -33,7 +33,7 @@
         if(worker)worker.postMessage({pause:true});
         return;
       }
-      var scale=window.innerWidth<680?0.32:0.38;
+      var scale=window.innerWidth<680?0.42:0.5;
       var state={
         width:Math.max(1,Math.ceil(window.innerWidth*scale)),
         height:Math.max(1,Math.ceil((window.innerHeight-64)*scale)),
@@ -79,7 +79,7 @@
     self.onmessage=function(event){render(event.data);};
   }
 
-  var target,ctx,image,width,height,rgb,timer,random;
+  var target,ctx,image,width,height,rgb,timer,random,gradX,gradY;
   function render(state){
     clearTimeout(timer);
     if(state.pause)return;
@@ -110,6 +110,14 @@
       seed=(seed*16807)%2147483647;
       random[r]=(seed-1)/2147483646;
     }
+    /* One unit gradient per lattice point, so contours bend smoothly instead of
+       following the square grid of plain value noise. */
+    gradX=new Float32Array(65536);
+    gradY=new Float32Array(65536);
+    for(var g=0;g<random.length;g++){
+      gradX[g]=Math.cos(random[g]*6.2832);
+      gradY[g]=Math.sin(random[g]*6.2832);
+    }
   }
 
   function fade(t){
@@ -120,20 +128,24 @@
     return a+(b-a)*t;
   }
 
+  /* Gradient noise mapped to roughly 0..1. */
   function noise(x,y){
     var ix=Math.floor(x);
     var iy=Math.floor(y);
-    var fx=fade(x-ix);
-    var fy=fade(y-iy);
-    var x0=ix&255;
-    var x1=(ix+1)&255;
-    var y0=(iy&255)<<8;
-    var y1=((iy+1)&255)<<8;
-    return mix(
-      mix(random[y0+x0],random[y0+x1],fx),
-      mix(random[y1+x0],random[y1+x1],fx),
-      fy
+    var dx=x-ix;
+    var dy=y-iy;
+    var u=fade(dx);
+    var v=fade(dy);
+    var a=((iy&255)<<8)+(ix&255);
+    var b=((iy&255)<<8)+((ix+1)&255);
+    var c=(((iy+1)&255)<<8)+(ix&255);
+    var d=(((iy+1)&255)<<8)+((ix+1)&255);
+    var n=mix(
+      mix(gradX[a]*dx+gradY[a]*dy,gradX[b]*(dx-1)+gradY[b]*dy,u),
+      mix(gradX[c]*dx+gradY[c]*(dy-1),gradX[d]*(dx-1)+gradY[d]*(dy-1),u),
+      v
     );
+    return .5+n*.75;
   }
 
   function field(x,y,time){
@@ -141,7 +153,7 @@
     var amplitude=.54;
     var frequency=1;
     var total=0;
-    for(var octave=0;octave<4;octave++){
+    for(var octave=0;octave<2;octave++){
       value+=noise(
         x*frequency+time*(.072+octave*.009),
         y*frequency-time*(.046+octave*.006)
@@ -165,9 +177,9 @@
     var offset=0;
 
     for(var y=0;y<height;y++){
-      var ny=(y/height-.5)*5.8;
+      var ny=(y/height-.5)*4.2;
       for(var x=0;x<width;x++){
-        var nx=(x/width-.5)*5.8*aspect;
+        var nx=(x/width-.5)*4.2*aspect;
         var elevation=field(nx,ny,time);
         var stepped=elevation*levels;
         var fraction=stepped-Math.floor(stepped);

@@ -156,6 +156,8 @@ const year = new Date().getFullYear();
 
   <link rel="stylesheet" href={`/assets/css/redesign.min.css?v=${cssVersion}`}>
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/stix_normal_latin.woff2" crossorigin>
+  <!-- The name's "ğ" lives in the extended subset; fetch it with the base face -->
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/stix_normal_latinext.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/sans_normal_latin.woff2" crossorigin>
 
   <Fragment set:html={liquidLite(faviconRaw)} />
@@ -223,7 +225,7 @@ const year = new Date().getFullYear();
 
   <!-- Theme toggle, mobile menu, table-of-contents highlight and metric count-up -->
   <script is:inline set:html={shellJs}></script>
-  <script is:inline src="/assets/js/topographic-bg.js?v=4" defer></script>
+  <script is:inline src="/assets/js/topographic-bg.js?v=5" defer></script>
   <Fragment set:html={liquidLite(analyticsRaw)} />
 </body>
 </html>
