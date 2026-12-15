@@ -304,5 +304,34 @@ class GoatCounterAggregationTests(unittest.TestCase):
             self.assertEqual({}, stats.load_daily_cache())
 
 
+    def test_cached_day_without_regions_fetches_only_provinces(self):
+        day = "2026-08-04"
+        base = {"pageviews": 2, "pages": [{"count": 2}], "events": [], "hourly": [2] + [0] * 23}
+        old = {day: dict(base, **{k: [] for k, _ in stats.DIMENSIONS})}
+        old[day]["countries"] = [{"code": "TR", "name": "Turkey", "count": 2}]
+        daily = {day: dict(base)}
+        rows = [{"name": "Ankara", "country": "Turkey", "country_code": "TR", "code": "06", "count": 2}]
+        with mock.patch.object(stats, "add_dimensions") as dims, \
+                mock.patch.object(stats, "fetch_regions", return_value=(rows, [])) as regions:
+            left = stats.enrich_days(daily, old, remaining=5)
+        dims.assert_not_called()
+        regions.assert_called_once()
+        self.assertEqual(4, left)
+        self.assertEqual(rows, daily[day]["regions"])
+
+    def test_day_without_turkey_stores_empty_provinces_for_free(self):
+        block = {"pages": [{"count": 1}], "events": [], "countries": [{"code": "DE", "count": 1}]}
+        self.assertEqual(0, stats.region_cost(block))
+        with mock.patch.object(stats, "fetch_regions") as regions:
+            self.assertEqual([], stats.add_regions(block, stats.TODAY)["regions"])
+        regions.assert_not_called()
+
+    def test_provinces_above_country_count_are_rejected(self):
+        block = {"pages": [{"count": 1}], "events": [], "countries": [{"code": "TR", "count": 1}]}
+        rows = [{"name": "Ankara", "country": "Turkey", "country_code": "TR", "code": "06", "count": 3}]
+        with mock.patch.object(stats, "fetch_regions", return_value=(rows, [])):
+            self.assertIsNone(stats.add_regions(block, stats.TODAY))
+
+
 if __name__ == "__main__":
     unittest.main()

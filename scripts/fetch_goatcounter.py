@@ -542,6 +542,35 @@ def load_daily_cache():
     return cache if isinstance(cache, dict) else {}
 
 
+def add_regions(block, day):
+    """Attach the day's Turkish province rows; None when the lookup fails."""
+    tr = [r for r in block.get("countries") or [] if r.get("code") == "TR"]
+    result = block.copy()
+    # A day without views from Türkiye has an exact, empty province list.
+    if not tr:
+        result["regions"] = []
+        return result
+    rows = []
+    for params, _ in dimension_filters(block["pages"], block["events"]):
+        part, _ = fetch_regions(tr, day, day, params)
+        if part is None:
+            return None
+        rows.extend(r for r in part if r["code"])
+    # Province rows can never exceed the country's own count for the day.
+    if sum(r["count"] for r in rows) > tr[0]["count"]:
+        print(f"[WARN] {day} provinces exceed the Türkiye count")
+        return None
+    result["regions"] = merge_rows(rows, "code")
+    return result
+
+
+def region_cost(block):
+    """API calls add_regions needs for one day."""
+    if not any(r.get("code") == "TR" for r in block.get("countries") or []):
+        return 0
+    return len(dimension_filters(block["pages"], block["events"]))
+
+
 def enrich_days(blocks, cache, remaining=None):
     if remaining is None:
         remaining = DAILY_CALL_BUDGET
@@ -550,13 +579,24 @@ def enrich_days(blocks, cache, remaining=None):
         old = cache.get(day, {})
         if (day != TODAY.isoformat() and all(old.get(k) == v for k, v in block.items())
                 and all(isinstance(old.get(k), list) for k, _ in DIMENSIONS)):
-            blocks[day] = old
+            blocks[day] = block = old
+        else:
+            cost = len(DIMENSIONS) * len(dimension_filters(block["pages"], block["events"]))
+            if cost > remaining:
+                continue
+            remaining -= cost
+            block = add_dimensions(block, date.fromisoformat(day))
+            if block is None:
+                continue
+            blocks[day] = block
+        # Province rows are cached per day like the other dimensions.
+        if isinstance(block.get("regions"), list):
             continue
-        cost = len(DIMENSIONS) * len(dimension_filters(block["pages"], block["events"]))
+        cost = region_cost(block)
         if cost > remaining:
             continue
         remaining -= cost
-        updated = add_dimensions(block, date.fromisoformat(day))
+        updated = add_regions(block, date.fromisoformat(day))
         if updated is not None:
             blocks[day] = updated
     return remaining

@@ -80,7 +80,8 @@
   var customRange = null;
   /* The newest stretch of the selection whose days all carry location,
      referral and environment detail; set by detailKey(), read by bounds(). */
-  var coveredRange = null;
+  /* Dated sub-ranges used when only part of a selection is fully stored. */
+  var covered = {};
   var chartMode = 'raw';  /* 'raw' | 'mean' | 'cumulative' */
   var lastBounds = null, lastPoints = null;
 
@@ -92,9 +93,9 @@
       return { key:key, start:customRange.start, end:customRange.end,
                days:dayCount(customRange.start, customRange.end) };
     }
-    if (key === 'covered' && coveredRange) {
-      return { key:key, start:coveredRange.start, end:coveredRange.end,
-               days:dayCount(coveredRange.start, coveredRange.end) };
+    if (covered[key]) {
+      return { key:key, start:covered[key].start, end:covered[key].end,
+               days:dayCount(covered[key].start, covered[key].end) };
     }
     var spec = WINDOW_SPEC[key] || WINDOW_SPEC.all;
     if (spec.days == null) return { key:key, start:FIRST, end:LAST, days:SERIES.length };
@@ -204,7 +205,7 @@
     /* Daily blocks are the one authority for every re-sliceable panel. This
        prevents a preset API response and an identical custom range from
        publishing different country, referrer, or environment totals. */
-    if (name !== 'regions') {
+    {
       var blocks = dailyBlocks(b.start, b.end);
       var trusted = DATA.schema === 3 || name === 'pages' || name === 'events';
       var rows = trusted && blocks && mergeBreakdown(blocks, name);
@@ -216,14 +217,18 @@
       }
     }
 
-    /* Region lookups are not part of the daily cache. They remain available
-       only for stored presets and are explicitly labelled as best-effort; a
-       custom range never borrows them from a broader window. */
-    if (name !== 'regions' || key === 'custom') {
+    /* Days stored before province rows were cached have no daily regions;
+       only the stored latest-week preset can then supply them, and a custom
+       range never borrows them from a broader window. */
+    /* Only the latest-week preset is fetched with provinces; the others
+       carry an empty placeholder list that must not read as exact. */
+    if (name !== 'regions' || key !== '7d') {
       return { rows:[], count:0, observed:0, expected:expected, exact:false, source:null };
     }
     var w = windowBlock(key);
-    if (w && Array.isArray(w.regions)) {
+    /* An empty list beside views from Türkiye means the lookup failed. */
+    var trViews = w && (w.countries || []).some(function(r){ return r.code === 'TR' && Number(r.count) > 0; });
+    if (w && Array.isArray(w.regions) && (w.regions.length || !trViews)) {
       var info = breakdownInfo(w.regions, expected, 'preset-regions');
       info.count = Number(w.regions_total) || w.regions.length;
       return info;
@@ -235,9 +240,13 @@
      long range still shows exact, separately dated figures and never blends
      partial days. Returns null when no day at the end of the range qualifies. */
   function detailKey(key){
-    if (breakdown(key, 'countries').exact) return key;
+    return newestStoredRun(key, 'covered', ['countries', 'referrers', 'browsers', 'systems', 'languages']);
+  }
+  /* Same rule for one set of daily fields: the selection itself when every
+     day carries them, else the newest unbroken run of days that does. */
+  function newestStoredRun(key, runKey, dims){
+    if (breakdown(key, dims[0]).exact) return key;
     var b = bounds(key), stored = DATA.daily_breakdowns || {};
-    var dims = ['countries', 'referrers', 'browsers', 'systems', 'languages'];
     var full = function(day){
       var block = stored[toKey(day)];
       return !!block && dims.every(function(d){ return Array.isArray(block[d]); });
@@ -251,8 +260,8 @@
       cursor = new Date(cursor.getTime() - DAY);
     }
     if (!start) return null;
-    coveredRange = { start:start, end:end };
-    return breakdown('covered', 'countries').exact ? 'covered' : null;
+    covered[runKey] = { start:start, end:end };
+    return breakdown(runKey, dims[0]).exact ? runKey : null;
   }
   function staleNote(host, info){
     if (info.exact) return;
@@ -989,36 +998,44 @@
     'World map of page views by country. Use Tab to inspect countries with recorded views.',
     'The map could not be loaded. The ranked country list remains available.');
   var turkeySnapshotMap = createMap('turkeySnapshotMap',
-    'Map of Türkiye showing the fixed recent snapshot of page views by province. Use Tab to inspect provinces with recorded views.',
-    'The province snapshot map could not be loaded.');
+    'Map of Türkiye showing page views by province for the selected period. Use Tab to inspect provinces with recorded views.',
+    'The province map could not be loaded.');
 
-  function renderTurkeySnapshot(){
-    var block = DATA.schema === 3 && windowBlock('7d');
-    var dates = bounds('7d');
-    var rows = ((block && block.regions) || []).filter(function(r){
+  function renderTurkeySnapshot(key){
+    /* The selection, or its newest stretch of days with stored province rows;
+       the latest week when no such stretch exists. */
+    var rk = newestStoredRun(key, 'covered-tr', ['regions']) || '7d';
+    var info = breakdown(rk, 'regions');
+    var dates = bounds(rk);
+    var rows = (info.exact ? info.rows : []).filter(function(r){
       return r.country_code === 'TR' && r.code && Number(r.count) > 0;
     });
-    var country = ((block && block.countries) || []).find(function(r){ return r.code === 'TR'; });
+    var nations = breakdown(rk, 'countries');
+    var country = nations.rows.find(function(r){ return r.code === 'TR'; });
     var observed = rowTotal(rows), expected = country ? Number(country.count) : 0;
     if (observed > expected) rows = [];
-    document.getElementById('turkeySnapshotRange').textContent = 'Fixed period · ' +
+    var partial = rk !== key;
+    document.getElementById('turkeySnapshotRange').textContent = (partial ? 'Province data · ' : '') +
       shortDate(dates.start) + ' – ' + shortDate(dates.end) + (DATA.report_timezone ? ' · UTC' : '');
     var host = document.getElementById('reachProvinces');
+    host.replaceChildren();
     /* National total as a headline figure above the province ranking. */
     var head = document.getElementById('turkeyTotal');
+    head.hidden = !expected;
     if (expected) {
       head.replaceChildren(el('b', null, fmt(expected)),
         el('span', null, (expected === 1 ? 'page view' : 'page views') + ' from Türkiye'
           + (rows.length ? ' · ' + plural(rows.length, 'province') : '')));
-      head.hidden = false;
     }
     if (rows.length) barList(host, rows.slice(0, 7), { label:'Provinces with the most page views' });
     document.getElementById('turkeySnapshotNote').textContent = (rows.length
       ? 'Province recorded for ' + fmt(observed) + ' of ' + fmt(expected) + ' views from Türkiye.'
       : expected ? plural(expected, 'page view') + ' from Türkiye. Province details are unavailable.'
-                 : 'No verified province counts are available for this period.') +
-      ' This map always shows the latest seven days.';
-    turkeySnapshotMap.load(function(){ turkeySnapshotMap.paint(rows); });
+                 : nations.exact ? 'No page views from Türkiye in this period.'
+                 : 'Country details are not yet stored for this period.') +
+      (partial ? ' Province details are stored for ' + shortDate(dates.start) + ' – ' + shortDate(dates.end)
+                 + ' only, so the map covers that period.' : '');
+    turkeySnapshotMap.paint(rows);
   }
 
   /* ---- reading environment: part-to-whole stacked bars --------------------- */
@@ -1494,10 +1511,11 @@
     renderEvents(current);
     renderHours(current);
     renderTrails(b);
+    renderTurkeySnapshot(current);
   }
 
   toolbar.hidden = false;
   apply();
   worldMap.load(function(){ renderCountries(current); });
-  renderTurkeySnapshot();
+  turkeySnapshotMap.load(function(){ renderTurkeySnapshot(current); });
 })();
