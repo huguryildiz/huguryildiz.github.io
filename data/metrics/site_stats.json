@@ -1,10 +1,10 @@
 {
   "schema": 3,
   "report_timezone": "UTC",
-  "updated": "2026-12-15T22:47:53Z",
+  "updated": "2026-12-16T14:02:29Z",
   "range": {
     "start": "2026-02-05",
-    "end": "2026-12-15"
+    "end": "2026-12-16"
   },
   "window_order": [
     "today",
@@ -18,6 +18,118 @@
   "windows": {
     "today": {
       "label": "Today",
+      "start": "2026-12-16",
+      "end": "2026-12-16",
+      "pageviews": 3,
+      "pages_total": 1,
+      "pages": [
+        {
+          "path": "/",
+          "title": "Home | Huseyin Ugur Yildiz",
+          "path_id": 80749188,
+          "event": false,
+          "count": 3,
+          "refs": [
+            {
+              "name": "Google",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "events_total": 1,
+      "events": [
+        {
+          "path": "outbound/orcid.org/0000-0002-1556-2634",
+          "title": "ORCID (external) (/)",
+          "path_id": 136671356,
+          "event": true,
+          "count": 1
+        }
+      ],
+      "hourly": [
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "countries": [
+        {
+          "code": "SG",
+          "name": "Singapore",
+          "count": 2
+        },
+        {
+          "code": "TR",
+          "name": "Turkey",
+          "count": 1
+        }
+      ],
+      "countries_total": 2,
+      "referrers": [
+        {
+          "name": "Google",
+          "count": 1
+        }
+      ],
+      "referrers_total": 1,
+      "browsers": [
+        {
+          "name": "Chrome",
+          "count": 3
+        }
+      ],
+      "browsers_total": 1,
+      "systems": [
+        {
+          "name": "Windows",
+          "count": 2
+        },
+        {
+          "name": "Android",
+          "count": 1
+        }
+      ],
+      "systems_total": 2,
+      "sizes": [],
+      "sizes_total": 0,
+      "languages": [
+        {
+          "name": "English",
+          "count": 2
+        },
+        {
+          "name": "Turkish",
+          "count": 1
+        }
+      ],
+      "languages_total": 2,
+      "regions": [],
+      "regions_total": 0,
+      "regions_unmatched": []
+    },
+    "yesterday": {
+      "label": "Yesterday",
       "start": "2026-12-15",
       "end": "2026-12-15",
       "pageviews": 9,
@@ -195,218 +307,26 @@
       "regions_total": 0,
       "regions_unmatched": []
     },
-    "yesterday": {
-      "label": "Yesterday",
-      "start": "2026-12-14",
-      "end": "2026-12-14",
-      "pageviews": 7,
-      "pages_total": 5,
-      "pages": [
-        {
-          "path": "/",
-          "title": "Home | Huseyin Ugur Yildiz",
-          "path_id": 80749188,
-          "event": false,
-          "count": 3,
-          "refs": [
-            {
-              "name": "Google",
-              "count": 2
-            }
-          ]
-        },
-        {
-          "path": "/cv",
-          "title": "Curriculum Vitae | Huseyin Ugur Yildiz",
-          "path_id": 80749912,
-          "event": false,
-          "count": 1,
-          "refs": [
-            {
-              "name": "huguryildiz.com",
-              "count": 1
-            }
-          ]
-        },
-        {
-          "path": "/teaching",
-          "title": "Huseyin Ugur Yildiz",
-          "path_id": 80750338,
-          "event": false,
-          "count": 1,
-          "refs": [
-            {
-              "name": "huguryildiz.com/writing",
-              "count": 1
-            }
-          ]
-        },
-        {
-          "path": "/writing",
-          "title": "Writing | Huseyin Ugur Yildiz",
-          "path_id": 96360100,
-          "event": false,
-          "count": 1,
-          "refs": [
-            {
-              "name": "huguryildiz.com",
-              "count": 1
-            }
-          ]
-        },
-        {
-          "path": "/writing/ieee-iot-journal-associate-editor",
-          "title": "Associate Editor, IEEE Internet of Things Journal | Huseyin Ugur Yildiz",
-          "path_id": 134429296,
-          "event": false,
-          "count": 1
-        }
-      ],
-      "events_total": 1,
-      "events": [
-        {
-          "path": "outbound/github.com/huguryildiz",
-          "title": "GitHub (external) (/)",
-          "path_id": 135730507,
-          "event": true,
-          "count": 1
-        }
-      ],
-      "hourly": [
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        2,
-        3,
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      "countries": [
-        {
-          "code": "TR",
-          "name": "Turkey",
-          "count": 4
-        },
-        {
-          "code": "US",
-          "name": "United States",
-          "count": 2
-        },
-        {
-          "code": "BR",
-          "name": "Brazil",
-          "count": 1
-        }
-      ],
-      "countries_total": 3,
-      "referrers": [
-        {
-          "name": "Google",
-          "count": 2
-        }
-      ],
-      "referrers_total": 1,
-      "browsers": [
-        {
-          "name": "Safari",
-          "count": 5
-        },
-        {
-          "name": "Chrome",
-          "count": 2
-        }
-      ],
-      "browsers_total": 2,
-      "systems": [
-        {
-          "name": "iOS",
-          "count": 3
-        },
-        {
-          "name": "macOS",
-          "count": 2
-        },
-        {
-          "name": "Android",
-          "count": 1
-        },
-        {
-          "name": "Windows",
-          "count": 1
-        }
-      ],
-      "systems_total": 4,
-      "sizes": [],
-      "sizes_total": 0,
-      "languages": [
-        {
-          "name": "English",
-          "count": 6
-        },
-        {
-          "name": "Turkish",
-          "count": 1
-        }
-      ],
-      "languages_total": 2,
-      "regions": [],
-      "regions_total": 0,
-      "regions_unmatched": []
-    },
     "7d": {
       "label": "Last 7 days",
-      "start": "2026-12-09",
-      "end": "2026-12-15",
-      "pageviews": 70,
-      "pages_total": 26,
+      "start": "2026-12-10",
+      "end": "2026-12-16",
+      "pageviews": 61,
+      "pages_total": 23,
       "pages": [
         {
           "path": "/",
           "title": "Home | Huseyin Ugur Yildiz",
           "path_id": 80749188,
           "event": false,
-          "count": 18,
-          "refs": [
-            {
-              "name": "Google",
-              "count": 4
-            },
-            {
-              "name": "com.linkedin.android",
-              "count": 2
-            }
-          ]
-        },
-        {
-          "path": "/writing/claude-watermark-academic-misconduct",
-          "title": "Would you fail a student based on a Claude watermark alone? | Huseyin Ugur Yildiz",
-          "path_id": 106047814,
-          "event": false,
-          "count": 6,
+          "count": 20,
           "refs": [
             {
               "name": "Google",
               "count": 5
             },
             {
-              "name": "www.ecosia.org",
+              "name": "com.linkedin.android",
               "count": 1
             }
           ]
@@ -416,7 +336,7 @@
           "title": "Software – Hüseyin Uğur Yıldız | Huseyin Ugur Yildiz",
           "path_id": 109093284,
           "event": false,
-          "count": 6,
+          "count": 5,
           "refs": [
             {
               "name": "huguryildiz.com",
@@ -446,13 +366,6 @@
           ]
         },
         {
-          "path": "/research",
-          "title": "Research | Huseyin Ugur Yildiz",
-          "path_id": 80750374,
-          "event": false,
-          "count": 3
-        },
-        {
           "path": "/cv",
           "title": "Curriculum Vitae | Huseyin Ugur Yildiz",
           "path_id": 80749912,
@@ -477,25 +390,21 @@
           ]
         },
         {
-          "path": "/writing/iclr-2027-submission-volume-peer-review",
-          "title": "ICLR 2027 registrations and the peer-review workload | Huseyin Ugur Yildiz",
-          "path_id": 116031638,
+          "path": "/writing/claude-watermark-academic-misconduct",
+          "title": "Would you fail a student based on a Claude watermark alone? | Huseyin Ugur Yildiz",
+          "path_id": 106047814,
           "event": false,
-          "count": 2
-        },
-        {
-          "path": "/writing/chatgpt-pro-research-workflow",
-          "title": "Where ChatGPT Pro reasoning fits in a research workflow | Huseyin Ugur Yildiz",
-          "path_id": 113231349,
-          "event": false,
-          "count": 2
-        },
-        {
-          "path": "/writing/riemann-hypothesis-two-unverified-claims",
-          "title": "Two claimed proofs of the Riemann Hypothesis, neither verified | Huseyin Ugur Yildiz",
-          "path_id": 127715865,
-          "event": false,
-          "count": 2
+          "count": 3,
+          "refs": [
+            {
+              "name": "Google",
+              "count": 2
+            },
+            {
+              "name": "www.ecosia.org",
+              "count": 1
+            }
+          ]
         },
         {
           "path": "/writing/arxivisual-interactive-research-papers",
@@ -519,6 +428,13 @@
           "count": 2
         },
         {
+          "path": "/research",
+          "title": "Research | Huseyin Ugur Yildiz",
+          "path_id": 80750374,
+          "event": false,
+          "count": 2
+        },
+        {
           "path": "/writing/ieee-iot-journal-associate-editor",
           "title": "Associate Editor, IEEE Internet of Things Journal | Huseyin Ugur Yildiz",
           "path_id": 134429296,
@@ -533,16 +449,9 @@
           "count": 2
         },
         {
-          "path": "/students",
-          "title": "Students | Huseyin Ugur Yildiz",
-          "path_id": 80840367,
-          "event": false,
-          "count": 1
-        },
-        {
-          "path": "/writing/openai-math-release-citations-withdrawals",
-          "title": "OpenAI’s 722 mathematics manuscripts: citations, withdrawals, and proof dependencies | Huseyin Ugur Yildiz",
-          "path_id": 112277958,
+          "path": "/writing/chatgpt-pro-research-workflow",
+          "title": "Where ChatGPT Pro reasoning fits in a research workflow | Huseyin Ugur Yildiz",
+          "path_id": 113231349,
           "event": false,
           "count": 1
         },
@@ -564,6 +473,13 @@
           "path": "/writing/ai-layoff-trap",
           "title": "The AI Layoff Trap | Huseyin Ugur Yildiz",
           "path_id": 110093766,
+          "event": false,
+          "count": 1
+        },
+        {
+          "path": "/writing/iclr-2027-submission-volume-peer-review",
+          "title": "ICLR 2027 registrations and the peer-review workload | Huseyin Ugur Yildiz",
+          "path_id": 116031638,
           "event": false,
           "count": 1
         },
@@ -610,7 +526,7 @@
           "count": 1
         }
       ],
-      "events_total": 8,
+      "events_total": 9,
       "events": [
         {
           "path": "cv-pdf",
@@ -667,33 +583,40 @@
           "path_id": 103890124,
           "event": true,
           "count": 1
+        },
+        {
+          "path": "outbound/orcid.org/0000-0002-1556-2634",
+          "title": "ORCID (external) (/)",
+          "path_id": 136671356,
+          "event": true,
+          "count": 1
         }
       ],
       "hourly": [
-        10,
+        9,
         0,
-        1,
-        5,
-        1,
-        2,
         3,
         4,
         1,
         1,
+        2,
         3,
         1,
+        1,
+        3,
+        0,
         0,
         1,
         1,
-        9,
-        1,
+        7,
+        0,
         2,
         5,
-        5,
+        4,
         5,
         7,
         1,
-        1
+        0
       ],
       "countries": [
         {
@@ -704,17 +627,12 @@
         {
           "code": "US",
           "name": "United States",
-          "count": 21
+          "count": 15
         },
         {
           "code": "SG",
           "name": "Singapore",
-          "count": 3
-        },
-        {
-          "code": "AU",
-          "name": "Australia",
-          "count": 2
+          "count": 4
         },
         {
           "code": "DE",
@@ -727,18 +645,8 @@
           "count": 2
         },
         {
-          "code": "IL",
-          "name": "Israel",
-          "count": 1
-        },
-        {
-          "code": "KE",
-          "name": "Kenya",
-          "count": 1
-        },
-        {
-          "code": "NL",
-          "name": "Netherlands",
+          "code": "AU",
+          "name": "Australia",
           "count": 1
         },
         {
@@ -787,15 +695,15 @@
           "count": 1
         }
       ],
-      "countries_total": 18,
+      "countries_total": 15,
       "referrers": [
         {
           "name": "Google",
-          "count": 19
+          "count": 14
         },
         {
           "name": "com.linkedin.android",
-          "count": 2
+          "count": 1
         },
         {
           "name": "www.ecosia.org",
@@ -806,34 +714,34 @@
       "browsers": [
         {
           "name": "Chrome",
-          "count": 39
+          "count": 34
         },
         {
           "name": "Safari",
-          "count": 26
+          "count": 24
         },
         {
           "name": "Firefox",
-          "count": 5
+          "count": 3
         }
       ],
       "browsers_total": 3,
       "systems": [
         {
-          "name": "macOS",
-          "count": 21
+          "name": "iOS",
+          "count": 20
         },
         {
-          "name": "iOS",
-          "count": 21
+          "name": "macOS",
+          "count": 16
         },
         {
           "name": "Windows",
-          "count": 17
+          "count": 15
         },
         {
           "name": "Android",
-          "count": 7
+          "count": 6
         },
         {
           "name": "Linux",
@@ -846,7 +754,7 @@
       "languages": [
         {
           "name": "English",
-          "count": 62
+          "count": 53
         },
         {
           "name": "Turkish",
@@ -891,9 +799,9 @@
     },
     "30d": {
       "label": "Last 30 days",
-      "start": "2026-11-16",
-      "end": "2026-12-15",
-      "pageviews": 311,
+      "start": "2026-11-17",
+      "end": "2026-12-16",
+      "pageviews": 305,
       "pages_total": 33,
       "pages": [
         {
@@ -901,7 +809,7 @@
           "title": "Home | Huseyin Ugur Yildiz",
           "path_id": 80749188,
           "event": false,
-          "count": 45,
+          "count": 47,
           "refs": [
             {
               "name": "Google",
@@ -943,11 +851,11 @@
           "title": "ICLR 2027 registrations and the peer-review workload | Huseyin Ugur Yildiz",
           "path_id": 116031638,
           "event": false,
-          "count": 32,
+          "count": 30,
           "refs": [
             {
               "name": "Google",
-              "count": 24
+              "count": 23
             }
           ]
         },
@@ -1009,7 +917,7 @@
           "title": "Curriculum Vitae | Huseyin Ugur Yildiz",
           "path_id": 80749912,
           "event": false,
-          "count": 12
+          "count": 10
         },
         {
           "path": "/research",
@@ -1061,25 +969,25 @@
           "count": 9
         },
         {
-          "path": "/writing/openai-math-release-citations-withdrawals",
-          "title": "OpenAI’s 722 mathematics manuscripts: citations, withdrawals, and proof dependencies | Huseyin Ugur Yildiz",
-          "path_id": 112277958,
-          "event": false,
-          "count": 8
-        },
-        {
           "path": "/writing/chatgpt-pro-research-workflow",
           "title": "Where ChatGPT Pro reasoning fits in a research workflow | Huseyin Ugur Yildiz",
           "path_id": 113231349,
           "event": false,
-          "count": 8
+          "count": 7
+        },
+        {
+          "path": "/writing/openai-math-release-citations-withdrawals",
+          "title": "OpenAI’s 722 mathematics manuscripts: citations, withdrawals, and proof dependencies | Huseyin Ugur Yildiz",
+          "path_id": 112277958,
+          "event": false,
+          "count": 7
         },
         {
           "path": "/writing/can-llms-jump-scientific-discovery",
           "title": "Can LLMs really not jump, or are we defining the jump incorrectly? | Huseyin Ugur Yildiz",
           "path_id": 104195821,
           "event": false,
-          "count": 7
+          "count": 6
         },
         {
           "path": "/writing/frontierphysics-ai-agents-physics-research",
@@ -1103,18 +1011,18 @@
           "count": 5
         },
         {
-          "path": "/writing/google-antigravity-science-program",
-          "title": "Selected for the Google Antigravity science program | Huseyin Ugur Yildiz",
-          "path_id": 115424872,
-          "event": false,
-          "count": 4
-        },
-        {
           "path": "/writing/riemann-hypothesis-two-unverified-claims",
           "title": "Two claimed proofs of the Riemann Hypothesis, neither verified | Huseyin Ugur Yildiz",
           "path_id": 127715865,
           "event": false,
           "count": 4
+        },
+        {
+          "path": "/writing/google-antigravity-science-program",
+          "title": "Selected for the Google Antigravity science program | Huseyin Ugur Yildiz",
+          "path_id": 115424872,
+          "event": false,
+          "count": 3
         },
         {
           "path": "/writing/asd-ste100-controlled-english-for-llms",
@@ -1194,7 +1102,7 @@
           "count": 1
         }
       ],
-      "events_total": 9,
+      "events_total": 10,
       "events": [
         {
           "path": "doi/tantur2025mitigating",
@@ -1258,31 +1166,38 @@
           "path_id": 103890124,
           "event": true,
           "count": 1
+        },
+        {
+          "path": "outbound/orcid.org/0000-0002-1556-2634",
+          "title": "ORCID (external) (/)",
+          "path_id": 136671356,
+          "event": true,
+          "count": 1
         }
       ],
       "hourly": [
         14,
-        15,
         14,
         16,
+        16,
         6,
+        7,
         8,
-        10,
         9,
-        12,
+        11,
         4,
         11,
         17,
         8,
-        9,
+        10,
         9,
         20,
         17,
-        14,
+        12,
         16,
         21,
         19,
-        19,
+        17,
         5,
         18
       ],
@@ -1290,12 +1205,12 @@
         {
           "code": "US",
           "name": "United States",
-          "count": 109
+          "count": 107
         },
         {
           "code": "TR",
           "name": "Turkey",
-          "count": 42
+          "count": 43
         },
         {
           "code": "IN",
@@ -1305,12 +1220,7 @@
         {
           "code": "SG",
           "name": "Singapore",
-          "count": 14
-        },
-        {
-          "code": "GB",
-          "name": "United Kingdom",
-          "count": 13
+          "count": 15
         },
         {
           "code": "DE",
@@ -1318,9 +1228,14 @@
           "count": 11
         },
         {
+          "code": "GB",
+          "name": "United Kingdom",
+          "count": 10
+        },
+        {
           "code": "KR",
           "name": "South Korea",
-          "count": 10
+          "count": 9
         },
         {
           "code": "NL",
@@ -1388,11 +1303,6 @@
           "count": 3
         },
         {
-          "code": "JP",
-          "name": "Japan",
-          "count": 2
-        },
-        {
           "code": "NO",
           "name": "Norway",
           "count": 2
@@ -1433,11 +1343,6 @@
           "count": 2
         },
         {
-          "code": "TH",
-          "name": "Thailand",
-          "count": 1
-        },
-        {
           "code": "AM",
           "name": "Armenia",
           "count": 1
@@ -1450,6 +1355,11 @@
         {
           "code": "ID",
           "name": "Indonesia",
+          "count": 1
+        },
+        {
+          "code": "JP",
+          "name": "Japan",
           "count": 1
         },
         {
@@ -1483,11 +1393,11 @@
           "count": 1
         }
       ],
-      "countries_total": 39,
+      "countries_total": 38,
       "referrers": [
         {
           "name": "Google",
-          "count": 121
+          "count": 119
         },
         {
           "name": "com.linkedin.android",
@@ -1530,7 +1440,7 @@
       "browsers": [
         {
           "name": "Chrome",
-          "count": 222
+          "count": 216
         },
         {
           "name": "Safari",
@@ -1545,11 +1455,11 @@
       "systems": [
         {
           "name": "Windows",
-          "count": 120
+          "count": 117
         },
         {
           "name": "macOS",
-          "count": 93
+          "count": 90
         },
         {
           "name": "iOS",
@@ -1557,11 +1467,11 @@
         },
         {
           "name": "Linux",
-          "count": 27
+          "count": 26
         },
         {
           "name": "Android",
-          "count": 22
+          "count": 23
         },
         {
           "name": "Chrome OS",
@@ -1574,11 +1484,15 @@
       "languages": [
         {
           "name": "English",
-          "count": 261
+          "count": 255
         },
         {
           "name": "Korean",
-          "count": 9
+          "count": 8
+        },
+        {
+          "name": "Turkish",
+          "count": 6
         },
         {
           "name": "Chinese",
@@ -1590,10 +1504,6 @@
         },
         {
           "name": "Italian",
-          "count": 5
-        },
-        {
-          "name": "Turkish",
           "count": 5
         },
         {
@@ -1652,9 +1562,9 @@
     },
     "90d": {
       "label": "Last 90 days",
-      "start": "2026-09-17",
-      "end": "2026-12-15",
-      "pageviews": 771,
+      "start": "2026-09-18",
+      "end": "2026-12-16",
+      "pageviews": 772,
       "pages_total": 39,
       "pages": [
         {
@@ -1662,11 +1572,11 @@
           "title": "Home | Huseyin Ugur Yildiz",
           "path_id": 80749188,
           "event": false,
-          "count": 149,
+          "count": 152,
           "refs": [
             {
               "name": "Google",
-              "count": 23
+              "count": 24
             },
             {
               "name": "www.linkedin.com",
@@ -1800,18 +1710,18 @@
           "count": 30
         },
         {
-          "path": "/writing/local-first-latex-workflow",
-          "title": "Still uploading your .tex files to Overleaf’s servers? | Huseyin Ugur Yildiz",
-          "path_id": 98713527,
-          "event": false,
-          "count": 29
-        },
-        {
           "path": "/research",
           "title": "Research | Huseyin Ugur Yildiz",
           "path_id": 80750374,
           "event": false,
           "count": 29
+        },
+        {
+          "path": "/writing/local-first-latex-workflow",
+          "title": "Still uploading your .tex files to Overleaf’s servers? | Huseyin Ugur Yildiz",
+          "path_id": 98713527,
+          "event": false,
+          "count": 28
         },
         {
           "path": "/cv",
@@ -1877,16 +1787,16 @@
           "count": 9
         },
         {
-          "path": "/stats",
-          "title": "Site Stats | Huseyin Ugur Yildiz",
-          "path_id": 95945764,
-          "event": false,
-          "count": 7
-        },
-        {
           "path": "/writing/asd-ste100-controlled-english-for-llms",
           "title": "Andrej Karpathy on LLMs and ASD-STE100 controlled English | Huseyin Ugur Yildiz",
           "path_id": 110726689,
+          "event": false,
+          "count": 6
+        },
+        {
+          "path": "/stats",
+          "title": "Site Stats | Huseyin Ugur Yildiz",
+          "path_id": 95945764,
           "event": false,
           "count": 6
         },
@@ -2017,7 +1927,7 @@
           "count": 1
         }
       ],
-      "events_total": 10,
+      "events_total": 11,
       "events": [
         {
           "path": "cv-pdf",
@@ -2088,12 +1998,19 @@
           "path_id": 103890124,
           "event": true,
           "count": 1
+        },
+        {
+          "path": "outbound/orcid.org/0000-0002-1556-2634",
+          "title": "ORCID (external) (/)",
+          "path_id": 136671356,
+          "event": true,
+          "count": 1
         }
       ],
       "hourly": [
         25,
         36,
-        29,
+        31,
         24,
         12,
         29,
@@ -2104,14 +2021,14 @@
         38,
         34,
         44,
-        35,
+        36,
         27,
         38,
-        45,
+        44,
         29,
         39,
         35,
-        43,
+        42,
         27,
         33,
         33
@@ -2125,12 +2042,12 @@
         {
           "code": "TR",
           "name": "Turkey",
-          "count": 158
+          "count": 159
         },
         {
           "code": "SG",
           "name": "Singapore",
-          "count": 44
+          "count": 46
         },
         {
           "code": "IN",
@@ -2163,11 +2080,6 @@
           "count": 14
         },
         {
-          "code": "AU",
-          "name": "Australia",
-          "count": 11
-        },
-        {
           "code": "ES",
           "name": "Spain",
           "count": 11
@@ -2181,6 +2093,11 @@
           "code": "CA",
           "name": "Canada",
           "count": 11
+        },
+        {
+          "code": "AU",
+          "name": "Australia",
+          "count": 10
         },
         {
           "code": "HK",
@@ -2333,11 +2250,6 @@
           "count": 2
         },
         {
-          "code": "GE",
-          "name": "Georgia",
-          "count": 1
-        },
-        {
           "code": "ZA",
           "name": "South Africa",
           "count": 1
@@ -2413,7 +2325,7 @@
           "count": 1
         }
       ],
-      "countries_total": 59,
+      "countries_total": 58,
       "referrers": [
         {
           "name": "Google",
@@ -2496,7 +2408,7 @@
       "browsers": [
         {
           "name": "Chrome",
-          "count": 554
+          "count": 556
         },
         {
           "name": "Safari",
@@ -2504,18 +2416,18 @@
         },
         {
           "name": "Firefox",
-          "count": 46
+          "count": 45
         }
       ],
       "browsers_total": 3,
       "systems": [
         {
           "name": "Windows",
-          "count": 334
+          "count": 336
         },
         {
           "name": "macOS",
-          "count": 213
+          "count": 212
         },
         {
           "name": "iOS",
@@ -2544,11 +2456,11 @@
       "languages": [
         {
           "name": "English",
-          "count": 588
+          "count": 589
         },
         {
           "name": "Turkish",
-          "count": 79
+          "count": 80
         },
         {
           "name": "Korean",
@@ -2576,7 +2488,7 @@
         },
         {
           "name": "Russian",
-          "count": 7
+          "count": 6
         },
         {
           "name": "Portuguese",
@@ -2638,9 +2550,9 @@
     },
     "12m": {
       "label": "Last 12 months",
-      "start": "2025-12-16",
-      "end": "2026-12-15",
-      "pageviews": 1922,
+      "start": "2025-12-17",
+      "end": "2026-12-16",
+      "pageviews": 1925,
       "pages_total": 46,
       "pages": [
         {
@@ -2648,11 +2560,11 @@
           "title": "Home | Huseyin Ugur Yildiz",
           "path_id": 80749188,
           "event": false,
-          "count": 599,
+          "count": 602,
           "refs": [
             {
               "name": "Google",
-              "count": 81
+              "count": 82
             },
             {
               "name": "www.linkedin.com",
@@ -3076,7 +2988,7 @@
           "count": 1
         }
       ],
-      "events_total": 12,
+      "events_total": 13,
       "events": [
         {
           "path": "cv-pdf",
@@ -3161,12 +3073,19 @@
           "path_id": 135730507,
           "event": true,
           "count": 1
+        },
+        {
+          "path": "outbound/orcid.org/0000-0002-1556-2634",
+          "title": "ORCID (external) (/)",
+          "path_id": 136671356,
+          "event": true,
+          "count": 1
         }
       ],
       "hourly": [
         78,
         69,
-        40,
+        42,
         31,
         33,
         40,
@@ -3177,7 +3096,7 @@
         106,
         113,
         111,
-        114,
+        115,
         75,
         125,
         99,
@@ -3193,7 +3112,7 @@
         {
           "code": "TR",
           "name": "Turkey",
-          "count": 938
+          "count": 939
         },
         {
           "code": "US",
@@ -3208,7 +3127,7 @@
         {
           "code": "SG",
           "name": "Singapore",
-          "count": 59
+          "count": 61
         },
         {
           "code": "IN",
@@ -3540,7 +3459,7 @@
       "referrers": [
         {
           "name": "Google",
-          "count": 433
+          "count": 434
         },
         {
           "name": "www.linkedin.com",
@@ -3631,7 +3550,7 @@
       "browsers": [
         {
           "name": "Chrome",
-          "count": 1239
+          "count": 1242
         },
         {
           "name": "Safari",
@@ -3654,7 +3573,7 @@
         },
         {
           "name": "Windows",
-          "count": 557
+          "count": 559
         },
         {
           "name": "iOS",
@@ -3666,7 +3585,7 @@
         },
         {
           "name": "Android",
-          "count": 106
+          "count": 107
         },
         {
           "name": "Chrome OS",
@@ -3687,11 +3606,11 @@
         },
         {
           "name": "English",
-          "count": 756
+          "count": 758
         },
         {
           "name": "Turkish",
-          "count": 123
+          "count": 124
         },
         {
           "name": "Chinese",
@@ -3778,8 +3697,8 @@
     "all": {
       "label": "All time",
       "start": "2019-01-01",
-      "end": "2026-12-15",
-      "pageviews": 1922,
+      "end": "2026-12-16",
+      "pageviews": 1925,
       "pages_total": 46,
       "pages": [
         {
@@ -3787,11 +3706,11 @@
           "title": "Home | Huseyin Ugur Yildiz",
           "path_id": 80749188,
           "event": false,
-          "count": 599,
+          "count": 602,
           "refs": [
             {
               "name": "Google",
-              "count": 81
+              "count": 82
             },
             {
               "name": "www.linkedin.com",
@@ -4215,7 +4134,7 @@
           "count": 1
         }
       ],
-      "events_total": 12,
+      "events_total": 13,
       "events": [
         {
           "path": "cv-pdf",
@@ -4300,12 +4219,19 @@
           "path_id": 135730507,
           "event": true,
           "count": 1
+        },
+        {
+          "path": "outbound/orcid.org/0000-0002-1556-2634",
+          "title": "ORCID (external) (/)",
+          "path_id": 136671356,
+          "event": true,
+          "count": 1
         }
       ],
       "hourly": [
         78,
         69,
-        40,
+        42,
         31,
         33,
         40,
@@ -4316,7 +4242,7 @@
         106,
         113,
         111,
-        114,
+        115,
         75,
         125,
         99,
@@ -4332,7 +4258,7 @@
         {
           "code": "TR",
           "name": "Turkey",
-          "count": 938
+          "count": 939
         },
         {
           "code": "US",
@@ -4347,7 +4273,7 @@
         {
           "code": "SG",
           "name": "Singapore",
-          "count": 59
+          "count": 61
         },
         {
           "code": "IN",
@@ -4679,7 +4605,7 @@
       "referrers": [
         {
           "name": "Google",
-          "count": 433
+          "count": 434
         },
         {
           "name": "www.linkedin.com",
@@ -4770,7 +4696,7 @@
       "browsers": [
         {
           "name": "Chrome",
-          "count": 1239
+          "count": 1242
         },
         {
           "name": "Safari",
@@ -4793,7 +4719,7 @@
         },
         {
           "name": "Windows",
-          "count": 557
+          "count": 559
         },
         {
           "name": "iOS",
@@ -4805,7 +4731,7 @@
         },
         {
           "name": "Android",
-          "count": 106
+          "count": 107
         },
         {
           "name": "Chrome OS",
@@ -4826,11 +4752,11 @@
         },
         {
           "name": "English",
-          "count": 756
+          "count": 758
         },
         {
           "name": "Turkish",
-          "count": 123
+          "count": 124
         },
         {
           "name": "Chinese",
@@ -6171,6 +6097,10 @@
     {
       "date": "2026-12-15",
       "views": 9
+    },
+    {
+      "date": "2026-12-16",
+      "views": 3
     }
   ],
   "daily_breakdowns": {
@@ -39364,6 +39294,107 @@
         }
       ],
       "regions": []
+    },
+    "2026-12-16": {
+      "pages": [
+        {
+          "path": "/",
+          "title": "Home | Huseyin Ugur Yildiz",
+          "path_id": 80749188,
+          "event": false,
+          "count": 3
+        }
+      ],
+      "events": [
+        {
+          "path": "outbound/orcid.org/0000-0002-1556-2634",
+          "title": "ORCID (external) (/)",
+          "path_id": 136671356,
+          "event": true,
+          "count": 1
+        }
+      ],
+      "pageviews": 3,
+      "hourly": [
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "countries": [
+        {
+          "code": "SG",
+          "name": "Singapore",
+          "count": 2
+        },
+        {
+          "code": "TR",
+          "name": "Turkey",
+          "count": 1
+        }
+      ],
+      "referrers": [
+        {
+          "name": "Google",
+          "count": 1
+        }
+      ],
+      "browsers": [
+        {
+          "name": "Chrome",
+          "count": 3
+        }
+      ],
+      "systems": [
+        {
+          "name": "Windows",
+          "count": 2
+        },
+        {
+          "name": "Android",
+          "count": 1
+        }
+      ],
+      "sizes": [],
+      "languages": [
+        {
+          "name": "English",
+          "count": 2
+        },
+        {
+          "name": "Turkish",
+          "count": 1
+        }
+      ],
+      "regions": [
+        {
+          "name": "Ankara",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "06",
+          "count": 1
+        }
+      ]
     }
   },
   "page_series": [
@@ -40626,9 +40657,13 @@
         {
           "date": "2026-12-15",
           "views": 3
+        },
+        {
+          "date": "2026-12-16",
+          "views": 3
         }
       ],
-      "count": 599
+      "count": 602
     },
     {
       "path": "/research",
@@ -41889,6 +41924,10 @@
         {
           "date": "2026-12-15",
           "views": 1
+        },
+        {
+          "date": "2026-12-16",
+          "views": 0
         }
       ],
       "count": 129
@@ -43152,6 +43191,10 @@
         {
           "date": "2026-12-15",
           "views": 3
+        },
+        {
+          "date": "2026-12-16",
+          "views": 0
         }
       ],
       "count": 177
@@ -43462,6 +43505,10 @@
         },
         {
           "date": "2026-12-15",
+          "views": 0
+        },
+        {
+          "date": "2026-12-16",
           "views": 0
         }
       ],
@@ -44049,6 +44096,10 @@
         },
         {
           "date": "2026-12-15",
+          "views": 0
+        },
+        {
+          "date": "2026-12-16",
           "views": 0
         }
       ],
@@ -45312,6 +45363,10 @@
         },
         {
           "date": "2026-12-15",
+          "views": 0
+        },
+        {
+          "date": "2026-12-16",
           "views": 0
         }
       ],
@@ -46576,6 +46631,10 @@
         {
           "date": "2026-12-15",
           "views": 0
+        },
+        {
+          "date": "2026-12-16",
+          "views": 0
         }
       ],
       "count": 102
@@ -47838,6 +47897,10 @@
         },
         {
           "date": "2026-12-15",
+          "views": 0
+        },
+        {
+          "date": "2026-12-16",
           "views": 0
         }
       ],
@@ -49102,14 +49165,22 @@
         {
           "date": "2026-12-15",
           "views": 0
+        },
+        {
+          "date": "2026-12-16",
+          "views": 0
         }
       ],
       "count": 173
     }
   ],
-  "site": {},
+  "site": {
+    "timezone": "Europe/Istanbul",
+    "first_hit_at": "2026-02-05T12:24:02.263206Z",
+    "data_retention_days": 0
+  },
   "totals": {
-    "pageviews": 1922,
+    "pageviews": 1925,
     "visitors": null
   },
   "pages": [
@@ -49118,11 +49189,11 @@
       "title": "Home | Huseyin Ugur Yildiz",
       "path_id": 80749188,
       "event": false,
-      "count": 599,
+      "count": 602,
       "refs": [
         {
           "name": "Google",
-          "count": 81
+          "count": 82
         },
         {
           "name": "www.linkedin.com",
@@ -49550,7 +49621,7 @@
     {
       "code": "TR",
       "name": "Turkey",
-      "count": 938
+      "count": 939
     },
     {
       "code": "US",
@@ -49565,7 +49636,7 @@
     {
       "code": "SG",
       "name": "Singapore",
-      "count": 59
+      "count": 61
     },
     {
       "code": "IN",
@@ -49896,7 +49967,7 @@
   "referrers": [
     {
       "name": "Google",
-      "count": 433
+      "count": 434
     },
     {
       "name": "www.linkedin.com",
@@ -49986,7 +50057,7 @@
   "browsers": [
     {
       "name": "Chrome",
-      "count": 1239
+      "count": 1242
     },
     {
       "name": "Safari",
@@ -50008,7 +50079,7 @@
     },
     {
       "name": "Windows",
-      "count": 557
+      "count": 559
     },
     {
       "name": "iOS",
@@ -50020,7 +50091,7 @@
     },
     {
       "name": "Android",
-      "count": 106
+      "count": 107
     },
     {
       "name": "Chrome OS",
