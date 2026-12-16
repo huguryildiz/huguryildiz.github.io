@@ -261,7 +261,7 @@ main{display:block;}
 main:focus:not(:focus-visible){outline:none;}
 @media (prefers-reduced-motion:reduce){ *{scroll-behavior:auto !important;} }
 /* Interior page titles use the headline scale. The observatory owns display type. */
-.pagehead{display:grid; grid-template-columns:minmax(0,1fr) 40%; align-items:center;
+.pagehead{display:grid; grid-template-columns:minmax(0,1fr) 40%; align-items:start;
   gap:clamp(1rem,4vw,3rem); padding-block:1.25rem; isolation:isolate; background:var(--bg);}
 .pagehead h1{font:600 clamp(1.7rem,3.4vw,2.25rem)/1.22 var(--serif); overflow-wrap:anywhere;}
 .pagehead .lede{color:var(--ink-soft); margin:.5rem 0 0; line-height:1.55;}
