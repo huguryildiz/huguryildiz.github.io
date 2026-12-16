@@ -32,13 +32,11 @@ const pubs = readData<any[]>('publications.yml');
           <img src={portrait} decoding="sync" alt="Portrait of Hüseyin Uğur Yıldız" width="126" height="126">
         </figure>
         <div class="obs-idtext">
-          <a class="obs-affiliation" href="https://www.tedu.edu.tr/en/huseyin-ugur-yildiz" target="_blank" rel="noopener">
-            {current.org}<span class="sr-only"> (external)</span>
-          </a>
           <h1 id="home-h1">{person.name_display}</h1>
           <p class="obs-role">
-            <span class="obs-role-line">{current.roles[0].title}</span>
-            {current.unit.replace(/^Department of /, "")}
+            <span class="obs-role-line">{person.short_title} at TEDU</span>
+            <span class="obs-role-line">Optimization &amp; ML for Wireless, Underwater, Aerial and Quantum Networks</span>
+            <span class="obs-role-line">Agentic AI for Research</span>
           </p>
         </div>
       </div>
