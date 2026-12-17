@@ -1,10 +1,10 @@
 {
   "schema": 3,
   "report_timezone": "UTC",
-  "updated": "2026-12-16T14:02:29Z",
+  "updated": "2026-12-17T09:24:43Z",
   "range": {
     "start": "2026-02-05",
-    "end": "2026-12-16"
+    "end": "2026-12-17"
   },
   "window_order": [
     "today",
@@ -18,20 +18,144 @@
   "windows": {
     "today": {
       "label": "Today",
+      "start": "2026-12-17",
+      "end": "2026-12-17",
+      "pageviews": 2,
+      "pages_total": 2,
+      "pages": [
+        {
+          "path": "/publications",
+          "title": "Publications | Huseyin Ugur Yildiz",
+          "path_id": 80750273,
+          "event": false,
+          "count": 1
+        },
+        {
+          "path": "/writing/arxivisual-interactive-research-papers",
+          "title": "arXivisual: interactive visual explanations for research papers | Huseyin Ugur Yildiz",
+          "path_id": 106826525,
+          "event": false,
+          "count": 1,
+          "refs": [
+            {
+              "name": "chatgpt.com",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "events_total": 0,
+      "events": [],
+      "hourly": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "countries": [
+        {
+          "code": "DE",
+          "name": "Germany",
+          "count": 1
+        },
+        {
+          "code": "US",
+          "name": "United States",
+          "count": 1
+        }
+      ],
+      "countries_total": 2,
+      "referrers": [
+        {
+          "name": "chatgpt.com",
+          "count": 1
+        }
+      ],
+      "referrers_total": 1,
+      "browsers": [
+        {
+          "name": "Chrome",
+          "count": 2
+        }
+      ],
+      "browsers_total": 1,
+      "systems": [
+        {
+          "name": "Windows",
+          "count": 2
+        }
+      ],
+      "systems_total": 1,
+      "sizes": [],
+      "sizes_total": 0,
+      "languages": [
+        {
+          "name": "English",
+          "count": 2
+        }
+      ],
+      "languages_total": 1,
+      "regions": [],
+      "regions_total": 0,
+      "regions_unmatched": []
+    },
+    "yesterday": {
+      "label": "Yesterday",
       "start": "2026-12-16",
       "end": "2026-12-16",
-      "pageviews": 3,
-      "pages_total": 1,
+      "pageviews": 6,
+      "pages_total": 2,
       "pages": [
         {
           "path": "/",
           "title": "Home | Huseyin Ugur Yildiz",
           "path_id": 80749188,
           "event": false,
-          "count": 3,
+          "count": 5,
           "refs": [
             {
               "name": "Google",
+              "count": 1
+            },
+            {
+              "name": "com.linkedin.android",
+              "count": 1
+            },
+            {
+              "name": "www.linkedin.com",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "path": "/research",
+          "title": "Research | Huseyin Ugur Yildiz",
+          "path_id": 80750374,
+          "event": false,
+          "count": 1,
+          "refs": [
+            {
+              "name": "huguryildiz.com",
               "count": 1
             }
           ]
@@ -65,7 +189,7 @@
         0,
         0,
         0,
-        0,
+        3,
         0,
         0,
         0,
@@ -75,48 +199,69 @@
       ],
       "countries": [
         {
+          "code": "TR",
+          "name": "Turkey",
+          "count": 3
+        },
+        {
           "code": "SG",
           "name": "Singapore",
           "count": 2
         },
         {
-          "code": "TR",
-          "name": "Turkey",
+          "code": "JP",
+          "name": "Japan",
           "count": 1
         }
       ],
-      "countries_total": 2,
+      "countries_total": 3,
       "referrers": [
         {
           "name": "Google",
           "count": 1
+        },
+        {
+          "name": "com.linkedin.android",
+          "count": 1
+        },
+        {
+          "name": "www.linkedin.com",
+          "count": 1
         }
       ],
-      "referrers_total": 1,
+      "referrers_total": 3,
       "browsers": [
         {
           "name": "Chrome",
-          "count": 3
+          "count": 5
+        },
+        {
+          "name": "Safari",
+          "count": 1
         }
       ],
-      "browsers_total": 1,
+      "browsers_total": 2,
       "systems": [
+        {
+          "name": "Android",
+          "count": 3
+        },
         {
           "name": "Windows",
           "count": 2
         },
         {
-          "name": "Android",
+          "name": "iOS",
           "count": 1
         }
       ],
-      "systems_total": 2,
+      "systems_total": 3,
       "sizes": [],
       "sizes_total": 0,
       "languages": [
         {
           "name": "English",
-          "count": 2
+          "count": 5
         },
         {
           "name": "Turkish",
@@ -128,22 +273,30 @@
       "regions_total": 0,
       "regions_unmatched": []
     },
-    "yesterday": {
-      "label": "Yesterday",
-      "start": "2026-12-15",
-      "end": "2026-12-15",
-      "pageviews": 9,
-      "pages_total": 5,
+    "7d": {
+      "label": "Last 7 days",
+      "start": "2026-12-11",
+      "end": "2026-12-17",
+      "pageviews": 57,
+      "pages_total": 19,
       "pages": [
         {
           "path": "/",
           "title": "Home | Huseyin Ugur Yildiz",
           "path_id": 80749188,
           "event": false,
-          "count": 3,
+          "count": 22,
           "refs": [
             {
               "name": "Google",
+              "count": 5
+            },
+            {
+              "name": "com.linkedin.android",
+              "count": 2
+            },
+            {
+              "name": "www.linkedin.com",
               "count": 1
             }
           ]
@@ -153,7 +306,7 @@
           "title": "Publications | Huseyin Ugur Yildiz",
           "path_id": 80750273,
           "event": false,
-          "count": 3,
+          "count": 5,
           "refs": [
             {
               "name": "huguryildiz.com",
@@ -166,177 +319,11 @@
           ]
         },
         {
-          "path": "/research",
-          "title": "Research | Huseyin Ugur Yildiz",
-          "path_id": 80750374,
-          "event": false,
-          "count": 1,
-          "refs": [
-            {
-              "name": "huguryildiz.com",
-              "count": 1
-            }
-          ]
-        },
-        {
-          "path": "/404.html",
-          "title": "Page Not Found Huseyin Ugur Yildiz",
-          "path_id": 80992097,
-          "event": false,
-          "count": 1
-        },
-        {
-          "path": "/writing/ai-assisted-proof-derivative-free-optimization",
-          "title": "A 30-year gap in derivative-free convex optimization, closed with AI assistance and verified in Lean 4 | Huseyin Ugur Yildiz",
-          "path_id": 97138454,
-          "event": false,
-          "count": 1,
-          "refs": [
-            {
-              "name": "Google",
-              "count": 1
-            }
-          ]
-        }
-      ],
-      "events_total": 1,
-      "events": [
-        {
-          "path": "doi/gultekin2023exploring",
-          "title": "Exploring the tradeoff between energy dissipation, delay, and the number of backbones for broadcasting in wireless sensor networks through goal programming",
-          "path_id": 103890124,
-          "event": true,
-          "count": 1
-        }
-      ],
-      "hourly": [
-        0,
-        0,
-        1,
-        3,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        3,
-        1,
-        1,
-        0,
-        0
-      ],
-      "countries": [
-        {
-          "code": "US",
-          "name": "United States",
-          "count": 6
-        },
-        {
-          "code": "KZ",
-          "name": "Kazakhstan",
-          "count": 2
-        },
-        {
-          "code": "HK",
-          "name": "Hong Kong",
-          "count": 1
-        }
-      ],
-      "countries_total": 3,
-      "referrers": [
-        {
-          "name": "Google",
-          "count": 2
-        }
-      ],
-      "referrers_total": 1,
-      "browsers": [
-        {
-          "name": "Chrome",
-          "count": 6
-        },
-        {
-          "name": "Safari",
-          "count": 2
-        },
-        {
-          "name": "Firefox",
-          "count": 1
-        }
-      ],
-      "browsers_total": 3,
-      "systems": [
-        {
-          "name": "macOS",
-          "count": 4
-        },
-        {
-          "name": "iOS",
-          "count": 2
-        },
-        {
-          "name": "Windows",
-          "count": 2
-        },
-        {
-          "name": "Linux",
-          "count": 1
-        }
-      ],
-      "systems_total": 4,
-      "sizes": [],
-      "sizes_total": 0,
-      "languages": [
-        {
-          "name": "English",
-          "count": 9
-        }
-      ],
-      "languages_total": 1,
-      "regions": [],
-      "regions_total": 0,
-      "regions_unmatched": []
-    },
-    "7d": {
-      "label": "Last 7 days",
-      "start": "2026-12-10",
-      "end": "2026-12-16",
-      "pageviews": 61,
-      "pages_total": 23,
-      "pages": [
-        {
-          "path": "/",
-          "title": "Home | Huseyin Ugur Yildiz",
-          "path_id": 80749188,
-          "event": false,
-          "count": 20,
-          "refs": [
-            {
-              "name": "Google",
-              "count": 5
-            },
-            {
-              "name": "com.linkedin.android",
-              "count": 1
-            }
-          ]
-        },
-        {
           "path": "/software",
           "title": "Software – Hüseyin Uğur Yıldız | Huseyin Ugur Yildiz",
           "path_id": 109093284,
           "event": false,
-          "count": 5,
+          "count": 4,
           "refs": [
             {
               "name": "huguryildiz.com",
@@ -349,26 +336,9 @@
           ]
         },
         {
-          "path": "/publications",
-          "title": "Publications | Huseyin Ugur Yildiz",
-          "path_id": 80750273,
-          "event": false,
-          "count": 4,
-          "refs": [
-            {
-              "name": "huguryildiz.com",
-              "count": 1
-            },
-            {
-              "name": "huguryildiz.com/research",
-              "count": 1
-            }
-          ]
-        },
-        {
-          "path": "/cv",
-          "title": "Curriculum Vitae | Huseyin Ugur Yildiz",
-          "path_id": 80749912,
+          "path": "/research",
+          "title": "Research | Huseyin Ugur Yildiz",
+          "path_id": 80750374,
           "event": false,
           "count": 3
         },
@@ -407,30 +377,16 @@
           ]
         },
         {
+          "path": "/cv",
+          "title": "Curriculum Vitae | Huseyin Ugur Yildiz",
+          "path_id": 80749912,
+          "event": false,
+          "count": 2
+        },
+        {
           "path": "/writing/arxivisual-interactive-research-papers",
           "title": "arXivisual: interactive visual explanations for research papers | Huseyin Ugur Yildiz",
           "path_id": 106826525,
-          "event": false,
-          "count": 2
-        },
-        {
-          "path": "/service",
-          "title": "Service | Huseyin Ugur Yildiz",
-          "path_id": 80843167,
-          "event": false,
-          "count": 2
-        },
-        {
-          "path": "/writing/ieee-twc-submission-cap",
-          "title": "An academic rate limiter: IEEE TWC now caps authors at 36 new manuscripts a year | Huseyin Ugur Yildiz",
-          "path_id": 96633631,
-          "event": false,
-          "count": 2
-        },
-        {
-          "path": "/research",
-          "title": "Research | Huseyin Ugur Yildiz",
-          "path_id": 80750374,
           "event": false,
           "count": 2
         },
@@ -449,23 +405,9 @@
           "count": 2
         },
         {
-          "path": "/writing/chatgpt-pro-research-workflow",
-          "title": "Where ChatGPT Pro reasoning fits in a research workflow | Huseyin Ugur Yildiz",
-          "path_id": 113231349,
-          "event": false,
-          "count": 1
-        },
-        {
-          "path": "/writing/frontierphysics-ai-agents-physics-research",
-          "title": "Can AI agents do physics research end to end? FrontierPhysics says not yet | Huseyin Ugur Yildiz",
-          "path_id": 132527602,
-          "event": false,
-          "count": 1
-        },
-        {
-          "path": "/writing/google-antigravity-science-program",
-          "title": "Selected for the Google Antigravity science program | Huseyin Ugur Yildiz",
-          "path_id": 115424872,
+          "path": "/service",
+          "title": "Service | Huseyin Ugur Yildiz",
+          "path_id": 80843167,
           "event": false,
           "count": 1
         },
@@ -593,16 +535,16 @@
         }
       ],
       "hourly": [
-        9,
+        7,
         0,
         3,
         4,
+        0,
+        1,
+        2,
         1,
         1,
         2,
-        3,
-        1,
-        1,
         3,
         0,
         0,
@@ -610,34 +552,29 @@
         1,
         7,
         0,
-        2,
         5,
         4,
+        4,
         5,
-        7,
-        1,
+        6,
+        0,
         0
       ],
       "countries": [
         {
           "code": "TR",
           "name": "Turkey",
-          "count": 28
+          "count": 30
         },
         {
           "code": "US",
           "name": "United States",
-          "count": 15
-        },
-        {
-          "code": "SG",
-          "name": "Singapore",
-          "count": 4
+          "count": 13
         },
         {
           "code": "DE",
           "name": "Germany",
-          "count": 2
+          "count": 3
         },
         {
           "code": "KZ",
@@ -645,24 +582,9 @@
           "count": 2
         },
         {
-          "code": "AU",
-          "name": "Australia",
-          "count": 1
-        },
-        {
-          "code": "GR",
-          "name": "Greece",
-          "count": 1
-        },
-        {
-          "code": "MX",
-          "name": "Mexico",
-          "count": 1
-        },
-        {
-          "code": "OM",
-          "name": "Oman",
-          "count": 1
+          "code": "SG",
+          "name": "Singapore",
+          "count": 2
         },
         {
           "code": "PL",
@@ -693,28 +615,41 @@
           "code": "HK",
           "name": "Hong Kong",
           "count": 1
+        },
+        {
+          "code": "JP",
+          "name": "Japan",
+          "count": 1
         }
       ],
-      "countries_total": 15,
+      "countries_total": 12,
       "referrers": [
         {
           "name": "Google",
-          "count": 14
+          "count": 12
         },
         {
           "name": "com.linkedin.android",
-          "count": 1
+          "count": 2
         },
         {
           "name": "www.ecosia.org",
           "count": 1
+        },
+        {
+          "name": "www.linkedin.com",
+          "count": 1
+        },
+        {
+          "name": "chatgpt.com",
+          "count": 1
         }
       ],
-      "referrers_total": 3,
+      "referrers_total": 5,
       "browsers": [
         {
           "name": "Chrome",
-          "count": 34
+          "count": 31
         },
         {
           "name": "Safari",
@@ -722,30 +657,30 @@
         },
         {
           "name": "Firefox",
-          "count": 3
+          "count": 2
         }
       ],
       "browsers_total": 3,
       "systems": [
         {
           "name": "iOS",
-          "count": 20
+          "count": 21
         },
         {
           "name": "macOS",
-          "count": 16
+          "count": 14
         },
         {
           "name": "Windows",
-          "count": 15
+          "count": 12
         },
         {
           "name": "Android",
-          "count": 6
+          "count": 7
         },
         {
           "name": "Linux",
-          "count": 4
+          "count": 3
         }
       ],
       "systems_total": 5,
@@ -754,7 +689,7 @@
       "languages": [
         {
           "name": "English",
-          "count": 53
+          "count": 50
         },
         {
           "name": "Turkish",
@@ -765,10 +700,6 @@
           "count": 2
         },
         {
-          "name": "Modern Greek (1453-)",
-          "count": 1
-        },
-        {
           "name": "Russian",
           "count": 1
         },
@@ -777,7 +708,7 @@
           "count": 1
         }
       ],
-      "languages_total": 6,
+      "languages_total": 5,
       "regions": [
         {
           "name": "Ankara",
@@ -787,6 +718,13 @@
           "count": 27
         },
         {
+          "name": "İstanbul",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "34",
+          "count": 2
+        },
+        {
           "name": "Gaziantep",
           "country": "Turkey",
           "country_code": "TR",
@@ -794,14 +732,14 @@
           "count": 1
         }
       ],
-      "regions_total": 2,
+      "regions_total": 3,
       "regions_unmatched": []
     },
     "30d": {
       "label": "Last 30 days",
-      "start": "2026-11-17",
-      "end": "2026-12-16",
-      "pageviews": 305,
+      "start": "2026-11-18",
+      "end": "2026-12-17",
+      "pageviews": 300,
       "pages_total": 33,
       "pages": [
         {
@@ -809,7 +747,7 @@
           "title": "Home | Huseyin Ugur Yildiz",
           "path_id": 80749188,
           "event": false,
-          "count": 47,
+          "count": 49,
           "refs": [
             {
               "name": "Google",
@@ -817,11 +755,11 @@
             },
             {
               "name": "com.linkedin.android",
-              "count": 3
+              "count": 4
             },
             {
               "name": "www.linkedin.com",
-              "count": 2
+              "count": 3
             },
             {
               "name": "bing.com",
@@ -842,7 +780,11 @@
           "refs": [
             {
               "name": "Google",
-              "count": 35
+              "count": 34
+            },
+            {
+              "name": "chatgpt.com",
+              "count": 1
             }
           ]
         },
@@ -851,11 +793,11 @@
           "title": "ICLR 2027 registrations and the peer-review workload | Huseyin Ugur Yildiz",
           "path_id": 116031638,
           "event": false,
-          "count": 30,
+          "count": 24,
           "refs": [
             {
               "name": "Google",
-              "count": 23
+              "count": 20
             }
           ]
         },
@@ -864,11 +806,11 @@
           "title": "Would you fail a student based on a Claude watermark alone? | Huseyin Ugur Yildiz",
           "path_id": 106047814,
           "event": false,
-          "count": 23,
+          "count": 22,
           "refs": [
             {
               "name": "Google",
-              "count": 18
+              "count": 17
             },
             {
               "name": "www.ecosia.org",
@@ -881,7 +823,7 @@
           "title": "Publications | Huseyin Ugur Yildiz",
           "path_id": 80750273,
           "event": false,
-          "count": 17,
+          "count": 18,
           "refs": [
             {
               "name": "huguryildiz.com/research",
@@ -910,19 +852,19 @@
           "title": "Writing | Huseyin Ugur Yildiz",
           "path_id": 96360100,
           "event": false,
-          "count": 14
-        },
-        {
-          "path": "/cv",
-          "title": "Curriculum Vitae | Huseyin Ugur Yildiz",
-          "path_id": 80749912,
-          "event": false,
-          "count": 10
+          "count": 13
         },
         {
           "path": "/research",
           "title": "Research | Huseyin Ugur Yildiz",
           "path_id": 80750374,
+          "event": false,
+          "count": 11
+        },
+        {
+          "path": "/cv",
+          "title": "Curriculum Vitae | Huseyin Ugur Yildiz",
+          "path_id": 80749912,
           "event": false,
           "count": 10
         },
@@ -939,13 +881,6 @@
           "path_id": 109093284,
           "event": false,
           "count": 10
-        },
-        {
-          "path": "/service",
-          "title": "Service | Huseyin Ugur Yildiz",
-          "path_id": 80843167,
-          "event": false,
-          "count": 9
         },
         {
           "path": "/students",
@@ -967,6 +902,13 @@
           "path_id": 130737928,
           "event": false,
           "count": 9
+        },
+        {
+          "path": "/service",
+          "title": "Service | Huseyin Ugur Yildiz",
+          "path_id": 80843167,
+          "event": false,
+          "count": 8
         },
         {
           "path": "/writing/chatgpt-pro-research-workflow",
@@ -1178,26 +1120,26 @@
       "hourly": [
         14,
         14,
-        16,
+        15,
         16,
         6,
-        7,
         8,
+        7,
+        7,
         9,
-        11,
-        4,
+        5,
         11,
         17,
         8,
-        10,
+        9,
         9,
         20,
         17,
-        12,
-        16,
+        15,
+        14,
         21,
         19,
-        17,
+        16,
         5,
         18
       ],
@@ -1205,12 +1147,12 @@
         {
           "code": "US",
           "name": "United States",
-          "count": 107
+          "count": 103
         },
         {
           "code": "TR",
           "name": "Turkey",
-          "count": 43
+          "count": 45
         },
         {
           "code": "IN",
@@ -1220,7 +1162,7 @@
         {
           "code": "SG",
           "name": "Singapore",
-          "count": 15
+          "count": 14
         },
         {
           "code": "DE",
@@ -1235,12 +1177,12 @@
         {
           "code": "KR",
           "name": "South Korea",
-          "count": 9
+          "count": 8
         },
         {
           "code": "NL",
           "name": "Netherlands",
-          "count": 8
+          "count": 7
         },
         {
           "code": "CA",
@@ -1303,11 +1245,6 @@
           "count": 3
         },
         {
-          "code": "NO",
-          "name": "Norway",
-          "count": 2
-        },
-        {
           "code": "BD",
           "name": "Bangladesh",
           "count": 2
@@ -1315,6 +1252,11 @@
         {
           "code": "CO",
           "name": "Colombia",
+          "count": 2
+        },
+        {
+          "code": "JP",
+          "name": "Japan",
           "count": 2
         },
         {
@@ -1358,8 +1300,8 @@
           "count": 1
         },
         {
-          "code": "JP",
-          "name": "Japan",
+          "code": "NO",
+          "name": "Norway",
           "count": 1
         },
         {
@@ -1397,19 +1339,19 @@
       "referrers": [
         {
           "name": "Google",
-          "count": 119
+          "count": 114
         },
         {
           "name": "com.linkedin.android",
+          "count": 4
+        },
+        {
+          "name": "www.linkedin.com",
           "count": 3
         },
         {
           "name": "www.aocr.org",
           "count": 3
-        },
-        {
-          "name": "www.linkedin.com",
-          "count": 2
         },
         {
           "name": "scholar.google.co.za",
@@ -1434,13 +1376,17 @@
         {
           "name": "www.ecosia.org",
           "count": 1
+        },
+        {
+          "name": "chatgpt.com",
+          "count": 1
         }
       ],
-      "referrers_total": 10,
+      "referrers_total": 11,
       "browsers": [
         {
           "name": "Chrome",
-          "count": 216
+          "count": 211
         },
         {
           "name": "Safari",
@@ -1459,19 +1405,19 @@
         },
         {
           "name": "macOS",
-          "count": 90
+          "count": 84
         },
         {
           "name": "iOS",
           "count": 48
         },
         {
-          "name": "Linux",
-          "count": 26
+          "name": "Android",
+          "count": 25
         },
         {
-          "name": "Android",
-          "count": 23
+          "name": "Linux",
+          "count": 25
         },
         {
           "name": "Chrome OS",
@@ -1484,11 +1430,11 @@
       "languages": [
         {
           "name": "English",
-          "count": 255
+          "count": 251
         },
         {
           "name": "Korean",
-          "count": 8
+          "count": 7
         },
         {
           "name": "Turkish",
@@ -1562,9 +1508,9 @@
     },
     "90d": {
       "label": "Last 90 days",
-      "start": "2026-09-18",
-      "end": "2026-12-16",
-      "pageviews": 772,
+      "start": "2026-09-19",
+      "end": "2026-12-17",
+      "pageviews": 777,
       "pages_total": 39,
       "pages": [
         {
@@ -1572,7 +1518,7 @@
           "title": "Home | Huseyin Ugur Yildiz",
           "path_id": 80749188,
           "event": false,
-          "count": 152,
+          "count": 154,
           "refs": [
             {
               "name": "Google",
@@ -1580,7 +1526,7 @@
             },
             {
               "name": "www.linkedin.com",
-              "count": 16
+              "count": 17
             },
             {
               "name": "scholar.google.com",
@@ -1601,7 +1547,7 @@
           "title": "arXivisual: interactive visual explanations for research papers | Huseyin Ugur Yildiz",
           "path_id": 106826525,
           "event": false,
-          "count": 94,
+          "count": 95,
           "refs": [
             {
               "name": "Google",
@@ -1610,6 +1556,10 @@
             {
               "name": "www.bing.com",
               "count": 2
+            },
+            {
+              "name": "chatgpt.com",
+              "count": 1
             },
             {
               "name": "huguryildiz.com/writing",
@@ -1664,7 +1614,7 @@
           "title": "Publications | Huseyin Ugur Yildiz",
           "path_id": 80750273,
           "event": false,
-          "count": 42,
+          "count": 43,
           "refs": [
             {
               "name": "huguryildiz.com",
@@ -1703,18 +1653,18 @@
           "count": 33
         },
         {
+          "path": "/research",
+          "title": "Research | Huseyin Ugur Yildiz",
+          "path_id": 80750374,
+          "event": false,
+          "count": 30
+        },
+        {
           "path": "/writing",
           "title": "Writing | Huseyin Ugur Yildiz",
           "path_id": 96360100,
           "event": false,
           "count": 30
-        },
-        {
-          "path": "/research",
-          "title": "Research | Huseyin Ugur Yildiz",
-          "path_id": 80750374,
-          "event": false,
-          "count": 29
         },
         {
           "path": "/writing/local-first-latex-workflow",
@@ -2013,11 +1963,11 @@
         31,
         24,
         12,
-        29,
+        30,
         23,
         39,
         32,
-        22,
+        23,
         38,
         34,
         44,
@@ -2025,7 +1975,7 @@
         27,
         38,
         44,
-        29,
+        32,
         39,
         35,
         42,
@@ -2037,12 +1987,12 @@
         {
           "code": "US",
           "name": "United States",
-          "count": 228
+          "count": 229
         },
         {
           "code": "TR",
           "name": "Turkey",
-          "count": 159
+          "count": 161
         },
         {
           "code": "SG",
@@ -2055,13 +2005,13 @@
           "count": 40
         },
         {
-          "code": "KR",
-          "name": "South Korea",
-          "count": 30
-        },
-        {
           "code": "DE",
           "name": "Germany",
+          "count": 31
+        },
+        {
+          "code": "KR",
+          "name": "South Korea",
           "count": 30
         },
         {
@@ -2127,7 +2077,7 @@
         {
           "code": "JP",
           "name": "Japan",
-          "count": 6
+          "count": 7
         },
         {
           "code": "CN",
@@ -2333,7 +2283,7 @@
         },
         {
           "name": "www.linkedin.com",
-          "count": 16
+          "count": 17
         },
         {
           "name": "scholar.google.com",
@@ -2348,6 +2298,10 @@
           "count": 5
         },
         {
+          "name": "com.linkedin.android",
+          "count": 4
+        },
+        {
           "name": "avesis.tedu.edu.tr",
           "count": 3
         },
@@ -2360,19 +2314,15 @@
           "count": 3
         },
         {
-          "name": "com.linkedin.android",
-          "count": 3
-        },
-        {
           "name": "www.aocr.org",
           "count": 3
         },
         {
-          "name": "Yandex",
-          "count": 1
+          "name": "chatgpt.com",
+          "count": 2
         },
         {
-          "name": "chatgpt.com",
+          "name": "Yandex",
           "count": 1
         },
         {
@@ -2408,11 +2358,11 @@
       "browsers": [
         {
           "name": "Chrome",
-          "count": 556
+          "count": 560
         },
         {
           "name": "Safari",
-          "count": 165
+          "count": 166
         },
         {
           "name": "Firefox",
@@ -2423,7 +2373,7 @@
       "systems": [
         {
           "name": "Windows",
-          "count": 336
+          "count": 338
         },
         {
           "name": "macOS",
@@ -2431,7 +2381,7 @@
         },
         {
           "name": "iOS",
-          "count": 100
+          "count": 101
         },
         {
           "name": "Linux",
@@ -2439,7 +2389,7 @@
         },
         {
           "name": "Android",
-          "count": 50
+          "count": 52
         },
         {
           "name": "Chrome OS",
@@ -2456,7 +2406,7 @@
       "languages": [
         {
           "name": "English",
-          "count": 589
+          "count": 594
         },
         {
           "name": "Turkish",
@@ -2550,9 +2500,9 @@
     },
     "12m": {
       "label": "Last 12 months",
-      "start": "2025-12-17",
-      "end": "2026-12-16",
-      "pageviews": 1925,
+      "start": "2025-12-18",
+      "end": "2026-12-17",
+      "pageviews": 1930,
       "pages_total": 46,
       "pages": [
         {
@@ -2560,7 +2510,7 @@
           "title": "Home | Huseyin Ugur Yildiz",
           "path_id": 80749188,
           "event": false,
-          "count": 602,
+          "count": 604,
           "refs": [
             {
               "name": "Google",
@@ -2568,11 +2518,11 @@
             },
             {
               "name": "www.linkedin.com",
-              "count": 55
+              "count": 56
             },
             {
               "name": "com.linkedin.android",
-              "count": 18
+              "count": 19
             },
             {
               "name": "avesis.tedu.edu.tr",
@@ -2589,7 +2539,7 @@
           "title": "Publications | Huseyin Ugur Yildiz",
           "path_id": 80750273,
           "event": false,
-          "count": 177,
+          "count": 178,
           "refs": [
             {
               "name": "huguryildiz.com",
@@ -2647,11 +2597,11 @@
           "title": "Research | Huseyin Ugur Yildiz",
           "path_id": 80750374,
           "event": false,
-          "count": 129,
+          "count": 130,
           "refs": [
             {
               "name": "huguryildiz.com",
-              "count": 41
+              "count": 42
             },
             {
               "name": "huguryildiz.com/publications",
@@ -2712,7 +2662,7 @@
           "title": "arXivisual: interactive visual explanations for research papers | Huseyin Ugur Yildiz",
           "path_id": 106826525,
           "event": false,
-          "count": 95
+          "count": 96
         },
         {
           "path": "/service",
@@ -3088,11 +3038,11 @@
         42,
         31,
         33,
-        40,
+        41,
         51,
         66,
         91,
-        59,
+        60,
         106,
         113,
         111,
@@ -3100,7 +3050,7 @@
         75,
         125,
         99,
-        74,
+        77,
         83,
         100,
         114,
@@ -3112,12 +3062,12 @@
         {
           "code": "TR",
           "name": "Turkey",
-          "count": 939
+          "count": 941
         },
         {
           "code": "US",
           "name": "United States",
-          "count": 374
+          "count": 375
         },
         {
           "code": "GB",
@@ -3142,7 +3092,7 @@
         {
           "code": "DE",
           "name": "Germany",
-          "count": 42
+          "count": 43
         },
         {
           "code": "KR",
@@ -3180,14 +3130,14 @@
           "count": 15
         },
         {
-          "code": "PL",
-          "name": "Poland",
+          "code": "JP",
+          "name": "Japan",
           "count": 12
         },
         {
-          "code": "JP",
-          "name": "Japan",
-          "count": 11
+          "code": "PL",
+          "name": "Poland",
+          "count": 12
         },
         {
           "code": "BR",
@@ -3463,22 +3413,22 @@
         },
         {
           "name": "www.linkedin.com",
-          "count": 55
+          "count": 56
         },
         {
           "name": "com.linkedin.android",
-          "count": 18
+          "count": 19
         },
         {
           "name": "avesis.tedu.edu.tr",
           "count": 17
         },
         {
-          "name": "www.bing.com",
-          "count": 9
+          "name": "chatgpt.com",
+          "count": 10
         },
         {
-          "name": "chatgpt.com",
+          "name": "www.bing.com",
           "count": 9
         },
         {
@@ -3550,11 +3500,11 @@
       "browsers": [
         {
           "name": "Chrome",
-          "count": 1242
+          "count": 1246
         },
         {
           "name": "Safari",
-          "count": 617
+          "count": 618
         },
         {
           "name": "Firefox",
@@ -3573,11 +3523,11 @@
         },
         {
           "name": "Windows",
-          "count": 559
+          "count": 561
         },
         {
           "name": "iOS",
-          "count": 511
+          "count": 512
         },
         {
           "name": "Linux",
@@ -3585,7 +3535,7 @@
         },
         {
           "name": "Android",
-          "count": 107
+          "count": 109
         },
         {
           "name": "Chrome OS",
@@ -3606,7 +3556,7 @@
         },
         {
           "name": "English",
-          "count": 758
+          "count": 763
         },
         {
           "name": "Turkish",
@@ -3697,8 +3647,8 @@
     "all": {
       "label": "All time",
       "start": "2019-01-01",
-      "end": "2026-12-16",
-      "pageviews": 1925,
+      "end": "2026-12-17",
+      "pageviews": 1930,
       "pages_total": 46,
       "pages": [
         {
@@ -3706,7 +3656,7 @@
           "title": "Home | Huseyin Ugur Yildiz",
           "path_id": 80749188,
           "event": false,
-          "count": 602,
+          "count": 604,
           "refs": [
             {
               "name": "Google",
@@ -3714,11 +3664,11 @@
             },
             {
               "name": "www.linkedin.com",
-              "count": 55
+              "count": 56
             },
             {
               "name": "com.linkedin.android",
-              "count": 18
+              "count": 19
             },
             {
               "name": "avesis.tedu.edu.tr",
@@ -3735,7 +3685,7 @@
           "title": "Publications | Huseyin Ugur Yildiz",
           "path_id": 80750273,
           "event": false,
-          "count": 177,
+          "count": 178,
           "refs": [
             {
               "name": "huguryildiz.com",
@@ -3793,11 +3743,11 @@
           "title": "Research | Huseyin Ugur Yildiz",
           "path_id": 80750374,
           "event": false,
-          "count": 129,
+          "count": 130,
           "refs": [
             {
               "name": "huguryildiz.com",
-              "count": 41
+              "count": 42
             },
             {
               "name": "huguryildiz.com/publications",
@@ -3858,7 +3808,7 @@
           "title": "arXivisual: interactive visual explanations for research papers | Huseyin Ugur Yildiz",
           "path_id": 106826525,
           "event": false,
-          "count": 95
+          "count": 96
         },
         {
           "path": "/service",
@@ -4234,11 +4184,11 @@
         42,
         31,
         33,
-        40,
+        41,
         51,
         66,
         91,
-        59,
+        60,
         106,
         113,
         111,
@@ -4246,7 +4196,7 @@
         75,
         125,
         99,
-        74,
+        77,
         83,
         100,
         114,
@@ -4258,12 +4208,12 @@
         {
           "code": "TR",
           "name": "Turkey",
-          "count": 939
+          "count": 941
         },
         {
           "code": "US",
           "name": "United States",
-          "count": 374
+          "count": 375
         },
         {
           "code": "GB",
@@ -4288,7 +4238,7 @@
         {
           "code": "DE",
           "name": "Germany",
-          "count": 42
+          "count": 43
         },
         {
           "code": "KR",
@@ -4326,14 +4276,14 @@
           "count": 15
         },
         {
-          "code": "PL",
-          "name": "Poland",
+          "code": "JP",
+          "name": "Japan",
           "count": 12
         },
         {
-          "code": "JP",
-          "name": "Japan",
-          "count": 11
+          "code": "PL",
+          "name": "Poland",
+          "count": 12
         },
         {
           "code": "BR",
@@ -4609,22 +4559,22 @@
         },
         {
           "name": "www.linkedin.com",
-          "count": 55
+          "count": 56
         },
         {
           "name": "com.linkedin.android",
-          "count": 18
+          "count": 19
         },
         {
           "name": "avesis.tedu.edu.tr",
           "count": 17
         },
         {
-          "name": "www.bing.com",
-          "count": 9
+          "name": "chatgpt.com",
+          "count": 10
         },
         {
-          "name": "chatgpt.com",
+          "name": "www.bing.com",
           "count": 9
         },
         {
@@ -4696,11 +4646,11 @@
       "browsers": [
         {
           "name": "Chrome",
-          "count": 1242
+          "count": 1246
         },
         {
           "name": "Safari",
-          "count": 617
+          "count": 618
         },
         {
           "name": "Firefox",
@@ -4719,11 +4669,11 @@
         },
         {
           "name": "Windows",
-          "count": 559
+          "count": 561
         },
         {
           "name": "iOS",
-          "count": 511
+          "count": 512
         },
         {
           "name": "Linux",
@@ -4731,7 +4681,7 @@
         },
         {
           "name": "Android",
-          "count": 107
+          "count": 109
         },
         {
           "name": "Chrome OS",
@@ -4752,7 +4702,7 @@
         },
         {
           "name": "English",
-          "count": 758
+          "count": 763
         },
         {
           "name": "Turkish",
@@ -6100,7 +6050,11 @@
     },
     {
       "date": "2026-12-16",
-      "views": 3
+      "views": 6
+    },
+    {
+      "date": "2026-12-17",
+      "views": 2
     }
   ],
   "daily_breakdowns": {
@@ -39302,7 +39256,14 @@
           "title": "Home | Huseyin Ugur Yildiz",
           "path_id": 80749188,
           "event": false,
-          "count": 3
+          "count": 5
+        },
+        {
+          "path": "/research",
+          "title": "Research | Huseyin Ugur Yildiz",
+          "path_id": 80750374,
+          "event": false,
+          "count": 1
         }
       ],
       "events": [
@@ -39314,7 +39275,7 @@
           "count": 1
         }
       ],
-      "pageviews": 3,
+      "pageviews": 6,
       "hourly": [
         0,
         0,
@@ -39333,6 +39294,134 @@
         0,
         0,
         0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "countries": [
+        {
+          "code": "TR",
+          "name": "Turkey",
+          "count": 3
+        },
+        {
+          "code": "SG",
+          "name": "Singapore",
+          "count": 2
+        },
+        {
+          "code": "JP",
+          "name": "Japan",
+          "count": 1
+        }
+      ],
+      "referrers": [
+        {
+          "name": "Google",
+          "count": 1
+        },
+        {
+          "name": "com.linkedin.android",
+          "count": 1
+        },
+        {
+          "name": "www.linkedin.com",
+          "count": 1
+        }
+      ],
+      "browsers": [
+        {
+          "name": "Chrome",
+          "count": 5
+        },
+        {
+          "name": "Safari",
+          "count": 1
+        }
+      ],
+      "systems": [
+        {
+          "name": "Android",
+          "count": 3
+        },
+        {
+          "name": "Windows",
+          "count": 2
+        },
+        {
+          "name": "iOS",
+          "count": 1
+        }
+      ],
+      "sizes": [],
+      "languages": [
+        {
+          "name": "English",
+          "count": 5
+        },
+        {
+          "name": "Turkish",
+          "count": 1
+        }
+      ],
+      "regions": [
+        {
+          "name": "İstanbul",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "34",
+          "count": 2
+        },
+        {
+          "name": "Ankara",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "06",
+          "count": 1
+        }
+      ]
+    },
+    "2026-12-17": {
+      "pages": [
+        {
+          "path": "/publications",
+          "title": "Publications | Huseyin Ugur Yildiz",
+          "path_id": 80750273,
+          "event": false,
+          "count": 1
+        },
+        {
+          "path": "/writing/arxivisual-interactive-research-papers",
+          "title": "arXivisual: interactive visual explanations for research papers | Huseyin Ugur Yildiz",
+          "path_id": 106826525,
+          "event": false,
+          "count": 1
+        }
+      ],
+      "events": [],
+      "pageviews": 2,
+      "hourly": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
         0,
         0,
         0,
@@ -39343,36 +39432,32 @@
       ],
       "countries": [
         {
-          "code": "SG",
-          "name": "Singapore",
-          "count": 2
+          "code": "DE",
+          "name": "Germany",
+          "count": 1
         },
         {
-          "code": "TR",
-          "name": "Turkey",
+          "code": "US",
+          "name": "United States",
           "count": 1
         }
       ],
       "referrers": [
         {
-          "name": "Google",
+          "name": "chatgpt.com",
           "count": 1
         }
       ],
       "browsers": [
         {
           "name": "Chrome",
-          "count": 3
+          "count": 2
         }
       ],
       "systems": [
         {
           "name": "Windows",
           "count": 2
-        },
-        {
-          "name": "Android",
-          "count": 1
         }
       ],
       "sizes": [],
@@ -39380,21 +39465,9 @@
         {
           "name": "English",
           "count": 2
-        },
-        {
-          "name": "Turkish",
-          "count": 1
         }
       ],
-      "regions": [
-        {
-          "name": "Ankara",
-          "country": "Turkey",
-          "country_code": "TR",
-          "code": "06",
-          "count": 1
-        }
-      ]
+      "regions": []
     }
   },
   "page_series": [
@@ -40660,10 +40733,14 @@
         },
         {
           "date": "2026-12-16",
-          "views": 3
+          "views": 5
+        },
+        {
+          "date": "2026-12-17",
+          "views": 0
         }
       ],
-      "count": 602
+      "count": 604
     },
     {
       "path": "/research",
@@ -41927,10 +42004,14 @@
         },
         {
           "date": "2026-12-16",
+          "views": 1
+        },
+        {
+          "date": "2026-12-17",
           "views": 0
         }
       ],
-      "count": 129
+      "count": 130
     },
     {
       "path": "/publications",
@@ -43195,9 +43276,13 @@
         {
           "date": "2026-12-16",
           "views": 0
+        },
+        {
+          "date": "2026-12-17",
+          "views": 1
         }
       ],
-      "count": 177
+      "count": 178
     },
     {
       "path": "/software",
@@ -43509,6 +43594,10 @@
         },
         {
           "date": "2026-12-16",
+          "views": 0
+        },
+        {
+          "date": "2026-12-17",
           "views": 0
         }
       ],
@@ -44100,6 +44189,10 @@
         },
         {
           "date": "2026-12-16",
+          "views": 0
+        },
+        {
+          "date": "2026-12-17",
           "views": 0
         }
       ],
@@ -45367,6 +45460,10 @@
         },
         {
           "date": "2026-12-16",
+          "views": 0
+        },
+        {
+          "date": "2026-12-17",
           "views": 0
         }
       ],
@@ -46635,6 +46732,10 @@
         {
           "date": "2026-12-16",
           "views": 0
+        },
+        {
+          "date": "2026-12-17",
+          "views": 0
         }
       ],
       "count": 102
@@ -47901,6 +48002,10 @@
         },
         {
           "date": "2026-12-16",
+          "views": 0
+        },
+        {
+          "date": "2026-12-17",
           "views": 0
         }
       ],
@@ -49169,18 +49274,18 @@
         {
           "date": "2026-12-16",
           "views": 0
+        },
+        {
+          "date": "2026-12-17",
+          "views": 0
         }
       ],
       "count": 173
     }
   ],
-  "site": {
-    "timezone": "Europe/Istanbul",
-    "first_hit_at": "2026-02-05T12:24:02.263206Z",
-    "data_retention_days": 0
-  },
+  "site": {},
   "totals": {
-    "pageviews": 1925,
+    "pageviews": 1930,
     "visitors": null
   },
   "pages": [
@@ -49189,7 +49294,7 @@
       "title": "Home | Huseyin Ugur Yildiz",
       "path_id": 80749188,
       "event": false,
-      "count": 602,
+      "count": 604,
       "refs": [
         {
           "name": "Google",
@@ -49197,11 +49302,11 @@
         },
         {
           "name": "www.linkedin.com",
-          "count": 55
+          "count": 56
         },
         {
           "name": "com.linkedin.android",
-          "count": 18
+          "count": 19
         },
         {
           "name": "avesis.tedu.edu.tr",
@@ -49218,7 +49323,7 @@
       "title": "Publications | Huseyin Ugur Yildiz",
       "path_id": 80750273,
       "event": false,
-      "count": 177,
+      "count": 178,
       "refs": [
         {
           "name": "huguryildiz.com",
@@ -49276,11 +49381,11 @@
       "title": "Research | Huseyin Ugur Yildiz",
       "path_id": 80750374,
       "event": false,
-      "count": 129,
+      "count": 130,
       "refs": [
         {
           "name": "huguryildiz.com",
-          "count": 41
+          "count": 42
         },
         {
           "name": "huguryildiz.com/publications",
@@ -49341,7 +49446,7 @@
       "title": "arXivisual: interactive visual explanations for research papers | Huseyin Ugur Yildiz",
       "path_id": 106826525,
       "event": false,
-      "count": 95
+      "count": 96
     },
     {
       "path": "/service",
@@ -49621,12 +49726,12 @@
     {
       "code": "TR",
       "name": "Turkey",
-      "count": 939
+      "count": 941
     },
     {
       "code": "US",
       "name": "United States",
-      "count": 374
+      "count": 375
     },
     {
       "code": "GB",
@@ -49651,7 +49756,7 @@
     {
       "code": "DE",
       "name": "Germany",
-      "count": 42
+      "count": 43
     },
     {
       "code": "KR",
@@ -49689,14 +49794,14 @@
       "count": 15
     },
     {
-      "code": "PL",
-      "name": "Poland",
+      "code": "JP",
+      "name": "Japan",
       "count": 12
     },
     {
-      "code": "JP",
-      "name": "Japan",
-      "count": 11
+      "code": "PL",
+      "name": "Poland",
+      "count": 12
     },
     {
       "code": "BR",
@@ -49971,22 +50076,22 @@
     },
     {
       "name": "www.linkedin.com",
-      "count": 55
+      "count": 56
     },
     {
       "name": "com.linkedin.android",
-      "count": 18
+      "count": 19
     },
     {
       "name": "avesis.tedu.edu.tr",
       "count": 17
     },
     {
-      "name": "www.bing.com",
-      "count": 9
+      "name": "chatgpt.com",
+      "count": 10
     },
     {
-      "name": "chatgpt.com",
+      "name": "www.bing.com",
       "count": 9
     },
     {
@@ -50057,11 +50162,11 @@
   "browsers": [
     {
       "name": "Chrome",
-      "count": 1242
+      "count": 1246
     },
     {
       "name": "Safari",
-      "count": 617
+      "count": 618
     },
     {
       "name": "Firefox",
@@ -50079,11 +50184,11 @@
     },
     {
       "name": "Windows",
-      "count": 559
+      "count": 561
     },
     {
       "name": "iOS",
-      "count": 511
+      "count": 512
     },
     {
       "name": "Linux",
@@ -50091,7 +50196,7 @@
     },
     {
       "name": "Android",
-      "count": 107
+      "count": 109
     },
     {
       "name": "Chrome OS",
