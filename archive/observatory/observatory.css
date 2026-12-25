@@ -1,0 +1,57 @@
+/* Observatory simulation on the Research page (markup in hero-uwsn.html): the still
+   picture until the scene is ready, and the plaque with its controls */
+.obs-fallback{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;}
+#uwsn-hero.uw-ready .obs-fallback{visibility:hidden;}
+#uwsn-hero:not(.uw-ready) canvas,#uwsn-hero:not(.uw-ready) .uw-ui{visibility:hidden;}
+#uwsn-hero:not(.uw-ready) ~ .uw-plaque :is(.pctl button,.uw-plq-minimize){display:none;}
+.uw-plaque{
+  position:relative; z-index:3;
+  margin:-26px 14px 0; padding:12px 16px 11px;
+  transition:margin-top .25s ease;
+  background:var(--surface-raise); border:1px solid var(--hairline-strong); border-radius:10px;
+  box-shadow:0 10px 26px rgba(var(--shadow-ink),.10);
+  font-family:var(--sans);
+}
+.uw-plaque .ptop{display:flex; align-items:center; gap:.55rem; flex-wrap:wrap;}
+/* Push the scenario chip to the card's right edge so the header spans its full width. */
+.uw-plaque .ptop .ptag:last-child{margin-left:auto;}
+.uw-plaque .ptag{font-family:var(--mono); font-size:.68rem; font-weight:700; letter-spacing:.08em;
+  color:var(--ink-faint); border:1px solid var(--hairline-strong); border-radius:4px; padding:.12rem .4rem;}
+.uw-plaque .ptag.live{color:var(--cc-ai); border-color:currentColor;}
+.uw-plaque .ptitle{font-weight:700; font-size:.95rem; color:var(--head);}
+.uw-plaque .uw-plq-minimize{display:inline-flex; align-items:center; justify-content:center; flex:none;
+  width:32px; min-height:32px; margin-left:auto; padding:.25rem; color:var(--ink-soft);
+  background:transparent; border:1px solid var(--hairline-strong); border-radius:6px; cursor:pointer;}
+.uw-plaque .uw-plq-minimize:hover{color:var(--head); border-color:var(--ink-soft); background:var(--surface);}
+.uw-plaque .uw-plq-minimize:focus-visible{outline:2px solid var(--focus); outline-offset:2px;}
+.uw-plaque .uw-plq-minimize .licon{width:1.05rem; height:1.05rem;}
+.uw-plaque .ptext{margin:.3rem 0 0; font-size:.9rem; color:var(--ink-soft);
+  line-height:1.5; transition:opacity .21s ease;}
+/* Keep playback and exploration available when the explanation is folded. */
+.uw-plaque.is-minimized .ptitle,.uw-plaque.is-minimized .ptext,.uw-plaque.is-minimized .psim{display:none;}
+.uw-plaque .ptext.fading{opacity:0;}
+.uw-plaque .pctl{display:flex; flex-wrap:wrap; align-items:center; gap:.45rem 1rem; margin-top:.55rem;}
+.uw-plaque .pctl button{
+  display:inline-flex; align-items:center; gap:.4rem; min-height:36px;
+  font-family:var(--sans); font-size:.83rem; font-weight:600; color:var(--ink-soft); background:none;
+  border:1px solid var(--hairline-strong); border-radius:6px; padding:.35rem .7rem; cursor:pointer;
+}
+.uw-plaque .pctl button:hover{color:var(--head); border-color:var(--ink-soft); background:var(--surface);}
+.uw-plaque .pctl button[aria-pressed="true"]{background:var(--head); color:var(--btn-ink); border-color:var(--head);}
+.uw-plaque .pctl button .licon{width:1.05em; height:1.05em; flex:none; opacity:.8;}
+.uw-plaque .pctl button:hover .licon,
+.uw-plaque .pctl button[aria-pressed="true"] .licon{opacity:1;}
+.uw-plaque .psim{font-size:.72rem; color:var(--ink-faint); letter-spacing:.03em; margin-left:auto;}
+/* Explore mode reveals the timebar at the hero's bottom edge; drop the plaque
+   so its card no longer overlaps and hides those controls. */
+#uwsn-hero.uw-explore + .uw-plaque{margin-top:12px;}
+.uw-plaque ~ .more{margin-top:1.6rem;}
+@media (prefers-reduced-motion:reduce){ .uw-plaque .ptext, .uw-plaque{transition:none;} }
+.ptext, .uw-pstatus{text-align:left; hyphens:none;}
+/* Touch pointers: 44px targets */
+@media (pointer:coarse){
+  .uw-plaque .pctl button{min-height:44px;}
+  .uw-plaque .uw-plq-minimize{width:44px; min-height:44px;}
+  #uwsn-hero .uw-drop summary{min-height:44px; display:inline-flex; align-items:center;}
+  #uwsn-hero .uw-zoom button{width:44px; height:44px;}
+}

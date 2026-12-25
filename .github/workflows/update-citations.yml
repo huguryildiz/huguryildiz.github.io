@@ -1,0 +1,64 @@
+name: Update Research Map Citations
+
+# The lines of the research map. OpenAlex may take some weeks to read the references of a new paper, so the
+# weekly run finds them later. A change of the list of papers starts a run at once.
+on:
+  schedule:
+    - cron: "50 1 * * 1"   # Every Monday at 01:50 UTC
+  push:
+    branches: ["main"]
+    paths: ["data/research_map.yml"]
+  workflow_dispatch:
+
+concurrency:
+  group: "citations"
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      actions: write
+
+    steps:
+      # The branch as it is now: a run that waited must not start from the older list of papers
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: main
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install --quiet --require-hashes -r scripts/requirements.txt
+
+      - name: Fetch the citations from OpenAlex
+        run: python scripts/fetch_citations.py
+
+      # The file carries no date, so there is a commit only when a citation is new
+      - name: Commit & push if changed
+        id: save
+        run: |
+          git config user.name  "huguryildiz"
+          git config user.email "103906958+huguryildiz@users.noreply.github.com"
+          git add data/metrics/research_citations.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "chore: update research map citations"
+          # another workflow may push at the same time
+          for turn in 1 2 3; do
+            git pull --rebase && git push && break
+            if [ "$turn" = 3 ]; then exit 1; fi
+            sleep 10
+          done
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      # A push made with GITHUB_TOKEN does not trigger other workflows, so the deploy is started here
+      - name: Deploy the new snapshot
+        if: steps.save.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --ref main

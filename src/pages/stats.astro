@@ -1,0 +1,183 @@
+---
+import PageHeader from '../components/PageHeader.astro';
+// Site analytics report; data from data/metrics/site_stats.json (GoatCounter snapshot)
+import Academic from '../layouts/Academic.astro';
+import { readData, ldJson } from '../lib/site';
+// Report script: re-slices the stored snapshot by date range in the browser
+import statsJs from '../scripts/stats.js?raw';
+
+const stats = readData('metrics/site_stats.json');
+// The snapshot inside a JSON script block; every "<" is escaped so no page title can end or reopen the script
+const reachJson = ldJson(stats);
+
+// UTC timestamps as short English dates
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const parts = (s: string) => {
+  const d = new Date(s);
+  const p = (n: number) => String(n).padStart(2, '0');
+  return { day: p(d.getUTCDate()), mon: MON[d.getUTCMonth()], year: d.getUTCFullYear(), hh: p(d.getUTCHours()), mm: p(d.getUTCMinutes()) };
+};
+// "%d %b %Y, %H:%M UTC"
+const utcStamp = (s: string) => { const x = parts(s); return `${x.day} ${x.mon} ${x.year}, ${x.hh}:${x.mm} UTC`; };
+// "%d %b %Y"
+const utcDay = (s: string) => { const x = parts(s); return `${x.day} ${x.mon} ${x.year}`; };
+// "%b %Y"
+const utcMonth = (s: string) => { const x = parts(s); return `${x.mon} ${x.year}`; };
+---
+<Academic
+  title="Site Analytics – huguryildiz.com"
+  description="An aggregated public report of page views, geographic reach and reading environment for huguryildiz.com.">
+<article class="shell reach-report">
+  <PageHeader art="stats">
+    <h1>Site Reach</h1>
+    <p class="lede">How people discover and explore my academic work.</p>
+  </PageHeader>
+
+  <div class="reach-bar-top">
+    <div class="reach-toolbar" id="reachToolbar" hidden>
+      <div class="reach-field">
+        <span class="reach-field-label" id="reachRangeLabel">Date range</span>
+        <div class="reach-picker">
+          <button type="button" class="reach-picker-btn" id="reachRangeBtn"
+                  aria-haspopup="dialog" aria-expanded="false" aria-describedby="reachRangeLabel">
+            <span id="reachRangeValue">All time</span>
+            <svg viewBox="0 0 10 6" aria-hidden="true" focusable="false"><path d="M1 1l4 4 4-4"/></svg>
+          </button>
+          <div class="reach-picker-pop" id="reachRangePop" role="dialog" aria-label="Choose a date range" hidden></div>
+        </div>
+      </div>
+      <p class="reach-scope" id="reachScope"></p>
+    </div>
+    <dl class="reach-meta" aria-label="Report metadata">
+      <div><dt>Last updated</dt><dd>{stats.updated ? <time id="reachUpdated" datetime={stats.updated}>{utcStamp(stats.updated)}</time> : 'Awaiting refresh'}</dd></div>
+      <div><dt>Tracked since</dt><dd>{stats.range?.start ? utcDay(stats.range.start) : 'Not available'}</dd></div>
+      <div><dt>Source</dt><dd><a href="https://www.goatcounter.com/" target="_blank" rel="noopener">GoatCounter<span class="sr-only"> (opens in a new tab)</span></a></dd></div>
+    </dl>
+  </div>
+
+  <dl class="reach-metrics" id="reachMetrics" aria-label="Site reach summary" aria-live="polite"></dl>
+
+  <noscript>
+    <div class="reach-empty" role="status">
+      <div>
+        <h3>Interactive report requires JavaScript</h3>
+        <p>This report is rendered in the browser so that a single stored snapshot can be re-sliced across date ranges. Without JavaScript the totals below remain available: {stats.timeseries.reduce((n: number, day: { views: number }) => n + day.views, 0)} page views recorded since {stats.range?.start ? utcMonth(stats.range.start) : ''}.</p>
+      </div>
+    </div>
+  </noscript>
+
+  <p class="reach-flag" id="reachPending" hidden>Country, referral and browser breakdowns are unavailable until all selected days have been verified.</p>
+  <div class="reach-board">
+    <section class="reach-panel reach-traffic" aria-labelledby="traffic-title">
+      <header class="reach-section-head">
+        <h2 id="traffic-title">Traffic over time</h2>
+        <div class="reach-toggle" id="reachChartMode" role="group" aria-label="Trend display">
+          <button type="button" data-mode="raw" aria-pressed="true">Daily</button>
+          <button type="button" data-mode="mean" aria-pressed="false">7-day mean</button>
+          <button type="button" data-mode="cumulative" aria-pressed="false">Cumulative</button>
+        </div>
+      </header>
+      <div class="reach-chart" id="reachChart"></div>
+      <p class="reach-chart-summary" id="reachChartSummary"></p>
+    </section>
+
+    <section class="reach-panel reach-geography" aria-labelledby="geography-title">
+      <header class="reach-section-head">
+        <h2 id="geography-title">World · Geographic reach</h2>
+        <span class="reach-unit" id="worldRange"></span>
+      </header>
+      <div id="worldSnapshot">
+        <p class="reach-flag" id="worldScope" hidden></p>
+        <div class="reach-map-layout">
+          <div class="worldmap" id="worldMap" data-map-url="/assets/maps/world.svg">
+            <p class="reach-map-fallback">The interactive map is loading. The ranked country list remains available.</p>
+          </div>
+          <div id="reachCountries"></div>
+        </div>
+        <div class="reach-map-key" aria-hidden="true">Fewer <span><i class="k1"></i><i class="k2"></i><i class="k3"></i><i class="k4"></i><i class="k5"></i></span> More views</div>
+        <p class="reach-note worldmap-credit" id="mapCredit" hidden>Map geometry: <a href="https://github.com/VictorCazanave/svg-maps" target="_blank" rel="noopener">@svg-maps/world<span class="sr-only"> (opens in a new tab)</span></a>, CC BY 4.0. Shading uses a logarithmic scale. Focus a country for its count and share of known locations. The list shows the top ten.</p>
+      </div>
+    </section>
+
+    <section class="reach-panel reach-geography reach-provinces" aria-labelledby="turkey-title" id="turkeySnapshot">
+      <header class="reach-section-head">
+        <h2 id="turkey-title">Türkiye by province</h2>
+        <span class="reach-unit" id="turkeySnapshotRange"></span>
+      </header>
+      <div class="reach-map-layout">
+        <div class="worldmap worldmap-tr" id="turkeySnapshotMap" data-map-url="/assets/maps/turkey.svg">
+          <p class="reach-map-fallback">The province map is loading.</p>
+        </div>
+        <div>
+          <p class="reach-province-total" id="turkeyTotal" hidden></p>
+          <div id="reachProvinces"></div>
+          <p class="reach-note reach-coverage" id="turkeySnapshotNote"></p>
+        </div>
+      </div>
+<div class="reach-map-key" aria-hidden="true">Fewer <span><i class="k1"></i><i class="k2"></i><i class="k3"></i><i class="k4"></i><i class="k5"></i></span> More views</div>
+      <p class="reach-note worldmap-credit">Map geometry by <a href="https://simplemaps.com/svg/country/tr" target="_blank" rel="noopener">simplemaps.com<span class="sr-only"> (opens in a new tab)</span></a>. Focus a shaded province for details.</p>
+    </section>
+
+    <section class="reach-panel reach-pages" aria-labelledby="pages-title">
+      <header class="reach-section-head">
+        <h2 id="pages-title">Most viewed pages</h2>
+        <span class="reach-unit">Top five</span>
+      </header>
+      <div id="reachPages"></div>
+    </section>
+
+    <section class="reach-panel reach-discovery" aria-labelledby="discovery-title">
+      <header class="reach-section-head">
+        <h2 id="discovery-title">Discovery sources</h2>
+        <span class="reach-unit" id="discoveryRange"></span>
+      </header>
+      <div id="reachReferrers"></div>
+    </section>
+
+    <section class="reach-panel reach-events" aria-labelledby="events-title" id="reachEventsPanel" hidden>
+      <header class="reach-section-head">
+        <h2 id="events-title">Research and resource clicks</h2>
+        <span class="reach-unit">Clicks</span>
+      </header>
+      <div id="reachEvents"></div>
+    </section>
+
+    <section class="reach-panel reach-environment" aria-labelledby="environment-title">
+      <header class="reach-section-head">
+        <h2 id="environment-title">How the site was read</h2>
+        <span class="reach-unit" id="environmentRange">Share of recorded data</span>
+      </header>
+      <div class="reach-stacks" id="reachEnvironment"></div>
+    </section>
+
+    <section class="reach-panel reach-hours" aria-labelledby="hours-title" id="reachHoursPanel" hidden>
+      <header class="reach-section-head">
+        <h2 id="hours-title">When the site is read</h2>
+        <span class="reach-unit" id="reachHoursZone">By hour</span>
+      </header>
+      <div id="reachHours"></div>
+    </section>
+
+    <details class="reach-panel reach-trails" aria-labelledby="trails-title" id="reachTrailsPanel" hidden>
+      <summary class="reach-section-head">
+        <h2 id="trails-title">Page trends</h2>
+        <span class="reach-unit" id="reachTrailsRange">Selected range</span>
+      </summary>
+      <div id="reachTrails"></div>
+    </details>
+  </div>
+
+  <details class="reach-method">
+    <summary><h2 id="method-title">Data and methodology</h2></summary>
+    <div>
+      <p>GoatCounter records page views and link clicks separately. Views may include repeated visits. A click on a PDF, DOI or external link records an action, not a completed download. Blocked scripts can leave activity unrecorded.</p>
+      <p>Dates and hourly counts follow {stats.report_timezone || "Europe/Istanbul"}. The latest day can be incomplete. Comparisons use the preceding period of equal length when fully covered. Weekly totals start on Monday and include only the selected dates. The seven-day mean uses complete groups of seven consecutive days within the selection.</p>
+      <p>Location and browser percentages use known values only. The Türkiye map covers the selected dates, or the most recent dates in the selection that have province records. Discovery sources include named external referrals. Individual page details may also include internal links. The content ranking excludes the report and error pages.</p>
+      <p>Totals, rankings and charts use the same daily records. When country records are incomplete, the world map shows a separately dated recent period if available. The selected totals remain unchanged. Data refreshes are scheduled daily.</p>
+    </div>
+  </details>
+</article>
+
+<script is:inline type="application/json" id="reachData" set:html={reachJson}></script>
+<script is:inline set:html={statsJs}></script>
+</Academic>

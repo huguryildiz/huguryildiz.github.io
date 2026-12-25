@@ -1,0 +1,36 @@
+---
+import PageHeader from '../components/PageHeader.astro';
+// Not-found page, served as /404.html
+import Academic from '../layouts/Academic.astro';
+
+// Suggested pages: address, icon (same as in the navigation), name, what it holds
+const links = [
+  ['/', 'i-home', 'Home', 'Biography, research program and news'],
+  ['/research/', 'i-layers', 'Research', 'Optimization and learning for networked systems'],
+  ['/publications/', 'i-book', 'Publications', 'Journal articles and conference papers'],
+  ['/writing/', 'i-pen', 'Writing', 'Essays on AI, engineering and research practice'],
+  ['/cv/', 'i-file', 'CV', 'Appointments, education, theses and honors'],
+];
+---
+<Academic
+  path="/404.html"
+  title="Page Not Found"
+  description="The requested page does not exist on huguryildiz.com.">
+
+<div class="shell notfound">
+  <PageHeader art="compass">
+    <h1>Page not found</h1>
+    <p class="lede">The address may be mistyped, or the page may have moved.</p>
+  </PageHeader>
+
+  <h2 class="sec">Try one of these instead</h2>
+  <ul class="nf-links">
+    {links.map(([href, icon, name, about]) => (
+      <li><a href={href}>
+        <svg class="hicon" aria-hidden="true"><use href={`#${icon}`}/></svg>
+        <span><strong>{name}</strong> <small>{about}</small></span>
+      </a></li>
+    ))}
+  </ul>
+</div>
+</Academic>

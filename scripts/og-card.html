@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<!-- Layout of the link preview card, public/assets/images/og-default.jpg (1280 x 640).
+     The picture comes from og_card_scene.py. Run these from the repository root:
+     mkdir -p /tmp/og-card
+     blender -b --factory-startup -P scripts/og_card_scene.py -- /tmp/og-card/stack.png 1920 64
+     chrome --headless=new --hide-scrollbars --allow-file-access-from-files --user-data-dir=/tmp/og-card/chrome \
+       --window-size=1280,640 --force-device-scale-factor=2 --virtual-time-budget=4000 \
+       --screenshot=/tmp/og-card/card.png "file://$PWD/scripts/og-card.html"
+     ffmpeg -y -i /tmp/og-card/card.png -vf scale=1280:640:flags=lanczos -q:v 2 public/assets/images/og-default.jpg -->
+<html lang="en"><head><meta charset="utf-8"><title>Link preview card</title>
+<style>
+/* the serif of the site; the second file holds the Turkish letters */
+@font-face{font-family:Card;font-weight:400 700;src:url(../public/assets/fonts/stix_normal_latin.woff2);unicode-range:U+0000-00FF,U+0131,U+2000-206F}
+@font-face{font-family:Card;font-weight:400 700;src:url(../public/assets/fonts/stix_normal_latinext.woff2);unicode-range:U+0100-0130,U+0132-024F}
+*{box-sizing:border-box;margin:0}
+body{width:1280px;height:640px;overflow:hidden;background:#000;position:relative;color:#F2F2F0;-webkit-font-smoothing:antialiased}
+.pic{position:absolute;left:0;top:0;width:1280px;height:640px}
+/* a soft bloom around the bright lines only */
+.bloom{filter:contrast(2.6) brightness(.85) blur(11px);mix-blend-mode:screen;opacity:.6}
+/* a trace of cool light behind the stack */
+.air{position:absolute;inset:0;background:radial-gradient(620px 460px at 925px 250px,rgba(46,66,90,.34),transparent 74%),#05070a;mix-blend-mode:screen}
+h1{position:absolute;left:80px;top:227px;font:500 86px/1.07 Card,serif;letter-spacing:-.022em;white-space:nowrap}
+</style></head><body>
+<img class="pic" src="file:///tmp/og-card/stack.png" alt="">
+<img class="pic bloom" src="file:///tmp/og-card/stack.png" alt="">
+<i class="air"></i>
+<h1>Hüseyin Uğur<br>Yıldız</h1>
+</body></html>

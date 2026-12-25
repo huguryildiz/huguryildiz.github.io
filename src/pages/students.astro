@@ -1,0 +1,107 @@
+---
+// Students page: graduate supervision record and prospective-student information
+import PageHeader from '../components/PageHeader.astro';
+import Academic from '../layouts/Academic.astro';
+import { pubKey } from '../lib/publications';
+import { readData } from '../lib/site';
+
+// Supervision record from data/cv.yml, and the publications that a student wrote with the advisor
+const cv = readData('cv.yml');
+const pubs = readData<any[]>('publications.yml');
+
+// One entry per thesis, with the full records of its papers
+const theses = cv.theses_supervised.map((t: any) => ({ ...t, papers: (t.papers ?? []).map((key: string) => {
+  const pub = pubs.find((p) => pubKey(p) === key);
+  if (!pub) throw new Error(`No publication ${key}`);
+  return pub;
+}) }));
+const groups = [
+  { kind: 'Doctoral dissertation', label: 'Ph.D. supervision' },
+  { kind: "Master's thesis", label: 'M.Sc. supervision' },
+].map((g) => ({ ...g, items: theses.filter((t: any) => t.kind === g.kind) }));
+if (groups[0].items.length + groups[1].items.length !== theses.length) throw new Error('A thesis in data/cv.yml has an unknown kind.');
+---
+<Academic
+  title="Graduate Students & Supervision – Hüseyin Uğur Yıldız"
+  description="Graduate supervision record of Hüseyin Uğur Yıldız — Ph.D. and M.Sc. theses in wireless and underwater sensor network optimization — and information for prospective students.">
+
+<div class="shell students-page">
+  <PageHeader art="students">
+    <h1 id="students-h1">Students</h1>
+    <p class="lede">I supervise undergraduate projects and graduate theses in optimization, communication networks, and machine learning.
+      I welcome students interested in combining mathematical modeling with computational experimentation.</p>
+  </PageHeader>
+
+  <dl class="pub-cards" aria-label="Supervision overview">
+    <div class="pub-card">
+      <dt><svg class="hicon" aria-hidden="true"><use href="#i-cap"/></svg>Graduate theses</dt>
+      <dd class="n">{theses.length}</dd>
+      <dd class="say">{groups[0].items.length} Ph.D. and {groups[1].items.length} M.Sc.</dd>
+    </div>
+    <div class="pub-card">
+      <dt><svg class="hicon" aria-hidden="true"><use href="#i-users"/></svg>Undergraduate projects</dt>
+      <dd class="n">40+</dd>
+      <dd class="say">Senior design teams</dd>
+    </div>
+    <div class="pub-card">
+      <dt><svg class="hicon" aria-hidden="true"><use href="#i-mail"/></svg>Recommendation letters</dt>
+      <dd class="n">50+</dd>
+    </div>
+  </dl>
+
+  <section class="join" aria-labelledby="prospective">
+    <div>
+      <h2 id="prospective">Prospective graduate students</h2>
+      <p>I welcome inquiries from prospective M.Sc. and Ph.D. students interested in applying optimization and machine learning to wireless, underwater, and aerial networks.</p>
+      <h3>Methods</h3>
+      <ul class="chiprow">
+        {['Operations Research', 'Network Optimization'].map((x) => <li class="chip chip-opt">{x}</li>)}
+        {['Machine Learning', 'Reinforcement Learning'].map((x) => <li class="chip chip-ai">{x}</li>)}
+      </ul>
+      <h3>Networks</h3>
+      <ul class="chiprow">
+        {['Wireless Sensor Networks', 'Underwater Acoustic Networks', 'Internet of Things', 'UAV Networks'].map((x) => <li class="chip chip-net">{x}</li>)}
+      </ul>
+    </div>
+    <div class="invite-aside">
+      <h3>What to include</h3>
+      <ul class="invite-list">
+        <li><svg aria-hidden="true"><use href="#i-file"/></svg><span><b>CV</b>Education, projects, and publications, if any</span></li>
+        <li><svg aria-hidden="true"><use href="#i-clipboard"/></svg><span><b>Transcript</b>Undergraduate and graduate, if applicable</span></li>
+        <li><svg aria-hidden="true"><use href="#i-pen"/></svg><span><b>Research statement</b>A brief note on your research interests</span></li>
+      </ul>
+      <div class="invite-actions">
+        <a class="btn" href="mailto:hugur.yildiz@tedu.edu.tr"><svg aria-hidden="true"><use href="#i-mail"/></svg>Write to me</a>
+        <a href="/research/">Research program</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="pub-list thesis-index" aria-label="Supervised theses">
+    {groups.map((g) => (
+      <div class="pubgroup">
+        <h2 class="sec"><svg class="hicon" aria-hidden="true"><use href="#i-cap"/></svg>{g.label}<span class="count tnum">{g.items.length}</span></h2>
+        <ol class="publist">
+          {g.items.map((t: any, i: number) => (
+            <li class:list={['pub', { sameyear: i > 0 && g.items[i - 1].year === t.year }]}>
+              <span class="year tnum" aria-hidden="true">{t.year ?? 'Now'}</span>
+              <div>
+                <p class="t">{t.title.split(/(k-connectivity)/).map((x: string) => (x === 'k-connectivity' ? <span class="nb">{x}</span> : x))}</p>
+                <p class="authors"><b>{t.student}</b>{t.year && <span class="sr-only"> ({t.year})</span>}</p>
+                <p class="venue">{t.org}</p>
+                <p class="marks"><span class="tag">{t.role}</span>{!t.year && <span class="tag tag-active">In progress</span>}</p>
+              </div>
+              <div class="access">
+                {t.papers.map((p: any) => (
+                  <a class="publink ext" data-goatcounter-click={`pdf/${pubKey(p)}`} data-goatcounter-title={p.title} href={p.pdf} target="_blank" rel="noopener" title={`${p.venue}, ${p.year}`}><svg class="licon" aria-hidden="true"><use href="#i-file"/></svg> {p.type === 'journal' ? 'Journal paper' : 'Conference paper'}<span class="sr-only">: {p.title} (PDF, opens in a new tab)</span></a>
+                ))}
+                {t.yok_url && <a class="publink ext quiet" href={t.yok_url} target="_blank" rel="noopener"><svg class="licon" aria-hidden="true"><use href="#i-archive"/></svg> YÖK record<span class="sr-only"> for {t.title} (opens in a new tab)</span></a>}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    ))}
+  </section>
+</div>
+</Academic>

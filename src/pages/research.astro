@@ -1,0 +1,124 @@
+---
+import PageHeader from '../components/PageHeader.astro';
+// Research program page with the interactive research map and one 3D model per topic
+import Academic from '../layouts/Academic.astro';
+import ResearchCoast from '../components/ResearchCoast.astro';
+import TopicModel from '../components/TopicModel.astro';
+---
+<Academic
+  title="Research Program – Hüseyin Uğur Yıldız"
+  description="One research program: optimization-based models for networked systems, extended with learning where scale and uncertainty demand it.">
+
+<div class="shell">
+  <PageHeader art="research">
+    <h1 id="research-h1">Research</h1>
+    <p class="lede">I combine mathematical optimization and machine learning to address resource allocation, scheduling, and reliability in communication networks.</p>
+  </PageHeader>
+
+</div>
+
+<ResearchCoast />
+
+<div class="shell">
+  <h2 class="sec"><svg class="hicon" aria-hidden="true"><use href="#i-layers"/></svg>Key research topics</h2>
+
+  <div class="course-grid topic-grid">
+    <article class="course-card topic-card">
+      <TopicModel id="program" />
+      <div class="course-body">
+        <div class="course-terms"><span class="tag status">Core</span></div>
+        <h3>Operations research and mathematical optimization for networked systems</h3>
+        <p>Development of linear, integer, and mixed-integer programming models, including network flow–based formulations, for complex optimization problems in communication networks.</p>
+        <details>
+          <summary>More about this topic<span class="sr-only">: Operations research and mathematical optimization for networked systems</span></summary>
+          <p>Core themes include network lifetime maximization, energy efficiency, resource allocation, energy–delay–reliability trade-offs, and resilience under physical, topological, and security constraints.</p>
+          <p class="methods"><b>Methods:</b> linear, integer, and mixed-integer programming (MILP) · network-flow formulations · goal programming</p>
+          <p class="reps"><span class="lbl">Representative</span> <a href="/publications/">Packet size optimization for smart grid WSNs (TIE 2017)</a> · <a href="/publications/">Goal programming for broadcasting backbones (Ad Hoc Netw. 2023)</a></p>
+          <p class="tm-note"><b>The model:</b> Maximize 5x₁ + 4x₂ subject to 3x₁ ≤ 14, 2x₁ + 4x₂ ≤ 16, 2x₂ ≤ 7 and x₁, x₂ ≥ 0. The floor holds the two decisions, and the height is the value. The linear program reaches its best value at a corner, and the simplex method climbs to it over the edges. Each pin is a solution in whole numbers. Rounding the corner down gives only 24; branch and bound splits the problem and finds 28. A made-up example that needs one split; other problems can need many.</p>
+        </details>
+      </div>
+    </article>
+
+    <article class="course-card topic-card">
+      <TopicModel id="void" />
+      <div class="course-body">
+        <div class="course-terms"><span class="tag status">Core</span></div>
+        <h3>Wireless ad hoc and underwater acoustic sensor networks</h3>
+        <p>Design and optimization of energy-efficient routing, topology control, and communication strategies for terrestrial wireless ad hoc networks and underwater acoustic sensor networks.</p>
+        <details>
+          <summary>More about this topic<span class="sr-only">: Wireless ad hoc and underwater acoustic sensor networks</span></summary>
+          <p>Research topics span network lifetime and energy-efficiency analysis, k-connectivity–based reliability, multi-sink architectures, void-region mitigation, adversarial effects, and operation under harsh and resource-constrained environments.</p>
+          <p class="methods"><b>Methods:</b> MILP lifetime models · k-connectivity analysis · transmission-power and packet-size optimization</p>
+          <p class="reps"><span class="lbl">Representative</span> <a href="/publications/">Fountain codes for UWSN lifetime (TII 2019)</a> · <a href="/publications/">Non-uniform k-connectivity (IoT-J 2025)</a> · <a href="/publications/">Void regions &amp; sink architecture (IEEE Sensors J. 2023)</a></p>
+          <p class="tm-note"><b>The model:</b> Sensors pass their data by sound from one to the next, up to a sink on the surface. Larger sensors drain their batteries faster. One example network of 30 sensors, solved with the lifetime model of <a href="https://doi.org/10.1109/JSEN.2023.3264159" target="_blank" rel="noopener">Yildiz, 2023<span class="sr-only"> (external)</span></a>. A sensor caught in the void moves down to just below it. Instruments are enlarged.</p>
+        </details>
+      </div>
+    </article>
+
+    <article class="course-card topic-card">
+      <TopicModel id="drones" />
+      <div class="course-body">
+        <div class="course-terms"><span class="tag status">Core</span></div>
+        <h3>Resilient drone-assisted aerial networks</h3>
+        <p>Design and restoration of resilient k-connected drone networks using integer programming and heuristic optimization techniques.</p>
+        <details>
+          <summary>More about this topic<span class="sr-only">: Resilient drone-assisted aerial networks</span></summary>
+          <p>This research investigates mobility-aware connectivity restoration, minimum-movement strategies, and topology adaptation in grid-based aerial deployments. Recent work develops exact optimization models and scalable heuristics to balance resilience, execution time, and mobility cost in drone-assisted communication systems.</p>
+          <p class="methods"><b>Methods:</b> integer programming · heuristic optimization · mobility-aware topology adaptation</p>
+          <p class="reps"><span class="lbl">Representative</span> <a href="/publications/">k-connectivity restoration strategies (Comput. Stand. Interfaces 2025)</a></p>
+          <p class="tm-note"><b>The model:</b> Drones within 180 m of each other share a radio link, drawn as a blue line. The links of a lost drone turn rust and break. The lines are thick while the network can lose any one drone and stay connected. After a loss, the others move as little as possible until the network can survive one more. One example network, solved exactly; the problem is from <a href="https://doi.org/10.1016/j.csi.2024.103941" target="_blank" rel="noopener">Asci et al., 2025<span class="sr-only"> (external)</span></a>. Distances are straight lines between grid points. Drones are enlarged.</p>
+        </details>
+      </div>
+    </article>
+
+    <article class="course-card topic-card">
+      <TopicModel id="classifier" />
+      <div class="course-body">
+        <div class="course-terms"><span class="tag status tag-active">Ongoing</span></div>
+        <h3>Hybrid optimization and learning-based network control</h3>
+        <p>Integration of mathematical optimization frameworks with machine learning and reinforcement learning techniques to enable adaptive, data-driven, and scalable control of complex networked systems.</p>
+        <details>
+          <summary>More about this topic<span class="sr-only">: Hybrid optimization and learning-based network control</span></summary>
+          <p>Current work explores hybrid optimization–learning methodologies for dynamic decision-making in large networks under uncertainty.</p>
+          <p class="methods"><b>Methods:</b> optimization–learning integration · neural parameter prediction · reinforcement learning</p>
+          <p class="reps"><span class="lbl">Representative</span> <a href="/publications/">Neural network–based instant parameter prediction (Wireless Netw. 2019)</a></p>
+          <p class="tm-note"><b>The model:</b> Five radios send their packets through one relay to a base station; the lit bars are the packets of one round. An exact model finds the relay with which the first battery lasts the longest, and the ring marks its answer. A neural network with two hidden layers learned to name this relay from 400 solved traffic patterns, and it is right in 97% of 200 patterns that it had not seen. The pattern in the picture is one of those. A thicker line is a weight of larger magnitude, and a larger rust pulse on the way back is a weight that changes more at that moment of the training. A made-up example, not a published result.</p>
+        </details>
+      </div>
+    </article>
+
+    <article class="course-card topic-card">
+      <TopicModel id="hub" />
+      <div class="course-body">
+        <div class="course-terms"><span class="tag status exploratory">Exploratory</span></div>
+        <h3>Entanglement distribution in quantum networks</h3>
+        <p>Scheduling of entanglement generation, swapping, and storage in quantum networks, where stored entangled pairs lose fidelity as they age and quantum memories are scarce.</p>
+        <details>
+          <summary>More about this topic<span class="sr-only">: Entanglement distribution in quantum networks</span></summary>
+          <p>Current work models an underwater quantum hub that serves competing user requests over links of different quality, and solves the resulting constrained Markov decision process exactly as a linear program, with the age of entanglement as the service measure. A related line plans quantum-pair inventory over general network graphs with mixed-integer programming. No publications yet.</p>
+          <p class="methods"><b>Methods:</b> Markov decision processes · linear programming · mixed-integer planning models</p>
+          <p class="tm-note"><b>The model:</b> The hub stores up to two entangled links and joins them to connect A with B or A with C. A stored link ages while it waits and is lost after four slots. Service age is the age of the entanglement that a pair received last. The light between two photons only marks that they are entangled; in reality there is nothing to see, and no signal runs between them. An illustration with round numbers, not a result of the ongoing work.</p>
+        </details>
+      </div>
+    </article>
+
+    <article class="course-card topic-card">
+      <TopicModel id="algae" />
+      <div class="course-body">
+        <div class="course-terms"><span class="tag status exploratory">Exploratory</span></div>
+        <h3>Molecular communications and the Internet of Algae</h3>
+        <p>Digital twins of algae-based signaling, in which algae colonies exchange information through quorum-sensing molecules, volatile organic compounds, and electrical and optical signals.</p>
+        <details>
+          <summary>More about this topic<span class="sr-only">: Molecular communications and the Internet of Algae</span></summary>
+          <p>The work combines diffusion-based channel and modulation models with machine-learning surrogates for experiment design, and the models are built so that they can be calibrated once experimental data become available. The work is part of Algaentia BioTech Labs, a non-profit research initiative with colleagues in Türkiye and the United States, which I co-founded in 2026. No publications yet.</p>
+          <p class="methods"><b>Methods:</b> communication-theoretic channel models · molecular modulation · machine-learning surrogates</p>
+          <p class="reps"><span class="lbl">Resources</span> <a href="https://algaentia.com" target="_blank" rel="noopener">Algaentia BioTech Labs<span class="sr-only"> (external)</span></a> · <a href="https://ioa-lab.algaentia.com" target="_blank" rel="noopener">Internet of Algae Lab simulator<span class="sr-only"> (external)</span></a></p>
+          <p class="tm-note"><b>The model:</b> A colony of algae, the transmitter (TX), grows and releases signal molecules. They spread by diffusion and are lost after two hours on average. The ring closes as the signal at the receiving cell (RX), 3 mm away, comes near a threshold; above it, the cell swims faster. This is the quorum-sensing channel of <a href="https://doi.org/10.1109/TMBMC.2026.3711050" target="_blank" rel="noopener">Akyildiz et al., 2026<span class="sr-only"> (external)</span></a>, solved with the method of the Internet of Algae Lab. The paper does not give the first size of the colony or the weight of the source, so both were fitted to its figures. The model has one dimension; the depth of the picture and the single paths are illustration, and the cells are enlarged.</p>
+        </details>
+      </div>
+    </article>
+  </div>
+
+  <p class="more"><a href="/software/">Research software &amp; code resources <span class="arrow" aria-hidden="true">→</span></a></p>
+</div>
+</Academic>

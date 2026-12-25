@@ -1,0 +1,309 @@
+/* =========================================================
+   pub-chart.css
+   - Single source of truth for tokens (light + dark)
+   - Donut center text + legend always readable
+   - Legend below donut
+   - Research metrics card matches donut cards
+   ========================================================= */
+
+/* =========================================================
+   0) THEME TOKENS (LIGHT DEFAULT)
+   ========================================================= */
+:root{
+  --pub-text: #222;
+  --pub-muted: rgba(0,0,0,.68);
+
+  --pub-border: rgba(0,0,0,.12);
+  --pub-card-bg: #fff;
+  --pub-shadow: 0 10px 26px rgba(0,0,0,.10);
+
+  --pub-seg-fill: #ffffff;
+  --pub-seg-stroke: rgba(0,0,0,.45);
+
+  --pub-input-bg: #fff;
+  --pub-input-text: #222;
+  --pub-input-border: rgba(0,0,0,.18);
+  --pub-focus: rgba(31,119,180,.35);
+
+  --pub-accent: #007ec7;
+  --pub-accent-hover: #0069a8;
+  --pub-accent-focus: rgba(0,126,199,.35);
+}
+
+/* =========================================================
+   Dark theme override
+   ========================================================= */
+[data-theme="dark"],
+html[data-theme="dark"],
+body[data-theme="dark"],
+html.dark,
+body.dark,
+html.dark-mode,
+body.dark-mode,
+html.theme-dark,
+body.theme-dark{
+  --pub-text: rgba(255,255,255,.95);
+  --pub-muted: rgba(255,255,255,.72);
+  --pub-card-bg: #3f3f3f;
+  --pub-shadow: 0 14px 34px rgba(0,0,0,.55);
+  --pub-border: rgba(255,255,255,.14);
+  --pub-input-bg: rgba(255,255,255,.10);
+  --pub-input-text: rgba(255,255,255,.95);
+  --pub-input-border: rgba(255,255,255,.22);
+  --pub-focus: rgba(255,255,255,.18);
+}
+
+
+/* =========================================================
+   1) METRICS LAYOUT (2 CARDS)
+   ========================================================= */
+.pub-donuts-2col{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  align-items: stretch;
+  margin: 10px 0 18px 0;
+}
+@media (max-width: 900px){
+  .pub-donuts-2col{ grid-template-columns: 1fr; }
+}
+.pub-donuts-2col .pub-chart{ height: 100%; }
+
+
+/* =========================================================
+   2) DONUT CARD
+   ========================================================= */
+.pub-chart{
+  padding: 14px;
+  border: 1px solid var(--pub-border);
+  border-radius: 14px;
+  background: var(--pub-card-bg);
+  box-shadow: var(--pub-shadow);
+  color: var(--pub-text);
+}
+
+.pub-chart__title{
+  font-size: 1.05rem;
+  font-weight: 800;
+  margin: 0 0 10px 0;
+  color: var(--pub-text);
+}
+
+.qdonut-wrap{
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  align-items: start;
+}
+
+.qdonut-svg{
+  width: 240px;
+  margin: 0 auto;
+  shape-rendering: geometricPrecision;
+  text-rendering: geometricPrecision;
+  color: var(--pub-text);
+}
+
+.qdonut-count{
+  font-size: 0.8rem;
+  font-weight: 800;
+  fill: var(--pub-seg-fill);
+  paint-order: stroke fill;
+  stroke: var(--pub-seg-stroke);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.qdonut-total{
+  font-size: 2rem;
+  font-weight: 900;
+  fill: currentColor;
+}
+.qdonut-sub{
+  font-size: 0.875rem;
+  font-weight: 700;
+  fill: currentColor;
+  opacity: .70;
+}
+
+.qdonut-hole{
+  fill: var(--pub-card-bg);
+}
+
+/* Legend */
+.qdonut-legend{
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-content: start;
+  color: var(--pub-text);
+}
+.qdonut-legend__row{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.875rem;
+  font-weight: 800;
+  color: inherit;
+}
+.qdonut-legend__row span{ color: inherit; }
+.qdonut-legend__swatch{
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  flex: 0 0 auto;
+  border: 1px solid var(--pub-border);
+}
+
+.pub-chart .qdonut-total,
+.pub-chart .qdonut-sub{
+  fill: var(--pub-text);
+}
+
+
+/* =========================================================
+   3) PUBLICATIONS FILTER
+   ========================================================= */
+.pub-filter-sticky{
+  margin: 18px 0 26px 0;
+  padding: 14px 14px 12px 14px;
+  border: 1px solid var(--pub-border);
+  border-radius: 14px;
+  background: var(--pub-card-bg);
+  box-shadow: var(--pub-shadow);
+  color: var(--pub-text);
+}
+
+.pub-filter-header{
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.pub-filter-title{
+  margin: 0;
+  font-size: 1.0rem;
+  font-weight: 850;
+  color: var(--pub-text);
+}
+
+.pub-filter{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-end;
+}
+
+.pub-filter-label{
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 220px;
+  color: var(--pub-text);
+}
+.pub-filter-label-text{
+  font-size: .92rem;
+  font-weight: 700;
+  color: var(--pub-text);
+}
+
+.pub-filter-select{
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--pub-input-border);
+  background: var(--pub-input-bg);
+  color: var(--pub-input-text);
+  line-height: 1.2;
+  min-height: 40px;
+  outline: none;
+}
+.pub-filter-select:focus{
+  box-shadow: 0 0 0 3px var(--pub-focus);
+}
+
+.pub-count-text{
+  margin-top: 10px;
+  font-style: italic;
+  color: var(--pub-muted);
+}
+
+@media (max-width: 640px){
+  .pub-filter-label{ min-width: 100%; }
+  .pub-filter{ align-items: stretch; }
+}
+
+
+/* =========================================================
+   4) FILTER BUTTONS
+   ========================================================= */
+#pubApply,
+#pubReset{
+  background-color: var(--pub-accent) !important;
+  border-color: var(--pub-accent) !important;
+  color: #ffffff !important;
+}
+#pubApply:hover,
+#pubReset:hover{
+  background-color: var(--pub-accent-hover) !important;
+  border-color: var(--pub-accent-hover) !important;
+}
+#pubApply:focus,
+#pubReset:focus{
+  outline: none;
+  box-shadow: 0 0 0 3px var(--pub-accent-focus) !important;
+}
+#pubApply.is-disabled,
+#pubApply:disabled{
+  background-color: rgba(0,126,199,.45) !important;
+  border-color: rgba(0,126,199,.45) !important;
+  cursor: not-allowed;
+  box-shadow: none !important;
+}
+
+
+/* =========================================================
+   5) RESEARCH IMPACT CARD
+   ========================================================= */
+.research-metrics{
+  padding: 14px;
+  border: 1px solid var(--pub-border);
+  border-radius: 14px;
+  background: var(--pub-card-bg);
+  box-shadow: var(--pub-shadow);
+  color: var(--pub-text);
+}
+
+.research-metrics .metrics-title{
+  margin: 0 0 8px 0;
+}
+.research-metrics .metrics-row{
+  margin: 0;
+  gap: 26px;
+}
+.research-metrics .metric-footer{
+  margin-top: 8px;
+}
+
+.research-metrics .metric-logo{
+  height: 50px;
+  width: auto;
+  display: block;
+}
+.research-metrics .metric-source-link{
+  display: inline-flex;
+  align-items: center;
+}
+
+
+/* =========================================================
+   Most Cited Paper - Blink Effect
+   ========================================================= */
+#most-cited-badge{
+  animation: citedBlink 1.6s infinite;
+}
+
+@keyframes citedBlink{
+  0%, 100%{ opacity: 1; }
+  50%{ opacity: .35; }
+}

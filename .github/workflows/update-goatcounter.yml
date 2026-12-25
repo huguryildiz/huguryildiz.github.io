@@ -1,0 +1,67 @@
+name: Update Site Stats (GoatCounter)
+
+on:
+  schedule:
+    - cron: "0 3 * * *"   # Daily at 03:00 UTC
+  workflow_dispatch:
+
+concurrency:
+  group: "goatcounter"
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      actions: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: main
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install --quiet --require-hashes -r scripts/requirements.txt
+
+      - name: Fetch GoatCounter stats
+        env:
+          # Repo → Settings → Secrets → Actions → New repository secret
+          # Name:  GOATCOUNTER_API_TOKEN
+          # Value: <personal API token from the GoatCounter settings page>
+          GOATCOUNTER_API_TOKEN: ${{ secrets.GOATCOUNTER_API_TOKEN }}
+        run: python scripts/fetch_goatcounter.py
+
+      - name: Commit & push if changed
+        id: save
+        run: |
+          git config user.name  "huguryildiz"
+          git config user.email "103906958+huguryildiz@users.noreply.github.com"
+          git add data/metrics/site_stats.json
+          # The commit message deliberately carries no CI-skip tag: /stats/ states that the
+          # figures are refreshed daily, so this commit has to trigger a Pages rebuild —
+          # otherwise the snapshot advances in the repository while the published report
+          # keeps serving the previous day's series.
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "chore: update site stats"
+          # another workflow may push at the same time
+          for turn in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && break
+            if [ "$turn" = 3 ]; then exit 1; fi
+            sleep 10
+          done
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      # A push made with GITHUB_TOKEN does not trigger other workflows, so the Pages
+      # deploy is dispatched explicitly; otherwise /stats/ keeps the previous snapshot.
+      - name: Deploy the new snapshot
+        if: steps.save.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --ref main

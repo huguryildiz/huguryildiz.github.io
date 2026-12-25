@@ -1,0 +1,64 @@
+---
+// End of the dive: the five networks by name, and one field of light points that takes the shape of each.
+// Without scripting or WebGL it is a plain list. The script is src/scripts/networks.js.
+import { minifySync } from 'rolldown/experimental';
+import networksRaw from '../scripts/networks.js?raw';
+
+const networksJs = minifySync('networks.js', networksRaw).code;
+const networks = [
+  {
+    shape: 'drones', place: 'Air', name: 'Drone networks', exploratory: false,
+    text: 'A drone fails. Which of the others should move, and how far, to keep the network connected?',
+    shows: 'five drones, and the radio waves between them', href: '#air', link: 'See the drone scene', arrow: '↑',
+  },
+  {
+    shape: 'sensors', place: 'Ground', name: 'Internet of Things', exploratory: false,
+    text: 'Batteries run down. Which routes and which transmission powers keep the whole network alive the longest?',
+    shows: 'sensors that pass their data on, hop by hop, to a mast', href: '/research/', link: 'Read about the Internet of Things', arrow: '→',
+  },
+  {
+    shape: 'acoustic', place: 'Deep water', name: 'Underwater acoustic networks', exploratory: false,
+    text: 'The wind rises and the water gets noisy. How long should each packet be, so that the batteries last?',
+    shows: 'moored sensors that send their data by sound to a buoy', href: '#deep', link: 'See the deep-water scene', arrow: '↑',
+  },
+  {
+    shape: 'hub', place: 'Seabed', name: 'Quantum networks', exploratory: true,
+    text: 'A stored entangled link ages while it waits. Which user should the hub try next, and when should it join two links?',
+    shows: 'a hub with two memories, three users, and air bubbles in the path to one of them', href: '#seabed', link: 'See the seabed scene', arrow: '↑',
+  },
+  {
+    shape: 'algae', place: 'Sunlit water', name: 'Molecular communication', exploratory: true,
+    text: 'A current thins a colony of algae. When is the signal of the remaining cells strong enough again?',
+    shows: 'single-celled algae and the signal molecules they release', href: '#light', link: 'See the algae scene', arrow: '↑',
+  },
+];
+---
+<div class="nets" id="networks">
+  <div class="nets-in">
+    <div class="nets-head">
+      <h2>Five networks, one question.</h2>
+      <p>When something changes, what should the network do next? I study this question with optimization models and machine learning.</p>
+      <div class="nets-keys">
+        <a class="dive-key" href="/research/">See the research <span aria-hidden="true">→</span></a>
+        <button class="dive-key nets-pause" id="networks-pause" type="button">Pause</button>
+      </div>
+    </div>
+    <canvas aria-hidden="true"></canvas>
+    <ul class="nets-list">
+      {networks.map((n, i) => (
+        <li class:list={['nets-row', { on: i === 0 }]} data-shape={n.shape}>
+          <h3><button type="button" aria-controls={`net-${n.shape}`}>
+            <span class="nets-place">{n.place}</span>
+            <span class="nets-name"><b>{n.name}</b>{' '}{n.exploratory && <small>exploratory</small>}</span>
+          </button></h3>
+          <div class="nets-text" id={`net-${n.shape}`}>
+            <p>{n.text}</p>
+            <p class="nets-more">{n.exploratory && 'Exploratory work, no publications yet. '}<a href={n.href}>{n.link} <span aria-hidden="true">{n.arrow}</span></a></p>
+            <p class="nets-shows">Illustration: {n.shows}. Not to scale.</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</div>
+<script is:inline set:html={networksJs}></script>

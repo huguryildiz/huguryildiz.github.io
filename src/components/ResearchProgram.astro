@@ -1,0 +1,65 @@
+---
+// Research program on the home page: three cut models (the domains) stand on two stone slabs (the methods).
+// The pictures are AI-made decoration; scripts/program_scenes.md holds their layout and prompts. The front face of
+// every block and slab is plain HTML below its picture, so it grows with its text. The signals, the drones and the
+// swimming cell are drawn by src/scripts/research-program.js.
+import { minifySync } from 'rolldown/experimental';
+import programRaw from '../scripts/research-program.js?raw';
+import { readData } from '../lib/site';
+
+const programJs = minifySync('research-program.js', programRaw).code;
+const { headline } = readData('cv.yml');
+// `rests` names the methods that the biography and the Research page state for a domain
+const domains = [
+  { id: 'networks', hue: 'net', icon: 'network', title: 'Network technologies & systems', rests: ['opt', 'ai'],
+    areas: ['Ad Hoc Networks', 'Wireless Sensor Networks', 'Underwater Acoustic Sensor Networks', 'Internet of Things', 'Drone Networks', 'Smart Grids'] },
+  { id: 'quantum', hue: 'q', icon: 'atom', title: 'Quantum networking', rests: ['opt'],
+    areas: ['Underwater Quantum Networks', 'Entanglement Distribution Scheduling', 'Quantum-Pair Inventory', 'Age of Entanglement (AoE)', 'Markov Decision Processes', 'Delayed-Information Control'] },
+  { id: 'molecular', hue: 'mol', icon: 'molecule', title: 'Molecular communications', rests: ['ai'],
+    areas: ['Internet of Algae', 'Diffusion-Based Channels', 'Quorum Sensing', 'Molecular Type Division Multiplexing', 'Bioluminescent Optical Links'] },
+];
+const methods = [
+  { id: 'opt', icon: 'optimize', short: 'Optimization', title: 'Optimization & operations research',
+    areas: ['Linear Programming', 'Mixed-Integer Programming', 'Constraint Programming', 'Multi-Objective Optimization', 'Network Flow Programming', 'Meta-Heuristics (SA/GA)'] },
+  { id: 'ai', icon: 'neural', short: 'Machine learning', title: 'Artificial intelligence & machine learning',
+    areas: [headline.method, 'Deep Learning', 'Reinforcement Learning', 'Neural Networks', 'Proximal Policy Optimization', 'Graph Neural Networks'] },
+];
+const method = (id: string) => methods.find((m) => m.id === id)!;
+const picture = (id: string, width: number) => `/assets/images/program/${id}-${width}.webp`;
+---
+<div class="rp" id="research-program">
+  <div class="rp-intro">
+    <p>Three domains rest on two families of methods. The scenes are illustrations.</p>
+    <button type="button" class="rp-pause" aria-pressed="false" aria-label="Pause the animation" hidden>
+      <svg class="on-play" aria-hidden="true"><use href="#i-pause"/></svg><svg class="on-pause" aria-hidden="true"><use href="#i-play"/></svg>
+    </button>
+  </div>
+  <div class="rp-model">
+    <div class="rp-domains">
+      {domains.map((d) => (
+        <article class={`rp-block rp-${d.hue}`} data-rests={d.rests.join(' ')}>
+          <div class="rp-body">
+            <div class="rp-scene" data-scene={d.id}>
+              <img src={picture(d.id, 720)} srcset={`${picture(d.id, 720)} 720w, ${picture(d.id, 1200)} 1200w`} sizes="(min-width:900px) 350px, 92vw"
+                alt="" width="1200" height="1077" loading="lazy" decoding="async">
+            </div>
+            <div class="rp-face">
+              <h3><span class="rp-icon" aria-hidden="true"><svg><use href={`#i-${d.icon}`}/></svg></span>{d.title}</h3>
+              <ul class="chiprow">{d.areas.map((a) => <li class={`chip chip-${d.hue}`}>{a}</li>)}</ul>
+              <p class="rp-rests">Rests on {d.rests.map((id, i) => <>{i > 0 && ' and '}<span class={`rp-${id}`}><svg aria-hidden="true"><use href={`#i-${method(id).icon}`}/></svg>{method(id).short.toLowerCase()}</span></>)}</p>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+    {methods.map((m) => (
+      <section class={`rp-slab rp-${m.id}`} data-method={m.id} aria-labelledby={`rp-${m.id}`}>
+        <div class="rp-front">
+          <h3 id={`rp-${m.id}`}><span class="rp-icon" aria-hidden="true"><svg><use href={`#i-${m.icon}`}/></svg></span>{m.title}</h3>
+          <ul class="chiprow">{m.areas.map((a) => <li class={`chip chip-${m.id}`}>{a}</li>)}</ul>
+        </div>
+      </section>
+    ))}
+  </div>
+</div>
+<script is:inline set:html={programJs}></script>

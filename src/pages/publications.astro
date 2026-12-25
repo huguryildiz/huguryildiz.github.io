@@ -1,0 +1,238 @@
+---
+import PageHeader from '../components/PageHeader.astro';
+// Publications: metrics, charts, filters and the full list
+import { bibtex, parseAuthors, pubKey } from '../lib/publications';
+import Academic from '../layouts/Academic.astro';
+import { SITE, readData, slugify, ldJson } from '../lib/site';
+// Filtering and chart script; data is injected at build time in place of its tokens
+import pubsJsRaw from '../scripts/publications.js?raw';
+
+// The list and the charts read the same files as the CV PDF and the home page
+const pubs = readData<any[]>('publications.yml');
+const sm = readData<any>('metrics/scholar_metrics.json');
+
+// Section order, headings, icons and table-of-contents labels per publication type
+const groups = [
+  { type: 'journal', label: 'Journal', heading: 'Journal articles', icon: 'book', toc: 'Journal articles' },
+  { type: 'editorial', label: 'Editorial', heading: 'Editorial', icon: 'pen', toc: 'Editorial' },
+  { type: 'confint', label: 'Conf. (Intl.)', heading: 'Conference papers (international)', icon: 'globe', toc: 'International conference papers' },
+  { type: 'confnat', label: 'Conf. (Natl.)', heading: 'Conference papers (national, in Turkish)', icon: 'flag', toc: 'National conference papers' },
+].map((g) => ({ ...g, items: pubs.filter((p) => p.type === g.type) }))
+ .filter((g) => g.items.length > 0);
+const journals = pubs.filter((p) => p.type === 'journal');
+const q1Share = journals.length
+  ? (100 * journals.filter((p) => p.q === 'Q1').length / journals.length).toFixed(1)
+  : null;
+
+// Journal articles per quartile, for the bar in the publications card
+const quartiles = ['Q1', 'Q2', 'Q3', 'Q4']
+  .map((q) => ({ q, n: journals.filter((p) => p.q === q).length })).filter((x) => x.n > 0);
+// Citations per year as a small line; the last year is still open, so its segment is dashed
+const cites: { year: number; citations: number }[] = sm.citations_per_year ?? [];
+const citeMax = Math.max(1, ...cites.map((c) => c.citations));
+const citePts = cites.map((c, i) => `${(2 + i * 196 / Math.max(1, cites.length - 1)).toFixed(1)},${(50 - c.citations / citeMax * 44).toFixed(1)}`);
+// One color per publication type, shared by the filter pills and the section headings
+const typeColor: Record<string, string> = { journal: 'var(--cc-net)', editorial: 'var(--cc-q)', confint: 'var(--cc-ai)', confnat: 'var(--cc-mol)' };
+
+// Author list with the **emphasised** name in bold: odd split segments are emphasised
+const authorChunks = (a: string) => a.split('**');
+
+// Scholar's refresh date as a UTC calendar day, "Dec 7, 2026"
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const [uy, um, ud] = String(sm.updated_utc).slice(0, 10).split('-').map(Number);
+const updated = `${MON[um - 1]} ${ud}, ${uy}`;
+
+// Authors in publication order; the site owner points at the home page Person node
+function ldAuthors(p: any) {
+  const list = parseAuthors(p.authors);
+  if (!list) {
+    // An unparsable list is reported in the build log and falls back to the owner alone
+    console.warn(`publications.yml: author list not in "Family, I." form, JSON-LD lists only the owner: ${p.title}`);
+    return { '@id': `${SITE.url}/#person` };
+  }
+  return list.map((x) => x.owner
+    ? { '@id': `${SITE.url}/#person` }
+    : { '@type': 'Person', name: `${x.initials} ${x.family}`, familyName: x.family });
+}
+
+// One ScholarlyArticle per publication
+const pubLd = {
+  '@context': 'https://schema.org',
+  '@graph': pubs.map((p) => ({
+    '@type': 'ScholarlyArticle',
+    '@id': `${SITE.url}/publications/#${p.year}-${slugify(p.title)}`,
+    headline: p.title,
+    datePublished: String(p.year),
+    author: ldAuthors(p),
+    ...(p.doi && { identifier: { '@type': 'PropertyValue', propertyID: 'DOI', value: p.doi.replace('https://doi.org/', '') } }),
+    isPartOf: { '@type': 'CreativeWork', name: p.venue },
+    mainEntityOfPage: { '@id': `${SITE.url}/publications/` },
+    ...(p.doi ? { sameAs: p.doi, url: p.doi } : p.pdf ? { url: `${SITE.url}${p.pdf}` } : {}),
+    ...(p.pdf && !p.pdf_label ? { encoding: { '@type': 'MediaObject', contentUrl: `${SITE.url}${p.pdf}`, encodingFormat: 'application/pdf' } } : {}),
+  })),
+};
+
+// The script needs only type, year and quartile for its counts and charts
+const tokens: Record<string, string> = {
+  __PUBS__: JSON.stringify(pubs.map((p) => ({ type: p.type, year: p.year, q: p.q }))).replace(/</g, '\\u003c'),
+  __CITES__: JSON.stringify(sm.citations_per_year ?? null).replace(/</g, '\\u003c'),
+  __CITATIONS__: String(Number(sm.citations) || 0),
+};
+// One pass over the script text; a callback inserts each value literally, so "$" in data is safe
+const pubsJs = pubsJsRaw.replace(/__(PUBS|CITES|CITATIONS)__/g, (t) => tokens[t]);
+---
+<Academic
+  title="Publications & Papers – Hüseyin Uğur Yıldız"
+  description="Peer-reviewed journal articles, an editorial, and international and national conference papers by Hüseyin Uğur Yıldız. Metrics from Google Scholar, refreshed weekly.">
+<script is:inline type="application/ld+json" set:html={ldJson(pubLd)}></script>
+<div class="shell pub-overview">
+  <PageHeader art="publications">
+    <h1 id="pubs-h1">Publications</h1>
+    <p class="lede">Research in network optimization, communication systems, and machine learning.</p>
+    <div class="pub-actions">
+      <a class="publink" download="Yildiz-publications.bib" href="/publications/all.bib">
+        <svg class="licon" aria-hidden="true"><use href="#i-download"/></svg>
+        Download BibTeX<span class="sr-only"> for all {pubs.length} publications</span>
+      </a>
+      <nav id="pubToc" aria-label="Publication sections">
+        <span aria-hidden="true">Jump to</span>
+        {groups.map((g) => <a id={`toc-${g.type}`} href={`#pub-${g.type}`}>{g.toc}</a>)}
+      </nav>
+    </div>
+  </PageHeader>
+
+  <dl class="pub-cards">
+    <div class="pub-card">
+      <dt><svg class="hicon" aria-hidden="true"><use href="#i-chart"/></svg>Citations</dt>
+      <dd class="n">{sm.citations_display}</dd>
+      {cites.length > 1 && (
+        <dd class="fig" aria-hidden="true">
+          <svg viewBox="0 0 200 54" preserveAspectRatio="none">
+            <polygon points={`2,52 ${citePts.join(' ')} 198,52`} />
+            <polyline points={citePts.slice(0, -1).join(' ')} />
+            <polyline class="open" points={citePts.slice(-2).join(' ')} />
+          </svg>
+          <span><span>{cites[0].year}</span><span>{cites[cites.length - 1].year}</span></span>
+        </dd>
+      )}
+    </div>
+    <div class="pub-card">
+      <dt><svg class="hicon" aria-hidden="true"><use href="#i-award"/></svg>h-index</dt>
+      <dd class="n">{sm.h_index}</dd>
+      <dd class="say">{sm.h_index} works cited at least {sm.h_index} times each</dd>
+    </div>
+    <div class="pub-card">
+      <dt><svg class="hicon" aria-hidden="true"><use href="#i-book"/></svg>Publications</dt>
+      <dd class="n">{pubs.length}</dd>
+      <dd class="fig">
+        <span class="qstrip" aria-hidden="true">{quartiles.map((x) => <i class={x.q.toLowerCase()} style={`flex-grow:${x.n}`}></i>)}</span>
+        <span class="qkey">{quartiles.map((x) => <span class={x.q.toLowerCase()}><b>{x.q}</b> {x.n}</span>)}<span>of {journals.length} journal articles</span></span>
+      </dd>
+    </div>
+  </dl>
+
+  <div class="pub-source">
+    <span><a href={sm.profile_url} target="_blank" rel="noopener">Google Scholar</a> · Updated {updated}</span>
+    <details>
+      <summary>Statistics and notes</summary>
+      <div class="pub-charts">
+        <div>
+          <h2>Journal quartiles</h2>
+          {q1Share && <p class="pub-share">{q1Share}% <small>Q1</small></p>}
+          <div class="qchart" id="qChart"></div>
+        </div>
+        <div><h2>Publications</h2><div class="yearchart" id="yearChart"></div></div>
+        {sm.citations_per_year && (
+          <div><h2>Citations</h2><div class="yearchart static" id="citeChart"></div></div>
+        )}
+      </div>
+      <p>Google Scholar citation counts and the h-index are refreshed weekly. The current year's citation count is provisional.
+        Scholar indexes {sm.works} works, including my M.Sc. and Ph.D. theses. This list excludes both theses and contains {pubs.length} publications.</p>
+      <p>Quartiles reflect journal rankings in the publication year. The chart counts journal articles only. The quartile filter also includes editorials published in ranked journals. Select a quartile or a publication bar in the per-year view to filter the list.</p>
+    </details>
+  </div>
+</div>
+
+<div class="filters">
+  <div class="shell rows">
+    <fieldset class="seg" aria-label="Filter by publication type" id="typeSeg">
+      <button type="button" data-type="all" aria-pressed="true">All {pubs.length}</button>
+      {groups.map((g) => (
+        <button type="button" data-type={g.type} aria-pressed="false" style={`--tc:${typeColor[g.type]}`}><svg class="licon" aria-hidden="true"><use href={`#i-${g.icon}`}/></svg>{g.label} <span class="tnum">{g.items.length}</span></button>
+      ))}
+    </fieldset>
+    <div class="selects">
+      <label class="selectwrap">Year
+        <select id="yearSel"><option value="all">All</option></select>
+      </label>
+      <label class="selectwrap">Quartile
+        <select id="qSel">
+          <option value="all">All</option>
+          <option value="Q1">Q1</option><option value="Q2">Q2</option><option value="Q3">Q3</option>
+        </select>
+      </label>
+    </div>
+    <div class="meta">
+      <span id="pubCount" aria-live="polite"></span>
+      <button class="btn btn-quiet" id="resetBtn" type="button" disabled>Reset</button>
+    </div>
+  </div>
+</div>
+
+<div class="shell">
+
+      <!-- The list is rendered here from data/publications.yml, so it exists without
+           JavaScript. The script only filters: it hides list items, it never builds them.
+           data-type/-year/-q are what it filters on. -->
+      <div id="pubGroups" class="pub-list">
+        {groups.map((g) => (
+        <div class="pubgroup" data-group={g.type} style={`--tc:${typeColor[g.type]}`}>
+          <h2 class="sec" id={`pub-${g.type}`}><svg class="hicon" aria-hidden="true"><use href={`#i-${g.icon}`}/></svg>{g.heading}<span class="count tnum">{g.items.length}</span></h2>
+          <ol class="publist">
+            {g.items.map((p) => {
+              const key = pubKey(p);
+              // The heading links to the DOI, else the PDF, and reports the same event as that button
+              const href = p.doi ? p.doi : p.pdf ? p.pdf : null;
+              const kind = p.doi ? 'doi' : 'pdf';
+              return (
+            <li class="pub" id={`${p.year}-${slugify(p.title)}`} data-type={p.type} data-year={p.year} data-q={p.q || undefined}>
+              <span class="year tnum" aria-hidden="true">{p.year}</span>
+              <div>
+                <p class="t">{href
+                  ? <a data-goatcounter-click={`${kind}/${key}`} data-goatcounter-title={p.title} href={href} target="_blank" rel="noopener">{p.title}<span class="sr-only">{kind === 'pdf' ? ' (opens PDF in a new tab)' : ' (opens in a new tab)'}</span></a>
+                  : p.title}</p>
+                <p class="authors">{authorChunks(p.authors).map((chunk, i) => (i % 2 === 1 ? <b>{chunk}</b> : chunk))}</p>
+                <p class="venue"><i>{p.venue}</i>{p.detail && `, ${p.detail}`} <span class="sr-only">({p.year})</span></p>
+                {(p.q || p.scie || p.award || p.mostCited) && <p class="marks">
+                  {p.q && <span class={`tag-q ${p.q.toLowerCase()}`} title="Journal quartile in publication year">{p.q}</span>}
+                  {p.scie && <span class="tag-scie" title="Indexed in Science Citation Index Expanded">SCIE</span>}
+                  {p.award && <span class="tag tag-award">{p.award}</span>}
+                  {p.mostCited && <span class="tag tag-award">Most cited</span>}
+                </p>}
+              </div>
+              <div class="access">
+                {p.pdf && <a class:list={['publink', 'ext', p.pdf_label ? 'wide' : 'c1']} data-goatcounter-click={`pdf/${key}`} data-goatcounter-title={p.title} href={p.pdf} target="_blank" rel="noopener"><svg class="licon" aria-hidden="true"><use href="#i-file"/></svg> {p.pdf_label ?? 'PDF'}<span class="sr-only"> for {p.title} (opens in a new tab)</span></a>}
+                {p.doi && <a class="publink ext c2" data-goatcounter-click={`doi/${key}`} data-goatcounter-title={p.title} href={p.doi} target="_blank" rel="noopener"><i class="ai ai-doi" aria-hidden="true"></i> DOI<span class="sr-only"> for {p.title} (external)</span></a>}
+                <a class="publink quiet c1" href={`/publications/${key}.bib`} download={`${key}.bib`}><svg class="licon" aria-hidden="true"><use href="#i-download"/></svg> <span class="sr-only">Download </span>.bib<span class="sr-only"> for {p.title}</span></a>
+                <button type="button" class="publink bib-copy quiet c2" hidden data-bib={bibtex(p)} aria-label={`Copy BibTeX for ${p.title}`}><svg class="licon" aria-hidden="true"><use href="#i-copy"/></svg><span>Copy BibTeX</span></button>
+                {p.slides && <a class="publink ext quiet c1" data-goatcounter-click={`slides/${key}`} data-goatcounter-title={p.title} href={p.slides} target="_blank" rel="noopener"><svg class="licon" aria-hidden="true"><use href="#i-slides"/></svg> Slides<span class="sr-only"> for {p.title} (external)</span></a>}
+                {p.poster && <a class="publink ext quiet c2" data-goatcounter-click={`poster/${key}`} data-goatcounter-title={p.title} href={p.poster} target="_blank" rel="noopener"><svg class="licon" aria-hidden="true"><use href="#i-image"/></svg> Poster<span class="sr-only"> for {p.title} (external)</span></a>}
+              </div>
+            </li>
+              );
+            })}
+          </ol>
+        </div>
+        ))}
+      </div>
+      <div class="emptystate" id="pubEmpty" hidden>
+        <p><strong>No publications match these filters.</strong><br>
+          For example, there are no national conference papers ranked Q1 — quartiles apply to journals only.</p>
+        <button class="btn btn-quiet" type="button" id="emptyResetBtn">Clear all filters</button>
+      </div>
+</div>
+
+<div class="sr-only" role="status" id="bib-status"></div>
+<script src="../scripts/bib-copy.js"></script>
+<script is:inline set:html={pubsJs}></script>
+</Academic>

@@ -1,0 +1,117 @@
+---
+import PageHeader from '../../components/PageHeader.astro';
+// Writing index: every post, newest first
+import { getCollection } from 'astro:content';
+import Academic from '../../layouts/Academic.astro';
+import { isLive } from '../../content.config';
+import { readMinutes, excerptText, shortDate, monthYear, xmlschema, postDate } from '../../lib/site';
+import { cover, topics } from '../../lib/writing';
+
+// Newest post first, as site.posts orders them
+const posts = (await getCollection('writing', isLive)).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const intro = 'Essays on artificial intelligence, mathematical reasoning, engineering, and the practice of research.';
+const entries = posts.map((post, index) => ({
+  post, index,
+  date: postDate(post.id, post.data.date),
+  image: cover(post.data.image),
+  groups: topics.filter(t => post.data.tags.some(tag => t.pattern.test(tag))).map(t => t.id),
+}));
+const archive = entries.slice(1);
+// The newest essay stands alone; the earlier ones are grouped under their month
+const months: { label: string; items: typeof entries }[] = [];
+for (const entry of archive) {
+  const label = monthYear(entry.date);
+  if (months.at(-1)?.label !== label) months.push({ label, items: [] });
+  months.at(-1)!.items.push(entry);
+}
+const sections = [{ label: '', items: entries.slice(0, 1) }, ...months];
+const filters = [
+  { id: 'all', label: 'All', count: archive.length },
+  ...topics.map(t => ({ ...t, count: archive.filter(e => e.groups.includes(t.id)).length })),
+].filter(t => t.count);
+---
+<Academic title="Writing & Essays – Hüseyin Uğur Yıldız" description={intro}>
+  <div class="shell writing-index">
+    <PageHeader art="writing">
+      <h1 id="writing-h1">Writing</h1>
+      <p class="lede">{intro}</p>
+      <p class="writing-feed"><a href="/feed.xml"><svg class="licon" aria-hidden="true"><use href="#i-rss"/></svg>Follow new essays by RSS</a></p>
+    </PageHeader>
+
+    {entries.length === 0 && <p>No posts yet — check back soon.</p>}
+    {entries.length > 0 && sections.map(({ label, items }, group) => (
+      <Fragment>
+        {group === 1 && filters.length > 1 && (
+          <div class="writing-filters" role="group" aria-label="Filter earlier essays by topic" hidden>
+            {filters.map(({ id, label, count }) => (
+              <button type="button" data-topic={id} aria-pressed={id === 'all'}>
+                {label} <small>{count}</small>
+              </button>
+            ))}
+            <span class="sr-only" role="status"></span>
+          </div>
+        )}
+        <section class:list={{ 'writing-month': label }} aria-labelledby={label ? `month-${group}` : 'essay-0'}>
+          {label && <h2 id={`month-${group}`}>{label}</h2>}
+          {items.map(({ post, date, image, groups, index }) => {
+            // Titles sit one level below their month; the newest essay has no month above it
+            const Title = label ? 'h3' : 'h2';
+            return (
+            <article class:list={['post-card', { 'post-latest': index === 0 }]} data-topics={groups.join(' ')}>
+              <a class="post-card-link" href={`/writing/${post.id}/`} aria-labelledby={`essay-${index}`}>
+                <img class="post-card-cover" src={index ? image.src : post.data.image}
+                  srcset={index ? image.srcset : undefined} sizes="(max-width:620px) 100vw, 240px"
+                  width="1200" height="630" alt="" loading={index ? 'lazy' : 'eager'} decoding="async" />
+                <div class="post-card-body">
+                  {!index && <div class="writing-label">Latest essay</div>}
+                  <div class="post-card-meta">
+                    <time datetime={xmlschema(date)}>{shortDate(date)}</time>
+                    <span class="dot" aria-hidden="true">·</span>
+                    <span>{readMinutes(post.rendered?.html ?? '')} min read</span>
+                  </div>
+                  <Title class="post-card-title" id={`essay-${index}`}>{post.data.title}</Title>
+                  <p class="post-card-excerpt">{excerptText(post.data.excerpt)}</p>
+                  <div class="writing-footer">
+                    {post.data.tags.length > 0 && (
+                      <ul class="chiprow">
+                        {post.data.tags.map(tag => (
+                          <li class="chip" data-tone={topics.find(t => t.pattern.test(tag))?.id}>{tag}</li>
+                        ))}
+                      </ul>
+                    )}
+                    {!index && <span class="writing-read">Read essay <span class="arrow" aria-hidden="true">→</span></span>}
+                  </div>
+                </div>
+                {index > 0 && <span class="writing-arrow" aria-hidden="true">→</span>}
+              </a>
+            </article>
+            );
+          })}
+        </section>
+      </Fragment>
+    ))}
+  </div>
+</Academic>
+
+<script>
+  const bar = document.querySelector<HTMLElement>('.writing-filters');
+  if (bar) {
+    const buttons = bar.querySelectorAll('button');
+    const rows = document.querySelectorAll<HTMLElement>('.writing-index article:not(.post-latest)');
+    const months = document.querySelectorAll<HTMLElement>('.writing-month');
+    const status = bar.querySelector('[role="status"]')!;
+    buttons.forEach(button => button.addEventListener('click', () => {
+      const topic = button.dataset.topic!;
+      buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+      let count = 0;
+      rows.forEach(row => {
+        row.hidden = topic !== 'all' && !row.dataset.topics!.split(' ').includes(topic);
+        if (!row.hidden) count++;
+      });
+      // A month with no essay on this topic goes away with its heading
+      months.forEach(month => { month.hidden = !month.querySelector('article:not([hidden])'); });
+      status.textContent = `${count} earlier ${count === 1 ? 'essay' : 'essays'} shown.`;
+    }));
+    bar.hidden = false;
+  }
+</script>

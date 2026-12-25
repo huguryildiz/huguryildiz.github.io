@@ -1,0 +1,117 @@
+---
+// Opening of the home page: one scroll-driven dive through four networks.
+// The identity block of the page comes in through the slot; the script is src/scripts/dive.js.
+import Networks from './Networks.astro';
+---
+<section class="obs dive" id="dive" aria-labelledby="home-h1">
+<div class="dive-track" id="dive-track">
+  <i id="air"></i><i id="deep"></i><i id="seabed"></i><i id="light"></i>
+  <div class="dive-stage">
+    <picture class="dive-first">
+      <source media="(max-aspect-ratio:11/10)" srcset="/assets/images/dive/air/tall-first.avif" width="724" height="1286">
+      <img src="/assets/images/dive/air/wide-first.avif" width="1588" height="892" fetchpriority="high" decoding="async" alt="">
+    </picture>
+    <canvas id="dive-canvas" aria-hidden="true"></canvas>
+    <div class="dive-identity" id="dive-identity">
+      <slot />
+      <p class="dive-cue" aria-hidden="true">Scroll to descend</p>
+    </div>
+    <div class="dive-layer" id="air-layer" data-stop="drones" role="group" aria-label="In the air: drone network">
+    <p class="sr-only">The view comes down from the evening sky to ten drones above the sea near a rocky coast. Radio waves pass between drones that are within range of each other. One drone falls away, and two others move one step each to close the gap.</p>
+    <section class="dive-say">
+      <h2>A network is disturbed. It decides again.</h2>
+      <p>The first case is in the air, where ten drones hold a network above the sea.</p>
+    </section>
+    <section class="dive-say">
+      <h2>Any one drone can be lost.</h2>
+      <p>Drones within 180 m of each other share a radio link. If any single drone fails, the others still form one network.</p>
+    </section>
+    <section class="dive-say">
+      <h2>One drone fails.</h2>
+      <p>The other nine stay connected, but the reserve is gone. Three drones are now weak points. If one of them fails too, the network splits.</p>
+    </section>
+    <section class="dive-say">
+      <h2>Two short moves repair it.</h2>
+      <p>The best plan moves two drones 100 m each. Moving a single drone instead would take over 220 m.</p>
+      <p class="dive-status">Example case, solved for this scene. The problem is from <a href="https://doi.org/10.1016/j.csi.2024.103941" target="_blank" rel="noopener">Asci et al., 2025<span class="sr-only"> (external)</span></a>.</p>
+    </section>
+    <div class="dive-now" id="air-now">
+      <div><b id="air-line"></b><small>Grid step 100 m. The drones are drawn larger than life.</small></div>
+    </div>
+  </div>
+    <div class="dive-layer" id="deep-layer" data-stop="acoustic" role="group" aria-label="In deep water: underwater acoustic network">
+    <p class="sr-only">The view sinks from just below the sea surface to twelve sensors moored in deep water and a buoy above them. Sound waves carry the data from sensor to sensor up to the buoy, in long packets. The wind rises, the water gets noisy, and the packets on two long links break and are sent again. The network then makes its packets shorter and most of them arrive whole.</p>
+    <section class="dive-say">
+      <h2>In deep water</h2>
+      <p>Twelve sensors report to one buoy.</p>
+    </section>
+    <section class="dive-say">
+      <h2>Under water, sensors talk by sound.</h2>
+      <p>Radio fades quickly in sea water. So each sensor sends its data by sound, in packets that carry 3000 bytes. Some go straight to the buoy, and others are passed on from sensor to sensor.</p>
+    </section>
+    <section class="dive-say">
+      <h2>The wind rises.</h2>
+      <p>Wind makes the water noisy, and one wrong bit spoils a whole packet. On the two longest links, most packets break and are sent again. The first battery now runs out after 41% of the usual time.</p>
+    </section>
+    <section class="dive-say">
+      <h2>The packets get shorter.</h2>
+      <p>Short packets more often arrive whole. With 750 bytes in each, on the same routes, the first battery lasts 95% of the usual time. Below that, headers, replies and waiting cost too much.</p>
+      <p class="dive-status">Example case<span class="dive-more">, made for this scene</span>. Model adapted from <a href="https://doi.org/10.1109/TII.2018.2841830" target="_blank" rel="noopener">Yildiz et al., 2019<span class="sr-only"> (external)</span></a>.</p>
+    </section>
+    <div class="dive-now" id="deep-now">
+      <div><div class="sizes" id="deep-sizes" role="img" aria-label="Bar chart of network lifetime in windy water by data per packet. 3000 bytes: 41%. 1500 bytes: 83%. 750 bytes: 95%, the longest. It then falls with every shorter size, to 41% at 30 bytes."><small>Network lifetime by data per packet</small><div id="deep-bars"></div><small><span>3000 bytes</span><span>30 bytes</span></small></div><b id="deep-line"></b><small>Each group of arcs is one packet. The sensors are drawn larger than life.</small></div>
+    </div>
+  </div>
+    <div class="dive-layer" id="seabed-layer" data-stop="hub" role="group" aria-label="On the seabed: quantum network">
+    <p class="sr-only">The view sinks through dark water to a quantum hub on the seabed. The hub has two glass memory cells. Thin blue beams link it to three user stations: A and B close by, C twice as far, behind rising air bubbles.</p>
+    <section class="dive-say">
+      <h2>On the seabed</h2>
+      <p>A quantum hub serves three users.</p>
+    </section>
+    <section class="dive-say">
+      <h2>Two memories, three users.</h2>
+      <p>The hub stores entangled links with A, B and C. It needs two of them at once to connect a pair of users, and a stored link ages while it waits.</p>
+      <p class="dive-status">Exploratory work, no publications yet</p>
+    </section>
+    <section class="dive-say">
+      <h2>Bubbles fade the path to C.</h2>
+      <p>In the model, an attempt on C now succeeds less than half as often. A link already in memory keeps ageing.</p>
+    </section>
+    <section class="dive-say">
+      <h2>The hub decides again.</h2>
+      <p>If two stored links can be joined, the hub joins them. Otherwise it weighs the age of each pair’s last delivery against its chance of success, and tries the better one.</p>
+    </section>
+    <div class="dive-now" id="seabed-now">
+      <div><b id="seabed-line"></b><small>Simulated run, slowed about 500 times. The hardware is illustrative.</small></div>
+    </div>
+  </div>
+    <div class="dive-layer" id="light-layer" data-stop="algae" role="group" aria-label="Back in the light: molecular communication">
+    <p class="sr-only">The view moves through green, sunlit water to a colony of fourteen single-celled algae. Small dots are signal molecules that the cells release. A current carries half of the cells and dots away, and the others slow down. The colony then grows back and swims faster again.</p>
+    <section class="dive-say">
+      <h2>Back in the light</h2>
+      <p>In the water beside the reef, free-swimming algae signal to each other with molecules.</p>
+    </section>
+    <section class="dive-say">
+      <h2>The signal grows with the colony.</h2>
+      <p>Every cell releases signal molecules, so more cells build up a stronger signal. Above a threshold, the cells swim faster. This is called quorum sensing.</p>
+    </section>
+    <section class="dive-say">
+      <h2>A current thins the colony.</h2>
+      <p>A current brings in clear water and carries away half of the cells and half of the signal. The signal falls below the threshold, and the cells that are left slow down.</p>
+    </section>
+    <section class="dive-say">
+      <h2>The colony grows back and responds again.</h2>
+      <p>Cells divide and the signal builds up. In this example it passes the threshold after about six hours. No single cell gives the order.</p>
+      <p class="dive-status">Exploratory work, no publications yet. The event and its size are made up for this scene. The model is adapted from <a href="https://doi.org/10.1109/TMBMC.2026.3711050" target="_blank" rel="noopener">Akyildiz et al., 2026<span class="sr-only"> (external)</span></a>. Explore the full model in the <a href="https://ioa-lab.algaentia.com" target="_blank" rel="noopener">Internet of Algae Lab<span class="sr-only"> (external)</span></a>.</p>
+    </section>
+    <div class="dive-now" id="light-now">
+      <div><div class="bar" aria-hidden="true"><span>threshold (100%)</span><i id="light-fill"></i><u></u></div><b id="light-line"></b><small>Dots and haze show the signal, not to scale. Outlined cells respond. Motion is slowed down.</small></div>
+    </div>
+  </div>
+
+    <nav class="dive-stops" id="dive-stops" aria-label="Scenes"><ul><li><a href="#air" data-key="air"><span>In the air</span></a></li><li><a href="#deep" data-key="deep"><span>In deep water</span></a></li><li><a href="#seabed" data-key="seabed"><span>On the seabed</span></a></li><li><a href="#light" data-key="light"><span>Back in the light</span></a></li></ul></nav>
+    <div class="dive-keys"><button class="dive-key off" id="dive-play" type="button">Pause</button><a class="dive-key dive-skip" href="#home-record">Skip the scene</a></div>
+  </div>
+</div>
+<Networks />
+</section>

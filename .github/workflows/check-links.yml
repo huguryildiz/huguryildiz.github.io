@@ -1,0 +1,39 @@
+# Looks for broken links to other sites. It is separate from the deploy, because a conference
+# site that goes down must not stop the site from being published. A broken link fails the run,
+# and GitHub then sends an e-mail. The list is on the page of the run.
+name: Check external links
+
+on:
+  schedule:
+    - cron: "20 5 * * 1"   # Every Monday at 05:20 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: "links"
+  cancel-in-progress: true
+
+jobs:
+  links:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - name: Set up Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Build the site
+        run: npm ci && npx astro build
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Install dependencies
+        run: pip install --quiet --require-hashes -r scripts/requirements.txt
+      - name: Check the links
+        run: python scripts/check_links.py

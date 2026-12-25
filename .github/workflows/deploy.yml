@@ -1,0 +1,130 @@
+# Builds the site with Astro, adds the CV PDF compiled from the same data, and deploys
+# the result to GitHub Pages. The deploy waits for the unit tests and the browser checks.
+name: Deploy site to Pages
+
+on:
+  # Runs on pushes targeting the default branch
+  push:
+    branches: ["main"]
+
+  # Regenerates the CV PDF weekly even if nothing else triggered a build
+  schedule:
+    - cron: "17 4 * * 1"   # Every Monday at 04:17 UTC
+
+  # Allows you to run this workflow manually from the Actions tab
+  workflow_dispatch:
+
+# Read access only; the deploy job alone may publish
+permissions:
+  contents: read
+
+# Allow only one concurrent deployment, skipping runs queued between the run in-progress and latest queued.
+# However, do NOT cancel in-progress runs as we want to allow these production deployments to complete.
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  # Unit tests of the scripts and of the routing solver
+  tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - name: Setup Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Install dependencies
+        run: npm ci && pip install --quiet --require-hashes -r scripts/requirements.txt
+      - name: Test the Python scripts
+        run: python -m unittest discover -s scripts
+      - name: Test the routing solver
+        run: node --test scripts/test-wsn.mjs
+
+  # Layout, theme and keyboard checks in a real browser
+  quality:
+    uses: ./.github/workflows/site-quality.yml
+
+  # Build job
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - name: Setup Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
+        with:
+          # Astro needs Node 22.23.4 or newer
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - name: Setup Pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d  # v6.0.0
+      - name: Stamp build date
+        # The footer's "Last updated" date and the pages' last-modified meta read this file
+        run: |
+          commit_date="$(git show -s --format=%cI "${GITHUB_SHA}")"
+          printf 'updated_at: "%s"\n' "${commit_date}" > data/site_build.yml
+      - name: Install site dependencies
+        run: npm ci
+      - name: Build with Astro
+        # Outputs to dist
+        run: npx astro build
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Install CV renderer dependencies
+        run: pip install --quiet --require-hashes -r scripts/requirements.txt
+      - name: Render main.tex from data/cv.yml
+        # The build folder is untracked; create it before rendering
+        run: |
+          mkdir -p cv/build
+          python scripts/render_cv_tex.py --out cv/build/main.tex
+      - name: Compile CV PDF
+        # https://github.com/xu-cheng/latex-action/releases/tag/4.1.0
+        uses: xu-cheng/latex-action@6549dc21effb2730855a1281407ecfcececc6c1b
+        with:
+          working_directory: cv/build
+          root_file: main.tex
+          latexmk_use_xelatex: false
+      - name: Place CV artifacts into the built site
+        run: |
+          test -s cv/build/main.pdf || { echo "PDF üretilmedi veya boş"; exit 1; }
+          test -s cv/build/main.tex || { echo "main.tex üretilmedi veya boş"; exit 1; }
+          mkdir -p dist/files
+          cp cv/build/main.pdf dist/files/Yildiz_HuseyinUgur_CV.pdf
+          cp cv/build/main.tex dist/files/Yildiz_HuseyinUgur_CV.tex
+      - name: Validate links, metadata and publication downloads
+        run: python scripts/check_site.py
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf  # v5.0.1
+        with:
+          path: dist
+
+  # Deployment job
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    needs: [build, tests, quality]
+    permissions:
+      pages: write
+      id-token: write
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346  # v5.0.1

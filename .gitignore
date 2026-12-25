@@ -1,0 +1,56 @@
+# Dependencies
+node_modules/
+
+# Notebooks
+.ipynb_checkpoints/
+
+# macOS
+.DS_Store
+**/.DS_Store
+
+# IDEs
+.vscode/
+.idea/
+
+# Playwright CLI local state
+.playwright-cli/
+
+# Agent instructions (personal agent state and agent contracts stay local).
+# The Astro build never publishes them: only files under public/ reach the site.
+.claude/
+CLAUDE.md
+AGENTS.md
+
+# Python
+scripts/__pycache__/
+**/__pycache__/
+*.pyc
+.venv/
+
+# Secrets. The metrics scripts read SERPAPI_KEY, SCHOLAR_AUTHOR_ID, and
+# GOATCOUNTER_API_TOKEN from the environment; a local .env is the obvious place
+# to stash them, and committing one would leak a live token.
+.env
+.env.*
+
+# Local workshop for renders and trial pages
+/studio/
+/generated_images/
+
+# Generated CV artifacts. main.tex is produced from data/cv.yml by
+# scripts/render_cv_tex.py at build time and compiled to PDF in cv/build/;
+# neither is a source file.
+/cv/build/
+
+# Astro build output and cache
+/dist/
+/.astro/
+
+# Build date the deploy workflow stamps before building
+/data/site_build.yml
+
+# Lighthouse reports written by the site-quality checks
+/reports/
+
+# Raw analytics rows of single visits, written by scripts/fetch_goatcounter_export.py
+/analytics-archive/

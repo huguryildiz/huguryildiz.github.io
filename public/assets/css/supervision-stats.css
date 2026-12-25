@@ -1,0 +1,77 @@
+/* =========================================================
+   Student Supervision – Stat Cards
+   ========================================================= */
+
+.sup-stats{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin: 18px 0 10px 0;
+}
+
+@media (max-width: 900px){
+  .sup-stats{
+    grid-template-columns: 1fr;
+  }
+}
+
+.sup-stat{
+  padding: 18px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--pub-border);
+  background: var(--pub-card-bg);
+  box-shadow: var(--pub-shadow);
+  text-align: center;
+}
+
+.sup-stat__num{
+  font-size: 2.2rem;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--pub-text);
+  margin-bottom: 6px;
+}
+
+.sup-stat__label{
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--pub-muted);
+}
+
+/* =========================================
+   Prospective Card – Full Gold Pulse
+   Subtle academic gold breathing effect
+   ========================================= */
+
+.prospective-card {
+  padding: 22px 24px;
+  margin: 18px 0 18px 0;
+
+  border-radius: 16px;
+
+  background: var(--pub-card-bg);
+  color: var(--pub-text);
+
+  border: 1px solid rgba(0,0,0,.08);
+  box-shadow: 0 10px 26px rgba(0,0,0,.10);
+
+  animation: goldPulse 3.6s ease-in-out infinite;
+}
+
+/* Dark mode border refinement */
+html[data-theme="dark"] .prospective-card,
+body[data-theme="dark"] .prospective-card {
+  border-color: rgba(255,255,255,.10);
+}
+
+/* Smooth gold breathing animation */
+@keyframes goldPulse {
+
+  0%, 100% {
+    background-color: var(--pub-card-bg);
+  }
+
+  50% {
+    background-color: rgba(212,175,55,0.35); /* academic gold */
+  }
+}

@@ -1,0 +1,41 @@
+---
+// Selected publications on the home page: first pages under a lamp, beside the list.
+// The list is complete without scripting. The script is src/scripts/paper-pile.js,
+// and the pictures come from scripts/make_paper_pages.py.
+import { minifySync } from 'rolldown/experimental';
+import pileRaw from '../scripts/paper-pile.js?raw';
+import { pubKey } from '../lib/publications';
+import { readData } from '../lib/site';
+
+const pileJs = minifySync('paper-pile.js', pileRaw).code;
+const pubs = readData<any[]>('publications.yml');
+// One paper per field of the research statement; figureHeight belongs to a width of 600
+const papers = [
+  { key: 'yildiz2019maximization', field: 'Underwater networks', figureHeight: 297, shape: 'wide' },
+  { key: 'asci2025enhancing', field: 'Aerial networks', figureHeight: 356, shape: 'wide' },
+  { key: 'akbas2019neural', field: 'Machine learning for optimization', figureHeight: 701, shape: 'tall' },
+].map((entry) => {
+  const pub = pubs.find((p) => pubKey(p) === entry.key);
+  if (!pub) throw new Error(`No publication ${entry.key}`);
+  return { ...pub, ...entry };
+});
+---
+<div class="pile" id="pile">
+  <div class="pile-list">
+    {papers.map((p) => (
+      <article class="homepub">
+        <div class:list={['papers', p.shape]} aria-hidden="true">
+          <span class="sheet front"><img src={`/assets/images/publications/${p.key}-page.webp`} alt="" width="880" height="1139" loading="lazy" decoding="async"></span>
+          <span class="sheet fig"><img src={`/assets/images/publications/${p.key}-figure.webp`} alt="" width="600" height={p.figureHeight} loading="lazy" decoding="async"></span>
+        </div>
+        <p class="field">{p.field}</p>
+        <p class="t"><a data-goatcounter-click={`doi/${p.key}`} data-goatcounter-title={p.title} href={p.doi} target="_blank" rel="noopener">{p.title}<span class="sr-only"> (external)</span></a></p>
+        <p class="m">{p.authors.split('**').map((chunk: string, i: number) => (i % 2 === 1 ? <b>{chunk}</b> : chunk))} · <i>{p.venue}</i>, {p.year}
+          <span class="tags"><span class={`tag-q ${p.q.toLowerCase()}`}>{p.q}</span>{p.mostCited && <span class="tag tag-award">Most cited</span>}</span></p>
+        <p class="links"><a class="pdf" data-goatcounter-click={`pdf/${p.key}`} data-goatcounter-title={p.title} href={p.pdf} target="_blank" rel="noopener"><svg class="licon" aria-hidden="true"><use href="#i-file"/></svg> PDF<span class="sr-only"> for {p.title} (opens in a new tab)</span></a></p>
+      </article>
+    ))}
+  </div>
+</div>
+<p class="pile-note">Pages from the author versions; each title links to the published version. © 2019 IEEE; personal use of this material is permitted. © 2024 Elsevier B.V. The <i>Wireless Networks</i> paper is an accepted manuscript under the Springer Nature terms of use.</p>
+<script is:inline set:html={pileJs}></script>

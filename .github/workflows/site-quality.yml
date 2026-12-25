@@ -1,0 +1,59 @@
+# Browser checks of the built site. deploy.yml calls this file and publishes only when it passes.
+name: Site quality
+on:
+  workflow_call:
+  workflow_dispatch:
+permissions:
+  contents: read
+
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
+        with:
+          node-version: '24'
+      - run: npm ci && npm run build
+      - name: Install isolated audit dependencies
+        run: npm install --prefix "$RUNNER_TEMP/audit" --ignore-scripts lighthouse@13.8.0 puppeteer-core@26.1.0
+      - name: Check layouts and keyboard interaction, then measure performance
+        run: |
+          export CHROME_PATH="$(command -v google-chrome)"
+          export NODE_PATH="$RUNNER_TEMP/audit/node_modules"
+          python3 -m http.server 4321 --bind 127.0.0.1 --directory dist > /dev/null 2>&1 &
+          trap 'kill $!' EXIT
+          curl --retry 5 --retry-connrefused -fsS http://127.0.0.1:4321/ -o /dev/null
+          mkdir reports
+          node scripts/check_browser.cjs
+          # Lighthouse only measures; a failed measurement must not stop a deploy
+          for mode in mobile desktop; do
+            args=()
+            if [ "$mode" = desktop ]; then args+=(--preset=desktop); fi
+            "$NODE_PATH/.bin/lighthouse" http://127.0.0.1:4321/ "${args[@]}" --chrome-flags="--headless" --output=json --output-path="reports/$mode.json" --quiet \
+              || echo "::warning::Lighthouse gave no $mode report"
+          done
+      - name: Summarize Lighthouse measurements
+        if: always()
+        run: |
+          node <<'JS' >> "$GITHUB_STEP_SUMMARY"
+          const fs = require('node:fs');
+          for (const device of ['mobile', 'desktop']) {
+            const file = 'reports/' + device + '.json';
+            if (!fs.existsSync(file)) continue;
+            const { categories, audits } = JSON.parse(fs.readFileSync(file));
+            console.log('### ' + device);
+            for (const c of Object.values(categories)) console.log('- ' + c.title + ' ' + Math.round(c.score * 100));
+            for (const k of ['largest-contentful-paint', 'total-blocking-time', 'cumulative-layout-shift'])
+              console.log('- ' + audits[k].title + ' ' + audits[k].displayValue);
+            if (categories.performance.score < .95 || audits['total-blocking-time'].numericValue >= 200)
+              console.log('Performance target missed. Review the trace before attributing a regression.');
+          }
+          JS
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        if: always()
+        with:
+          name: lighthouse
+          path: reports/
+          retention-days: 14

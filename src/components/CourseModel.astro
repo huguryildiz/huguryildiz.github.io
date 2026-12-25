@@ -1,0 +1,143 @@
+---
+// 3D model on the card of one course. It plays a short loop by itself, and the reader can turn it with the mouse,
+// a finger or the arrow keys. The loop and its caption are in src/lib/course-models/courses.js.
+import { COURSES } from '../lib/course-models/courses.js';
+
+interface Props { id: keyof typeof COURSES; }
+const { id } = Astro.props, course: any = COURSES[id], captions: string[] = course.steps.map(course.caption);
+---
+<div class="course-model" data-course={id} data-captions={JSON.stringify(captions)}>
+  <p class="sr-only">{course.about} The loop shows: {captions.join('; ')}.</p>
+  <img class="on-light" src={`/assets/images/courses/${id}-light.webp`} alt="" width="960" height="480" loading="lazy" decoding="async">
+  <img class="on-dark" src={`/assets/images/courses/${id}-dark.webp`} alt="" width="960" height="480" loading="lazy" decoding="async">
+  <div class="tm-stage"></div>
+  <p class="course-caption" aria-hidden="true">{course.caption(course.steps[0])}</p>
+  <button type="button" aria-pressed="false" aria-label="Pause the animation; the arrow keys turn the model" hidden>
+    <svg class="on-play" aria-hidden="true"><use href="#i-pause"/></svg><svg class="on-pause" aria-hidden="true"><use href="#i-play"/></svg>
+  </button>
+</div>
+
+<script>
+  import { COURSES, HOLD } from '../lib/course-models/courses.js';
+  /* each scene is its own file and loads when its card comes near */
+  const scenes: Record<string, () => Promise<any>> = {
+    gaussian: () => import('../scripts/topic-scenes/gaussian.js'), fourier: () => import('../scripts/topic-scenes/fourier.js'),
+    radio: () => import('../scripts/topic-scenes/radio.js'), constellation: () => import('../scripts/topic-scenes/constellation.js'),
+    fading: () => import('../scripts/topic-scenes/fading.js'), grid: () => import('../scripts/topic-scenes/grid.js'),
+    lifetime: () => import('../scripts/topic-scenes/lifetime.js'),
+    grover: () => import('../scripts/topic-scenes/grover.js'),
+    product: () => import('../scripts/topic-scenes/product.js'),
+    prototype: () => import('../scripts/topic-scenes/prototype.js'),
+  };
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+
+  document.querySelectorAll<HTMLElement>('[data-course]').forEach((box, place) => {
+    const id = box.dataset.course!, { steps, hold = HOLD, cue = 1 }: any = (COURSES as any)[id], captions: string[] = JSON.parse(box.dataset.captions!);
+    const stage = box.querySelector<HTMLElement>('.tm-stage')!, button = box.querySelector('button')!, words = box.querySelector('.course-caption')!;
+    let scene: any = null, loading = false, near = false, inView = false, broken = false, step = 0, timer = 0, later = 0, time = () => 0;
+    const paused = () => button.getAttribute('aria-pressed') === 'true';
+
+    /* the caption of the step on show */
+    function say(at = step) {
+      clearTimeout(later);
+      words.textContent = captions[at];
+      words.classList.remove('is-changing');
+    }
+    /* the loop runs only while the card is on the screen */
+    function run(first = hold) {
+      clearTimeout(timer);
+      if (!scene || !inView || paused() || document.hidden) return;
+      timer = window.setTimeout(() => {
+        step = (step + 1) % steps.length;
+        scene.show(steps[step]);
+        /* the old caption goes at once, and the new one comes when it is true */
+        if (still.matches) say();
+        else {
+          words.classList.add('is-changing');
+          clearTimeout(later);
+          later = window.setTimeout(() => say(), time() * (steps[step].cue ?? cue));
+        }
+        run();
+      }, first);
+    }
+    async function open() {
+      if (scene || loading || broken) return;
+      loading = true;
+      try {
+        const [{ createStage }, { build }] = await Promise.all([import('../scripts/topic-scenes/kit.js'), scenes[id]()]);
+        /* the reader may have scrolled on while the files were on their way */
+        if (!near) return;
+        /* a card is small and wide, so the model comes a little closer and leaves room for the caption */
+        scene = createStage(stage, still, (kit: any) => {
+          const model = build(kit), { view } = kit, { turn, high } = view;
+          view.y -= .16;
+          time = () => model.time;
+          /* a long model comes nearer when it is turned, so the camera steps back */
+          Object.defineProperty(view, 'high', { get: () => high * (.93 + .42 * Math.max(Math.abs(Math.sin(view.turn - turn)), .3 * (1 - Math.cos(view.turn - turn)))) });
+          return model;
+        }, {});
+        scene.pause(paused());
+        scene.show(steps[step], true);
+        say();
+        scene.start();
+        box.classList.add('is-live');
+        button.hidden = false;
+        scene.see(inView);
+        /* neighbouring cards do not change at the same moment */
+        run(hold * (.5 + .27 * (place % 3)));
+      } catch (error) {
+        /* without WebGL the picture stays */
+        console.warn('The 3D model is not available.', error);
+        broken = true;
+      } finally { loading = false; }
+    }
+    /* far from the screen, the graphics memory is given back */
+    function close() {
+      clearTimeout(timer);
+      if (!scene) return;
+      scene.dispose();
+      scene = null;
+      time = () => 0;
+      /* the picture shows the first step */
+      say(0);
+      button.hidden = true;
+      box.classList.remove('is-live');
+    }
+    function set(on: boolean) {
+      button.setAttribute('aria-pressed', String(on));
+      scene?.pause(on);
+      if (on && scene) say();
+      run(hold / 2);
+    }
+    stage.addEventListener('stagelost', () => { broken = true; close(); button.hidden = true; });
+    new IntersectionObserver(e => { near = e.at(-1)!.isIntersecting; near ? open() : close(); }, { rootMargin: '40% 0px' }).observe(box);
+    new IntersectionObserver(e => { inView = e.at(-1)!.isIntersecting; scene?.see(inView); run(); }, { threshold: .25 }).observe(box);
+    document.addEventListener('visibilitychange', () => run());
+
+    /* with reduced motion the model waits, and the button starts it */
+    button.setAttribute('aria-pressed', String(still.matches));
+    still.addEventListener('change', () => set(still.matches));
+    button.addEventListener('click', () => set(!paused()));
+    button.addEventListener('keydown', e => {
+      const by = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+      if (by) { e.preventDefault(); scene?.turn(by * Math.PI / 8); }
+    });
+  });
+</script>
+
+<style is:global>
+  .course-model{position:relative; aspect-ratio:16/8; overflow:hidden; background:var(--bg);}
+  .course-model img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;}
+  .course-model.is-live img{visibility:hidden;}
+  /* the stage is clear, so the picture shows through until the model is there */
+  .course-model .tm-stage{position:absolute; inset:0; aspect-ratio:auto; background:none;}
+  /* a card has room for the caption only */
+  .course-model .tm-label{display:none;}
+  .course-caption{position:absolute; left:.55rem; bottom:.5rem; margin:0; padding:.2rem .4rem; border-radius:4px; max-width:calc(100% - 4rem); font-size:.8rem; line-height:1.35; color:var(--ink-soft); background:color-mix(in srgb, var(--bg) 82%, transparent); font-variant-numeric:tabular-nums; pointer-events:none; transition:opacity .2s;}
+  .course-caption.is-changing{opacity:0;}
+  .course-model button{position:absolute; right:.2rem; bottom:.1rem; width:44px; height:44px; display:grid; place-items:center; padding:0; border:0; background:none; color:var(--ink-faint); cursor:pointer;}
+  .course-model button[hidden]{display:none;}
+  .course-model button:hover{color:var(--head);}
+  .course-model button svg{width:.95rem; height:.95rem;}
+  .course-model [aria-pressed="false"] .on-pause, .course-model [aria-pressed="true"] .on-play{display:none;}
+</style>

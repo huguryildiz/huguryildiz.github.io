@@ -1,0 +1,262 @@
+---
+// Shared page shell: head metadata, masthead, footer and site-wide scripts
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { REPO_ROOT, SITE, siteUpdated, xmlschema, isoDay, longDate, liquidLite, smartify, ldJson, readData, absUrl } from '../lib/site';
+// The SVG symbols and head fragments live in src/fragments
+import iconsRaw from '../fragments/icons.html?raw';
+import faviconRaw from '../fragments/shared/site-favicon.html?raw';
+import analyticsRaw from '../fragments/shared/site-analytics.html?raw';
+// Site-wide behaviour, inlined at the end of <body> as before
+import shellJs from '../scripts/site-shell.js?raw';
+
+// Refresh cached layouts only when the shared stylesheet changes.
+const cssVersion = createHash('sha256')
+  .update(readFileSync(`${REPO_ROOT}/public/assets/css/redesign.css`))
+  .digest('hex').slice(0, 12);
+
+interface Props {
+  title: string;               // page title as written in front matter
+  description: string;         // meta and og description
+  image?: string;              // root-relative og:image path
+  article?: { published: Date | string; modified?: Date | string };  // present on Writing posts
+  modified?: Date | string;    // last-modified meta for non-post pages
+  path?: string;               // public address when it differs from the route (404.html)
+  home?: boolean;              // home page: bare title, WebSite and ProfilePage data
+}
+
+const { title: rawTitle, description: rawDescription, image = SITE.ogImage, article, modified, path: pathProp, home = false } = Astro.props;
+
+// Metadata carries typographic quotes;
+// on the home page it also drops the "|" separator from the social title
+const title = home ? smartify(rawTitle).replace(/\s*\|\s*/g, ' ') : smartify(rawTitle);
+const description = smartify(rawDescription);
+
+// Absolute addresses for canonical, og:url and og:image
+const path = pathProp ?? Astro.url.pathname;
+const pageUrl = SITE.url + path;
+const imageUrl = absUrl(image);
+// Title tag: "<page title> | <site name>"
+// Page titles that already end with the display name do not repeat it in ASCII
+const fullTitle = home ? rawTitle : rawTitle.includes('Hüseyin Uğur Yıldız') ? title : `${title} | ${SITE.name}`;
+// Breadcrumb label drops the author suffix
+const crumb = rawTitle.replace(' – Hüseyin Uğur Yıldız', '').replace(' – huguryildiz.com', '');
+
+// Date shown in the footer and in the last-modified meta
+const updated = siteUpdated();
+const pageModified = article ? (article.modified ?? article.published) : (modified ?? updated);
+
+// JSON-LD that describes the page: the site, a post or a plain page
+const seoLd = home
+  ? {
+      '@context': 'https://schema.org', '@type': 'WebSite',
+      author: { '@type': 'Person', name: SITE.name, url: `${SITE.url}/#person` },
+      description, headline: title, image: imageUrl, name: SITE.name, sameAs: SITE.sameAs, url: pageUrl,
+    }
+  : article
+  ? {
+      '@context': 'https://schema.org', '@type': 'BlogPosting',
+      author: { '@type': 'Person', name: SITE.name, url: `${SITE.url}/#person` },
+      dateModified: xmlschema(article.modified ?? article.published),
+      datePublished: xmlschema(article.published),
+      description, headline: title, image: imageUrl,
+      mainEntityOfPage: { '@type': 'WebPage', '@id': pageUrl }, url: pageUrl,
+      publisher: { '@type': 'Person', name: SITE.name, url: SITE.url },
+    }
+  : {
+      '@context': 'https://schema.org', '@type': 'WebPage',
+      author: { '@type': 'Person', name: SITE.name, url: `${SITE.url}/#person` },
+      description, headline: title, image: imageUrl, url: pageUrl,
+    };
+// Home page: the person the site describes, with role, employer and identifiers
+const cv = readData('cv.yml');
+const profileLd = {
+  '@context': 'https://schema.org', '@type': 'ProfilePage', url: `${SITE.url}/`,
+  mainEntity: {
+    '@type': 'Person', '@id': `${SITE.url}/#person`,
+    name: 'Hüseyin Uğur Yıldız', alternateName: 'Huseyin Ugur Yildiz', url: `${SITE.url}/`,
+    image: `${SITE.url}/assets/images/huguryildiz.webp`,
+    jobTitle: 'Associate Professor of Electrical and Electronics Engineering',
+    worksFor: {
+      '@type': 'CollegeOrUniversity', name: 'TED University', url: 'https://www.tedu.edu.tr/en',
+      address: { '@type': 'PostalAddress', addressLocality: 'Ankara', addressCountry: 'TR' },
+    },
+    affiliation: { '@type': 'CollegeOrUniversity', name: 'TED University' },
+    identifier: [
+      { '@type': 'PropertyValue', propertyID: 'ORCID', value: cv.identifiers.orcid },
+      { '@type': 'PropertyValue', propertyID: 'Scopus Author ID', value: cv.identifiers.scopus },
+      { '@type': 'PropertyValue', propertyID: 'ResearcherID', value: cv.identifiers.researcherid },
+    ],
+    knowsAbout: cv.research_areas,
+    sameAs: SITE.sameAs,
+  },
+};
+// Breadcrumb on every other page
+const crumbLd = {
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
+    { '@type': 'ListItem', position: 2, name: crumb, item: pageUrl },
+  ],
+};
+
+// Primary navigation; a link is current when the path starts with its section
+const nav = [
+  ['/', 'i-home', 'Home'], ['/research/', 'i-layers', 'Research'],
+  ['/publications/', 'i-book', 'Publications'], ['/software/', 'i-code', 'Software'],
+  ['/writing/', 'i-pen', 'Writing'], ['/teaching/', 'i-calendar', 'Teaching'],
+  ['/students/', 'i-users', 'Students'], ['/service/', 'i-clipboard', 'Service'],
+  ['/cv/', 'i-file', 'CV'],
+];
+const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWith(href.slice(0, -1)));
+const year = new Date().getFullYear();
+
+// Footer: contact details from the CV data, and the Spotify playlists by name and id
+const person = cv.person;
+const playlists = [
+  ['Jazz', '0rGMcXyrxCuw5GGxl9WwXX'], ['Metal', '5bOF9kW6kCyQkrXdiUTwAu'], ['House', '1cJ9WnD1JoJJV4VzdQ1K1Z'],
+];
+---
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>{fullTitle}</title>
+  <meta property="og:title" content={title}>
+  <meta name="author" content={SITE.name}>
+  <meta property="og:locale" content={SITE.locale}>
+  <meta name="description" content={description}>
+  <meta property="og:description" content={description}>
+  {path === '/404.html' && <meta name="robots" content="noindex">}
+  <link rel="canonical" href={pageUrl}>
+  <link rel="alternate" type="application/atom+xml" href="/feed.xml" title={`Writing | ${SITE.name}`}>
+  <meta property="og:url" content={pageUrl}>
+  <meta property="og:site_name" content={SITE.name}>
+  <meta property="og:image" content={imageUrl}>
+  <meta property="og:type" content={article ? 'article' : 'website'}>
+  {article && <meta property="article:published_time" content={xmlschema(article.published)}>}
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content={imageUrl}>
+  <meta name="twitter:title" content={title}>
+  <meta name="twitter:description" content={description}>
+  {image === SITE.ogImage && <>
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="640">
+  </>}
+  <script is:inline type="application/ld+json" set:html={ldJson(seoLd)}></script>
+  <script is:inline type="application/ld+json" set:html={ldJson(home ? profileLd : crumbLd)}></script>
+
+  <!-- Dark is the site default; restore an explicit reader preference before paint. -->
+  <script is:inline>
+  document.documentElement.setAttribute('data-js','');
+  (function(){try{var t=localStorage.getItem('hy-theme');
+  if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+  /* Metric tiles count up from zero; hide the rendered value until the counter takes
+     over so the final number never flashes first. Without JS, or with reduced motion,
+     the attribute is absent and the numbers paint normally. */
+  (function(){if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
+  document.documentElement.setAttribute('data-statcount','');})();
+  </script>
+
+  <link rel="stylesheet" href={`/assets/css/redesign.min.css?v=${cssVersion}`}>
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/stix_normal_latin.woff2" crossorigin>
+  <!-- The name's "ğ" lives in the extended subset; fetch it with the base face -->
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/stix_normal_latinext.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/sans_normal_latin.woff2" crossorigin>
+
+  <Fragment set:html={liquidLite(faviconRaw)} />
+  <meta name="theme-color" content="#12314E">
+  <meta name="last-modified" content={xmlschema(pageModified)}>
+  {article && <meta property="article:modified_time" content={xmlschema(pageModified)}>}
+</head>
+
+<body class="has-topographic-bg">
+  <Fragment set:html={iconsRaw} />
+
+  <canvas class="topographic-bg" aria-hidden="true"></canvas>
+
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="masthead">
+    <div class="shell masthead-in">
+      <a class="wordmark" href="/">
+        <picture class="wordmark-fav">
+          <source media="(prefers-reduced-motion: no-preference)" srcset="/assets/images/favicon/huy-readme.svg?v=10">
+          <img src="/assets/images/favicon/favicon.svg?v=10" width="30" height="30" alt="">
+        </picture>
+        Hüseyin Uğur Yıldız
+      </a>
+      <button class="iconbtn" id="navToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Menu">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg>
+      </button>
+      <nav class="primary" id="primaryNav" aria-label="Primary">
+        <ul>
+          {nav.map(([href, icon, label]) => (
+            <li><a href={href} aria-current={isCurrent(href) ? 'page' : undefined}><svg class="navico" aria-hidden="true"><use href={`#${icon}`}/></svg>{label}</a></li>
+          ))}
+        </ul>
+      </nav>
+      <button class="iconbtn" id="themeToggle" aria-pressed="true" aria-label="Switch to light theme">
+        <svg class="sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><path d="M8 1v1.8M8 13.2V15M1 8h1.8M13.2 8H15M3 3l1.3 1.3M11.7 11.7L13 13M13 3l-1.3 1.3M4.3 11.7L3 13"/></svg>
+        <svg class="moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M13.2 9.4A5.6 5.6 0 1 1 6.6 2.8a4.4 4.4 0 0 0 6.6 6.6z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <slot />
+  </main>
+
+  <footer class="site">
+    <canvas class="frelief" aria-hidden="true"></canvas>
+    <div class="shell">
+      <div class="footer-main">
+        <div class="fid">
+          <img class="fmark" src="/assets/images/favicon/favicon.svg?v=10" width="52" height="52" alt="" loading="lazy">
+          <div>
+            <p class="fname">{person.name_display}</p>
+            <p class="frole">{person.title}</p>
+            <p class="fplace">TED University, {person.location}</p>
+            <a class="fmail" href={`mailto:${person.email}`}><svg class="licon" aria-hidden="true"><use href="#i-mail"/></svg>{person.email}</a>
+          </div>
+        </div>
+        <div class="fcol">
+          <h2 id="footProfiles">Academic profiles</h2>
+          <ul aria-labelledby="footProfiles">
+            <li><a href="https://scholar.google.com/citations?user=nQwHS1gAAAAJ" target="_blank" rel="noopener"><i class="ai ai-google-scholar" aria-hidden="true"></i>Google Scholar<span class="sr-only"> (external)</span></a></li>
+            <li><a href={`https://orcid.org/${cv.identifiers.orcid}`} target="_blank" rel="noopener"><i class="ai ai-orcid" aria-hidden="true"></i>ORCID<span class="sr-only"> (external)</span></a></li>
+            <li><a href="https://github.com/huguryildiz" target="_blank" rel="noopener"><svg class="licon" aria-hidden="true"><use href="#i-github"/></svg>GitHub<span class="sr-only"> (external)</span></a></li>
+            <li><a href="https://www.linkedin.com/in/huguryildiz/" target="_blank" rel="noopener"><svg class="licon" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn<span class="sr-only"> (external)</span></a></li>
+          </ul>
+        </div>
+        <div class="fcol">
+          <h2 id="footListening">Listening</h2>
+          <ul aria-labelledby="footListening">
+            {playlists.map(([name, id]) => (
+              <li><a href={`https://open.spotify.com/playlist/${id}`} target="_blank" rel="noopener"><svg class="licon" aria-hidden="true"><use href="#i-spotify"/></svg>{name}<span class="sr-only"> (external)</span></a></li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      <div class="footer-base">
+        <span class="fcopy">© {year} Hüseyin Uğur Yıldız</span>
+        <span class="fupdated"><svg class="licon" aria-hidden="true"><use href="#i-clock"/></svg><span>Last updated <time datetime={isoDay(updated)}>{longDate(updated)}</time></span></span>
+        <span class="fstats">
+          <a href="/stats/"><svg class="licon" aria-hidden="true"><use href="#i-chart"/></svg>Stats</a>
+          <a href="/terms/"><svg class="licon" aria-hidden="true"><use href="#i-file"/></svg>Terms</a>
+          <button type="button" data-consent-open hidden><svg class="licon" aria-hidden="true"><use href="#i-check"/></svg>Cookie settings</button>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Theme toggle, mobile menu, table-of-contents highlight and metric count-up -->
+  <script is:inline set:html={shellJs}></script>
+  <script is:inline src="/assets/js/topographic-bg.js?v=7" defer></script>
+  <script is:inline src="/assets/js/footer-relief.js?v=1" defer></script>
+  <Fragment set:html={liquidLite(analyticsRaw)} />
+</body>
+</html>

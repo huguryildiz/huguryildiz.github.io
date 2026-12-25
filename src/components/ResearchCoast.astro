@@ -1,0 +1,336 @@
+---
+// Research map: the publications as sensors on one coast, joined by the citations among them. Land rises and the sea
+// deepens by one step a year. Places come from src/lib/research-coast.js, the moving picture from src/scripts/research-coast.js.
+// Without WebGL or scripting, a line drawing of the same places remains.
+import { readData } from '../lib/site';
+import { DEEP, FRONT, VIEWS, arc, ground, lift, project, reach, settle } from '../lib/research-coast.js';
+
+const areas = readData<any[]>('research_map.yml');
+const rel = readData<{ nodes: any[] }>('research_relations.yml');
+const core = rel.nodes.find((n) => n.type === 'core');
+
+// A topic is a set of groups in data/research_map.yml; a paper that belongs to two topics is named by its address
+const topics = [
+  { name: 'Lifetime and energy', groups: ['Network lifetime & energy', 'Lifetime, coding & delay'] },
+  { name: 'Security and attacks', groups: ['Security & critical nodes', 'Attacks & secure connectivity'] },
+  { name: 'Packet size', groups: ['Packet size optimization'], also: ['https://doi.org/10.1109/TII.2018.2841830'] },
+  { name: 'k-connectivity', groups: ['k-connectivity', 'k-connectivity restoration & mobility'] },
+  { name: 'Power control', groups: ['Transmission power control'] },
+  { name: 'Void regions', groups: ['Void regions'] },
+  { name: 'Multi-sink networks', groups: ['Multi-sink architectures'] },
+  { name: 'Parameter prediction', groups: ['Optimization–learning integration'] },
+];
+
+// The same papers settle once for wide screens and once for narrow ones
+const round = (v: number) => Math.round(v * 1000) / 1000;
+const views = (['wide', 'tall'] as const).map((view) => {
+  const { papers, sink, hub, algae } = settle(areas, view);
+  const { squeeze } = VIEWS[view], at = (x: number, z: number) => ground(x / squeeze, z);
+  // Where the cut at the front reaches the height of a year
+  const years = [2014, 2016, 2018, 2020, 2022, 2025].flatMap((year) => [1, -1].flatMap((side) => {
+    for (let x = side > 0 ? 0 : .8 * squeeze; Math.abs(x) < 6.7 * squeeze; x += side * .01) {
+      if (at(x, FRONT) * side >= lift(year)) return [{ year, side, at: [round(x), round(lift(year) * side), FRONT] }];
+    }
+    return [];
+  })).filter((m) => m.side > 0 || m.year >= (view === 'wide' ? 2018 : 2020));
+  const names = {
+    core: sink,
+    terrestrial: [(view === 'wide' ? 3.35 : 2.55) * squeeze, 2.6, -2.6],
+    underwater: view === 'wide' ? [-6.5 * squeeze, -.42, FRONT] : [.36, -1.54, FRONT],
+    aerial: papers.find((p) => p.area === 'aerial')!.at,
+    ml: papers.find((p) => p.area === 'ml')!.at,
+    quantum: [hub[0], hub[1], hub[2]],
+    molecular: algae,
+  };
+  return { view, squeeze, sink: sink.map(round), hub: hub.map(round), algae: algae.map(round), years, names,
+    papers: papers.map((p) => ({ area: p.area, year: p.year, url: p.url, at: p.at.map(round), foot: round(p.foot) })) };
+});
+const papers = views[0].papers.map((p) => {
+  const area = areas.find((a) => a.id === p.area), group = area.groups.find((g: any) => g.pubs.some((x: any) => x.url === p.url));
+  const pub = group.pubs.find((x: any) => x.url === p.url);
+  return { title: pub.title, venue: pub.venue, year: pub.year, url: pub.url, area: p.area, group: group.name };
+});
+// The citations among these papers as pairs: the paper that cites, the paper it cites. scripts/fetch_citations.py writes the
+// file every week; a link to an address that has changed since then waits for the next run
+const { cites } = readData<{ cites: Record<string, string[]> }>('metrics/research_citations.json');
+const place = new Map(papers.map((p, k) => [p.url.toLowerCase(), k]));
+const links = Object.entries(cites).flatMap(([a, cited]) => cited.map((b) => [place.get(a.toLowerCase()), place.get(b.toLowerCase())]))
+  .filter((l): l is [number, number] => l.every((k) => k !== undefined));
+const themes = topics.map((t) => ({ ...t, papers: papers.flatMap((p, k) => t.groups.includes(p.group) || t.also?.includes(p.url) ? [k] : []) }));
+for (const t of themes) {
+  for (const url of t.also ?? []) if (!papers.some((p) => p.url === url)) throw new Error(`Research map: no paper ${url}`);
+  if (!t.papers.length) throw new Error(`Research map: no papers for ${t.name}`);
+}
+for (const p of papers) if (!topics.some((t) => t.groups.includes(p.group))) throw new Error(`Research map: no topic for the group ${p.group}`);
+const data = { views: views.map(({ view, sink, hub, algae, years, names, papers }) => ({ view, sink, hub, algae, years, names, papers })), papers, links, themes: themes.map((t) => t.papers) };
+
+// The line drawing: crests from the back to the front, the citations and the papers
+const drawings = views.map((v) => {
+  const wide = v.view === 'wide', W = wide ? 1440 : 420, H = wide ? 720 : 512, far = reach(v.view, W / H);
+  const xy = (p: number[]) => { const [x, y] = project(p, far); return [Math.round((W + x * H) * 5) / 10, Math.round((1 - y) * H * 5) / 10]; };
+  // One crest passes through the islet, so its paper stands on the ground
+  const islet = v.papers.find((p) => p.area === 'ml')!.at[2];
+  const lines = [...Array.from({ length: 12 }, (_, j) => -DEEP + (FRONT + DEEP) * j / 11), islet].sort((a, b) => a - b).map((z) => {
+    return 'M' + Array.from({ length: 111 }, (_, i) => { const x = (i / 110 * 2 - 1) * 7.6 * v.squeeze; return xy([x, ground(x / v.squeeze, z), z]).join(' '); }).join('L');
+  });
+  const arcs = links.map(([from, to]) => 'M' + [0, .2, .4, .6, .8, 1].map((t) => xy(arc(v.papers[to].at, v.papers[from].at, t)).join(' ')).join('L'));
+  // Where a name stands beside its place, and how it is aligned
+  const beside: Record<string, [number, number, string]> = {
+    core: [14, 34, 'start'], terrestrial: [0, -14, 'middle'], underwater: wide ? [70, 6, 'start'] : [0, 14, 'start'], aerial: [-14, wide ? -8 : -22, 'end'],
+    ml: wide ? [18, 0, 'start'] : [-8, -34, 'middle'], quantum: wide ? [50, 0, 'start'] : [-20, 14, 'start'], molecular: [0, 10, 'middle'],
+  };
+  const labels = rel.nodes.filter((n) => beside[n.id]).map((n) => {
+    const [x, y] = xy((v.names as any)[n.id]), [dx, dy, anchor] = beside[n.id];
+    return { at: [Math.round(x + dx), Math.round(y + dy)], anchor, lines: n.label_lines, status: v.papers.some((p) => p.area === n.id) ? null : n.status };
+  });
+  return { wide, W, H, lines, arcs, spots: v.papers.map((p) => xy(p.at)), labels, sea: [xy([-7.6 * v.squeeze, 0, FRONT]), xy([.6 * v.squeeze, 0, FRONT])], sink: xy(v.sink), areas: v.papers.map((p) => p.area) };
+});
+const count = (id: string) => papers.filter((p) => p.area === id).length;
+const fields = [...rel.nodes.filter((n) => n.type === 'area')].map((n) => ({ id: n.id, name: n.label_lines.join(' ').replace('&', 'and'), n: count(n.id), status: n.status }));
+---
+<section class="coast is-waiting" id="research-map" aria-labelledby="coast-title">
+  <script type="application/json" id="coast-data" set:html={JSON.stringify(data).replace(/</g, '\\u003c')}></script>
+  <div class="coast-stage">
+    <div class="coast-view">
+    <canvas aria-hidden="true"></canvas>
+    {drawings.map((d) => (
+      <svg class={`coast-plain ${d.wide ? 'is-wide' : 'is-tall'}`} viewBox={`0 0 ${d.W} ${d.H}`} aria-hidden="true">
+        {d.lines.map((line) => <path class="cp-ground" d={line}/>)}
+        <path class="cp-sea" d={`M${d.sea[0].join(' ')}L${d.sea[1].join(' ')}`}/>
+        {d.arcs.map((line) => <path class="cp-link" d={line}/>)}
+        {d.spots.map((a, k) => <circle class={`cp-paper ${d.areas[k]}`} cx={a[0]} cy={a[1]} r={d.wide ? 4.5 : 3.2}/>)}
+        <circle class="cp-sink" cx={d.sink[0]} cy={d.sink[1]} r={d.wide ? 7 : 5}/>
+        {d.labels.map((l) => <text x={l.at[0]} y={l.at[1]} text-anchor={l.anchor}>{l.lines.map((line: string, j: number) => <tspan x={l.at[0]} dy={j ? '1.15em' : undefined}>{line}</tspan>)}{l.status && <tspan class="cp-status" x={l.at[0]} dy="1.25em">{l.status}</tspan>}</text>)}
+      </svg>
+    ))}
+    <div class="coast-years" aria-hidden="true"></div>
+    <div class="coast-names">
+      <p class="coast-name core" data-name="core"><b>{core.label_lines.join(' ')}</b> <span>core method</span></p>
+      {fields.map((f) => (
+        <button type="button" class={`coast-name ${f.id}`} data-name={f.id} aria-pressed="false">
+          <b>{f.name}</b> <span>{f.n ? <>{f.n}<span class="sr-only"> {f.n === 1 ? 'publication' : 'publications'}</span></> : f.status}</span>
+        </button>
+      ))}
+    </div>
+    <div class="coast-card" hidden>
+      <p class="coast-card-t"></p>
+      <p class="coast-card-m"></p>
+      <p class="coast-card-c is-from"></p>
+      <p class="coast-card-c is-to"></p>
+      <a class="coast-card-a ext" target="_blank" rel="noopener">Open the paper</a>
+    </div>
+    </div>
+    <div class="coast-lay">
+      <header class="coast-head">
+        <h2 id="coast-title" class="sr-only">Research map</h2>
+        <p class="coast-lead">Each sensor is one paper, placed by field and by year. Lines are citations between them.</p>
+        <p class="coast-year" aria-hidden="true"></p>
+      </header>
+      <div class="coast-topics" role="group" aria-label="Topics on the map" aria-describedby="coast-hint">
+        {themes.map((t, i) => (
+          <button type="button" data-pick={i} aria-pressed="false">{t.name} <span>{t.papers.length}<span class="sr-only"> {t.papers.length === 1 ? 'publication' : 'publications'}</span></span></button>
+        ))}
+      </div>
+      <p class="coast-hint" id="coast-hint">Choose a topic, then use the left and right arrow keys to go through its papers.</p>
+      <div class="coast-keys">
+        <button type="button" class="coast-again">Play again</button>
+        <button type="button" class="coast-stop">Pause</button>
+        <a href="/publications/">All publications</a>
+      </div>
+    </div>
+  </div>
+  <div class="sr-only" role="status"></div>
+</section>
+<script is:inline>
+/* The line drawing stays hidden for a moment while the moving picture loads, so the page does not show both in turn */
+(function(){
+  var coast=document.getElementById('research-map');
+  if(!window.WebGL2RenderingContext)coast.classList.remove('is-waiting');
+  else setTimeout(function(){coast.classList.remove('is-waiting');},3500);
+})();
+</script>
+<noscript><style is:inline>.coast .coast-plain{visibility:visible!important;}</style></noscript>
+<script>
+  import { FIRST, STEP } from '../lib/research-coast.js';
+  const coast = document.getElementById('research-map')!, find = <T extends HTMLElement>(s: string) => coast.querySelector<T>(s)!;
+  const data = JSON.parse(document.getElementById('coast-data')!.textContent!);
+  const stage = find('.coast-view'), canvas = find<HTMLCanvasElement>('canvas'), yearBox = find('.coast-years'), year = find('.coast-year'), said = find('[role=status]');
+  const names = [...coast.querySelectorAll<HTMLElement>('.coast-name')], topicButtons = [...coast.querySelectorAll<HTMLButtonElement>('[data-pick]')];
+  const card = find('.coast-card'), again = find('.coast-again'), stop = find('.coast-stop');
+  const still = matchMedia('(prefers-reduced-motion: reduce)'), narrow = matchMedia('(max-width: 900px)'), small = matchMedia('(max-width: 640px)');
+  const latest = Math.max(...data.papers.map((p: any) => p.year));
+  let scene: any = null, loading = false, seen = false, broken = false, paused = false, played = false;
+  let chosen: Set<number> | null = null, empty = -1, over = -1, pinned = -1, spots: number[][] = [], marks: HTMLElement[] = [];
+  let places: any, corner = [0, 0], cornered = -1, level = 99, lane = [0, 0], widths: number[] = [], shifts: number[] = [], drops: number[] = [];
+  function measure() {
+    const lay = find('.coast-lay'), box = getComputedStyle(lay), left = lay.offsetLeft;
+    lane = narrow.matches ? [14, stage.clientWidth - 14] : [left + parseFloat(box.paddingLeft), left + lay.offsetWidth - parseFloat(box.paddingRight)];
+    widths = names.map(el => el.offsetWidth);
+    shifts = names.map(el => parseFloat(getComputedStyle(el).left));
+    drops = names.map(el => parseFloat(getComputedStyle(el).top));
+  }
+  let late: any;
+  new ResizeObserver(() => {
+    measure();
+    cornered = -1;
+    clearTimeout(late);
+    late = setTimeout(() => { if (scene && !scene.fits()) { close(); open(); } }, 250);
+  }).observe(stage);
+
+  function fail() { broken = true; close(); coast.classList.remove('is-waiting'); }
+  function close() {
+    scene?.dispose();
+    scene = null;
+    /* a sweep that was cut short starts again in the next picture */
+    if (coast.classList.contains('is-playing')) played = false;
+    coast.classList.remove('is-live', 'is-playing');
+    year.textContent = '';
+    level = 99;
+    pinned = over = -1;
+    show();
+  }
+
+  async function open() {
+    if (scene || loading || broken) return;
+    loading = true;
+    try {
+      const { createCoast } = await import('../scripts/research-coast.js');
+      const { view } = places = data.views[narrow.matches ? 1 : 0];
+      scene = await createCoast({ canvas, stage, places, links: data.links, view, still, onFail: fail });
+      if (broken) return close();
+      /* the window may have changed while the dots were made */
+      if (view !== data.views[narrow.matches ? 1 : 0].view) { close(); loading = false; return open(); }
+      yearBox.replaceChildren(...places.years.map((m: any) => { const s = document.createElement('span'); s.textContent = m.year; return s; }));
+      marks = [...yearBox.children] as HTMLElement[];
+      scene.calls.frame = follow;
+      scene.calls.year = (now: number) => { level = now; year.textContent = String(Math.min(latest, Math.max(FIRST + 1, Math.floor(FIRST + now / STEP + 1e-6)))); coast.classList.add('is-playing'); };
+      scene.calls.done = () => { level = 99; year.textContent = ''; coast.classList.remove('is-playing'); };
+      coast.classList.add('is-live');
+      coast.classList.remove('is-waiting');
+      scene.pause(paused);
+      if (!played && !chosen && !still.matches) { played = true; scene.play(); }
+      measure();
+      show();
+      scene.run(seen);
+    } catch (error) {
+      console.warn('The research map is not available.', error);
+      fail();
+    } finally { loading = false; }
+  }
+
+  /* names, years and the card follow the picture */
+  function follow(at: (p: number[]) => number[]) {
+    const put = (el: HTMLElement, p: number[]) => { const [x, y] = at(p); el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; return [x, y]; };
+    /* names stay inside the lane of the page */
+    const [from, to] = lane;
+    names.forEach((el, i) => {
+      const [x, y] = at(places.names[el.dataset.name!]), left = Math.min(to - widths[i], Math.max(from, x + shifts[i]));
+      el.style.transform = `translate(${(left - shifts[i]).toFixed(1)}px,${Math.max(4 - drops[i], y).toFixed(1)}px)`;
+    });
+    marks.forEach((el, i) => { const [x] = put(el, places.years[i].at); el.hidden = x < 6 || x > stage.clientWidth - 36 || Math.abs(places.years[i].at[1]) > level; });
+    spots = places.papers.map((p: any) => at(p.at));
+    const k = pinned >= 0 ? pinned : over;
+    if (k >= 0) {
+      const [x, y] = spots[k], w = card.offsetWidth, h = card.offsetHeight, W = stage.clientWidth;
+      const inside = ([a, b]: number[]) => [Math.max(12, Math.min(W - w - 12, x + a)), Math.max(12, Math.min(stage.clientHeight - h - 12, y + b))];
+      /* the card takes the side of the paper where it hides the least of its citations */
+      if (k !== cornered && !small.matches) {
+        cornered = k;
+        const ways = scene.ways(k).map(at), near = data.links.flatMap(([a, b]: number[]) => a === k ? [spots[b]] : b === k ? [spots[a]] : []);
+        const cost = (c: number[]) => {
+          const [l, t] = inside(c), hidden = ([a, b]: number[]) => a > l - 10 && a < l + w + 10 && b > t - 10 && b < t + h + 10;
+          return ways.filter(hidden).length + 4 * near.filter(hidden).length + (hidden([x, y]) ? 9 : 0);
+        };
+        const corners = [22, 70].flatMap(g => [[g, -h / 2], [-w - g, -h / 2], [g, g], [-w - g, g], [g, -h - g], [-w - g, -h - g], [-w / 2, g + 6], [-w / 2, -h - g - 6]]);
+        corner = corners.reduce((best, c) => cost(c) < cost(best) ? c : best);
+      }
+      const [cx, cy] = inside(corner);
+      card.style.transform = small.matches ? '' : `translate(${cx.toFixed(1)}px,${cy.toFixed(1)}px)`;
+    }
+  }
+
+  /* what is lit: the paper under the pointer, or the chosen topic */
+  function show() {
+    const k = pinned >= 0 ? pinned : over;
+    scene?.light(k >= 0 ? new Set([k]) : chosen, k < 0 && chosen ? empty : -1, k >= 0);
+    card.hidden = k < 0;
+    cornered = -1;
+    if (k < 0) return;
+    const p = data.papers[k];
+    card.querySelector('.coast-card-t')!.textContent = p.title;
+    card.querySelector('.coast-card-m')!.innerHTML = '<i></i>';
+    card.querySelector('.coast-card-m i')!.textContent = p.venue;
+    card.querySelector('.coast-card-m')!.append(`, ${p.year}`);
+    const tell = (box: string, words: string, n: number) => { card.querySelector(box)!.textContent = n ? `${words} ${n} ${n === 1 ? 'paper' : 'papers'} on this map` : ''; };
+    tell('.is-from', 'Cites', data.links.filter(([a]: number[]) => a === k).length);
+    tell('.is-to', 'Cited by', data.links.filter(([, b]: number[]) => b === k).length);
+    const link = card.querySelector<HTMLAnchorElement>('.coast-card-a')!;
+    link.href = p.url;
+    card.classList.toggle('is-pinned', pinned >= 0);
+  }
+  /* the choice in words, for a screen reader */
+  function tell(name: string) {
+    const n = chosen?.size ?? 0;
+    said.textContent = !name ? '' : n ? `${name}: ${n === 1 ? '1 paper' : `${n} papers`} on the map.` : `${name}: no publications yet.`;
+  }
+  function choose(button: HTMLElement | null, set: Set<number> | null, name = '') {
+    const same = button?.getAttribute('aria-pressed') === 'true';
+    [...names, ...topicButtons].forEach(b => b.matches('button') && b.setAttribute('aria-pressed', String(b === button && !same)));
+    chosen = same ? null : set;
+    empty = ['quantum', 'molecular'].indexOf(button?.dataset.name ?? '');
+    tell(same ? '' : name);
+    pinned = over = -1;
+    scene?.finish();
+    show();
+  }
+  topicButtons.forEach((b, i) => { b.onclick = () => choose(b, new Set(data.themes[i]), b.firstChild!.textContent!.trim()); });
+  names.forEach(b => { if (b.matches('button')) b.onclick = () => choose(b, new Set(data.papers.flatMap((p: any, k: number) => p.area === b.dataset.name ? [k] : [])), b.querySelector('b')!.textContent!); });
+
+  const hit = (e: PointerEvent) => {
+    const box = stage.getBoundingClientRect(), x = e.clientX - box.left, y = e.clientY - box.top;
+    let best = -1, least = e.pointerType === 'touch' ? 26 : 16;
+    spots.forEach(([a, b], k) => { if (Math.abs(places.papers[k].at[1]) > level) return; const d = Math.hypot(a - x, b - y); if (d < least) { least = d; best = k; } });
+    return best;
+  };
+  stage.addEventListener('pointermove', e => {
+    if (!scene || e.pointerType === 'touch') return;
+    const box = stage.getBoundingClientRect();
+    scene.lean((e.clientX - box.left) / box.width * 2 - 1, (e.clientY - box.top) / box.height * 2 - 1);
+    const k = (e.target as Element).closest('button,.coast-card') ? over : hit(e);
+    stage.classList.toggle('is-over', k >= 0);
+    if (k !== over) { over = k; if (pinned < 0) show(); }
+  });
+  stage.addEventListener('pointerleave', () => { scene?.lean(0, 0); if (over >= 0) { over = -1; if (pinned < 0) show(); } });
+  stage.addEventListener('click', e => {
+    if (!scene || (e.target as Element).closest('button,a,.coast-card')) return;
+    const k = hit(e as PointerEvent);
+    pinned = k === pinned ? -1 : k;
+    if (k >= 0) scene.finish(); else if (chosen) return choose(null, null);
+    show();
+  });
+  /* the pointer leaves the focus outside the map, so Escape is heard on the whole page;
+     an open menu keeps the key for itself, and is checked before its own handler closes it */
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && (chosen || pinned >= 0) && !document.querySelector('#primaryNav.open')) choose(null, null);
+  }, true);
+  /* the arrow keys go through the papers of the chosen topic, from the oldest to the newest */
+  coast.addEventListener('keydown', e => {
+    const by = ({ ArrowLeft: -1, ArrowRight: 1 } as Record<string, number>)[e.key];
+    if (!by || !scene || !chosen?.size || !(e.target as Element).matches('[aria-pressed=true]')) return;
+    e.preventDefault();
+    const list = [...chosen].sort((a, b) => data.papers[a].year - data.papers[b].year || a - b), now = list.indexOf(pinned);
+    pinned = list[now < 0 ? (by > 0 ? 0 : list.length - 1) : (now + by + list.length) % list.length];
+    scene.finish();
+    show();
+    const p = data.papers[pinned];
+    said.textContent = `${p.title}, ${p.venue}, ${p.year}. Paper ${list.indexOf(pinned) + 1} of ${list.length}.`;
+  });
+
+  again.onclick = () => { choose(null, null); if (paused) stop.click(); scene?.play(); };
+  stop.onclick = () => { paused = !paused; stop.textContent = paused ? 'Resume' : 'Pause'; scene?.pause(paused); };
+  still.addEventListener('change', () => scene?.wake());
+  narrow.addEventListener('change', () => { if (scene) { close(); open(); } });
+  const near = new IntersectionObserver(e => { if (e.at(-1)!.isIntersecting) { near.disconnect(); open(); } }, { rootMargin: '60% 0px' });
+  near.observe(stage);
+  new IntersectionObserver(e => { seen = e.at(-1)!.isIntersecting; scene?.run(seen); }, { threshold: .25 }).observe(stage);
+</script>

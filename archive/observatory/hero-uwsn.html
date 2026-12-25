@@ -1,0 +1,2918 @@
+<div id="uwsn-hero">
+  <img class="obs-fallback" fetchpriority="low" decoding="async" src="/assets/images/observatory-fallback.jpg" alt="Static view of the simulated underwater acoustic sensor field. Symbols not to scale." width="1440" height="936">
+  <canvas tabindex="0" role="application" aria-roledescription="interactive simulation"
+    aria-label="Interactive ocean observatory simulation: an underwater acoustic sensor network on a bathymetric seafloor relays data to a surface buoy while monitoring security contacts, marine habitat, and seismic activity along a fault zone. Simulated scenario."
+    aria-describedby="uw-help"></canvas>
+  <p id="uw-help" class="uw-sr">Arrow keys cycle through objects and select them. Enter confirms,
+    Escape closes the detail panel. Plus and minus keys zoom; the mouse wheel zooms in Explore mode
+  or with Control or Command held. In Explore mode, drag with one finger to orbit and pinch
+    with two fingers to zoom.</p>
+  <noscript><div class="uwsn-ns">Static simulated sensor field. Enable JavaScript to explore the scenario.</div></noscript>
+  <div class="uw-shade" aria-hidden="true"></div>
+
+  <div class="uw-ui">
+    <div class="uw-topbar">
+      <div class="uw-topleft">
+        <span class="uw-chip uw-chip-state" id="uw-state">STANDBY</span>
+        <div class="uw-layers" role="group" aria-label="Data layers">
+          <button type="button" data-layer="all" aria-pressed="true">All</button>
+          <button type="button" data-layer="network" aria-pressed="true"><i class="uw-dot uw-dot-net"></i>Network</button>
+          <button type="button" data-layer="security" aria-pressed="true"><i class="uw-dot uw-dot-sec"></i>Security</button>
+          <button type="button" data-layer="habitat" aria-pressed="true"><i class="uw-dot uw-dot-hab"></i>Habitat</button>
+          <button type="button" data-layer="seismic" aria-pressed="true"><i class="uw-dot uw-dot-sei"></i>Seismic</button>
+        </div>
+      </div>
+
+      <div class="uw-topright">
+        <details class="uw-drop uw-legend">
+          <summary>Legend</summary>
+          <ul>
+            <li><i class="uw-sw uw-sw-net"></i>Normal transmission</li>
+            <li><i class="uw-sw uw-sw-bak"></i>Backup route (&kappa;&nbsp;=&nbsp;2)</li>
+            <li><i class="uw-sw uw-sw-alarm"></i>Alarm transmission</li>
+            <li><i class="uw-sw uw-sw-deg"></i>Link degraded</li>
+            <li><i class="uw-sw uw-sw-thr"></i>Security threat</li>
+            <li><i class="uw-sw uw-sw-eco"></i>Eco threshold warning</li>
+            <li><i class="uw-sw uw-sw-hab"></i>Habitat observation</li>
+            <li><i class="uw-sw uw-sw-sei"></i>Seismic event</li>
+            <li><i class="uw-sw uw-sw-off"></i>Offline sensor</li>
+            <li class="uw-note">Symbols not to scale &middot; all data simulated</li>
+          </ul>
+        </details>
+        <details class="uw-drop uw-events">
+          <summary>Event log</summary>
+          <ol id="uw-evlist"></ol>
+        </details>
+      </div>
+    </div>
+
+    <aside class="uw-panel" id="uw-panel" hidden role="region" aria-label="Selection details">
+      <button type="button" class="uw-close" id="uw-close" aria-label="Close details">&times;</button>
+      <h3 id="uw-ptitle"></h3>
+      <p class="uw-pstatus" id="uw-pstatus"></p>
+      <dl id="uw-pfields"></dl>
+    </aside>
+
+    <div class="uw-zoom">
+      <button type="button" id="uw-zin" aria-label="Zoom in">+</button>
+      <button type="button" id="uw-zout" aria-label="Zoom out">&minus;</button>
+    </div>
+
+    <div class="uw-timebar">
+      <span class="uw-mode" id="uw-mode">SIMULATION</span>
+      <button type="button" id="uw-live" aria-pressed="true" aria-label="Resume simulated playback at normal speed">1× playback</button>
+      <button type="button" id="uw-play" aria-pressed="false">Pause</button>
+      <button type="button" id="uw-step" hidden>Step &#9656;</button>
+      <label class="uw-speed"><span class="uw-sr">Playback speed</span>
+        <select id="uw-speedsel">
+          <option value="0.5">0.5&times;</option>
+          <option value="1" selected>1&times;</option>
+          <option value="2">2&times;</option>
+          <option value="4">4&times;</option>
+        </select></label>
+      <input id="uw-timeline" type="range" min="0" max="120" step="0.5" value="0"
+        aria-label="Simulation timeline in seconds">
+      <span class="uw-clock tnum" id="uw-clock">T+00:00</span>
+      <button type="button" id="uw-lastev" aria-label="Jump to the most recent event"
+        title="Jump to the most recent event">&#8676;<span class="uw-lastev-txt"> Last event</span></button>
+    </div>
+
+    <p class="uw-sr" aria-live="polite" id="uw-announce"></p>
+  </div>
+</div>
+
+<div class="uw-plaque is-minimized" id="uw-plaque">
+  <div class="ptop">
+    <span class="ptag live">SIMULATED OBSERVATORY</span>
+    <span class="ptitle" id="uw-plq-title">Acoustic sensor network</span>
+    <button type="button" class="uw-plq-minimize" id="uw-plq-minimize"
+      aria-expanded="false" aria-controls="uw-plq-title uw-plq-text" aria-label="Expand observatory panel"
+      title="Expand observatory panel"><svg class="licon" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+  </div>
+  <div id="uw-plaque-body">
+    <p class="ptext" id="uw-plq-text">A concept demonstration of underwater routing, habitat observations, and seismic monitoring. All data are simulated.</p>
+    <div class="pctl">
+      <button type="button" id="uw-plq-pause" aria-pressed="false"><svg class="licon"
+        aria-hidden="true"><use href="#i-pause"/></svg><span>Pause</span></button>
+      <button type="button" id="uw-plq-explore" aria-pressed="false" aria-expanded="false"
+        aria-controls="uwsn-hero"><svg class="licon"
+        aria-hidden="true"><use href="#i-layers"/></svg><span>Explore scene</span></button>
+      <span class="psim">Simulated scenario · symbols not to scale</span>
+    </div>
+  </div>
+</div>
+
+<style>
+#uwsn-hero{position:relative;width:100%;height:clamp(430px,44vw,600px);
+  border:1px solid rgba(110,190,220,0.32);border-radius:14px;overflow:hidden;
+  background:linear-gradient(180deg,#0D2F42 0%,#071A28 45%,#040E18 100%);contain:content;
+  box-shadow:
+    inset 0 0 14px rgba(95,195,230,0.10),
+    inset 0 0 70px rgba(60,150,190,0.07),
+    0 0 22px rgba(60,170,210,0.18),
+    0 0 60px rgba(40,130,170,0.10);
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;}
+/* light theme: keep the inner rim, darken the cyan halo so it reads on cream */
+:root[data-theme="light"] #uwsn-hero{
+  box-shadow:
+    inset 0 0 14px rgba(95,195,230,0.10),
+    inset 0 0 70px rgba(60,150,190,0.07),
+    0 0 0 1px rgba(58,150,190,0.22),
+    0 0 22px rgba(38,138,182,0.30),
+    0 0 64px rgba(28,118,162,0.16),
+    0 8px 28px rgba(15,45,65,0.20);}
+@media (prefers-color-scheme:light){
+  :root:not([data-theme]) #uwsn-hero{
+    box-shadow:
+      inset 0 0 14px rgba(95,195,230,0.10),
+      inset 0 0 70px rgba(60,150,190,0.07),
+      0 0 0 1px rgba(58,150,190,0.22),
+      0 0 22px rgba(38,138,182,0.30),
+      0 0 64px rgba(28,118,162,0.16),
+      0 8px 28px rgba(15,45,65,0.20);}
+}
+#uwsn-hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block;
+  touch-action:pan-y;cursor:grab;}
+#uwsn-hero canvas[hidden]{display:none;}
+#uwsn-hero.uw-explore canvas{touch-action:none;}
+#uwsn-hero canvas.uw-drag{cursor:grabbing;}
+/* readability shade for the full-bleed home composition; inert and hidden elsewhere */
+#uwsn-hero .uw-shade{display:none;position:absolute;inset:0;z-index:1;pointer-events:none;}
+#uwsn-hero canvas:focus-visible{outline:2px solid #7FDCF2;outline-offset:-3px;border-radius:14px;}
+#uwsn-hero .uwsn-ns{position:absolute;inset:0;display:flex;align-items:center;
+  justify-content:center;color:#7FA8B8;font:14px/1.4 inherit;}
+#uwsn-hero .uw-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+  clip:rect(0 0 0 0);white-space:nowrap;border:0;}
+
+/* overlay frame: panels get pointer events, the frame itself does not */
+#uwsn-hero .uw-ui{position:absolute;inset:0;pointer-events:none;z-index:2;}
+#uwsn-hero .uw-ui button,#uwsn-hero .uw-ui select,#uwsn-hero .uw-ui input,
+#uwsn-hero .uw-ui details,#uwsn-hero .uw-ui .uw-panel{pointer-events:auto;}
+
+#uwsn-hero .uw-ui button{font-family:inherit;font-size:11px;line-height:1;color:#A9CDDC;
+  background:rgba(6,20,31,.72);border:1px solid rgba(140,190,210,.28);border-radius:7px;
+  padding:6px 9px;cursor:pointer;}
+#uwsn-hero .uw-ui button:hover{color:#E2F4FB;border-color:rgba(160,215,235,.55);}
+#uwsn-hero .uw-ui button:focus-visible{outline:2px solid #7FDCF2;outline-offset:1px;}
+#uwsn-hero .uw-ui button[aria-pressed="true"]{color:#06222F;background:#8ADAF2;border-color:#8ADAF2;font-weight:600;}
+
+/* top rail: state/layer controls and the dropdowns share one responsive flow */
+#uwsn-hero .uw-topbar{position:absolute;top:10px;left:10px;right:10px;display:flex;
+  align-items:flex-start;justify-content:space-between;gap:10px;pointer-events:none;}
+#uwsn-hero .uw-topleft{display:flex;flex-direction:column;gap:7px;align-items:flex-start;max-width:70%;}
+#uwsn-hero .uw-chip{display:inline-block;font-size:9.5px;letter-spacing:.08em;font-weight:600;
+  padding:4px 8px;border-radius:5px;}
+#uwsn-hero .uw-chip-state{color:#A9CDDC;border:1px solid rgba(140,190,210,.35);
+  background:rgba(6,20,31,.62);letter-spacing:.06em;}
+/* status LED: pseudo-element so the state text can be replaced without losing it.
+   0.45 Hz — deliberately far below the 3 Hz flash threshold. */
+#uwsn-hero .uw-chip-state::before{content:"";display:inline-block;width:5px;height:5px;
+  border-radius:50%;margin:0 7px 1px 0;vertical-align:middle;background:#6FD2F0;
+  box-shadow:0 0 5px rgba(111,210,240,.9);animation:uw-blip 2.2s ease-in-out infinite;}
+#uwsn-hero .uw-chip-state[data-st="idle"]::before{background:#8FA9B8;box-shadow:none;animation:none;}
+@keyframes uw-blip{0%,100%{opacity:1;box-shadow:0 0 5px rgba(111,210,240,.9);}
+  50%{opacity:.3;box-shadow:0 0 1px rgba(111,210,240,.25);}}
+@media (prefers-reduced-motion:reduce){
+  #uwsn-hero .uw-chip-state::before{animation:none;}
+}
+/* progressive disclosure: advanced controls appear in Explore mode only */
+#uwsn-hero:not(.uw-explore) .uw-layers,
+#uwsn-hero:not(.uw-explore) .uw-topright,
+#uwsn-hero:not(.uw-explore) .uw-zoom,
+#uwsn-hero:not(.uw-explore) .uw-timebar{display:none;}
+#uwsn-hero .uw-layers{display:flex;gap:5px;flex-wrap:wrap;max-width:100%;}
+#uwsn-hero .uw-dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;
+  vertical-align:-0.5px;}
+#uwsn-hero .uw-dot-net{background:#4FD8F7;}#uwsn-hero .uw-dot-sec{background:#E95646;}
+#uwsn-hero .uw-dot-hab{background:#56D6AA;}#uwsn-hero .uw-dot-sei{background:#FF8C40;}
+#uwsn-hero .uw-layers button[aria-pressed="true"] .uw-dot{outline:1.5px solid rgba(6,34,47,.6);}
+
+/* top-right: legend + event log dropdowns */
+#uwsn-hero .uw-topright{display:flex;flex-direction:column;gap:6px;align-items:flex-end;pointer-events:auto;}
+#uwsn-hero .uw-drop{font-size:11px;color:#C6E2ED;}
+#uwsn-hero .uw-drop summary{list-style:none;cursor:pointer;color:#A9CDDC;font-size:11px;
+  background:rgba(6,20,31,.72);border:1px solid rgba(140,190,210,.28);border-radius:7px;
+  padding:6px 10px;user-select:none;}
+#uwsn-hero .uw-drop summary::-webkit-details-marker{display:none;}
+#uwsn-hero .uw-drop summary::after{content:" \25BE";opacity:.7;}
+#uwsn-hero .uw-drop[open] summary{color:#E2F4FB;border-color:rgba(160,215,235,.5);}
+#uwsn-hero .uw-drop summary:focus-visible{outline:2px solid #7FDCF2;outline-offset:1px;}
+#uwsn-hero .uw-drop ul,#uwsn-hero .uw-drop ol{margin:6px 0 0;padding:9px 12px;list-style:none;
+  background:rgba(4,15,24,.88);border:1px solid rgba(140,190,210,.25);border-radius:9px;
+  max-width:238px;max-height:min(300px,46vh);overflow-y:auto;}
+#uwsn-hero .uw-legend li{display:flex;align-items:center;gap:8px;padding:2.5px 0;
+  white-space:nowrap;color:#C6E2ED;}
+#uwsn-hero .uw-legend li.uw-note{color:#8FB0BE;font-size:10px;white-space:normal;
+  border-top:1px solid rgba(140,190,210,.18);margin-top:5px;padding-top:6px;}
+#uwsn-hero .uw-sw{display:inline-block;width:20px;height:0;border-top:2px solid;flex:none;}
+#uwsn-hero .uw-sw-net{border-color:#4FD8F7;}
+#uwsn-hero .uw-sw-bak{border-top-style:dashed;border-color:rgba(79,216,247,.6);}
+#uwsn-hero .uw-sw-alarm{border-color:#4FD8F7;position:relative;}
+#uwsn-hero .uw-sw-alarm::after{content:"";position:absolute;left:8px;top:-3px;width:4px;height:4px;
+  border-radius:50%;background:#E95646;}
+#uwsn-hero .uw-sw-deg{border-top-style:dashed;border-color:#E95646;}
+#uwsn-hero .uw-sw-thr,#uwsn-hero .uw-sw-eco,#uwsn-hero .uw-sw-sei,#uwsn-hero .uw-sw-off,
+#uwsn-hero .uw-sw-hab{width:9px;height:9px;border:2px solid;border-radius:50%;}
+#uwsn-hero .uw-sw-thr{border-color:#E95646;}
+#uwsn-hero .uw-sw-eco{border-color:#F0B246;}
+#uwsn-hero .uw-sw-hab{border-color:#56D6AA;}
+#uwsn-hero .uw-sw-sei{border-color:#FF8C40;box-shadow:0 0 0 2px rgba(186,124,240,.45);}
+#uwsn-hero .uw-sw-off{border-color:#8A96A0;}
+#uwsn-hero .uw-events ol{min-width:216px;}
+#uwsn-hero .uw-events li{padding:4px 0;border-bottom:1px solid rgba(140,190,210,.12);}
+#uwsn-hero .uw-events li:last-child{border-bottom:0;}
+#uwsn-hero .uw-events button{display:block;width:100%;text-align:left;background:none;border:0;
+  border-radius:4px;padding:2px 3px;color:#C6E2ED;font-size:10.5px;line-height:1.45;}
+#uwsn-hero .uw-events button:hover{background:rgba(127,220,242,.10);}
+#uwsn-hero .uw-events .t{color:#7FA8B8;margin-right:6px;}
+#uwsn-hero .uw-events .st{display:block;font-size:9.5px;letter-spacing:.04em;}
+#uwsn-hero .uw-events .st-active{color:#F0B246;}
+#uwsn-hero .uw-events .st-sec{color:#F09384;}
+#uwsn-hero .uw-events .st-done{color:#8FB0BE;}
+#uwsn-hero .uw-events .cdot{display:inline-block;width:6px;height:6px;border-radius:50%;
+  margin-right:6px;vertical-align:0.5px;}
+
+/* detail panel */
+#uwsn-hero .uw-panel{position:absolute;right:10px;top:92px;width:250px;max-height:calc(100% - 158px);
+  overflow-y:auto;background:rgba(4,15,24,.97);border:1px solid rgba(140,190,210,.30);
+  border-radius:10px;padding:12px 14px 12px;color:#CFE8F2;font-size:11px;line-height:1.5;z-index:3;}
+#uwsn-hero .uw-panel h3{margin:0 22px 2px 0;font-size:12px;font-weight:600;color:#E9F6FB;
+  font-family:inherit;letter-spacing:.02em;}
+#uwsn-hero .uw-pstatus{margin:0 0 8px;font-size:10px;letter-spacing:.05em;font-weight:600;}
+#uwsn-hero .uw-pstatus.s-normal{color:#7FDCF2;}
+#uwsn-hero .uw-pstatus.s-threat{color:#F09384;}
+#uwsn-hero .uw-pstatus.s-amber{color:#F5CE8A;}
+#uwsn-hero .uw-pstatus.s-hab{color:#7FE3C0;}
+#uwsn-hero .uw-pstatus.s-sei{color:#FFB27E;}
+#uwsn-hero .uw-pstatus.s-off{color:#9AA6AF;}
+#uwsn-hero .uw-panel dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:2px 10px;}
+#uwsn-hero .uw-panel dt{color:#8FB0BE;font-size:10px;white-space:nowrap;}
+#uwsn-hero .uw-panel dd{margin:0;color:#D6ECF5;text-align:right;overflow-wrap:anywhere;}
+#uwsn-hero .uw-close{position:absolute;top:6px;right:6px;width:24px;height:24px;padding:0;
+  border-radius:6px;font-size:14px;line-height:1;}
+
+/* zoom buttons */
+#uwsn-hero .uw-zoom{position:absolute;right:10px;bottom:56px;display:flex;flex-direction:column;gap:5px;}
+#uwsn-hero .uw-zoom button{width:30px;height:30px;padding:0;font-size:15px;}
+
+/* time bar */
+#uwsn-hero .uw-timebar{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;
+  gap:8px;padding:8px 12px;background:linear-gradient(180deg,rgba(3,10,16,0) 0%,rgba(3,10,16,.82) 55%);}
+#uwsn-hero .uw-mode{font-size:9.5px;letter-spacing:.1em;font-weight:700;color:#7FDCF2;
+  min-width:52px;text-align:center;padding:4px 0;border:1px solid rgba(127,220,242,.4);border-radius:5px;}
+#uwsn-hero .uw-mode.m-paused{color:#F5CE8A;border-color:rgba(240,178,70,.45);}
+#uwsn-hero .uw-mode.m-play{color:#C8E6A0;border-color:rgba(180,214,130,.45);}
+#uwsn-hero .uw-speed select{font-family:inherit;font-size:11px;color:#A9CDDC;
+  background:rgba(6,20,31,.72);border:1px solid rgba(140,190,210,.28);border-radius:7px;padding:5px 4px;}
+#uwsn-hero .uw-speed select:focus-visible{outline:2px solid #7FDCF2;outline-offset:1px;}
+#uwsn-hero #uw-timeline{flex:1;min-width:60px;accent-color:#4FD8F7;height:18px;background:transparent;}
+#uwsn-hero #uw-timeline:focus-visible{outline:2px solid #7FDCF2;outline-offset:2px;border-radius:4px;}
+#uwsn-hero .uw-clock{font-size:11px;color:#C6E2ED;min-width:58px;text-align:right;
+  font-variant-numeric:tabular-nums;}
+
+@media (max-width:640px){
+  #uwsn-hero{height:clamp(480px,128vw,620px);}
+  #uwsn-hero .uw-topbar{flex-direction:column;gap:8px;}
+  #uwsn-hero .uw-topleft{max-width:none;width:100%;}
+  #uwsn-hero .uw-layers{flex-wrap:wrap;max-width:100%;}
+  #uwsn-hero .uw-layers button{flex:none;}
+  #uwsn-hero .uw-topright{width:100%;flex-direction:row;flex-wrap:wrap;justify-content:flex-end;align-items:flex-start;}
+  #uwsn-hero .uw-drop ul,#uwsn-hero .uw-drop ol{max-width:min(238px,72vw);}
+  #uwsn-hero .uw-panel{left:8px;right:8px;top:auto;bottom:58px;width:auto;max-height:44%;}
+  #uwsn-hero .uw-zoom{bottom:auto;top:40%;}
+  #uwsn-hero .uw-timebar{gap:5px 6px;padding:7px 8px;flex-wrap:wrap;}
+  #uwsn-hero .uw-mode{display:none;}
+  #uwsn-hero .uw-lastev-txt{display:none;}
+  #uwsn-hero #uw-timeline{order:9;flex:1 1 100%;}
+  #uwsn-hero .uw-clock{min-width:0;margin-left:auto;}
+}
+</style>
+
+<script src="/assets/js/observatory-water.js" defer></script>
+<script>
+(function(){
+'use strict';
+var host=document.getElementById('uwsn-hero'); if(!host){return;}
+var cv=host.querySelector('canvas'); var ctx=cv.getContext('2d'); if(!ctx){return;}
+var DPR=1;
+var MONO='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace';
+var REDUCED=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var W=0,H=0,HV=0,TOPY=0,CXF=0.5; /* scene composes into [TOPY, TOPY+HV] of the canvas; CXF: horizontal anchor */
+
+/* ================= 0. CONFIG =================
+   All tunables central: colors are operational semantics (see legend),
+   radii/speeds are world units (1 unit = 2.5 km horizontal, y 1.0 = 1000 m). */
+var CONFIG={
+  loop:120,                       /* scenario length, sim-seconds            */
+  tScale:30,                      /* 1 sim-second = 30 real seconds          */
+  kmX:2.5,mY:1000,                /* world unit -> km (horiz), y -> m (depth)*/
+  col:{
+    net:'79,216,247',   netDim:'150,200,215',
+    threat:'233,86,70', amber:'240,178,70',
+    hab:'86,214,170',   sei:'255,140,64',  seiAlt:'186,124,240',
+    off:'138,150,160',  ink:'190,225,238'
+  },
+  r:{mine:0.24,jam:0.20,contact:0.26,comms:0.19,quakeMax:0.95},
+  v:{packet:0.8,alarmPacket:0.55,quakeWave:0.17},   /* s/segment, world/s   */
+  tm:{alarmEvery:1.6,ringS:1.0,ringB:2.2,minePulse:4.2,recover:2.0},
+  cam:{pitchMin:0.15,pitchMax:0.44,zoomMin:0.65,zoomMax:1.9},
+  q:{parts:[85,42,16],fish:[24,12,6],surfCols:[34,24,14],contours:[1,1,0]}
+};
+var layers={network:true,security:true,habitat:true,seismic:true};
+var layerFail={};                 /* draw-layer error fuse: fail once, skip after */
+var qt=0;                         /* quality tier 0 high / 1 med / 2 low     */
+
+/* ---- acoustic network awakening + guided observation state ---- */
+var homeScene=!!host.closest('.obs');
+var awPhase=(REDUCED||homeScene)?'done':'pre'; /* pre → run → done                        */
+var awT0=-1,routeAlpha=(REDUCED||homeScene)?1:0;
+var SPOTS=['network','security','habitat','seismic'];
+var spotIdx=-1,spotT0=-1,cycleFrom=-1,exploring=false,hovering=false,em=0;
+
+/* ================= 1. helpers ================= */
+function hsh(ix,iz){var s=Math.sin(ix*127.1+iz*311.7)*43758.5453;return s-Math.floor(s);}
+function n2(x,z){
+  var ix=Math.floor(x),iz=Math.floor(z),fx=x-ix,fz=z-iz;
+  var u=fx*fx*(3-2*fx),v=fz*fz*(3-2*fz);
+  return hsh(ix,iz)*(1-u)*(1-v)+hsh(ix+1,iz)*u*(1-v)+hsh(ix,iz+1)*(1-u)*v+hsh(ix+1,iz+1)*u*v;
+}
+function noise(x,z){return (n2(x,z)*0.65+n2(x*2.3+7,z*2.3+3)*0.35)-0.5;}
+function ss(e,t){if(t<=0){return 0;}if(t>=e){return 1;}var q=t/e;return q*q*(3-2*q);}
+function clamp(v,a,b){return v<a?a:(v>b?b:v);}
+function lerp(a,b,f){return a+(b-a)*f;}
+function fmtT(s){s=Math.max(0,Math.floor(s));var m=Math.floor(s/60);return 'T+'+(m<10?'0':'')+m+':'+(s%60<10?'0':'')+(s%60);}
+function distM(a,b){var dx=(a.x-b.x)*CONFIG.kmX*1000,dz=(a.z-b.z)*CONFIG.kmX*1000,dy=((a.y||0)-(b.y||0))*CONFIG.mY;
+  return Math.sqrt(dx*dx+dz*dz+dy*dy);}
+function distW(a,b){var dx=a.x-b.x,dz=a.z-b.z;return Math.sqrt(dx*dx+dz*dz);}
+
+/* ================= 2. bathymetry =================
+   Composed seafloor: an undulating continental shelf (east) breaks at the
+   FZ-1 scarp into a deeper basin (west); a soft sedimentary fold crosses the
+   shelf. The finite domain never shows a cut edge: past the sensor field the
+   seabed eases down and fades into the water column along an irregular,
+   noise-warped rim, so it reads as a visibility limit rather than a slab. */
+function faultX(z){return -0.18+0.11*Math.sin(z*1.5+0.6);}
+function fault2X(z){return 0.44+0.10*Math.sin(z*1.2-0.4);}
+/* normalized distance to the domain rim, warped so the boundary is soft */
+function rimD(x,z){
+  var eu=Math.abs(x)/1.80,ev=z<0?-z/1.51:z/1.24;
+  return (eu>ev?eu:ev)+0.06*noise(x*1.7+63,z*1.7+21);
+}
+function edgeF(x,z){return 1-ss(0.28,rimD(x,z)-0.66);}
+/* sediment-wave field: large asymmetric sand waves (λ ≈ 300 m, ~12 m relief)
+   on the low-gradient shelf. Crests run oblique to the mesh so they never
+   moiré with it, wander along strike, and appear in patches, not as a
+   blanket. Sampled unwarped so crest lines stay continuous. */
+function sandWave(x,z,shelf){
+  if(shelf<0.02){return 0;}
+  var u=x*0.94+z*0.34,v=-x*0.34+z*0.94;
+  var patch=ss(0.26,n2(x*1.1+81,z*1.1+37)-0.40);
+  if(patch<0.02){return 0;}
+  var s=Math.sin(u*(36+11*n2(v*0.55+17,3.1))+3.1*n2(v*1.15+5,u*0.40+9));
+  /* steeper lee face than stoss face */
+  s=s*0.62+0.38*s*Math.abs(s);
+  /* crest height varies along strike, so no ridge runs the whole field */
+  return s*0.0095*patch*shelf*(0.55+0.9*n2(v*2.1+29,u*0.7+13));
+}
+function depthAt(x,z){
+  /* domain warp breaks the visible alignment of octaves */
+  var wx=x+0.16*noise(x*0.8+31,z*0.8+7),wz=z+0.16*noise(x*1.0+53,z*1.0+17);
+  /* signed distance west of the scarp, eroded along strike */
+  var fx=faultX(z)-x+0.05*noise(wz*2.2+71,wx*1.4+13);
+  /* shelf: broad seaward tilt + long undulation */
+  var d=0.36+0.075*ss(2.2,0.5-x)
+    +0.030*noise(wx*1.3+5,wz*1.1+2);
+  /* primary scarp: steeper than the shelf by an order of magnitude, with
+     height and width varying along strike */
+  d+=(0.22+0.07*n2(z*1.1+11,3.0))*ss(0.14+0.09*n2(z*1.6+4.2,7.7),fx);
+  /* shelf-break lip: a slight rise just before the drop, as sediment piles
+     against the crest — reads as a lit edge along the whole scarp */
+  var lip=(fx+0.05)/0.085;
+  d-=0.014*Math.exp(-lip*lip);
+  /* ramp from the scarp base that levels off into a low-relief basin plain */
+  d+=0.145*ss(0.70,fx-0.12);
+  var basin=ss(0.45,fx-0.55);
+  /* secondary sedimentary fold: gentle ridge with a soft west-side sag */
+  var r2=(fault2X(z)-x)/0.20;
+  d-=0.032*Math.exp(-r2*r2)*(0.7+0.5*n2(z*1.3+9,5.5));
+  d+=0.040*ss(0.55,fault2X(z)-x-0.05);
+  /* gullies carved into the mid-slope, elongated downslope: the noise runs
+     fast across strike and slow downslope, so channels stretch down the face.
+     Kept shallow and broad — deep narrow incisions read as river valleys. */
+  var sl=ss(0.26,fx+0.08)*(1-ss(0.60,fx-0.30));
+  d+=sl*0.034*(1-ss(0.13,Math.abs(noise(wz*3.0+9,wx*0.9+44))));
+  /* sediment roughness, damped on the basin plain where mud drapes smooth */
+  var rgh=1-0.62*basin;
+  /* rocky knobs, strongest on the scarp shoulder */
+  var rocky=Math.abs(noise(wx*3.4+41,wz*3.4+29));
+  d+=rocky*rocky*0.030*(0.35+0.65*sl)*rgh;
+  /* sediment waves on the shelf, suppressed on and beyond the scarp */
+  d-=sandWave(x,z,1-ss(0.30,fx+0.02));
+  /* two grains of sediment roughness: silhouette-scale, then micro */
+  d+=(noise(wx*5.6+3,wz*5.6+9)*0.0090
+    +noise(wx*9.4+27,wz*9.4+51)*0.0042)*rgh;
+  /* seabed eases down into dark water at the domain rim. Kept gentle and
+     late so the rim never becomes the dominant silhouette: the alpha fade
+     does most of the work. */
+  return d+0.095*ss(0.30,rimD(x,z)-0.70);
+}
+/* A phone paints roughly one third of the desktop canvas area. Building the
+   desktop mesh there only delays first contentful work without exposing more
+   useful geometry, so mobile starts with the medium spatial tier. */
+var MOBILE_MESH=window.matchMedia&&matchMedia('(max-width: 640px)').matches;
+var GX=MOBILE_MESH?65:105,GZ=MOBILE_MESH?49:77;
+var gw=[],gsx=new Float32Array(GX*GZ),gsy=new Float32Array(GX*GZ);
+(function(){
+  var i,j,idx;
+  for(j=0;j<GZ;j++){for(i=0;i<GX;i++){
+    /* cubic stretch: node density stays high over the sensor field, the
+       faded rim gets coarser cells for free */
+    var u=-1+2*i/(GX-1),v=-1+2*j/(GZ-1);
+    /* asymmetric stretch: far/back rows reach out most, near-camera front
+       rows stay dense so no facets show close up */
+    var x=u*(1.15+0.65*u*u),z=v*(1.02+(v<0?0.42:0.24)*v*v)-0.05;
+    gw.push({x:x,z:z,d:depthAt(x,z),ef:edgeF(x,z),
+      m:n2(x*2.6+13,z*2.6+27),m2:n2(x*0.85+61,z*0.85+43),
+      jit:(hsh(i*3,j*7)-0.5)*1.1,gx:0,gz:0,lam:0,ao:0,h:0,s:0,l:0});
+  }}
+  /* second pass: real surface gradients from the mesh itself (so the shading
+     matches the geometry that actually gets drawn), then material colour.
+     Light sits high in the east, slightly behind: west-facing scarp faces
+     fall into shadow, the shelf-break lip catches the light. */
+  var LX=0.62,LY=0.70,LZ=-0.35;
+  for(j=0;j<GZ;j++){for(i=0;i<GX;i++){
+    idx=j*GX+i;
+    var p=gw[idx];
+    var ai=i>0?idx-1:idx,bi=i<GX-1?idx+1:idx;
+    var aj=j>0?idx-GX:idx,bj=j<GZ-1?idx+GX:idx;
+    var a=gw[ai],b=gw[bi],c=gw[aj],e=gw[bj];
+    var hx=b.x-a.x,hz=e.z-c.z;
+    p.gx=hx!==0?(b.d-a.d)/hx:0;
+    p.gz=hz!==0?(e.d-c.d)/hz:0;
+    /* Lambert on the unnormalized normal (gx, 1, gz). The shadow side is
+       floored well above black: underwater, scattered light fills shaded
+       faces, and a scarp that goes to black loses all its material. */
+    var nl=Math.sqrt(p.gx*p.gx+1+p.gz*p.gz);
+    p.lam=clamp((p.gx*LX+LY+p.gz*LZ)/nl-0.70,-0.58,0.55);
+    /* concavity: hollows collect shadow and fine mud, crests shed both */
+    p.ao=clamp((p.d-(a.d+b.d+c.d+e.d)*0.25)*95,-0.65,0.95);
+    /* material: warm shelf sediment, cooling only in the deepest basin.
+       Steep faces read as bare rock (desaturated, darker); hollows hold
+       finer, darker mud; crests are swept clean and lighter. */
+    var slope=Math.sqrt(p.gx*p.gx+p.gz*p.gz);
+    var rockF=ss(1.05,slope-0.55);
+    var deep=ss(0.30,p.d-0.52);
+    var bf=ss(0.55,deep-0.34);
+    /* the basin floor keeps the warm sediment identity — the charted mines sit
+       down there and need ground under them, not black water. It cools by a
+       few degrees and loses a little saturation, rather than swinging to water
+       blue; with no green in the hue path the old desaturate-through-gray
+       guard is no longer needed either. */
+    p.h=lerp(33+p.m*13+p.m2*7,25,bf);
+    p.s=lerp(23+p.m*9,17,deep)*(1-0.46*rockF);
+    p.l=54-30*p.d+p.lam*19-p.ao*8.5-rockF*6.5+p.m2*4.5+p.jit;
+  }}
+})();
+/* iso-depth levels for the survey overlay: 25 m minor, 100 m index */
+var CLEV=(function(){
+  var lo=9,hi=-9,k;
+  for(k=0;k<gw.length;k++){
+    if(gw[k].ef<0.74){continue;}
+    if(gw[k].d<lo){lo=gw[k].d;}
+    if(gw[k].d>hi){hi=gw[k].d;}
+  }
+  var out=[],v=Math.ceil(lo/0.025)*0.025;
+  for(;v<hi;v+=0.025){out.push(Math.round(v*1000)/1000);}
+  return out;
+})();
+/* marching-squares edge pairs, corners cyclic 0-1-2-3 (edge k joins k,k+1) */
+var MSEG=[[],[3,0],[0,1],[3,1],[1,2],[3,2,0,1],[0,2],[2,3],
+          [2,3],[0,2],[3,0,1,2],[1,2],[3,1],[0,1],[3,0],[]];
+var MSI=[0,0,0,0],MSD=[0,0,0,0],MSA=[0,0],MSB=[0,0];
+function msPt(e,lev,out){
+  /* the projection is affine in (x,z,depth), so the iso-crossing on a cell
+     edge is the same parameter in screen space as it is in world space */
+  var a=e,b=(e+1)&3,ia=MSI[a],ib=MSI[b];
+  var tt=(lev-MSD[a])/(MSD[b]-MSD[a]);
+  out[0]=gsx[ia]+(gsx[ib]-gsx[ia])*tt;
+  out[1]=gsy[ia]+(gsy[ib]-gsy[ia])*tt;
+}
+/* scattered rocks on steep/rocky cells (slope from the precomputed gradient;
+   only inside the fully visible interior) */
+var ROCKS=(function(){
+  var out=[],i,j;
+  for(j=3;j<GZ-3;j+=1){for(i=3;i<GX-3;i+=1){
+    var p0=gw[j*GX+i];
+    if(p0.ef<0.9){continue;}
+    var slope=Math.abs(p0.gx)+Math.abs(p0.gz);
+    var h=hsh(i*13,j*17);
+    /* sparse: at this mesh density a loose threshold speckles the whole
+       scarp face with identical pebbles */
+    if((slope>1.70&&h>0.972)||h>0.9975){
+      var rx2=p0.x+(h-0.5)*0.03,rz2=p0.z+(hsh(i,j)-0.5)*0.035;
+      out.push({x:rx2,z:rz2,y:depthAt(rx2,rz2)-0.004,
+        s:1.2+h*2.1,sh:0.14+hsh(j,i)*0.22,
+        rot:(hsh(i*7,j*3)-0.5)*1.5,asp:0.40+hsh(j*5,i*11)*0.28});
+    }
+  }}
+  return out;
+})();
+
+/* ================= 3. topology ================= */
+function mkNode(x,z,kind,id,role){return {x:x,z:z,y:depthAt(x,z)-0.02,kind:kind,id:id,role:role};}
+var chain=[],relays=[],habs=[],i;
+var chainZ=[0.80,0.44,0.08,-0.30,-0.62,-0.92];
+for(i=0;i<chainZ.length;i++){
+  var cz=chainZ[i];
+  chain.push(mkNode(faultX(cz)-0.10-0.03*Math.sin(i*2.1),cz,'demand','F-10'+(i+1),
+    'Seafloor seismic + pressure sensor'));
+}
+var relayPos=[[0.10,-0.55],[0.16,0.05],[0.12,0.62],[0.45,-0.35],[0.50,0.25],[0.42,0.78],[0.72,-0.08],[0.78,0.50],[0.30,-0.75],[0.62,-0.55],[0.28,0.40],[0.60,0.68]];
+for(i=0;i<relayPos.length;i++){
+  relays.push(mkNode(relayPos[i][0],relayPos[i][1],'relay','R-2'+(i<9?'0':'')+(i+1),'Acoustic relay node'));
+}
+habs.push(mkNode(0.60,0.58,'habitat','H-301','Habitat sensor · temperature (coral ridge)'));
+habs.push(mkNode(0.74,-0.34,'habitat','H-302','Habitat sensor · dissolved O₂ (seagrass)'));
+habs.push(mkNode(0.16,0.86,'habitat','H-303','Habitat sensor · turbidity'));
+var BS={x:0.92,z:0.06,y:0,kind:'bs',id:'BS-1',role:'Surface gateway buoy'};
+var allNodes=chain.concat(relays,habs);
+var byId={};for(i=0;i<allNodes.length;i++){byId[allNodes[i].id]=allNodes[i];}byId[BS.id]=BS;
+var SRC=chain[3];
+var path1=[SRC,relays[1],relays[4],relays[7],BS];
+var path2=[SRC,relays[0],relays[3],relays[6],BS];
+/* convergecast trees: normal, and with R-208 excluded (damage scenario) */
+function d2(a,b){var dx=a.x-b.x,dz=a.z-b.z;return dx*dx+dz*dz;}
+function buildTree(exclId){
+  var map={},k,m;
+  for(k=0;k<allNodes.length;k++){
+    var a=allNodes[k];if(a.id===exclId){continue;}
+    var best=BS,bd=d2(a,BS);
+    for(m=0;m<allNodes.length;m++){
+      var b=allNodes[m];
+      if(b===a||b.id===exclId){continue;}
+      if(d2(b,BS)>=d2(a,BS)-0.02){continue;}
+      var dd=d2(a,b);
+      if(dd<bd){bd=dd;best=b;}
+    }
+    map[a.id]=best;
+  }
+  return map;
+}
+var treeNorm=buildTree(null),treeExcl=buildTree('R-208');
+var curTree=treeNorm;
+function treePath(n){
+  var pts=[n],c=n,g=0;
+  while(c!==BS&&g<14){c=curTree[c.id]||BS;pts.push(c);g++;}
+  return pts;
+}
+function treeEdges(){
+  var out=[],k;
+  for(k=0;k<allNodes.length;k++){
+    var a=allNodes[k],p=curTree[a.id];
+    if(p){out.push([a,p]);}
+  }
+  return out;
+}
+function segKey(a,b){return a.id<b.id?a.id+'|'+b.id:b.id+'|'+a.id;}
+
+/* awakening order: gateway outward through the convergecast tree */
+var AW={pulse:0.55,t0:0.45,stag:0.088,end:0};
+var awAt={};
+(function(){
+  var arr=allNodes.slice();
+  arr.sort(function(a,b){
+    var ha=treePath(a).length,hb=treePath(b).length;
+    return ha!==hb?ha-hb:d2(a,BS)-d2(b,BS);
+  });
+  for(var k=0;k<arr.length;k++){awAt[arr[k].id]=AW.t0+k*AW.stag;}
+  AW.end=AW.t0+arr.length*AW.stag+0.20;
+})();
+function nodeOn(n){
+  if(awPhase==='done'){return 1;}
+  if(awPhase==='pre'||awT0<0){return 0;}
+  return ss(0.28,(t-awT0)-(awAt[n.id]||AW.t0));
+}
+/* spotlight emphasis: the active layer stays at 1, the rest dim softly */
+function emA(cat){
+  if(spotIdx<0){return 1;}
+  return cat===SPOTS[spotIdx]?1:1-0.55*em;
+}
+
+/* ================= 4. habitat zones + fault trace ================= */
+function mkZone(cx,cz,r,seed,name){
+  var pts=[],k;
+  for(k=0;k<24;k++){
+    var th=k/24*6.2832;
+    var rr=r*(0.72+0.55*n2(seed+Math.cos(th)*1.4+3,seed+Math.sin(th)*1.4+8));
+    pts.push({x:cx+Math.cos(th)*rr,z:cz+Math.sin(th)*rr*0.82});
+  }
+  return {cx:cx,cz:cz,r:r,pts:pts,name:name};
+}
+var ZCORAL=mkZone(0.58,0.56,0.20,4.2,'Coral habitat');
+var ZGRASS=mkZone(0.74,-0.36,0.19,9.7,'Seagrass meadow');
+var CORALS=(function(){
+  var out=[],k;
+  for(k=0;k<34;k++){
+    var th=hsh(k,31)*6.2832,rr=Math.sqrt(hsh(k,37))*ZCORAL.r*0.85;
+    var x=ZCORAL.cx+Math.cos(th)*rr,z=ZCORAL.cz+Math.sin(th)*rr*0.8;
+    out.push({x:x,z:z,y:depthAt(x,z),s:2.2+hsh(k,41)*3.4,v:hsh(k,43)});
+  }
+  return out;
+})();
+var BLADES=(function(){
+  var out=[],k;
+  for(k=0;k<46;k++){
+    var th=hsh(k,51)*6.2832,rr=Math.sqrt(hsh(k,53))*ZGRASS.r*0.85;
+    var x=ZGRASS.cx+Math.cos(th)*rr,z=ZGRASS.cz+Math.sin(th)*rr*0.8;
+    out.push({x:x,z:z,y:depthAt(x,z),h:5+hsh(k,57)*7,ph:hsh(k,59)*6.28});
+  }
+  return out;
+})();
+/* fault trace: irregular en-echelon strands following the scarp. The
+   physical crack runs past the mapped extent and dissolves with the terrain;
+   the digital overlay (dashes, ticks, label) stays on the surveyed core. */
+var FAULTPTS=(function(){
+  var out=[],k,N=52;
+  for(k=0;k<=N;k++){
+    var z=-1.35+2.70*k/N;
+    var x=faultX(z)+noise(z*4.1+7,3.3)*0.028;
+    out.push({x:x,z:z,y:depthAt(x,z)-0.004,gap:hsh(k,61)>0.82,
+      core:z>=-1.02&&z<=1.02});
+  }
+  return out;
+})();
+var EPI={x:faultX(0.15),z:0.15,y:depthAt(faultX(0.15),0.15)-0.01};
+
+/* ================= 5. mines + dynamic entities ================= */
+var MINES=[[-0.78,-0.45],[-0.95,0.30],[-0.52,0.68]].map(function(p,k){
+  var d=depthAt(p[0],p[1]);
+  return {x:p[0],z:p[1],y:d-0.012,d:d,ph:k*1.37,id:'MN-'+(k+1)};
+});
+/* S-01: analytic patrol path; exists (is detected) only inside its window */
+function subState(st){
+  if(st<12||st>48){return null;}
+  var p=(st-12)/36,a=p*5.6,e=0.02;
+  function px(aa){return -0.70+0.30*Math.sin(aa+0.5);}
+  function pz(aa){return -0.05+0.50*Math.sin(aa*0.62+1.4);}
+  var x=px(a),z=pz(a),y=0.42+0.05*Math.sin(a*1.3);
+  var vx=(px(a+e)-x)/e*(5.6/36),vz=(pz(a+e)-z)/e*(5.6/36);
+  var cls=st<24?'Unknown':'Suspicious';
+  var conf=st<24?0.55+0.01*Math.sin(st):0.78+0.05*ss(6,st-24);
+  var fade=Math.min(ss(2,st-12),1-ss(2,st-46));
+  return {x:x,z:z,y:y,vx:vx,vz:vz,cls:cls,conf:conf,fade:fade,
+    spd:Math.sqrt(vx*vx+vz*vz)*CONFIG.kmX*1000};
+}
+/* AUV-07: authorized boustrophedon survey over the seagrass meadow */
+function auvState(st){
+  var q=(st%64)/64,legs=6,s=q*legs,leg=Math.floor(s),f=s-leg,e=0.15;
+  function pos(ss2){
+    var s2=(ss2%legs+legs)%legs,l2=Math.floor(s2),f2=s2-l2;
+    var fe=0.5-0.5*Math.cos(Math.PI*f2);
+    var x=(l2%2===0)?0.56+0.30*fe:0.86-0.30*fe;
+    var z=-0.62+l2*0.092+Math.max(0,(f2-0.9))*0.92*0.092;
+    return {x:x,z:z};
+  }
+  var p0=pos(s),p1=pos(s+e*legs/64);
+  var x=p0.x,z=p0.z,y=depthAt(x,z)-0.055;
+  return {x:x,z:z,y:y,vx:(p1.x-x),vz:(p1.z-z),cls:'Authorized',conf:0.97,fade:1,
+    spd:Math.sqrt((p1.x-x)*(p1.x-x)+(p1.z-z)*(p1.z-z))/(e)*CONFIG.kmX*1000};
+}
+/* W-1: single slow cetacean transit high in the water column */
+function whaleState(st){
+  if(st<4||st>24){return null;}
+  var p=(st-4)/20;
+  var x=-0.25+0.85*p+0.05*Math.sin(p*5);
+  var z=1.02-1.90*p;
+  var y=0.14+0.045*Math.sin(p*7);
+  return {x:x,z:z,y:y,p:p,fade:Math.min(ss(1.5,st-4),1-ss(1.5,st-22.5))};
+}
+/* FS-1: fish school around a wandering centre; bias to coral during EV-260 */
+function schoolState(st){
+  var bias=ss(4,st-96)*(1-ss(4,st-108));
+  var cx=0.52+0.24*Math.sin(st*0.11+2)+0.08*noise(st*0.05,3.7);
+  var cz=0.45+0.30*Math.sin(st*0.07+0.8);
+  cx=lerp(cx,ZCORAL.cx,bias*0.7);cz=lerp(cz,ZCORAL.cz,bias*0.7);
+  var cy=clamp(0.20+0.10*Math.sin(st*0.09),0.10,depthAt(cx,cz)-0.07);
+  var e=0.4;
+  var nx=0.52+0.24*Math.sin((st+e)*0.11+2)+0.08*noise((st+e)*0.05,3.7);
+  var nz=0.45+0.30*Math.sin((st+e)*0.07+0.8);
+  return {x:cx,z:cz,y:cy,vx:(nx-cx)/e,vz:(nz-cz)/e};
+}
+
+/* ================= 6. event model =================
+   Central registry. All timestamps sim-seconds inside the loop.
+   category: security | habitat | seismic | network.
+   position is static or resolved from a dynamic entity each frame. */
+var EVENTS=[
+  {id:'EV-101',type:'mine',category:'security',position:MINES[0],depth:MINES[0].d,
+   radius:CONFIG.r.mine,severity:'low',status:'active',timestamp:0,expiresAt:Infinity,
+   confidence:0.97,affectedNodes:[],metadata:{label:'Moored mine MN-1 (charted)',statusLabel:'Static threat'}},
+  {id:'EV-102',type:'mine',category:'security',position:MINES[1],depth:MINES[1].d,
+   radius:CONFIG.r.mine,severity:'low',status:'active',timestamp:0,expiresAt:Infinity,
+   confidence:0.97,affectedNodes:[],metadata:{label:'Moored mine MN-2 (charted)',statusLabel:'Static threat'}},
+  {id:'EV-103',type:'mine',category:'security',position:MINES[2],depth:MINES[2].d,
+   radius:CONFIG.r.mine,severity:'low',status:'active',timestamp:0,expiresAt:Infinity,
+   confidence:0.97,affectedNodes:[],metadata:{label:'Moored mine MN-3 (charted)',statusLabel:'Static threat'}},
+  {id:'EV-205',type:'mammal-transit',category:'habitat',dynamic:'W-1',position:null,depth:0.15,
+   radius:0,severity:'info',status:'scheduled',timestamp:4,expiresAt:24,confidence:0.74,
+   affectedNodes:[],metadata:{label:'Large cetacean transit W-1',statusLabel:'Observation'}},
+  {id:'EV-210',type:'contact-unknown',category:'security',dynamic:'S-01',position:null,depth:0.42,
+   radius:CONFIG.r.contact,severity:'low',status:'scheduled',timestamp:14,expiresAt:24,confidence:0.55,
+   affectedNodes:[],metadata:{label:'New contact S-01 — class Unknown',statusLabel:'Threat detected'}},
+  {id:'EV-211',type:'contact-suspicious',category:'security',dynamic:'S-01',position:null,depth:0.42,
+   radius:CONFIG.r.contact,severity:'elevated',status:'scheduled',timestamp:24,expiresAt:46,confidence:0.78,
+   affectedNodes:[],metadata:{label:'S-01 reclassified Suspicious',statusLabel:'Threat detected — alarm transmitting'}},
+  {id:'EV-220',type:'jamming',category:'security',position:{x:0.47,z:0.20,y:depthAt(0.47,0.20)-0.10},
+   depth:depthAt(0.47,0.20)-0.10,radius:CONFIG.r.jam,severity:'critical',status:'scheduled',
+   timestamp:30,expiresAt:42,confidence:0.86,affectedNodes:[],
+   metadata:{label:'Acoustic jamming near R-205',statusLabel:'Link degraded'}},
+  {id:'EV-230',type:'sensor-damage',category:'network',node:'R-208',position:null,depth:0,
+   radius:0,severity:'elevated',status:'scheduled',timestamp:52,expiresAt:60,confidence:0.92,
+   affectedNodes:['R-208'],metadata:{label:'R-208 offline — physical damage',statusLabel:'Link lost'}},
+  {id:'EV-240',type:'microquake',category:'seismic',position:EPI,depth:EPI.y,
+   radius:CONFIG.r.quakeMax,severity:'elevated',status:'scheduled',timestamp:64,expiresAt:80,
+   confidence:0.83,affectedNodes:[],
+   metadata:{label:'Microquake M 3.4 on FZ-1',statusLabel:'Seismic event',mag:3.4,depthKm:6}},
+  {id:'EV-250',type:'eco-threshold',category:'habitat',node:'H-302',position:null,depth:0,
+   radius:0.12,severity:'elevated',status:'scheduled',timestamp:84,expiresAt:100,confidence:0.9,
+   affectedNodes:['H-302'],metadata:{label:'Dissolved O₂ below 5.0 mg/L at H-302',statusLabel:'Eco threshold warning'}},
+  {id:'EV-260',type:'bio-observation',category:'habitat',position:{x:ZCORAL.cx,z:ZCORAL.cz,y:0.2},
+   depth:0.2,radius:0.2,severity:'info',status:'scheduled',timestamp:96,expiresAt:112,confidence:0.8,
+   affectedNodes:['H-301'],metadata:{label:'Fish aggregation at coral ridge',statusLabel:'Observation'}}
+];
+EVENTS.forEach(function(ev){if(ev.node){ev.position=byId[ev.node];ev.depth=byId[ev.node].y;}});
+function evActive(ev,st){return st>=ev.timestamp&&st<ev.expiresAt;}
+function evPos(ev,st){
+  if(ev.dynamic==='S-01'){return subState(st);}
+  if(ev.dynamic==='W-1'){return whaleState(st);}
+  return ev.position;
+}
+
+/* ================= 7. sim + camera state ================= */
+var simT=0,prevSimT=-1,mode='live',speed=1,liveT0=0,scrubbing=false;
+var t=0,frames=0,raf=0,prevNow=0,vis=!document.hidden,inView=true;
+var camYaw=-0.45,camYawT=-0.45,camPitch=0.28,camPitchT=0.28,camZoom=1,camZoomT=1;
+var panX=0,panY=0,panXT=0,panYT=0,lastInteract=-1e9,shakeT0=-1e9;
+var presentationProgress=0,presentationEnabled=false,anchorT=0.5;
+var orbiting=false;               /* drag in progress: terrain tile at half density */
+var portraitLayout=false;
+var yawS=0,yawC=1,S=1,SX=1,DH=1,PT=0.28,CX=0,TY=0,SC=1;
+var A={x:0,y:0},B={x:0,y:0};
+var packets=[],rings=[],pickables=[],sel=null;
+var ambSlot=-1,chainSlot=-1,buoySlot=-1,pingSlot=-1,alarmSlots={},seiPulsed={};
+var frameAcc=0,frameN=0,qCheck=0;
+
+function cam(){
+  yawS=Math.sin(camYaw);yawC=Math.cos(camYaw);
+  PT=camPitch;
+  S=Math.min(W*0.45,HV*1.12)*camZoom;
+  /* The portrait viewport is narrower than the desktop composition. Give the
+     horizontal ground plane a small aspect correction while keeping depth and
+     object scale tied to the original camera, so the topology does not read
+     as pressed in from both sides. */
+  SX=S*(portraitLayout?1.12:1);
+  DH=HV*0.55*camZoom;
+  SC=clamp(S/420,0.7,1.6);
+  var sh=0;
+  if(!REDUCED&&t-shakeT0<1.1){sh=(1-(t-shakeT0)/1.1)*3;}
+  CX=W*CXF+panX+sh*(hsh(Math.floor(t*30),3)-0.5)*2;
+  TY=TOPY+HV*0.23-(camZoom-1)*HV*0.16+panY+sh*(hsh(Math.floor(t*30),9)-0.5)*2;
+}
+function proj(x,y,z,o){
+  var rx=x*yawC-z*yawS,rz=x*yawS+z*yawC;
+  o.x=CX+rx*SX;o.y=TY+rz*SX*PT+y*DH;
+}
+
+/* ================= 8. derived per-frame status ================= */
+var stAct=[],stDeg={},stOff={},stSensor={},subNow=null,whaleNow=null,schoolNow=null,auvNow=null;
+function computeState(){
+  var k,m;
+  stAct=[];stDeg={};stOff={};stSensor={};
+  subNow=subState(simT);whaleNow=whaleState(simT);
+  schoolNow=schoolState(simT);auvNow=auvState(simT);
+  for(k=0;k<EVENTS.length;k++){if(evActive(EVENTS[k],simT)){stAct.push(EVENTS[k]);}}
+  var damaged=false;
+  for(k=0;k<stAct.length;k++){
+    if(stAct[k].type==='sensor-damage'){stOff[stAct[k].node]=true;damaged=true;}
+  }
+  curTree=damaged?treeExcl:treeNorm;
+  /* jamming degrades tree/path segments whose midpoint is inside its radius */
+  for(k=0;k<stAct.length;k++){
+    var ev=stAct[k];
+    if(ev.type!=='jamming'){continue;}
+    var edges=treeEdges().concat([[SRC,relays[1]],[relays[1],relays[4]],[relays[4],relays[7]],[relays[7],BS],
+      [SRC,relays[0]],[relays[0],relays[3]],[relays[3],relays[6]],[relays[6],BS]]);
+    for(m=0;m<edges.length;m++){
+      var mid={x:(edges[m][0].x+edges[m][1].x)/2,z:(edges[m][0].z+edges[m][1].z)/2};
+      if(distW(mid,ev.position)<ev.radius){stDeg[segKey(edges[m][0],edges[m][1])]=true;}
+    }
+  }
+  /* per-sensor status: priority = offline > threat > link > seismic > eco > obs */
+  for(k=0;k<allNodes.length;k++){
+    var n=allNodes[k],st={primary:'normal',badges:[],threatEv:null,seiAt:0,evs:[]};
+    if(stOff[n.id]){st.primary='offline';stSensor[n.id]=st;continue;}
+    for(m=0;m<stAct.length;m++){
+      var e2=stAct[m],p2=evPos(e2,simT);
+      if(!p2||!e2.radius){continue;}
+      if(e2.category==='security'&&e2.type!=='jamming'){
+        if(e2.type==='mine'||e2.type==='contact-suspicious'||e2.type==='contact-unknown'){
+          var okThreat=e2.type!=='contact-unknown';   /* Unknown below risk threshold: no alarm */
+          if(okThreat&&distW(n,p2)<e2.radius){st.threatEv=e2;st.evs.push(e2);}
+        }
+      }
+      if(e2.type==='eco-threshold'&&e2.node===n.id){st.eco=e2;st.evs.push(e2);}
+      if(e2.type==='bio-observation'&&n.kind==='habitat'&&distW(n,p2)<e2.radius+0.1){st.obs=e2;}
+      if(e2.type==='microquake'){
+        var dw=distW(n,p2),ta=e2.timestamp+dw/CONFIG.v.quakeWave;
+        if(simT>=ta&&simT<e2.expiresAt){st.sei=e2;st.seiAt=ta;st.evs.push(e2);}
+      }
+    }
+    var pth=treePath(n),dg=false;
+    for(m=0;m<pth.length-1;m++){if(stDeg[segKey(pth[m],pth[m+1])]){dg=true;break;}}
+    st.linkDeg=dg;
+    if(st.threatEv){st.primary=st.threatEv.severity==='critical'?'threat-crit':'threat';}
+    else if(dg){st.primary='degraded';}
+    else if(st.sei&&simT-st.seiAt<4){st.primary='seismic';}
+    else if(st.eco){st.primary='eco';}
+    else if(st.obs){st.primary='obs';}
+    if(st.threatEv){st.badges.push('security');}
+    if(dg){st.badges.push('network');}
+    if(st.sei){st.badges.push('seismic');}
+    if(st.eco||st.obs){st.badges.push('habitat');}
+    stSensor[n.id]=st;
+  }
+}
+function pathHealthy(p){
+  var m;
+  for(m=0;m<p.length-1;m++){
+    if(stDeg[segKey(p[m],p[m+1])]){return false;}
+    if(stOff[p[m].id]||stOff[p[m+1].id]){return false;}
+  }
+  return true;
+}
+
+/* ================= 9. transient spawns (deterministic slots) ================= */
+function spawn(pts,col,dim,alarm){packets.push({pts:pts,seg:0,u:0,col:col,dim:dim,alarm:alarm});}
+function ringAt(p,worldR,life,col,wide){rings.push({x:p.x,y:p.y,z:p.z,r1:worldR,t0:simT,life:life,col:col,wide:wide});}
+function resetTransients(){
+  packets.length=0;rings.length=0;
+  ambSlot=chainSlot=buoySlot=pingSlot=-1;alarmSlots={};seiPulsed={};
+}
+function stepSpawns(){
+  var s;
+  s=Math.floor(simT/1.1);
+  if(s!==ambSlot){
+    ambSlot=s;
+    var an=allNodes[Math.floor(hsh(s,5)*allNodes.length)];
+    if(!stOff[an.id]&&hsh(s,11)>0.35){
+      spawn(treePath(an),CONFIG.col.netDim,true,false);
+      ringAt(an,0.03,CONFIG.tm.ringS,CONFIG.col.netDim);
+    }
+  }
+  s=Math.floor(simT/8);
+  if(s!==chainSlot){
+    chainSlot=s;
+    var end=(s%2===0)?0:5,seq=[],ci=end,dir=end<3?1:-1;
+    while(ci!==3){seq.push(chain[ci]);ci+=dir;}
+    seq.push(SRC);
+    var h1=pathHealthy(path1),h2=pathHealthy(path2);
+    var tail=(h1&&(s%2===0||!h2))?path1:(h2?path2:path1);
+    spawn(seq.concat(tail.slice(1)),CONFIG.col.net,false,false);
+  }
+  s=Math.floor(simT/2.4);
+  if(s!==buoySlot){buoySlot=s;ringAt(BS,0.05,1.4,CONFIG.col.netDim);}
+  s=Math.floor(simT/5.5);
+  if(s!==pingSlot){
+    pingSlot=s;
+    var pn=allNodes[Math.floor(hsh(s,7)*allNodes.length)];
+    if(!stOff[pn.id]){ringAt(pn,0.10,CONFIG.tm.ringB,CONFIG.col.netDim,true);}
+  }
+  /* alarm packets from sensors under confirmed threat, at fixed cadence */
+  var k;
+  for(k=0;k<allNodes.length;k++){
+    var n=allNodes[k],st=stSensor[n.id];
+    if(!st||!st.threatEv||stOff[n.id]){continue;}
+    var slot=Math.floor((simT-st.threatEv.timestamp)/CONFIG.tm.alarmEvery);
+    if(alarmSlots[n.id]!==slot){
+      alarmSlots[n.id]=slot;
+      spawn(treePath(n),CONFIG.col.threat,false,true);
+      ringAt(n,0.05,CONFIG.tm.ringS,CONFIG.col.threat);
+    }
+  }
+  /* seismic upstream pulses when the wavefront reaches each sensor */
+  for(k=0;k<allNodes.length;k++){
+    var n2s=allNodes[k],s2=stSensor[n2s.id];
+    if(!s2||!s2.sei){continue;}
+    if(simT>=s2.seiAt&&!seiPulsed[n2s.id]){
+      seiPulsed[n2s.id]=true;
+      if(!stOff[n2s.id]){spawn(treePath(n2s),CONFIG.col.sei,false,false);}
+      ringAt(n2s,0.05,1.2,CONFIG.col.sei);
+    }
+  }
+}
+function stepPackets(dt){
+  var pi=packets.length;
+  while(pi--){
+    var p=packets[pi];
+    p.u+=dt/(p.alarm?CONFIG.v.alarmPacket:CONFIG.v.packet);
+    var done=false;
+    while(p.u>1){
+      p.u-=1;p.seg++;
+      if(p.seg>=p.pts.length-1){
+        ringAt(BS,p.dim?0.03:0.06,p.dim?1:1.8,p.col);
+        packets.splice(pi,1);done=true;break;
+      }
+      var a=p.pts[p.seg],b=p.pts[p.seg+1];
+      if(stDeg[segKey(a,b)]||stOff[a.id]){
+        /* packet lost on a degraded segment: honest drop, red fizzle */
+        ringAt(a,0.035,0.8,CONFIG.col.threat);
+        packets.splice(pi,1);done=true;break;
+      }
+      ringAt(a,0.02,0.7,p.col);
+    }
+    if(done){continue;}
+  }
+  var ri=rings.length;
+  while(ri--){if(simT-rings[ri].t0>rings[ri].life||simT<rings[ri].t0){rings.splice(ri,1);}}
+}
+
+/* ================= 10. sim step ================= */
+function step(dt){
+  /* awakening holds the scenario at T+0 until the field is synchronized */
+  if(awPhase!=='done'){
+    liveT0=performance.now()/1000;
+    if(awPhase==='run'){
+      if(t-awT0>=1.6){routeAlpha=Math.min(1,routeAlpha+dt*1.5);}
+      if(t-awT0>=AW.end){
+        awPhase='done';routeAlpha=1;
+        cycleFrom=t+3.5;
+        ringAt(BS,0.08,1.4,CONFIG.col.net);
+        setPlaque('synced');
+        announce('Network synchronized. All '+allNodes.length+' sensors reporting.');
+      }
+    }
+  }
+  prevSimT=simT;
+  if(mode==='live'){
+    simT+=dt;
+    if(simT>=CONFIG.loop){simT-=CONFIG.loop;resetTransients();}
+  }else if(mode==='play'){
+    simT+=dt*speed;
+    if(simT>=CONFIG.loop){simT-=CONFIG.loop;resetTransients();}
+  }
+  computeState();
+  if(mode!=='pause'&&!scrubbing&&awPhase==='done'){
+    stepSpawns();
+    stepPackets(mode==='live'?dt:dt*speed);
+  }
+  /* event onset side effects + announcements */
+  var k;
+  for(k=0;k<EVENTS.length;k++){
+    var ev=EVENTS[k];
+    if(ev.timestamp>prevSimT&&ev.timestamp<=simT&&prevSimT>=0&&prevSimT<=simT){
+      if(ev.type==='microquake'){shakeT0=t;}
+      announce(ev.metadata.label+' — '+ev.metadata.statusLabel);
+      logDirty=true;
+    }
+    if(ev.expiresAt>prevSimT&&ev.expiresAt<=simT&&prevSimT<=simT){logDirty=true;}
+  }
+  /* guided observation cycle (replaces the old idle yaw drift):
+     every 8 s spotlight one layer; any interaction, selection, pause,
+     replay or explore mode suspends automatic cycling immediately */
+  if(!homeScene&&!REDUCED&&awPhase==='done'&&mode==='live'&&!sel&&!exploring&&!hovering
+     &&t-lastInteract>6){
+    if(spotIdx<0){if(cycleFrom>0&&t>=cycleFrom){enterSpot(0);}}
+    else if(t-spotT0>8){enterSpot((spotIdx+1)%SPOTS.length);}
+  }
+  if(spotIdx>=0&&em<1){em=Math.min(1,em+dt*2.8);}
+  /* Scroll owns composition only outside Explore; no simulation side effects. */
+  if(homeScene&&!exploring)presentationCamera();
+  /* camera smoothing */
+  var f=Math.min(1,dt*12);
+  camYaw+=(camYawT-camYaw)*f;
+  camPitch+=(camPitchT-camPitch)*f;
+  camZoom+=(camZoomT-camZoom)*f;
+  panX+=(panXT-panX)*f;panY+=(panYT-panY)*f;
+  CXF+=(anchorT-CXF)*f;
+  /* Settle exactly: subpixel easing must not repaint a paused scene indefinitely. */
+  if(Math.abs(camYawT-camYaw)<0.0001)camYaw=camYawT;
+  if(Math.abs(camPitchT-camPitch)<0.0001)camPitch=camPitchT;
+  if(Math.abs(camZoomT-camZoom)<0.0001)camZoom=camZoomT;
+  if(Math.abs(panXT-panX)<0.05)panX=panXT;
+  if(Math.abs(panYT-panY)<0.05)panY=panYT;
+  if(Math.abs(anchorT-CXF)<0.0001)CXF=anchorT;
+  /* drop selection when a dynamic contact leaves the picture */
+  if(sel&&sel.kind==='vehicle'&&sel.id==='S-01'&&!subNow){select(null,'Contact S-01 lost');}
+  if(sel&&sel.kind==='whale'&&!whaleNow){select(null,'W-1 out of range');}
+}
+
+/* ================= 11. drawing ================= */
+function groundEllipse(p,r,strokeStyle,width,dash,fillStyle){
+  proj(p.x,p.y,p.z,A);
+  if(fillStyle){ctx.fillStyle=fillStyle;ctx.beginPath();ctx.ellipse(A.x,A.y,r*SX,r*SX*PT,0,0,6.2832);ctx.fill();}
+  if(strokeStyle){
+    ctx.strokeStyle=strokeStyle;ctx.lineWidth=width||1;
+    if(dash){ctx.setLineDash(dash);}
+    ctx.beginPath();ctx.ellipse(A.x,A.y,r*SX,r*SX*PT,0,0,6.2832);ctx.stroke();
+    ctx.setLineDash([]);
+  }
+}
+function wave(x,z){
+  /* sum of three directional swells + a noise chop: no single visible pattern */
+  var st=REDUCED?4.2:t*0.6;
+  return 0.008*Math.sin(x*6.1+st*0.9)
+        +0.005*Math.sin((x*0.4+z)*8.7-st*1.15+1.3)
+        +0.004*Math.sin((x-z*0.6)*11.3+st*0.7+4.1)
+        +0.005*(n2(x*2.3+st*0.10+9,z*2.3+4)-0.5);
+}
+function drawSurface(){
+  proj(0,wave(0,-1),-1,A);var backY=A.y;
+  proj(0,wave(0,1),1,B);var frontY=B.y;
+  /* light from above the surface */
+  var sk=ctx.createLinearGradient(0,0,0,Math.max(backY,10));
+  sk.addColorStop(0,'rgba(140,205,228,0.30)');
+  sk.addColorStop(0.7,'rgba(90,160,190,0.10)');
+  sk.addColorStop(1,'rgba(90,160,190,0)');
+  ctx.fillStyle=sk;ctx.fillRect(0,0,W,Math.max(backY,10));
+  var sun=ctx.createRadialGradient(W*CXF,backY*0.4,0,W*CXF,backY*0.4,W*0.30);
+  sun.addColorStop(0,'rgba(200,235,248,0.16)');sun.addColorStop(1,'rgba(200,235,248,0)');
+  ctx.fillStyle=sun;ctx.fillRect(0,0,W,Math.max(backY+40,10));
+  /* the surface sheet: one wavy strip per row, wider than the terrain so it
+     meets the frame edges; row alpha fades toward the viewer */
+  var SXC=CONFIG.q.surfCols[qt],SZC=6,i2,j2;
+  var XA=-1.9,XB=1.9,ZA=-1.35,ZB=1.05;
+  for(j2=0;j2<SZC;j2++){
+    var z0=ZA+(ZB-ZA)*j2/SZC,z1=ZA+(ZB-ZA)*(j2+1)/SZC;
+    var far=1-j2/(SZC-1);
+    var al=0.026+0.055*far;
+    ctx.fillStyle='rgba(152,214,234,'+al.toFixed(3)+')';
+    ctx.beginPath();
+    for(i2=0;i2<=SXC;i2++){
+      var wx2=XA+(XB-XA)*i2/SXC;
+      proj(wx2,wave(wx2,z0),z0,A);
+      if(i2===0){ctx.moveTo(A.x,A.y);}else{ctx.lineTo(A.x,A.y);}
+    }
+    for(i2=SXC;i2>=0;i2--){
+      var wx3=XA+(XB-XA)*i2/SXC;
+      proj(wx3,wave(wx3,z1),z1,A);
+      ctx.lineTo(A.x,A.y);
+    }
+    ctx.closePath();ctx.fill();
+  }
+  /* crest glints: bright only where the swell actually peaks, so highlights
+     ride the waves instead of floating on a flat sheet */
+  var ci,pen;
+  ctx.lineWidth=1;
+  for(ci=0;ci<6;ci++){
+    var czl=ZA+(ZB-ZA)*(0.10+ci*0.16);
+    ctx.strokeStyle='rgba(218,242,250,'+(0.09+0.07*(1-ci/6)).toFixed(3)+')';
+    ctx.beginPath();pen=false;
+    for(i2=0;i2<=SXC*2;i2++){
+      var cwx=XA+(XB-XA)*i2/(SXC*2);
+      var wv=wave(cwx,czl);
+      if(wv<-0.0040){
+        proj(cwx,wv,czl,A);
+        if(!pen){ctx.moveTo(A.x,A.y);pen=true;}else{ctx.lineTo(A.x,A.y);}
+      }else{pen=false;}
+    }
+    ctx.stroke();
+  }
+  /* waterline hint at the near edge */
+  ctx.strokeStyle='rgba(180,225,240,0.18)';ctx.lineWidth=1;
+  ctx.beginPath();
+  for(i2=0;i2<=SXC;i2++){
+    var wx=XA+(XB-XA)*i2/SXC;
+    proj(wx,wave(wx,ZB),ZB,A);
+    if(i2===0){ctx.moveTo(A.x,A.y);}else{ctx.lineTo(A.x,A.y);}
+  }
+  ctx.stroke();
+}
+/* deployment volume: translucent frame from the surface down around the field */
+var NETBOX=(function(){
+  var x0=1e9,x1=-1e9,z0=1e9,z1=-1e9,k;
+  var pts=allNodes.concat([BS]);
+  for(k=0;k<pts.length;k++){
+    if(pts[k].x<x0){x0=pts[k].x;}if(pts[k].x>x1){x1=pts[k].x;}
+    if(pts[k].z<z0){z0=pts[k].z;}if(pts[k].z>z1){z1=pts[k].z;}
+  }
+  x0-=0.10;x1+=0.10;z0-=0.10;z1+=0.10;
+  var yb=0,f2;
+  for(k=0;k<12;k++){
+    f2=k/11;
+    yb=Math.max(yb,depthAt(x0,z0+(z1-z0)*f2),depthAt(x1,z0+(z1-z0)*f2),
+      depthAt(x0+(x1-x0)*f2,z0),depthAt(x0+(x1-x0)*f2,z1));
+  }
+  yb+=0.05;
+  return {x0:x0,x1:x1,z0:z0,z1:z1,yb:yb};
+})();
+function drawNetBox(){
+  var b=NETBOX,k;
+  var cs=[[b.x0,b.z0],[b.x1,b.z0],[b.x1,b.z1],[b.x0,b.z1]];
+  /* vertical corner edges */
+  ctx.strokeStyle='rgba(150,220,240,0.16)';ctx.lineWidth=1;
+  for(k=0;k<4;k++){
+    proj(cs[k][0],0,cs[k][1],A);proj(cs[k][0],b.yb,cs[k][1],B);
+    ctx.beginPath();ctx.moveTo(A.x,A.y);ctx.lineTo(B.x,B.y);ctx.stroke();
+  }
+  /* top rectangle at the surface, bottom rectangle at the volume floor */
+  var lv,ys=[0,b.yb];
+  for(lv=0;lv<2;lv++){
+    ctx.strokeStyle='rgba(150,220,240,'+(lv===0?0.20:0.12)+')';
+    ctx.beginPath();
+    for(k=0;k<=4;k++){
+      var c=cs[k%4];
+      proj(c[0],ys[lv],c[1],A);
+      if(k===0){ctx.moveTo(A.x,A.y);}else{ctx.lineTo(A.x,A.y);}
+    }
+    ctx.stroke();
+  }
+  /* corner ticks for definition */
+  ctx.strokeStyle='rgba(170,230,245,0.35)';ctx.lineWidth=1.3;
+  for(k=0;k<4;k++){
+    proj(cs[k][0],0,cs[k][1],A);
+    ctx.beginPath();ctx.moveTo(A.x,A.y);ctx.lineTo(A.x,A.y+6);ctx.stroke();
+  }
+  proj(b.x0,0,b.z1,A);
+  ctx.font='9px '+MONO;
+  ctx.fillStyle='rgba(160,215,235,0.55)';
+  ctx.textAlign='left';ctx.textBaseline='bottom';
+  ctx.fillText('SENSOR FIELD · '+((b.x1-b.x0)*CONFIG.kmX).toFixed(1)+' × '
+    +((b.z1-b.z0)*CONFIG.kmX).toFixed(1)+' km',A.x+6,A.y-4);
+}
+/* ---- terrain tile ----------------------------------------------------------
+   Mesh, survey contours and rocks are all fixed to the world, so they only
+   change when the camera orbits or zooms. They are painted once into a tile
+   that is larger than the canvas by the maximum pan and shake offsets, then
+   blitted every frame: panning and the seismic shake cost nothing, and the
+   mesh can carry ~4x the nodes a per-frame redraw could afford. While the
+   camera is actually moving the tile is repainted at half density. */
+var TC=document.createElement('canvas'),tcx=TC.getContext('2d');
+var tcKey='',tcW=0,tcH=0,tcCX=0,tcTY=0;
+/* Quad colour is a function of the mesh alone — the camera moves the corners
+   but never their sediment colour, light or opacity. So the whole colour
+   decision (flat vs. which gradient axis, and the colour strings themselves)
+   is resolved once per stride and reused by every repaint. This is what keeps
+   the full-density repaint off the frame budget: string building and toFixed
+   over ~7800 quads, not the rasterising, was the cost. Built lazily so a
+   device that never settles at full density never pays for it. */
+var QCOL={};
+function quadColours(st){
+  if(QCOL[st]){return QCOL[st];}
+  var tbl=[],rowS=GX*st,i2,j2,idx;
+  for(j2=0;j2+st<GZ;j2+=st){
+    var far=1-j2/(GZ-1-st);
+    /* distance haze darkens and desaturates but never shifts hue: any HSL
+       path from warm sediment to water blue runs through green, and the
+       screen-space fog does supply the blue */
+    var fL=far*0.34,fS=1-far*0.34;
+    for(i2=0;i2+st<GX;i2+=st){
+      idx=j2*GX+i2;
+      var v0=gw[idx],v1=gw[idx+st],v2=gw[idx+rowS+st],v3=gw[idx+rowS];
+      var e0=v0.ef,e1=v1.ef,e2=v2.ef,e3=v3.ef;
+      if(e0<0.02&&e1<0.02&&e2<0.02&&e3<0.02){continue;}
+      var hue=(v0.h+v1.h+v2.h+v3.h)*0.25;
+      var sat=(v0.s+v1.s+v2.s+v3.s)*0.25*fS;
+      var L0=lerp(v0.l,24,fL),L1=lerp(v1.l,24,fL);
+      var L2=lerp(v2.l,24,fL),L3=lerp(v3.l,24,fL);
+      var pre='hsla('+hue.toFixed(0)+','+sat.toFixed(0)+'%,';
+      var op=e0>0.995&&e1>0.995&&e2>0.995&&e3>0.995;
+      var vLR=Math.abs((L0+L3)-(L1+L2))+Math.abs((e0+e3)-(e1+e2))*46;
+      var vTB=Math.abs((L0+L1)-(L3+L2))+Math.abs((e0+e1)-(e3+e2))*46;
+      if(vLR<=1.0&&vTB<=1.0){
+        tbl[idx]={m:0,op:op,
+          a:pre+((L0+L1+L2+L3)*0.25).toFixed(1)+'%,'
+            +((e0+e1+e2+e3)*0.25).toFixed(3)+')'};
+      }else if(vLR>=vTB){
+        tbl[idx]={m:1,op:op,
+          a:pre+((L0+L3)*0.5).toFixed(1)+'%,'+((e0+e3)*0.5).toFixed(3)+')',
+          b:pre+((L1+L2)*0.5).toFixed(1)+'%,'+((e1+e2)*0.5).toFixed(3)+')'};
+      }else{
+        tbl[idx]={m:2,op:op,
+          a:pre+((L0+L1)*0.5).toFixed(1)+'%,'+((e0+e1)*0.5).toFixed(3)+')',
+          b:pre+((L3+L2)*0.5).toFixed(1)+'%,'+((e3+e2)*0.5).toFixed(3)+')'};
+      }
+    }
+  }
+  QCOL[st]=tbl;
+  return tbl;
+}
+function paintTerrain(st){
+  var g=tcx,i2,j2,idx,k,rowS=GX*st,OVR=st>1?1.03:1.06;
+  var tbl=quadColours(st);
+  g.setTransform(DPR,0,0,DPR,0,0);
+  g.clearRect(0,0,tcW,tcH);
+  for(idx=0;idx<gw.length;idx++){
+    var gp=gw[idx];
+    var rx=gp.x*yawC-gp.z*yawS,rz=gp.x*yawS+gp.z*yawC;
+    gsx[idx]=tcCX+rx*SX;gsy[idx]=tcTY+rz*SX*PT+gp.d*DH;
+  }
+  for(j2=0;j2+st<GZ;j2+=st){
+    for(i2=0;i2+st<GX;i2+=st){
+      idx=j2*GX+i2;
+      var qc=tbl[idx];
+      /* rim quads fade out into the water column: no drawn edge, no wall */
+      if(!qc){continue;}
+      var c0=idx,c1=idx+st,c2=idx+rowS+st,c3=idx+rowS;
+      if(qc.m===0){
+        g.fillStyle=qc.a;
+      }else{
+        /* ramp along whichever axis carries the strongest change in light or
+           opacity: a two-stop gradient per quad reads as shading rather than
+           faceting, and it carries the rim fade in the same pass. Which axis
+           and which two colours were settled in quadColours(); only the two
+           endpoints move with the camera. */
+        var gr=qc.m===1
+          ?g.createLinearGradient((gsx[c0]+gsx[c3])*0.5,(gsy[c0]+gsy[c3])*0.5,
+            (gsx[c1]+gsx[c2])*0.5,(gsy[c1]+gsy[c2])*0.5)
+          :g.createLinearGradient((gsx[c0]+gsx[c1])*0.5,(gsy[c0]+gsy[c1])*0.5,
+            (gsx[c3]+gsx[c2])*0.5,(gsy[c3]+gsy[c2])*0.5);
+        gr.addColorStop(0,qc.a);gr.addColorStop(1,qc.b);
+        g.fillStyle=gr;
+      }
+      /* nudge each corner a fraction of a pixel out from the quad centre: the
+         overlap swallows the antialiased seams that would otherwise print the
+         mesh, without a stroke that would carry one quad's colour into the
+         next across a high-contrast edge. Only where the quad is fully opaque
+         — on the fading rim, overlapping translucent quads would double their
+         alpha and quilt the mesh back into view. */
+      var x0=gsx[c0],y0=gsy[c0],x1=gsx[c1],y1=gsy[c1];
+      var x2=gsx[c2],y2=gsy[c2],x3=gsx[c3],y3=gsy[c3];
+      g.beginPath();
+      if(qc.op){
+        var qx=(x0+x1+x2+x3)*0.25,qy=(y0+y1+y2+y3)*0.25;
+        g.moveTo(qx+(x0-qx)*OVR,qy+(y0-qy)*OVR);
+        g.lineTo(qx+(x1-qx)*OVR,qy+(y1-qy)*OVR);
+        g.lineTo(qx+(x2-qx)*OVR,qy+(y2-qy)*OVR);
+        g.lineTo(qx+(x3-qx)*OVR,qy+(y3-qy)*OVR);
+      }else{
+        g.moveTo(x0,y0);g.lineTo(x1,y1);g.lineTo(x2,y2);g.lineTo(x3,y3);
+      }
+      g.closePath();g.fill();
+    }
+  }
+  /* warm crest light along the shelf break: only where a steep cell sits
+     directly downslope of a gentle one, so the highlight traces the convex
+     edge instead of hatching the whole scarp face */
+  g.lineWidth=1.1;
+  for(j2=0;j2<GZ;j2+=st){
+    for(i2=0;i2+2*st<GX;i2+=st){
+      idx=j2*GX+i2;
+      if(gw[idx].ef<0.5){continue;}
+      var dh=(gw[idx+st].d-gw[idx].d)/(gw[idx+st].x-gw[idx].x);
+      if(dh>=-0.9){continue;}
+      var dhE=(gw[idx+2*st].d-gw[idx+st].d)/(gw[idx+2*st].x-gw[idx+st].x);
+      if(dhE<-0.55){continue;}
+      var cs=Math.min(1,(-dh-0.9)/0.9);
+      g.strokeStyle='rgba(240,204,152,'+(0.10+cs*0.16).toFixed(3)+')';
+      g.beginPath();g.moveTo(gsx[idx],gsy[idx]);
+      g.lineTo(gsx[idx+st],gsy[idx+st]);g.stroke();
+    }
+  }
+  /* survey overlay: iso-depth contours traced straight off the mesh by
+     marching squares, so they follow the relief exactly instead of being
+     projected onto it. 25 m minor, 100 m index, index lines labelled. */
+  if(CONFIG.q.contours[qt]&&CLEV.length){
+    var minor=[],major=[],lbBest={},CL0=CLEV[0];
+    for(j2=0;j2+st<GZ;j2+=st){
+      for(i2=0;i2+st<GX;i2+=st){
+        idx=j2*GX+i2;
+        var p0=gw[idx],p1=gw[idx+st],p2=gw[idx+rowS+st],p3=gw[idx+rowS];
+        if(p0.ef<0.80||p1.ef<0.80||p2.ef<0.80||p3.ef<0.80){continue;}
+        MSI[0]=idx;MSI[1]=idx+st;MSI[2]=idx+rowS+st;MSI[3]=idx+rowS;
+        MSD[0]=p0.d;MSD[1]=p1.d;MSD[2]=p2.d;MSD[3]=p3.d;
+        var lo=MSD[0],hi=MSD[0];
+        for(k=1;k<4;k++){if(MSD[k]<lo){lo=MSD[k];}if(MSD[k]>hi){hi=MSD[k];}}
+        var li=Math.ceil((lo-CL0)/0.025);
+        if(li<0){li=0;}
+        for(;li<CLEV.length;li++){
+          var lev=CLEV[li];
+          if(lev>hi){break;}
+          var seg=MSEG[(MSD[0]>lev?1:0)|(MSD[1]>lev?2:0)
+            |(MSD[2]>lev?4:0)|(MSD[3]>lev?8:0)];
+          if(!seg.length){continue;}
+          var isIdx=Math.round(lev*1000)%100===0;
+          var arr=isIdx?major:minor;
+          for(k=0;k<seg.length;k+=2){
+            msPt(seg[k],lev,MSA);msPt(seg[k+1],lev,MSB);
+            arr.push(MSA[0],MSA[1],MSB[0],MSB[1]);
+            if(!isIdx){continue;}
+            /* label candidate: prefer the most horizontal run of the line */
+            var ldx=MSB[0]-MSA[0],ldy=MSB[1]-MSA[1];
+            var flatness=Math.abs(ldx)-Math.abs(ldy)*1.6;
+            var cur=lbBest[li];
+            if(!cur||flatness>cur.f){
+              lbBest[li]={f:flatness,x:(MSA[0]+MSB[0])*0.5,y:(MSA[1]+MSB[1])*0.5,
+                a:Math.atan2(ldy,ldx),m:Math.round(lev*1000)};
+            }
+          }
+        }
+      }
+    }
+    g.lineWidth=1;
+    g.strokeStyle='rgba(226,238,244,0.075)';
+    g.beginPath();
+    for(k=0;k<minor.length;k+=4){
+      g.moveTo(minor[k],minor[k+1]);g.lineTo(minor[k+2],minor[k+3]);
+    }
+    g.stroke();
+    g.lineWidth=1.2;
+    g.strokeStyle='rgba(232,242,247,0.19)';
+    g.beginPath();
+    for(k=0;k<major.length;k+=4){
+      g.moveTo(major[k],major[k+1]);g.lineTo(major[k+2],major[k+3]);
+    }
+    g.stroke();
+    /* sparse depth labels, spread out and only on a settled camera */
+    if(st===1){
+      var placed=[],keys=Object.keys(lbBest),n2b;
+      g.font='9px '+MONO;
+      g.textAlign='center';g.textBaseline='middle';
+      for(k=0;k<keys.length&&placed.length<6;k++){
+        var lb=lbBest[keys[k]];
+        if(lb.f<4){continue;}
+        var okp=true;
+        for(n2b=0;n2b<placed.length;n2b++){
+          if(Math.abs(placed[n2b][0]-lb.x)<74&&Math.abs(placed[n2b][1]-lb.y)<26){
+            okp=false;break;
+          }
+        }
+        if(!okp){continue;}
+        placed.push([lb.x,lb.y]);
+        g.save();
+        g.translate(lb.x,lb.y);
+        g.rotate(clamp(lb.a,-0.55,0.55));
+        g.fillStyle='rgba(18,22,26,0.42)';
+        g.fillText(lb.m+' m',0.6,1.4);
+        g.fillStyle='rgba(233,243,248,0.42)';
+        g.fillText(lb.m+' m',0,0);
+        g.restore();
+      }
+      g.textAlign='left';g.textBaseline='alphabetic';
+    }
+  }
+  /* boulders: a cast shadow away from the light, then a body lit on its east
+     face — enough to sit on the seabed rather than read as a dark smudge */
+  for(k=0;k<ROCKS.length;k++){
+    var rk=ROCKS[k];
+    var krx=rk.x*yawC-rk.z*yawS,krz=rk.x*yawS+rk.z*yawC;
+    var kx=tcCX+krx*SX,ky=tcTY+krz*SX*PT+rk.y*DH,rs=rk.s*SC;
+    g.fillStyle='rgba(12,16,21,'+(rk.sh*0.7).toFixed(2)+')';
+    g.beginPath();
+    g.ellipse(kx-rs*0.28,ky+rs*0.15,rs*1.0,rs*rk.asp*0.9,rk.rot,0,6.2832);g.fill();
+    var rg=g.createLinearGradient(kx-rs*0.9,ky,kx+rs*0.9,ky);
+    rg.addColorStop(0,'rgba(34,33,31,'+(0.50+rk.sh).toFixed(2)+')');
+    rg.addColorStop(1,'rgba(128,118,100,'+(0.34+rk.sh).toFixed(2)+')');
+    g.fillStyle=rg;
+    g.beginPath();
+    g.ellipse(kx,ky-rs*0.10,rs*0.86,rs*rk.asp,rk.rot,0,6.2832);g.fill();
+  }
+}
+function drawTerrain(){
+  var mx=Math.ceil(W*0.25)+8,my=Math.ceil(HV*0.2)+8;
+  var cw=Math.round((W+mx*2)*DPR),ch=Math.round((H+my*2)*DPR);
+  /* half density while the camera is in motion; full the moment it settles */
+  var moving=orbiting||Math.abs(camZoomT-camZoom)>0.0008
+    ||Math.abs(camYawT-camYaw)>0.0008||Math.abs(camPitchT-camPitch)>0.0008;
+  /* The overview spans a small fraction of the terrain tile. Reserve the
+     finest mesh for close inspection in Explore. */
+  var st=(qt>=2||moving||(homeScene&&!exploring))?2:1;
+  var key=cw+'|'+ch+'|'+yawS.toFixed(4)+'|'+yawC.toFixed(4)+'|'+PT.toFixed(4)
+    +'|'+S.toFixed(2)+'|'+SX.toFixed(2)+'|'+DH.toFixed(2)+'|'+qt+'|'+st;
+  if(key!==tcKey){
+    if(TC.width!==cw||TC.height!==ch){TC.width=cw;TC.height=ch;}
+    tcW=W+mx*2;tcH=H+my*2;
+    tcCX=mx+W*CXF;tcTY=my+TOPY+HV*0.23-(camZoom-1)*HV*0.16;
+    paintTerrain(st);
+    tcKey=key;
+  }
+  /* blit snapped to device pixels, so pan and shake never resample the tile */
+  ctx.drawImage(TC,Math.round((CX-tcCX)*DPR)/DPR,
+    Math.round((TY-tcTY)*DPR)/DPR,tcW,tcH);
+  /* water column: teal wash + depth fog over the deep basin */
+  proj(-0.65,0.75,0,A);
+  var amb=ctx.createRadialGradient(A.x,A.y,0,A.x,A.y,W*0.34);
+  amb.addColorStop(0,'rgba(26,95,120,0.08)');amb.addColorStop(1,'rgba(26,95,120,0)');
+  ctx.fillStyle=amb;ctx.fillRect(0,0,W,H);
+  /* eased back from 0.60: at full strength the fog buried the basin floor the
+     charted mines sit on, taking the sediment colour with it. Not lower than
+     this, or the water column stops separating the basin from the shelf. */
+  var fog=ctx.createLinearGradient(0,H*0.42,0,H);
+  fog.addColorStop(0,'rgba(5,15,24,0)');fog.addColorStop(1,'rgba(5,15,24,0.47)');
+  ctx.fillStyle=fog;ctx.fillRect(0,H*0.42,W,H*0.58);
+}
+function drawFault(){
+  /* physical crack: two en-echelon strands, gaps, scarp ticks */
+  var k,strand;
+  for(strand=0;strand<2;strand++){
+    var off=strand*0.045-0.01;
+    ctx.strokeStyle=strand===0?'rgba(10,10,12,0.5)':'rgba(12,14,16,0.32)';
+    ctx.lineWidth=strand===0?2:1.2;
+    ctx.beginPath();
+    var pen=false;
+    for(k=0;k<FAULTPTS.length;k++){
+      var fp=FAULTPTS[k];
+      if(fp.gap&&strand===0){pen=false;continue;}
+      proj(fp.x+off+noise(fp.z*6+strand*9,5.5)*0.012,fp.y,fp.z,A);
+      if(!pen){ctx.moveTo(A.x,A.y);pen=true;}else{ctx.lineTo(A.x,A.y);}
+    }
+    ctx.stroke();
+  }
+  for(k=2;k<FAULTPTS.length-2;k+=4){
+    var f2=FAULTPTS[k];
+    if(!f2.core){continue;}
+    proj(f2.x,f2.y,f2.z,A);proj(f2.x-0.035,f2.y+0.012,f2.z,B);
+    ctx.strokeStyle='rgba(232,205,160,0.10)';ctx.lineWidth=1;
+    ctx.beginPath();ctx.moveTo(A.x,A.y);ctx.lineTo(B.x,B.y);ctx.stroke();
+  }
+  /* digital overlay: analysis band + label, seismic layer only,
+     restricted to the surveyed core of the trace */
+  if(!layers.seismic){return;}
+  ctx.globalAlpha=emA('seismic');
+  ctx.strokeStyle='rgba('+CONFIG.col.sei+',0.30)';
+  ctx.lineWidth=1;
+  ctx.setLineDash([3,6]);
+  ctx.beginPath();
+  var pen2=false;
+  for(k=0;k<FAULTPTS.length;k++){
+    if(!FAULTPTS[k].core){pen2=false;continue;}
+    proj(FAULTPTS[k].x,FAULTPTS[k].y-0.006,FAULTPTS[k].z,A);
+    if(!pen2){ctx.moveTo(A.x,A.y);pen2=true;}else{ctx.lineTo(A.x,A.y);}
+  }
+  ctx.stroke();
+  ctx.setLineDash([]);
+  proj(FAULTPTS[10].x,FAULTPTS[10].y-0.02,FAULTPTS[10].z,A);
+  ctx.font='600 9px '+MONO;
+  ctx.fillStyle='rgba(255,178,126,0.6)';
+  ctx.textAlign='left';ctx.textBaseline='middle';
+  ctx.fillText('FZ-1 · active fault',A.x+8,A.y);
+  ctx.globalAlpha=1;
+}
+function drawZones(){
+  var k;
+  /* physical vegetation always drawn; digital outline only with habitat layer */
+  for(k=0;k<CORALS.length;k++){
+    var c=CORALS[k];
+    proj(c.x,c.y,c.z,A);
+    var s2=c.s*SC,b;
+    ctx.lineWidth=1.1;
+    for(b=0;b<3;b++){
+      var ba=-0.5+b*0.5+(c.v-0.5)*0.6;
+      ctx.strokeStyle=c.v>0.5?'rgba(196,142,132,0.42)':'rgba(205,170,120,0.40)';
+      ctx.beginPath();ctx.moveTo(A.x,A.y);
+      ctx.quadraticCurveTo(A.x+ba*s2*0.7,A.y-s2*0.7,A.x+ba*s2,A.y-s2*1.25);
+      ctx.stroke();
+    }
+    ctx.fillStyle='rgba(226,186,170,0.30)';
+    ctx.beginPath();ctx.arc(A.x,A.y-s2*1.2,0.9*SC,0,6.2832);ctx.fill();
+  }
+  for(k=0;k<BLADES.length;k++){
+    var g2=BLADES[k];
+    proj(g2.x,g2.y,g2.z,A);
+    var sway=REDUCED?0:Math.sin(t*0.8+g2.ph)*2.2;
+    ctx.strokeStyle='rgba(96,148,96,0.45)';
+    ctx.lineWidth=1;
+    ctx.beginPath();ctx.moveTo(A.x,A.y);
+    ctx.quadraticCurveTo(A.x+sway*0.5,A.y-g2.h*SC*0.6,A.x+sway,A.y-g2.h*SC);
+    ctx.stroke();
+  }
+  if(!layers.habitat){return;}
+  ctx.globalAlpha=emA('habitat');
+  var zs=[ZCORAL,ZGRASS],zi;
+  for(zi=0;zi<zs.length;zi++){
+    var zn=zs[zi];
+    ctx.beginPath();
+    for(k=0;k<zn.pts.length;k++){
+      var p=zn.pts[k];
+      proj(p.x,depthAt(p.x,p.z)-0.006,p.z,A);
+      if(k===0){ctx.moveTo(A.x,A.y);}else{ctx.lineTo(A.x,A.y);}
+    }
+    ctx.closePath();
+    ctx.fillStyle='rgba('+CONFIG.col.hab+',0.045)';
+    ctx.fill();
+    ctx.strokeStyle='rgba('+CONFIG.col.hab+',0.30)';
+    ctx.lineWidth=1;ctx.setLineDash([2,5]);ctx.stroke();ctx.setLineDash([]);
+    proj(zn.cx,depthAt(zn.cx,zn.cz)-0.05,zn.cz,A);
+    ctx.font='9px '+MONO;
+    ctx.fillStyle='rgba(127,227,192,0.6)';
+    ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.fillText(zn.name,A.x,A.y);
+  }
+  ctx.globalAlpha=1;
+}
+function drawLinks(){
+  var edges=treeEdges(),k;
+  for(k=0;k<edges.length;k++){
+    var a=edges[k][0],b=edges[k][1];
+    proj(a.x,a.y,a.z,A);var ax=A.x,ay=A.y;
+    proj(b.x,b.y,b.z,A);
+    var deg=stDeg[segKey(a,b)];
+    if(deg&&layers.network){
+      ctx.strokeStyle='rgba('+CONFIG.col.threat+',0.55)';
+      ctx.lineWidth=1.6;ctx.setLineDash([4,4]);
+      ctx.beginPath();ctx.moveTo(ax,ay);ctx.lineTo(A.x,A.y);ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.strokeStyle='rgba('+CONFIG.col.threat+',0.14)';
+      ctx.lineWidth=4;
+      ctx.beginPath();ctx.moveTo(ax,ay);ctx.lineTo(A.x,A.y);ctx.stroke();
+    }else{
+      var lk=(stOff[a.id]?0.03:0.09)*Math.min(nodeOn(a),nodeOn(b));
+      if(lk>0.004){
+        ctx.strokeStyle='rgba(150,200,215,'+lk.toFixed(3)+')';
+        ctx.lineWidth=1;
+        ctx.beginPath();ctx.moveTo(ax,ay);ctx.lineTo(A.x,A.y);ctx.stroke();
+      }
+    }
+  }
+  /* fault array chain polyline */
+  ctx.strokeStyle='rgba(180,225,240,0.13)';
+  ctx.beginPath();
+  for(k=0;k<chain.length;k++){proj(chain[k].x,chain[k].y,chain[k].z,A);if(k===0){ctx.moveTo(A.x,A.y);}else{ctx.lineTo(A.x,A.y);}}
+  ctx.stroke();
+}
+function pathStroke(pts){
+  var k;
+  ctx.beginPath();
+  for(k=0;k<pts.length;k++){proj(pts[k].x,pts[k].y,pts[k].z,A);if(k===0){ctx.moveTo(A.x,A.y);}else{ctx.lineTo(A.x,A.y);}}
+  ctx.stroke();
+}
+function drawPath(pts,em,backup){
+  var col=CONFIG.col.net,k;
+  ctx.setLineDash(backup?[5,7]:[]);
+  ctx.lineWidth=4.5;
+  ctx.strokeStyle='rgba('+col+','+(0.03+em*0.08).toFixed(3)+')';
+  pathStroke(pts);
+  ctx.lineWidth=backup?1.2:1.6;
+  ctx.strokeStyle='rgba('+col+','+(0.14+em*0.40).toFixed(3)+')';
+  pathStroke(pts);
+  ctx.setLineDash([]);
+  /* degraded segments overdraw in red, segment-precise */
+  for(k=0;k<pts.length-1;k++){
+    if(!stDeg[segKey(pts[k],pts[k+1])]){continue;}
+    proj(pts[k].x,pts[k].y,pts[k].z,A);var ax=A.x,ay=A.y;
+    proj(pts[k+1].x,pts[k+1].y,pts[k+1].z,A);
+    ctx.strokeStyle='rgba('+CONFIG.col.threat+',0.70)';
+    ctx.lineWidth=1.8;ctx.setLineDash([4,4]);
+    ctx.beginPath();ctx.moveTo(ax,ay);ctx.lineTo(A.x,A.y);ctx.stroke();
+    ctx.setLineDash([]);
+  }
+}
+function drawPaths(){
+  var h1=pathHealthy(path1),h2=pathHealthy(path2);
+  var ph=simT%14,on1;
+  if(h1&&h2){on1=1-ss(0.9,ph-6.6);on1=Math.max(on1,ss(0.9,ph-13.6));}
+  else{on1=h1?1:0.15;}
+  drawPath(path1,on1,false);
+  drawPath(path2,1-on1,true);
+}
+function drawMines(){
+  var k;
+  for(k=0;k<MINES.length;k++){
+    var m=MINES[k];
+    proj(m.x,m.y,m.z,A);
+    var r=8.5*SC;
+    /* seat shadow: physical contact with the bed */
+    ctx.fillStyle='rgba(5,8,12,0.45)';
+    ctx.beginPath();ctx.ellipse(A.x,A.y+r*0.55,r*1.35,r*0.45,0,0,6.2832);ctx.fill();
+    /* threat rings, phase-offset, security layer only */
+    if(layers.security){
+      ctx.globalAlpha=emA('security');
+      if(REDUCED){
+        groundEllipse(m,CONFIG.r.mine,'rgba('+CONFIG.col.threat+',0.20)',1.2,[4,5]);
+      }else{
+        var q=((simT/CONFIG.tm.minePulse)+m.ph)%1;
+        var rr=CONFIG.r.mine*q;
+        groundEllipse(m,rr,'rgba('+CONFIG.col.threat+','+(0.34*(1-q)).toFixed(3)+')',1.4,null,
+          'rgba('+CONFIG.col.threat+','+(0.05*(1-q)).toFixed(3)+')');
+        var q2=(q+0.5)%1;
+        groundEllipse(m,CONFIG.r.mine*q2,'rgba('+CONFIG.col.threat+','+(0.22*(1-q2)).toFixed(3)+')',1);
+      }
+      ctx.globalAlpha=1;
+    }
+    /* hull: shaded steel sphere with horns and a base skirt */
+    var sg=ctx.createRadialGradient(A.x-r*0.4,A.y-r*0.5,r*0.15,A.x,A.y,r*1.15);
+    sg.addColorStop(0,'#3D4A58');sg.addColorStop(0.55,'#232B36');sg.addColorStop(1,'#0C1117');
+    var sp;
+    ctx.strokeStyle='rgba(150,175,190,0.5)';ctx.lineWidth=1.6;
+    for(sp=0;sp<5;sp++){
+      var sa=-2.6+sp*1.3/2;
+      ctx.beginPath();
+      ctx.moveTo(A.x+Math.cos(sa)*r*0.9,A.y+Math.sin(sa)*r*0.9);
+      ctx.lineTo(A.x+Math.cos(sa)*r*1.35,A.y+Math.sin(sa)*r*1.35);
+      ctx.stroke();
+    }
+    ctx.fillStyle=sg;
+    ctx.beginPath();ctx.arc(A.x,A.y,r,0,6.2832);ctx.fill();
+    ctx.strokeStyle='rgba(170,195,210,0.30)';ctx.lineWidth=1;
+    ctx.beginPath();ctx.arc(A.x,A.y,r,0,6.2832);ctx.stroke();
+    /* base skirt into the sediment */
+    ctx.fillStyle='rgba(14,18,24,0.9)';
+    ctx.beginPath();ctx.ellipse(A.x,A.y+r*0.72,r*0.85,r*0.3,0,0,3.1416);ctx.fill();
+    /* bolted band */
+    ctx.strokeStyle='rgba(120,140,155,0.35)';ctx.lineWidth=1;
+    ctx.beginPath();ctx.ellipse(A.x,A.y,r*0.96,r*0.4,0,3.3,6.1);ctx.stroke();
+    var mb=REDUCED?0.8:Math.max(0,Math.sin(simT*1.6+m.ph));
+    if(layers.security){
+      ctx.fillStyle='rgba('+CONFIG.col.threat+','+(0.3+mb*0.6).toFixed(2)+')';
+      ctx.beginPath();ctx.arc(A.x,A.y-r*0.15,1.6*SC,0,6.2832);ctx.fill();
+    }
+    pick(A.x,A.y,r+6,{kind:'mine',ref:m,id:m.id});
+  }
+}
+function badgeCol(cat){
+  return cat==='security'?CONFIG.col.threat:cat==='network'?CONFIG.col.amber:
+    cat==='seismic'?CONFIG.col.sei:CONFIG.col.hab;
+}
+function drawSensors(){
+  var k;
+  for(k=0;k<allNodes.length;k++){
+    var n=allNodes[k],st=stSensor[n.id]||{primary:'normal',badges:[]};
+    proj(n.x,n.y,n.z,A);
+    /* awakening: nodes render muted until the sync pulse reaches them */
+    var on=nodeOn(n);
+    if(on<0.999){
+      var s0=SC*(0.72+0.28*(on*on*(3-2*on)));
+      ctx.globalAlpha=0.45+0.55*on;
+      ctx.strokeStyle='rgba(120,130,140,0.4)';
+      ctx.lineWidth=1;
+      ctx.beginPath();
+      ctx.moveTo(A.x-3.4*s0,A.y+3*s0);ctx.lineTo(A.x,A.y-1.5*s0);
+      ctx.lineTo(A.x+3.4*s0,A.y+3*s0);
+      ctx.moveTo(A.x,A.y-1.5*s0);ctx.lineTo(A.x,A.y+3*s0);
+      ctx.stroke();
+      ctx.fillStyle='#5A646E';
+      ctx.beginPath();ctx.arc(A.x,A.y-2.2*s0,2.2*s0,0,6.2832);ctx.fill();
+      ctx.globalAlpha=1;
+      if(on>0){
+        ctx.strokeStyle='rgba('+CONFIG.col.net+','+(0.5*(1-on)).toFixed(3)+')';
+        ctx.lineWidth=1.2;
+        ctx.beginPath();ctx.ellipse(A.x,A.y-1.2*s0,(4+10*on)*s0,(4+10*on)*s0*0.55,0,0,6.2832);ctx.stroke();
+      }
+      pick(A.x,A.y-1.5*s0,10*s0,{kind:'sensor',ref:n,id:n.id});
+      continue;
+    }
+    var off=st.primary==='offline';
+    var halo=0.5+0.5*Math.sin(t*1.4+k*1.3);
+    /* physical instrument: tripod frame + housing */
+    var s2=SC;
+    ctx.strokeStyle=off?'rgba(120,130,140,0.35)':'rgba(140,170,185,0.45)';
+    ctx.lineWidth=1;
+    ctx.beginPath();
+    ctx.moveTo(A.x-3.4*s2,A.y+3*s2);ctx.lineTo(A.x,A.y-1.5*s2);
+    ctx.lineTo(A.x+3.4*s2,A.y+3*s2);
+    ctx.moveTo(A.x,A.y-1.5*s2);ctx.lineTo(A.x,A.y+3*s2);
+    ctx.stroke();
+    if(n.kind==='demand'){
+      ctx.fillStyle=off?'#5A646E':'#DFF6FF';
+      ctx.save();ctx.translate(A.x,A.y-2.2*s2);ctx.rotate(0.7854);
+      ctx.fillRect(-2.4*s2,-2.4*s2,4.8*s2,4.8*s2);ctx.restore();
+    }else if(n.kind==='habitat'){
+      ctx.fillStyle=off?'#5A646E':'#8CE8C6';
+      ctx.beginPath();ctx.arc(A.x,A.y-2.2*s2,2.4*s2,0,6.2832);ctx.fill();
+      ctx.fillStyle='rgba(6,30,24,0.8)';
+      ctx.beginPath();ctx.arc(A.x,A.y-2.2*s2,1.05*s2,0,6.2832);ctx.fill();
+    }else{
+      ctx.fillStyle=off?'#5A646E':'#9BD8E8';
+      ctx.beginPath();ctx.arc(A.x,A.y-2.2*s2,2.2*s2,0,6.2832);ctx.fill();
+    }
+    /* digital status ring (primary condition) */
+    var ringCol=null,pulse=false,dash=null;
+    if(off){ringCol=CONFIG.col.off;dash=[2,3];}
+    else if(st.primary==='threat-crit'&&layers.security){ringCol=CONFIG.col.threat;pulse=true;}
+    else if(st.primary==='threat'&&layers.security){ringCol=CONFIG.col.threat;}
+    else if(st.primary==='degraded'&&layers.network){ringCol=CONFIG.col.threat;dash=[3,3];}
+    else if(st.primary==='seismic'&&layers.seismic){ringCol=CONFIG.col.sei;}
+    else if(st.primary==='eco'&&layers.habitat){ringCol=CONFIG.col.amber;}
+    else if(st.primary==='obs'&&layers.habitat){ringCol=CONFIG.col.hab;}
+    if(ringCol){
+      var pr=(8+(pulse&&!REDUCED?2.2*Math.max(0,Math.sin(t*3.2)):0))*s2;
+      ctx.strokeStyle='rgba('+ringCol+',0.85)';
+      ctx.lineWidth=1.6;
+      if(dash){ctx.setLineDash(dash);}
+      ctx.beginPath();ctx.ellipse(A.x,A.y-1.2*s2,pr,pr*0.55,0,0,6.2832);ctx.stroke();
+      ctx.setLineDash([]);
+    }else{
+      ctx.fillStyle='rgba(130,200,220,'+(0.07+0.06*halo).toFixed(3)+')';
+      ctx.beginPath();ctx.arc(A.x,A.y-2*s2,6.5*s2,0,6.2832);ctx.fill();
+    }
+    /* secondary condition badges, small and offset NE; the category already
+       shown by the primary ring is not repeated as a badge */
+    var priCat=st.primary.indexOf('threat')===0?'security':
+      st.primary==='degraded'?'network':st.primary==='seismic'?'seismic':
+      (st.primary==='eco'||st.primary==='obs')?'habitat':'';
+    var b2,bn=0;
+    for(b2=0;b2<st.badges.length&&bn<3;b2++){
+      var cat=st.badges[b2];
+      if(cat===priCat){continue;}
+      if(cat==='security'&&!layers.security){continue;}
+      if(cat==='habitat'&&!layers.habitat){continue;}
+      if(cat==='seismic'&&!layers.seismic){continue;}
+      if(cat==='network'&&!layers.network){continue;}
+      ctx.fillStyle='rgba('+badgeCol(cat)+',0.95)';
+      ctx.beginPath();ctx.arc(A.x+7*s2+bn*5.5*s2,A.y-8.5*s2,2*s2,0,6.2832);ctx.fill();
+      bn++;
+    }
+    pick(A.x,A.y-1.5*s2,10*s2,{kind:'sensor',ref:n,id:n.id});
+  }
+}
+function drawVehicleHull(sx,sy,ang,len,vc,statusCol,flipRef){
+  /* orientation guard: nose follows motion; hull never renders inverted */
+  var c=Math.cos(ang);
+  if(Math.abs(c)>0.18){flipRef.f=c<0?-1:1;}
+  ctx.save();ctx.translate(sx,sy);ctx.rotate(ang);ctx.scale(1,flipRef.f);
+  var hg=ctx.createLinearGradient(0,-len*0.16,0,len*0.16);
+  hg.addColorStop(0,vc.top);hg.addColorStop(0.55,vc.mid);hg.addColorStop(1,vc.bot);
+  ctx.fillStyle=hg;
+  ctx.beginPath();ctx.ellipse(0,0,len*0.5,len*0.115,0,0,6.2832);ctx.fill();
+  /* sail */
+  if(vc.sail){
+    ctx.beginPath();
+    ctx.moveTo(-len*0.04,-len*0.10);ctx.lineTo(len*0.16,-len*0.10);
+    ctx.lineTo(len*0.12,-len*0.235);ctx.lineTo(len*0.01,-len*0.235);
+    ctx.closePath();ctx.fill();
+  }
+  /* stern planes + screw */
+  ctx.beginPath();
+  ctx.moveTo(-len*0.5,0);ctx.lineTo(-len*0.60,-len*0.115);
+  ctx.lineTo(-len*0.56,0);ctx.lineTo(-len*0.60,len*0.115);
+  ctx.closePath();ctx.fill();
+  ctx.strokeStyle='rgba(150,180,200,0.30)';ctx.lineWidth=1;
+  ctx.beginPath();ctx.ellipse(0,0,len*0.5,len*0.115,0,3.4,5.9);ctx.stroke();
+  if(statusCol){
+    ctx.fillStyle=statusCol;
+    ctx.beginPath();ctx.arc(len*0.07,-len*(vc.sail?0.26:0.16),1.4*SC,0,6.2832);ctx.fill();
+  }
+  ctx.restore();
+}
+var subFlip={f:1},auvFlip={f:1};
+function drawVehicles(){
+  /* AUV-07: authorized survey vehicle */
+  var a=auvNow;
+  if(a){
+    proj(a.x,a.y,a.z,A);var ax=A.x,ay=A.y;
+    proj(a.x+a.vx*0.4+1e-4,a.y,a.z+a.vz*0.4,B);
+    var ang=Math.atan2(B.y-ay,B.x-ax);
+    drawVehicleHull(ax,ay,ang,26*SC,
+      {top:'#3A5A62',mid:'#26424C',bot:'#122129',sail:false},
+      layers.security?'rgba(120,220,190,0.9)':null,auvFlip);
+    ctx.font='600 9px '+MONO;
+    ctx.fillStyle='rgba(150,220,205,0.55)';
+    ctx.textAlign='left';ctx.textBaseline='middle';
+    ctx.fillText('AUV-07',ax+18*SC,ay-9*SC);
+    pick(ax,ay,15*SC,{kind:'vehicle',ref:a,id:'AUV-07'});
+  }
+  /* S-01: tracked contact */
+  var s=subNow;
+  if(s){
+    proj(s.x,s.y,s.z,A);var sx=A.x,sy=A.y;
+    proj(s.x+s.vx*0.4+1e-4,s.y,s.z+s.vz*0.4,B);
+    var ang2=Math.atan2(B.y-sy,B.x-sx);
+    ctx.globalAlpha=s.fade;
+    /* position uncertainty area precedes the icon: no false precision */
+    if(layers.security){
+      ctx.globalAlpha=s.fade*emA('security');
+      var ur=(0.05+(1-s.conf)*0.16);
+      groundEllipse(s,ur,'rgba('+CONFIG.col.threat+',0.28)',1,[3,4],
+        'rgba('+CONFIG.col.threat+',0.06)');
+      ctx.globalAlpha=s.fade;
+    }
+    var statusCol=s.cls==='Suspicious'?'rgba(233,86,70,'+(REDUCED?0.9:0.3+0.7*Math.max(0,Math.sin(t*2.2))).toFixed(2)+')':
+      'rgba(240,178,70,'+(REDUCED?0.9:0.3+0.7*Math.max(0,Math.sin(t*2.2))).toFixed(2)+')';
+    drawVehicleHull(sx,sy,ang2,52*SC,
+      {top:'#2C3947',mid:'#1A242F',bot:'#0B1117',sail:true},
+      layers.security?statusCol:null,subFlip);
+    ctx.font='600 9px '+MONO;
+    ctx.fillStyle=s.cls==='Suspicious'?'rgba(240,160,145,0.75)':'rgba(240,205,150,0.75)';
+    ctx.textAlign='left';ctx.textBaseline='middle';
+    ctx.fillText('S-01 · '+s.cls.toUpperCase(),sx+30*SC,sy-12*SC);
+    ctx.globalAlpha=1;
+    pick(sx,sy,20*SC,{kind:'vehicle',ref:s,id:'S-01'});
+  }
+}
+function drawCreatures(){
+  var w=whaleNow;
+  if(w){
+    proj(w.x,w.y,w.z,A);var wx2=A.x,wy2=A.y;
+    proj(w.x+0.06,w.y,w.z-0.13,B);
+    var ang=Math.atan2(B.y-wy2,B.x-wx2);
+    var und=REDUCED?0:Math.sin(t*1.1)*0.06;
+    ctx.save();ctx.translate(wx2,wy2);ctx.rotate(ang+und*0.5);
+    ctx.globalAlpha=w.fade*0.9;
+    var bl=30*SC;
+    ctx.fillStyle='#17242E';
+    ctx.beginPath();
+    ctx.moveTo(bl*0.5,0);
+    ctx.quadraticCurveTo(bl*0.1,-bl*0.16,-bl*0.32,-bl*0.05);
+    ctx.quadraticCurveTo(-bl*0.5,0+und*bl*0.3,-bl*0.62,-bl*0.14+und*bl);
+    ctx.lineTo(-bl*0.56,0+und*bl);
+    ctx.lineTo(-bl*0.62,bl*0.14+und*bl);
+    ctx.quadraticCurveTo(-bl*0.5,0+und*bl*0.3,-bl*0.32,bl*0.06);
+    ctx.quadraticCurveTo(bl*0.1,bl*0.17,bl*0.5,0);
+    ctx.closePath();ctx.fill();
+    ctx.fillStyle='rgba(200,220,228,0.14)';
+    ctx.beginPath();ctx.ellipse(bl*0.12,bl*0.06,bl*0.3,bl*0.07,0,0,6.2832);ctx.fill();
+    ctx.restore();ctx.globalAlpha=1;
+    if(layers.habitat){
+      ctx.font='9px '+MONO;
+      ctx.fillStyle='rgba(127,227,192,'+(0.55*w.fade).toFixed(2)+')';
+      ctx.textAlign='left';ctx.textBaseline='middle';
+      ctx.fillText('W-1 · cetacean (obs)',wx2+22*SC,wy2-10*SC);
+    }
+    pick(wx2,wy2,18*SC,{kind:'whale',ref:w,id:'W-1'});
+  }
+  var sc2=schoolNow,NF=CONFIG.q.fish[qt],k;
+  if(sc2){
+    var vang=Math.atan2(sc2.vz,sc2.vx+1e-6);
+    for(k=0;k<NF;k++){
+      var fo=hsh(k,81)*6.2832,fr=Math.sqrt(hsh(k,83))*0.055;
+      var jx=Math.cos(fo)*fr+noise(simT*0.3+k,7.7)*0.012;
+      var jz=Math.sin(fo)*fr*0.7+noise(simT*0.3+k,9.1)*0.012;
+      var jy=(hsh(k,87)-0.5)*0.035;
+      var fx=sc2.x+jx,fz=sc2.z+jz,fy=clamp(sc2.y+jy,0.06,depthAt(fx,fz)-0.03);
+      proj(fx,fy,fz,A);
+      proj(fx+sc2.vx*0.3+1e-4,fy,fz+sc2.vz*0.3,B);
+      var fa=Math.atan2(B.y-A.y,B.x-A.x);
+      ctx.strokeStyle='rgba(178,212,220,'+(0.30+hsh(k,89)*0.25).toFixed(2)+')';
+      ctx.lineWidth=1.3;
+      ctx.beginPath();
+      ctx.moveTo(A.x-Math.cos(fa)*2.4*SC,A.y-Math.sin(fa)*2.4*SC);
+      ctx.lineTo(A.x+Math.cos(fa)*2.4*SC,A.y+Math.sin(fa)*2.4*SC);
+      ctx.stroke();
+    }
+    proj(sc2.x,sc2.y,sc2.z,A);
+    pick(A.x,A.y,16*SC,{kind:'school',ref:sc2,id:'FS-1'});
+  }
+}
+var PARTS=(function(){
+  var out=[],k;
+  for(k=0;k<85;k++){
+    var px=-1.2+hsh(k,3)*2.4,pz=-1.05+hsh(k,7)*2.1;
+    out.push({x:px,z:pz,y:hsh(k,11)*Math.max(0.08,depthAt(px,pz)-0.06),
+      s:0.6+hsh(k,13)*1.5,ph:hsh(k,17)*6.28,sp:0.008+hsh(k,19)*0.014});
+  }
+  return out;
+})();
+function drawParticles(){
+  var NP=CONFIG.q.parts[qt],k;
+  for(k=0;k<NP;k++){
+    var pt=PARTS[k];
+    var py=pt.y-((REDUCED?0:t)*pt.sp)%1;
+    var maxY=Math.max(0.08,depthAt(pt.x,pt.z)-0.06);
+    py=py-Math.floor(py/maxY)*maxY;if(py<0){py+=maxY;}
+    var wob=Math.sin(t*0.5+pt.ph)*0.02;
+    proj(pt.x+wob,py,pt.z,A);
+    var pa=0.05+0.16*hsh(k,23)+0.05*Math.sin(t*0.8+pt.ph);
+    ctx.fillStyle='rgba(175,220,232,'+Math.max(0,pa).toFixed(3)+')';
+    ctx.beginPath();ctx.arc(A.x,A.y,pt.s,0,6.2832);ctx.fill();
+  }
+}
+function drawPackets(){
+  var k;
+  for(k=0;k<packets.length;k++){
+    var p=packets[k];
+    if(p.alarm&&!layers.security){continue;}
+    if(!p.alarm&&!layers.network&&p.col!==CONFIG.col.sei){continue;}
+    if(p.col===CONFIG.col.sei&&!layers.seismic){continue;}
+    var a2=p.pts[p.seg],b2=p.pts[p.seg+1];
+    if(!b2){continue;}
+    ctx.globalAlpha=emA(p.alarm?'security':(p.col===CONFIG.col.sei?'seismic':'network'));
+    var ue=p.u*p.u*(3-2*p.u);
+    var wx=a2.x+(b2.x-a2.x)*ue,wy=a2.y+(b2.y-a2.y)*ue,wz=a2.z+(b2.z-a2.z)*ue;
+    proj(wx,wy,wz,A);
+    var ut=Math.max(0,ue-0.14);
+    proj(a2.x+(b2.x-a2.x)*ut,a2.y+(b2.y-a2.y)*ut,a2.z+(b2.z-a2.z)*ut,B);
+    var al=p.dim?0.35:0.9;
+    var tg=ctx.createLinearGradient(B.x,B.y,A.x,A.y);
+    tg.addColorStop(0,'rgba('+p.col+',0)');
+    tg.addColorStop(1,'rgba('+p.col+','+(al*0.6).toFixed(2)+')');
+    ctx.strokeStyle=tg;ctx.lineWidth=2;
+    ctx.beginPath();ctx.moveTo(B.x,B.y);ctx.lineTo(A.x,A.y);ctx.stroke();
+    var gl=ctx.createRadialGradient(A.x,A.y,0,A.x,A.y,8);
+    gl.addColorStop(0,'rgba('+p.col+','+(al*0.55).toFixed(2)+')');
+    gl.addColorStop(1,'rgba('+p.col+',0)');
+    ctx.fillStyle=gl;ctx.beginPath();ctx.arc(A.x,A.y,8,0,6.2832);ctx.fill();
+    ctx.fillStyle='rgba('+p.col+','+al.toFixed(2)+')';
+    ctx.beginPath();ctx.arc(A.x,A.y,2.2,0,6.2832);ctx.fill();
+  }
+  ctx.globalAlpha=1;
+}
+function drawRings(){
+  var k;
+  for(k=0;k<rings.length;k++){
+    var rg2=rings[k],age=simT-rg2.t0;
+    if(age<0||age>rg2.life){continue;}
+    if(rg2.col===CONFIG.col.threat&&!layers.security){continue;}
+    if(rg2.col===CONFIG.col.sei&&!layers.seismic){continue;}
+    var q=age/rg2.life;
+    var rr=(0.006+rg2.r1*q)*SX;
+    var ra=(rg2.wide?0.20:0.28)*(1-q);
+    if(ra<=0){continue;}
+    proj(rg2.x,rg2.y,rg2.z,A);
+    ctx.globalAlpha=emA(rg2.col===CONFIG.col.threat?'security':
+      rg2.col===CONFIG.col.sei?'seismic':'network');
+    ctx.strokeStyle='rgba('+(rg2.col||CONFIG.col.netDim)+','+ra.toFixed(3)+')';
+    ctx.lineWidth=1.1;
+    ctx.beginPath();ctx.ellipse(A.x,A.y,rr,rr*PT,0,0,6.2832);ctx.stroke();
+  }
+  ctx.globalAlpha=1;
+}
+/* single restrained sync pulse from the gateway at the start of awakening */
+function drawAwaken(){
+  if(awPhase!=='run'){return;}
+  var age=t-awT0;
+  if(age>AW.pulse+0.3){return;}
+  var q=clamp(age/AW.pulse,0,1),e=1-Math.pow(1-q,4);
+  proj(BS.x,0,BS.z,A);
+  ctx.strokeStyle='rgba('+CONFIG.col.net+','+(0.5*(1-e)).toFixed(3)+')';
+  ctx.lineWidth=1.6;
+  ctx.beginPath();ctx.ellipse(A.x,A.y,e*0.24*SX,e*0.24*SX*PT,0,0,6.2832);ctx.stroke();
+  ctx.strokeStyle='rgba('+CONFIG.col.net+','+(0.28*(1-e)).toFixed(3)+')';
+  ctx.beginPath();ctx.ellipse(A.x,A.y,e*0.15*SX,e*0.15*SX*PT,0,0,6.2832);ctx.stroke();
+}
+function drawSeismicWave(){
+  if(!layers.seismic){return;}
+  var k;
+  for(k=0;k<stAct.length;k++){
+    var ev=stAct[k];
+    if(ev.type!=='microquake'){continue;}
+    var age=simT-ev.timestamp;
+    var R=age*CONFIG.v.quakeWave;
+    if(R<CONFIG.r.quakeMax){
+      /* analysis wavefront: translucent double ring, not a solid object */
+      groundEllipse(ev.position,R,'rgba('+CONFIG.col.sei+',0.32)',1.6);
+      groundEllipse(ev.position,Math.max(0,R-0.05),'rgba('+CONFIG.col.seiAlt+',0.22)',1.2);
+      groundEllipse(ev.position,R,null,0,null,'rgba('+CONFIG.col.sei+',0.020)');
+    }
+    /* epicentre marker */
+    proj(ev.position.x,ev.position.y,ev.position.z,A);
+    ctx.strokeStyle='rgba('+CONFIG.col.sei+',0.8)';
+    ctx.lineWidth=1.4;
+    ctx.beginPath();
+    ctx.moveTo(A.x-5*SC,A.y);ctx.lineTo(A.x+5*SC,A.y);
+    ctx.moveTo(A.x,A.y-4*SC);ctx.lineTo(A.x,A.y+4*SC);
+    ctx.stroke();
+    ctx.font='600 9px '+MONO;
+    ctx.fillStyle='rgba(255,178,126,0.85)';
+    ctx.textAlign='left';ctx.textBaseline='middle';
+    ctx.fillText('M '+ev.metadata.mag.toFixed(1),A.x+8*SC,A.y-6*SC);
+    pick(A.x,A.y,12*SC,{kind:'event',ref:ev,id:ev.id});
+  }
+}
+function drawJam(){
+  if(!layers.security){return;}
+  var k;
+  for(k=0;k<stAct.length;k++){
+    var ev=stAct[k];
+    if(ev.type!=='jamming'){continue;}
+    var p=ev.position;
+    groundEllipse(p,ev.radius,'rgba('+CONFIG.col.threat+',0.35)',1.2,[2,4],
+      'rgba('+CONFIG.col.threat+',0.05)');
+    proj(p.x,p.y,p.z,A);
+    /* interference arcs */
+    var a2;
+    ctx.strokeStyle='rgba('+CONFIG.col.threat+',0.5)';ctx.lineWidth=1.2;
+    for(a2=0;a2<3;a2++){
+      var rr=(4+a2*4.5+(REDUCED?0:(t*6)%4.5))*SC;
+      ctx.beginPath();ctx.arc(A.x,A.y,rr,-0.6,0.6);ctx.stroke();
+      ctx.beginPath();ctx.arc(A.x,A.y,rr,2.54,3.74);ctx.stroke();
+    }
+    ctx.font='600 9px '+MONO;
+    ctx.fillStyle='rgba(240,160,145,0.8)';
+    ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.fillText('JAM',A.x,A.y-14*SC);
+    pick(A.x,A.y,13*SC,{kind:'event',ref:ev,id:ev.id});
+  }
+}
+function drawBuoy(){
+  var bob=REDUCED?0:0.008*Math.sin(t*1.3);
+  proj(BS.x,bob+wave(BS.x,BS.z),BS.z,A);
+  proj(BS.x,depthAt(BS.x,BS.z),BS.z,B);
+  ctx.setLineDash([2,5]);
+  ctx.strokeStyle='rgba(160,200,215,0.16)';ctx.lineWidth=1;
+  ctx.beginPath();ctx.moveTo(A.x,A.y+3);ctx.lineTo(B.x,B.y);ctx.stroke();
+  ctx.setLineDash([]);
+  var wg=ctx.createRadialGradient(A.x,A.y,0,A.x,A.y,26*SC);
+  wg.addColorStop(0,'rgba(170,225,240,0.14)');wg.addColorStop(1,'rgba(170,225,240,0)');
+  ctx.fillStyle=wg;ctx.beginPath();ctx.ellipse(A.x,A.y,26*SC,9*SC,0,0,6.2832);ctx.fill();
+  ctx.strokeStyle='rgba(200,235,245,0.5)';ctx.lineWidth=1.2;
+  ctx.beginPath();ctx.ellipse(A.x,A.y,10*SC,3.4*SC,0,0,6.2832);ctx.stroke();
+  ctx.fillStyle='#E5AE55';
+  ctx.beginPath();ctx.ellipse(A.x,A.y-1.5,5.5*SC,2.6*SC,0,0,6.2832);ctx.fill();
+  ctx.strokeStyle='#C9E8F2';ctx.lineWidth=1.4;
+  ctx.beginPath();ctx.moveTo(A.x,A.y-2);ctx.lineTo(A.x,A.y-15*SC);ctx.stroke();
+  var bk=REDUCED?1:(0.5+0.5*Math.sin(t*2.6));
+  var bg2=ctx.createRadialGradient(A.x,A.y-17*SC,0,A.x,A.y-17*SC,7*SC);
+  bg2.addColorStop(0,'rgba(255,214,160,'+(0.25+bk*0.5).toFixed(2)+')');
+  bg2.addColorStop(1,'rgba(255,214,160,0)');
+  ctx.fillStyle=bg2;ctx.beginPath();ctx.arc(A.x,A.y-17*SC,7*SC,0,6.2832);ctx.fill();
+  ctx.fillStyle='rgba(255,224,180,'+(0.55+bk*0.45).toFixed(2)+')';
+  ctx.beginPath();ctx.arc(A.x,A.y-17*SC,2*SC,0,6.2832);ctx.fill();
+  ctx.font='600 10px '+MONO;
+  ctx.fillStyle='rgba(210,235,245,0.75)';
+  ctx.textAlign='left';ctx.textBaseline='middle';
+  ctx.fillText('BS-1',A.x+15*SC,A.y-8);
+  pick(A.x,A.y-6,14*SC,{kind:'bs',ref:BS,id:'BS-1'});
+}
+function selPos(o){
+  if(!o){return null;}
+  if(o.kind==='sensor'||o.kind==='bs'){return byId[o.id];}
+  if(o.kind==='mine'){return o.ref;}
+  if(o.kind==='vehicle'){return o.id==='S-01'?subNow:auvNow;}
+  if(o.kind==='whale'){return whaleNow;}
+  if(o.kind==='school'){return schoolNow;}
+  if(o.kind==='event'){return evPos(o.ref,simT);}
+  return null;
+}
+function drawSelection(){
+  var p=selPos(sel);
+  if(!p){return;}
+  proj(p.x,p.y!==undefined?p.y:0,p.z,A);
+  var r=15*SC,g=5*SC;
+  ctx.strokeStyle='rgba(235,248,252,0.85)';ctx.lineWidth=1.4;
+  ctx.beginPath();
+  ctx.moveTo(A.x-r,A.y-r+g);ctx.lineTo(A.x-r,A.y-r);ctx.lineTo(A.x-r+g,A.y-r);
+  ctx.moveTo(A.x+r-g,A.y-r);ctx.lineTo(A.x+r,A.y-r);ctx.lineTo(A.x+r,A.y-r+g);
+  ctx.moveTo(A.x+r,A.y+r-g);ctx.lineTo(A.x+r,A.y+r);ctx.lineTo(A.x+r-g,A.y+r);
+  ctx.moveTo(A.x-r+g,A.y+r);ctx.lineTo(A.x-r,A.y+r);ctx.lineTo(A.x-r,A.y+r-g);
+  ctx.stroke();
+  /* depth tag */
+  var dm=Math.round((p.y||0)*CONFIG.mY/10)*10;
+  ctx.font='600 9px '+MONO;
+  ctx.fillStyle='rgba(235,248,252,0.8)';
+  ctx.textAlign='left';ctx.textBaseline='middle';
+  ctx.fillText('−'+dm+' m',A.x+r+5,A.y+r-3);
+  /* context radius: comms range for sensors, effect radius for threats */
+  if(sel.kind==='sensor'){
+    groundEllipse(byId[sel.id],CONFIG.r.comms,'rgba(150,220,240,0.22)',1,[3,5]);
+    var pth=treePath(byId[sel.id]),k;
+    ctx.strokeStyle='rgba('+CONFIG.col.net+',0.55)';ctx.lineWidth=1.8;
+    ctx.beginPath();
+    for(k=0;k<pth.length;k++){proj(pth[k].x,pth[k].y,pth[k].z,B);if(k===0){ctx.moveTo(B.x,B.y);}else{ctx.lineTo(B.x,B.y);}}
+    ctx.stroke();
+  }else if(sel.kind==='mine'){
+    groundEllipse(sel.ref,CONFIG.r.mine,'rgba('+CONFIG.col.threat+',0.35)',1,[4,4]);
+  }else if(sel.kind==='vehicle'&&sel.id==='S-01'&&subNow){
+    groundEllipse(subNow,CONFIG.r.contact,'rgba('+CONFIG.col.threat+',0.30)',1,[4,4]);
+  }
+}
+/* WebGL water light (observatory-water.js): shafts and seabed caustics,
+   added right after the terrain so every analysis overlay stays on top */
+var water=null,waterTried=false;
+function drawWater(){
+  if(qt>=2||(REDUCED&&!exploring)){return;}
+  if(!water){
+    if(waterTried||!window.UWSNWater){return;}   /* script not loaded yet: retry next frame */
+    waterTried=true;water=window.UWSNWater.create();
+    if(!water){return;}                           /* no WebGL: layer stays off */
+  }
+  proj(0,wave(0,-1),-1,A);                        /* far edge of the sea surface */
+  water.draw(ctx,{W:W,H:H,CX:CX,TY:TY,SX:SX,DH:DH,PT:PT,yawS:yawS,yawC:yawC,
+    t:REDUCED?6:t,
+    tile:TC,tileKey:tcKey,
+    tileX:Math.round((CX-tcCX)*DPR)/DPR,tileY:Math.round((TY-tcTY)*DPR)/DPR,
+    tileW:tcW,tileH:tcH,
+    surfY:A.y,srcX:W*CXF,caus:0.26,shaft:0.24});
+}
+function drawVignette(){
+  var v=ctx.createRadialGradient(W*CXF,TOPY+HV*0.42,HV*0.25,W*CXF,TOPY+HV*0.42,Math.max(W,H)*0.78);
+  v.addColorStop(0,'rgba(3,10,16,0)');v.addColorStop(1,'rgba(3,10,16,0.50)');
+  ctx.fillStyle=v;ctx.fillRect(0,0,W,H);
+}
+function drawHUD(){
+  var ink='rgba(190,225,238,0.62)',dim='rgba(150,190,205,0.40)';
+  /* compass + scale bar, bottom-left above the time bar (taller on mobile) */
+  var cy0=H-(W<640?104:64),cx0=30;
+  ctx.strokeStyle=dim;ctx.lineWidth=1;
+  ctx.beginPath();ctx.arc(cx0,cy0,13,0,6.2832);ctx.stroke();
+  ctx.save();ctx.translate(cx0,cy0);ctx.rotate(-camYaw);
+  ctx.strokeStyle=ink;ctx.lineWidth=1.4;
+  ctx.beginPath();ctx.moveTo(0,6);ctx.lineTo(0,-8);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(-3,-4);ctx.lineTo(0,-8);ctx.lineTo(3,-4);ctx.stroke();
+  ctx.restore();
+  ctx.font='600 9px '+MONO;ctx.fillStyle=ink;
+  ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.fillText('N',cx0,cy0-19);
+  /* dynamic scale bar: pick a round distance for the current zoom */
+  var kmOpts=[0.25,0.5,1,2,4],ki,km=0.25;
+  for(ki=0;ki<kmOpts.length;ki++){if(kmOpts[ki]/CONFIG.kmX*SX<=130){km=kmOpts[ki];}}
+  var bl=km/CONFIG.kmX*SX;
+  var bx=cx0+26,by=cy0+6;
+  ctx.strokeStyle=ink;ctx.lineWidth=1;
+  ctx.beginPath();
+  ctx.moveTo(bx,by-3);ctx.lineTo(bx,by);ctx.lineTo(bx+bl,by);ctx.lineTo(bx+bl,by-3);
+  ctx.moveTo(bx+bl*0.5,by);ctx.lineTo(bx+bl*0.5,by-2);
+  ctx.stroke();
+  ctx.textAlign='left';ctx.textBaseline='alphabetic';
+  ctx.font='9px '+MONO;
+  ctx.fillText(km<1?(km*1000)+' m':km+' km',bx+bl+7,by+3);
+  /* depth axis on the left edge */
+  if(W>=700){
+    var ax=16;
+    ctx.strokeStyle=dim;ctx.lineWidth=1;
+    ctx.beginPath();ctx.moveTo(ax,TY);ctx.lineTo(ax,TY+DH);ctx.stroke();
+    ctx.font='9px '+MONO;ctx.fillStyle=dim;ctx.textAlign='left';
+    var dd2;
+    for(dd2=0;dd2<=4;dd2++){
+      var yy=TY+DH*dd2/4;
+      if(yy>H-70){continue;}
+      ctx.beginPath();ctx.moveTo(ax,yy);ctx.lineTo(ax+4,yy);ctx.stroke();
+      ctx.fillText(dd2===4?'1000 m':String(dd2*250),ax+7,yy+3);
+    }
+  }
+}
+
+var LAYER_DRAWS=[
+  ['env',function(){drawSurface();drawTerrain();}],
+  ['water',drawWater],
+  ['fault',drawFault],
+  ['habitatZ',drawZones],
+  ['network',function(){
+    if(!layers.network){return;}
+    var ga=emA('network');
+    if(ga<=0.02){return;}
+    ctx.globalAlpha=ga;
+    drawLinks();
+    if(routeAlpha>0.01){ctx.globalAlpha=ga*routeAlpha;drawNetBox();drawPaths();}
+    ctx.globalAlpha=1;
+  }],
+  ['security',function(){ctx.globalAlpha=emA('security');drawJam();ctx.globalAlpha=1;}],
+  ['objects',function(){drawMines();drawSensors();}],
+  ['creatures',drawCreatures],
+  ['vehicles',drawVehicles],
+  ['fx',function(){drawParticles();drawPackets();drawRings();
+    ctx.globalAlpha=emA('seismic');drawSeismicWave();ctx.globalAlpha=1;
+    drawAwaken();}],
+  ['buoy',drawBuoy],
+  ['ui',function(overview){drawSelection();if(!overview)drawVignette();drawHUD();}]
+];
+/* Cache only the opening terrain and surface. Composite the animated light
+   onto opaque pixels before drawing the simulation overlays. */
+var backdrop,backKey='';
+function paintOcean(){
+  var g=ctx.createLinearGradient(0,0,0,H);
+  g.addColorStop(0,'#0D3247');g.addColorStop(0.45,'#071B29');g.addColorStop(1,'#040E17');
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+}
+function drawFrame(){
+  cam();
+  pickables.length=0;
+  var overview=homeScene&&!exploring&&!presentationProgress&&!REDUCED
+    &&camYaw===camYawT&&camPitch===camPitchT&&camZoom===camZoomT
+    &&CXF===anchorT&&!panX&&!panY&&t-shakeT0>=1.1;
+  if(overview&&!backdrop){
+    backdrop=document.createElement('canvas');
+  }
+  if(overview){
+    var key=[W,H,DPR,TOPY,HV,CX,TY,SX,qt].join('|');
+    if(key!==backKey){
+      backdrop.width=cv.width;backdrop.height=cv.height;
+      var front=ctx;
+      try{
+        ctx=backdrop.getContext('2d');
+        ctx.setTransform(DPR,0,0,DPR,0,0);
+        paintOcean();
+        drawSurface();
+        drawTerrain();
+        drawVignette();
+        backKey=key;
+      }finally{ctx=front;}
+    }
+    ctx.drawImage(backdrop,0,0,W,H);
+  }else{
+    paintOcean();
+  }
+  var k;
+  for(k=0;k<LAYER_DRAWS.length;k++){
+    var nm=LAYER_DRAWS[k][0];
+    if(overview&&nm==='env')continue;
+    if(layerFail[nm]){continue;}
+    try{LAYER_DRAWS[k][1](overview);}
+    catch(err){
+      /* fail one visual layer, keep the scene alive */
+      layerFail[nm]=true;
+      if(window.console){console.warn('uwsn layer disabled:',nm,err);}
+    }
+  }
+}
+
+/* ================= 12. picking + panel ================= */
+function pick(sx,sy,r,obj){pickables.push({sx:sx,sy:sy,r:r,o:obj});}
+function pickAt(x,y){
+  var best=null,bd=1e9,k;
+  var th=matchMedia('(pointer: coarse)').matches?22:14;
+  for(k=0;k<pickables.length;k++){
+    var p=pickables[k];
+    var dx=p.sx-x,dy=p.sy-y,dd=Math.sqrt(dx*dx+dy*dy)-p.r;
+    if(dd<bd){bd=dd;best=p;}
+  }
+  return (best&&bd<th)?best.o:null;
+}
+var panelEl=document.getElementById('uw-panel'),
+    pTitle=document.getElementById('uw-ptitle'),
+    pStatus=document.getElementById('uw-pstatus'),
+    pFields=document.getElementById('uw-pfields'),
+    annEl=document.getElementById('uw-announce');
+var panelKey='',panelTick=0;
+function announce(msg){if(annEl){annEl.textContent=msg;}}
+
+/* ---- spotlight plaque ---- */
+var plqTitle=document.getElementById('uw-plq-title'),
+    plqText=document.getElementById('uw-plq-text'),
+    btnPlqPause=document.getElementById('uw-plq-pause'),
+    btnPlqExplore=document.getElementById('uw-plq-explore'),
+    plaqueEl=document.getElementById('uw-plaque'),
+    btnPlqMin=document.getElementById('uw-plq-minimize'),
+    stEl=document.getElementById('uw-state');
+var PLQ={
+  pre:['Standing by','Acoustic sensor field deployed on the fault-zone shelf. Awaiting synchronization pulse from surface gateway BS-1.'],
+  awaken:['Synchronizing','Acoustic sync pulse from gateway BS-1 propagating through the relay topology…'],
+  synced:['Network synchronized','Acoustic sensors relay data to surface gateway BS-1. Solid routes show primary paths; dashed routes show backups.'],
+  network:['Network topology','Data packets follow the convergecast routes to gateway BS-1. Solid cyan: primary route · dashed: backup route (k = 2).'],
+  security:['Security picture','Tracked contacts are shown with positional-uncertainty regions — never as exact points. Charted mines hold red threat radii.'],
+  habitat:['Habitat observation','Coral-ridge and seagrass observation areas monitored by sensors H-301–H-303 (temperature, dissolved O₂, turbidity).'],
+  seismic:['Seismic monitoring','Microquake wavefronts propagate along fault FZ-1; arrival order across the seafloor array constrains the epicentre.'],
+  reduced:['Network overview','Static view (reduced motion): full topology with primary and backup routes, security contacts, habitat areas, and the FZ-1 fault trace. Use Explore for layer controls and the timeline.']
+};
+var plqTimer=0;
+function setPlaque(key){
+  var it=PLQ[key];
+  if(!it||!plqTitle){return;}
+  if(REDUCED||homeScene){plqTitle.textContent=it[0];plqText.textContent=it[1];return;}
+  plqText.classList.add('fading');
+  clearTimeout(plqTimer);
+  plqTimer=setTimeout(function(){
+    plqTitle.textContent=it[0];plqText.textContent=it[1];
+    plqText.classList.remove('fading');
+  },210);
+}
+var SPOT_FOCUS={
+  network:{x:0.35,z:0.05,y:0.25,zoom:1.0},
+  security:{x:-0.66,z:0.05,y:0.3,zoom:1.15},
+  habitat:{x:0.62,z:0.15,y:0.3,zoom:1.15},
+  seismic:{x:EPI.x,z:EPI.z,y:EPI.y*0.7,zoom:1.1}
+};
+function enterSpot(idx){
+  spotIdx=idx;spotT0=t;em=0;
+  var s=SPOTS[idx],F=SPOT_FOCUS[s];
+  camZoomT=F.zoom;
+  proj(F.x,F.y,F.z,A);
+  panXT=clamp(panX+(W*CXF-A.x)*0.5,-W*0.25,W*0.25);
+  panYT=clamp(panY+(TOPY+HV*0.47-A.y)*0.35,-HV*0.2,HV*0.2);
+  setPlaque(s);
+  announce('Spotlight: '+PLQ[s][0]+'. '+PLQ[s][1]);
+}
+function stateLine(){
+  if(REDUCED){return 'STATIC · REDUCED MOTION';}
+  if(mode==='pause'){return 'PAUSED';}
+  if(sel){return 'SELECTED: '+String(sel.id||sel.kind).toUpperCase();}
+  if(awPhase==='pre'){return 'STANDBY';}
+  if(awPhase==='run'){return 'SYNC IN PROGRESS';}
+  if(mode==='play'){return 'REPLAY ×'+speed;}
+  if(spotIdx>=0&&!exploring&&t-lastInteract>6){return 'AUTO · SPOTLIGHT: '+SPOTS[spotIdx].toUpperCase();}
+  return 'SIMULATED PLAYBACK';
+}
+function select(o,msg){
+  sel=o;
+  if(!o){
+    panelEl.hidden=true;panelKey='';
+    if(msg){announce(msg);}
+    if(!REDUCED){panXT=0;panYT=0;}
+    renderIfIdle();
+    return;
+  }
+  panelEl.hidden=false;
+  /* the right rail is exclusive: dropdowns close so the panel reads clean */
+  host.querySelector('.uw-legend').open=false;
+  host.querySelector('.uw-events').open=false;
+  refreshPanel(true);
+  announce('Selected '+(o.id||o.kind));
+  /* soft focus: nudge the camera pan so the object clears the panels */
+  var p=selPos(o);
+  if(p){
+    proj(p.x,p.y||0,p.z,A);
+    var tx=W*(CXF-0.08),tyy=TOPY+HV*0.46;
+    panXT=clamp(panX+(tx-A.x)*0.5,-W*0.25,W*0.25);
+    panYT=clamp(panY+(tyy-A.y)*0.35,-HV*0.2,HV*0.2);
+  }
+  renderIfIdle();
+}
+function fld(rows){
+  var h='',k;
+  for(k=0;k<rows.length;k++){h+='<dt>'+rows[k][0]+'</dt><dd>'+rows[k][1]+'</dd>';}
+  pFields.innerHTML=h;
+}
+function statusCls(s){
+  return s.indexOf('Threat')===0||s.indexOf('Link')===0?'s-threat':
+    s.indexOf('Eco')===0||s.indexOf('Unknown')===0?'s-amber':
+    s.indexOf('Seismic')===0?'s-sei':
+    s.indexOf('Obs')===0||s.indexOf('Habitat')===0?'s-hab':
+    s.indexOf('Offline')===0?'s-off':'s-normal';
+}
+function setStatus(txt){pStatus.textContent=txt;pStatus.className='uw-pstatus '+statusCls(txt);}
+function nearestSensorM(p){
+  var bd=1e12,k;
+  for(k=0;k<allNodes.length;k++){var d=distM(p,allNodes[k]);if(d<bd){bd=d;}}
+  return Math.round(bd/10)*10;
+}
+function habValue(id){
+  if(id==='H-301'){return {v:(13.6+0.5*Math.sin(simT*0.021)+noise(simT*0.05,1.2)*0.3).toFixed(2),u:'°C',n:'12.5–14.5',vv:13.6};}
+  if(id==='H-302'){
+    var dip=0;
+    var ev=EVENTS[9]; /* EV-250 */
+    if(simT>ev.timestamp-6&&simT<ev.expiresAt+6){
+      dip=2.8*ss(8,simT-(ev.timestamp-6))*(1-ss(6,simT-ev.expiresAt));
+    }
+    return {v:(7.1-dip+noise(simT*0.08,2.3)*0.15).toFixed(2),u:'mg/L',n:'5.0–8.5',vv:7.1-dip};
+  }
+  return {v:(1.8+0.6*Math.sin(simT*0.03)+noise(simT*0.07,3.1)*0.3).toFixed(2),u:'NTU',n:'0–4.0',vv:1.8};
+}
+function habTrend(id){
+  var a=habValueAt(id,simT),b=habValueAt(id,simT-8);
+  var d=a-b;
+  /* \uFE0E keeps the arrows as text; iOS would otherwise draw them as emoji */
+  return d>0.08?'\u2197\uFE0E rising':d<-0.08?'\u2198\uFE0E falling':'\u2192 stable';
+}
+function habValueAt(id,st){
+  if(id==='H-301'){return 13.6+0.5*Math.sin(st*0.021);}
+  if(id==='H-302'){
+    var ev=EVENTS[9],dip=0;
+    if(st>ev.timestamp-6&&st<ev.expiresAt+6){dip=2.8*ss(8,st-(ev.timestamp-6))*(1-ss(6,st-ev.expiresAt));}
+    return 7.1-dip;
+  }
+  return 1.8+0.6*Math.sin(st*0.03);
+}
+function refreshPanel(force){
+  if(!sel||panelEl.hidden){return;}
+  var key=sel.kind+':'+sel.id;
+  if(!force&&key===panelKey&&t-panelTick<1){return;}
+  panelKey=key;panelTick=t;
+  var p,st,rows;
+  if(sel.kind==='sensor'){
+    var n=byId[sel.id];st=stSensor[n.id]||{primary:'normal',badges:[]};
+    pTitle.textContent=n.id+' · '+(n.kind==='demand'?'OBS sensor':n.kind==='habitat'?'Habitat sensor':'Relay node');
+    var stTxt=st.primary==='offline'?'Offline — link lost':
+      st.primary==='threat-crit'?'Threat detected — critical':
+      st.primary==='threat'?'Threat detected — alarm transmitting':
+      st.primary==='degraded'?'Link degraded':
+      st.primary==='seismic'?'Seismic event detected':
+      st.primary==='eco'?'Eco threshold exceeded':
+      st.primary==='obs'?'Habitat observation':'Nominal — reporting';
+    setStatus(stTxt);
+    rows=[
+      ['Role',n.role],
+      ['Depth',Math.round(n.y*CONFIG.mY)+' m'],
+      ['Hops → BS',String(treePath(n).length-1)],
+      ['Route','→ '+(curTree[n.id]?curTree[n.id].id:'BS-1')],
+      ['Link',st.primary==='offline'?'Lost':st.linkDeg?'Degraded':'Nominal']
+    ];
+    if(n.kind==='habitat'){
+      var hv=habValue(n.id);
+      rows.push(['Variable',n.id==='H-301'?'Temperature':n.id==='H-302'?'Dissolved O₂':'Turbidity']);
+      rows.push(['Last value',hv.v+' '+hv.u]);
+      rows.push(['Normal range',hv.n+' '+hv.u]);
+      rows.push(['Trend',habTrend(n.id)]);
+      rows.push(['Measured',fmtT(simT)]);
+      rows.push(['Data quality','Good · 98.6% valid']);
+    }
+    if(st.evs&&st.evs.length){
+      var evl=[],k2;
+      for(k2=0;k2<st.evs.length;k2++){evl.push(st.evs[k2].id);}
+      rows.push(['Active events',evl.join(', ')]);
+    }
+    rows.push(['Data','Simulated']);
+    fld(rows);
+  }else if(sel.kind==='vehicle'){
+    p=sel.id==='S-01'?subNow:auvNow;
+    if(!p){return;}
+    pTitle.textContent=sel.id+' · '+(sel.id==='S-01'?'Submarine contact':'Survey AUV');
+    setStatus(sel.id==='S-01'?(p.cls==='Suspicious'?'Threat detected — tracking':'Unknown — monitoring'):'Authorized — survey');
+    var hd=Math.round((Math.atan2(p.vx,-p.vz)*180/Math.PI+360)%360);
+    fld([
+      ['Track ID',sel.id],
+      ['Class',sel.id==='S-01'?'Small submarine (est.)':'AUV · TEDU-OBS survey'],
+      ['Status',p.cls],
+      ['Depth',Math.round(p.y*CONFIG.mY)+' m'],
+      ['Speed',(p.spd/CONFIG.tScale).toFixed(1)+' m/s · '+(p.spd/CONFIG.tScale*1.944).toFixed(1)+' kn'],
+      ['Heading',hd+'°'],
+      ['Nearest sensor',nearestSensorM(p)+' m'],
+      ['Last detection',fmtT(simT)],
+      ['Pos. confidence',Math.round(p.conf*100)+'%'],
+      ['Data','Simulated']
+    ]);
+  }else if(sel.kind==='mine'){
+    var m=sel.ref;
+    pTitle.textContent=m.id+' · Moored mine';
+    setStatus('Threat detected — static, charted');
+    fld([
+      ['Type','Bottom-seated contact mine'],
+      ['Depth',Math.round(m.y*CONFIG.mY)+' m'],
+      ['Effect radius',Math.round(CONFIG.r.mine*CONFIG.kmX*1000)+' m'],
+      ['Nearest sensor',nearestSensorM(m)+' m'],
+      ['Severity','Low · charted'],
+      ['Symbol','Not to scale'],
+      ['Data','Simulated']
+    ]);
+  }else if(sel.kind==='bs'){
+    pTitle.textContent='BS-1 · Surface gateway buoy';
+    setStatus('Nominal — uplink active');
+    var rep=0,k3;
+    for(k3=0;k3<allNodes.length;k3++){if(!stOff[allNodes[k3].id]){rep++;}}
+    fld([
+      ['Role','Acoustic → RF gateway'],
+      ['Position','Surface · moored'],
+      ['Sensors reporting',rep+' / '+allNodes.length],
+      ['Uplink','Satellite · nominal'],
+      ['Sea state','Slight (simulated)'],
+      ['Data','Simulated']
+    ]);
+  }else if(sel.kind==='whale'){
+    p=whaleNow;if(!p){return;}
+    pTitle.textContent='W-1 · Bio contact';
+    setStatus('Observation — habitat layer');
+    fld([
+      ['Class','Large cetacean (probable)'],
+      ['Depth',Math.round(p.y*CONFIG.mY)+' m'],
+      ['Motion','Slow transit · NW→SE'],
+      ['Confidence','74%'],
+      ['Source','Passive acoustics (simulated)']
+    ]);
+  }else if(sel.kind==='school'){
+    p=schoolNow;
+    pTitle.textContent='FS-1 · Bio contact';
+    setStatus('Observation — habitat layer');
+    fld([
+      ['Class','Fish school'],
+      ['Est. count','120–180'],
+      ['Depth',Math.round(p.y*CONFIG.mY)+' m'],
+      ['Motion','Slow wander'],
+      ['Source','Acoustic backscatter (simulated)']
+    ]);
+  }else if(sel.kind==='event'){
+    var ev=sel.ref;
+    pTitle.textContent=ev.id+' · '+ev.metadata.label;
+    setStatus(evActive(ev,simT)?ev.metadata.statusLabel:
+      (ev.category==='security'?'Threat cleared':'Ended'));
+    rows=[
+      ['Category',ev.category],
+      ['Severity',ev.severity],
+      ['Started',fmtT(ev.timestamp)],
+      ['Ends',ev.expiresAt===Infinity?'—':fmtT(ev.expiresAt)],
+      ['Confidence',Math.round(ev.confidence*100)+'%']
+    ];
+    if(ev.type==='microquake'){
+      rows.push(['Magnitude','M '+ev.metadata.mag.toFixed(1)]);
+      rows.push(['Focal depth',ev.metadata.depthKm+' km']);
+      var dets=[],k4;
+      for(k4=0;k4<allNodes.length;k4++){
+        var dw=distW(allNodes[k4],ev.position);
+        dets.push({id:allNodes[k4].id,dt:dw/CONFIG.v.quakeWave});
+      }
+      dets.sort(function(a,b){return a.dt-b.dt;});
+      rows.push(['First detection',dets[0].id+' (+'+dets[0].dt.toFixed(1)+' s)']);
+      rows.push(['Then',dets[1].id+' (+'+dets[1].dt.toFixed(1)+' s), '+dets[2].id+' (+'+dets[2].dt.toFixed(1)+' s)']);
+      rows.push(['Epicentre conf.','83%']);
+    }
+    if(ev.affectedNodes.length){rows.push(['Affected',ev.affectedNodes.join(', ')]);}
+    rows.push(['Data','Simulated']);
+    fld(rows);
+  }
+}
+
+/* ================= 13. DOM wiring ================= */
+var logDirty=true,evList=document.getElementById('uw-evlist');
+function rebuildLog(){
+  logDirty=false;
+  var started=[],k;
+  for(k=0;k<EVENTS.length;k++){
+    var ev=EVENTS[k];
+    if(ev.timestamp<=simT&&ev.timestamp>0){started.push(ev);}
+    else if(ev.expiresAt===Infinity){started.push(ev);}
+  }
+  started.sort(function(a,b){return b.timestamp-a.timestamp;});
+  var h='';
+  for(k=0;k<started.length;k++){
+    var e2=started[k];
+    var act=evActive(e2,simT);
+    var stTxt=act?e2.metadata.statusLabel:
+      (e2.category==='security'&&e2.expiresAt!==Infinity?'Threat cleared':'Ended');
+    var cls=act?(e2.category==='security'?'st-active st-sec':'st-active'):'st-done';
+    h+='<li><button type="button" data-ev="'+e2.id+'">'
+      +'<span class="cdot" style="background:rgb('+badgeCol(e2.category)+')"></span>'
+      +'<span class="t">'+fmtT(e2.timestamp)+'</span>'+e2.metadata.label
+      +'<span class="st '+cls+'">'+stTxt+'</span></button></li>';
+  }
+  evList.innerHTML=h||'<li style="color:#8FB0BE;padding:4px 2px;">No events yet in this pass.</li>';
+}
+evList.addEventListener('click',function(e){
+  var b=e.target.closest('button[data-ev]');
+  if(!b){return;}
+  var k,ev=null;
+  for(k=0;k<EVENTS.length;k++){if(EVENTS[k].id===b.getAttribute('data-ev')){ev=EVENTS[k];}}
+  if(!ev){return;}
+  setSim(Math.max(0,ev.timestamp-1));
+  setMode(REDUCED?'pause':'play');
+  select({kind:'event',ref:ev,id:ev.id});
+  announce('Replaying '+ev.metadata.label);
+});
+/* layer buttons */
+var layerBtns=host.querySelectorAll('.uw-layers button');
+function syncLayerBtns(){
+  var all=layers.network&&layers.security&&layers.habitat&&layers.seismic,k;
+  for(k=0;k<layerBtns.length;k++){
+    var b=layerBtns[k],l=b.getAttribute('data-layer');
+    b.setAttribute('aria-pressed',l==='all'?String(all):String(!!layers[l]));
+  }
+}
+for(i=0;i<layerBtns.length;i++){
+  layerBtns[i].addEventListener('click',function(){
+    var l=this.getAttribute('data-layer');
+    if(l==='all'){layers.network=layers.security=layers.habitat=layers.seismic=true;}
+    else{layers[l]=!layers[l];}
+    syncLayerBtns();
+    announce(l==='all'?'All layers on':l+' layer '+(layers[l]?'on':'off'));
+    renderIfIdle();
+  });
+}
+/* time controls */
+var modeEl=document.getElementById('uw-mode'),
+    btnLive=document.getElementById('uw-live'),
+    btnPlay=document.getElementById('uw-play'),
+    btnStep=document.getElementById('uw-step'),
+    selSpeed=document.getElementById('uw-speedsel'),
+    tl=document.getElementById('uw-timeline'),
+    clockEl=document.getElementById('uw-clock'),
+    btnLast=document.getElementById('uw-lastev');
+function setMode(m){
+  mode=m;
+  btnLive.setAttribute('aria-pressed',String(m==='live'));
+  btnPlay.setAttribute('aria-pressed',String(m==='pause'));
+  btnPlay.textContent=m==='pause'?'Play':'Pause';
+  modeEl.textContent=m==='live'?'SIMULATION':m==='play'?'PLAY ×'+speed:'PAUSED';
+  modeEl.className='uw-mode'+(m==='play'?' m-play':m==='pause'?' m-paused':'');
+  if(btnPlqPause){
+    btnPlqPause.setAttribute('aria-pressed',String(m==='pause'));
+    btnPlqPause.querySelector('span').textContent=m==='pause'?'Resume':'Pause';
+    var pIcon=btnPlqPause.querySelector('use');
+    if(pIcon){pIcon.setAttribute('href',m==='pause'?'#i-play':'#i-pause');}
+  }
+}
+function setSim(v){
+  simT=clamp(v,0,CONFIG.loop-0.01);
+  prevSimT=simT;
+  resetTransients();
+  computeState();
+  logDirty=true;
+  renderIfIdle();
+}
+btnLive.addEventListener('click',function(){speed=1;selSpeed.value='1';setMode('live');renderIfIdle();});
+btnPlay.addEventListener('click',function(){
+  if(mode==='pause'){setMode('play');}
+  else{setMode('pause');}
+  renderIfIdle();
+});
+btnStep.addEventListener('click',function(){
+  setSim((simT+4)%CONFIG.loop);
+  announce('Stepped to '+fmtT(simT));
+});
+selSpeed.addEventListener('change',function(){
+  speed=parseFloat(this.value)||1;
+  if(mode==='live'&&speed!==1){setMode('play');}else{setMode(mode);}
+});
+var tlActive=false;
+tl.addEventListener('pointerdown',function(){tlActive=true;});
+window.addEventListener('pointerup',function(){tlActive=false;});
+tl.addEventListener('input',function(){
+  if(mode==='live'){setMode('pause');}
+  if(mode==='play'){setMode('pause');}
+  setSim(parseFloat(this.value)||0);
+});
+btnLast.addEventListener('click',function(){
+  var best=null,k;
+  for(k=0;k<EVENTS.length;k++){
+    var ev=EVENTS[k];
+    if(ev.timestamp<=0){continue;}
+    if(ev.timestamp<=simT&&(!best||ev.timestamp>best.timestamp)){best=ev;}
+  }
+  if(!best){
+    for(k=0;k<EVENTS.length;k++){
+      var e3=EVENTS[k];
+      if(e3.timestamp>0&&(!best||e3.timestamp>best.timestamp)){best=e3;}
+    }
+  }
+  if(best){
+    setSim(Math.max(0,best.timestamp-1));
+    setMode(REDUCED?'pause':'play');
+    announce('Jumped to '+best.metadata.label);
+  }
+});
+document.getElementById('uw-close').addEventListener('click',function(){select(null);cv.focus();});
+/* plaque controls: pause/resume + explore progressive disclosure */
+if(btnPlqPause){
+  btnPlqPause.addEventListener('click',function(){
+    if(mode==='pause'){setMode('play');announce('Simulation resumed');}
+    else{setMode('pause');announce('Simulation paused');}
+    renderIfIdle();
+  });
+}
+function presentationCamera(){
+  var p=presentationEnabled?presentationProgress:0;
+  var wide=window.matchMedia('(min-width:64em)').matches;
+  anchorT=wide?lerp(0.72,0.62,p):0.5;
+  camYawT=lerp(-0.45,-0.14,p);
+  camPitchT=lerp(0.28,0.39,p);
+  camZoomT=wide?lerp(0.78,1.04,p):0.86;
+  panXT=0;panYT=0;
+}
+host.__uwsnPresentation=function(p,enabled){
+  presentationProgress=p;presentationEnabled=enabled;
+  if(!exploring){presentationCamera();renderIfIdle();}
+};
+function setExplore(value){
+  exploring=value;
+  host.classList.toggle('uw-explore',exploring);
+  var obs=host.closest('.obs');
+  if(obs)obs.classList.toggle('obs-explore',exploring);
+  btnPlqExplore.setAttribute('aria-pressed',String(exploring));
+  btnPlqExplore.setAttribute('aria-expanded',String(exploring));
+  btnPlqExplore.querySelector('span').textContent=exploring?'Exit Explore':'Explore scene';
+  if(exploring){anchorT=0.5;spotIdx=-1;em=0;}
+  else if(homeScene){select(null);presentationCamera();}
+  host.dispatchEvent(new Event('uw-explore-change'));
+  announce(exploring?'Explore mode: drag to orbit. Layer filters, legend, timeline and zoom available.'
+    :'Explore mode closed.');
+  lastInteract=t;
+  renderIfIdle();
+}
+if(btnPlqExplore)btnPlqExplore.addEventListener('click',function(){setExplore(!exploring);});
+/* Direct object interaction hands camera ownership to Explore as well. */
+cv.addEventListener('pointerdown',function(e){if(homeScene&&!exploring&&e.pointerType!=='touch')setExplore(true);});
+cv.addEventListener('keydown',function(e){
+  if(homeScene&&!exploring&&/^(ArrowLeft|ArrowRight|ArrowUp|ArrowDown|Enter|\+|=|-)$/.test(e.key))setExplore(true);
+});
+if(btnPlqMin){
+  btnPlqMin.addEventListener('click',function(){
+    var minimized=plaqueEl.classList.toggle('is-minimized');
+    btnPlqMin.setAttribute('aria-expanded',String(!minimized));
+    btnPlqMin.setAttribute('aria-label',minimized?'Expand observatory panel':'Minimize observatory panel');
+    btnPlqMin.setAttribute('title',minimized?'Expand observatory panel':'Minimize observatory panel');
+    var icon=btnPlqMin.querySelector('use');
+    if(icon){icon.setAttribute('href',minimized?'#i-chevron-down':'#i-chevron-up');}
+    announce(minimized?'Observatory panel minimized.':'Observatory panel expanded.');
+  });
+}
+/* any interaction inside the scene suspends the automatic spotlight cycle */
+cv.addEventListener('pointerenter',function(){hovering=true;});
+cv.addEventListener('pointerleave',function(){hovering=false;});
+host.addEventListener('click',function(){lastInteract=t;},true);
+cv.addEventListener('keydown',function(){lastInteract=t;});
+function zoomBy(factor,notify){
+  if(homeScene&&!exploring)setExplore(true);
+  camZoomT=clamp(camZoomT*factor,CONFIG.cam.zoomMin,CONFIG.cam.zoomMax);
+  lastInteract=t;
+  if(notify){announce('Scene zoom '+Math.round(camZoomT*100)+' percent.');}
+  renderIfIdle();
+}
+document.getElementById('uw-zin').addEventListener('click',function(){zoomBy(1.25,true);});
+document.getElementById('uw-zout').addEventListener('click',function(){zoomBy(1/1.25,true);});
+/* wheel zoom: only when the reader has opened the console, or holds Ctrl/Cmd —
+   otherwise the wheel keeps scrolling the page over the full-bleed scene */
+cv.addEventListener('wheel',function(e){
+  if(!exploring&&!e.ctrlKey&&!e.metaKey){return;}
+  e.preventDefault();
+  var f=e.deltaY<0?1.12:1/1.12;
+  zoomBy(f,false);
+},{passive:false});
+
+/* pointer: drag orbits, click selects; Explore mode also owns pinch zoom */
+var drag=null,pointers={},pinch=null;
+cv.addEventListener('pointerdown',function(e){
+  pointers[e.pointerId]={x:e.clientX,y:e.clientY};
+  var ids=Object.keys(pointers);
+  if(ids.length===2&&exploring){
+    drag=null;orbiting=false;cv.classList.remove('uw-drag');
+    var p1=pointers[ids[0]],p2=pointers[ids[1]],dx=p2.x-p1.x,dy=p2.y-p1.y;
+    pinch={ids:ids,distance:Math.sqrt(dx*dx+dy*dy),zoom:camZoomT};
+    try{cv.setPointerCapture(e.pointerId);}catch(_){/* noop */}
+    lastInteract=t;
+    e.preventDefault();
+    return;
+  }
+  drag={id:e.pointerId,x:e.clientX,y:e.clientY,moved:false,type:e.pointerType};
+  lastInteract=t;
+});
+cv.addEventListener('pointermove',function(e){
+  if(pointers[e.pointerId]){pointers[e.pointerId].x=e.clientX;pointers[e.pointerId].y=e.clientY;}
+  if(pinch){
+    var p1=pointers[pinch.ids[0]],p2=pointers[pinch.ids[1]];
+    if(!p1||!p2){return;}
+    var dx=p2.x-p1.x,dy=p2.y-p1.y,distance=Math.sqrt(dx*dx+dy*dy);
+    camZoomT=clamp(pinch.zoom*(distance/Math.max(1,pinch.distance)),CONFIG.cam.zoomMin,CONFIG.cam.zoomMax);
+    lastInteract=t;
+    renderIfIdle();
+    return;
+  }
+  if(!drag||drag.id!==e.pointerId){return;}
+  if(drag.type==='touch'&&!exploring){return;}
+  var dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+  if(!drag.moved&&Math.sqrt(dx*dx+dy*dy)>4){
+    drag.moved=true;orbiting=true;cv.classList.add('uw-drag');
+    try{cv.setPointerCapture(e.pointerId);}catch(_){/* noop */}
+  }
+  if(drag.moved){
+    camYawT=camYaw+dx*0.005;camYaw=camYawT;
+    if(drag.type!=='touch'||exploring){
+      camPitchT=clamp(camPitch-dy*0.0022,CONFIG.cam.pitchMin,CONFIG.cam.pitchMax);
+      camPitch=camPitchT;
+    }
+    drag.x=e.clientX;drag.y=e.clientY;
+    lastInteract=t;
+    renderIfIdle();
+  }
+});
+function endDrag(e){
+  if(!drag){return;}
+  var wasClick=!drag.moved;
+  drag=null;orbiting=false;cv.classList.remove('uw-drag');
+  if(wasClick&&e){
+    var r=cv.getBoundingClientRect();
+    var o=pickAt(e.clientX-r.left,e.clientY-r.top);
+    select(o,o?null:'Selection cleared');
+  }
+  lastInteract=t;
+}
+cv.addEventListener('pointerup',function(e){
+  delete pointers[e.pointerId];
+  if(pinch){
+    if(Object.keys(pointers).length<2){pinch=null;cv.classList.remove('uw-drag');}
+    lastInteract=t;
+    return;
+  }
+  if(drag&&drag.id===e.pointerId){endDrag(e);}
+});
+cv.addEventListener('pointercancel',function(e){
+  delete pointers[e.pointerId];
+  pinch=null;drag=null;orbiting=false;cv.classList.remove('uw-drag');
+});
+cv.addEventListener('dblclick',function(){
+  zoomBy(1.3,true);
+});
+/* keyboard: cycle + select objects, zoom, escape */
+var cycleIdx=-1;
+cv.addEventListener('keydown',function(e){
+  var kc=e.key;
+  if(kc==='ArrowRight'||kc==='ArrowDown'||kc==='ArrowLeft'||kc==='ArrowUp'){
+    e.preventDefault();
+    if(!pickables.length){return;}
+    var list=pickables.slice().sort(function(a,b){return a.sx-b.sx;});
+    cycleIdx=(kc==='ArrowRight'||kc==='ArrowDown')?
+      (cycleIdx+1)%list.length:(cycleIdx-1+list.length)%list.length;
+    select(list[cycleIdx].o);
+  }else if(kc==='Enter'||kc===' '){
+    e.preventDefault();
+    if(sel){refreshPanel(true);}else if(pickables.length){cycleIdx=0;select(pickables[0].o);}
+  }else if(kc==='Escape'){
+    select(null,'Selection cleared');
+  }else if(kc==='+'||kc==='='){
+    zoomBy(1.15,true);
+  }else if(kc==='-'||kc==='_'){
+    zoomBy(1/1.15,true);
+  }else if(kc==='Home'){
+    select({kind:'bs',ref:BS,id:'BS-1'});
+  }
+});
+host.addEventListener('keydown',function(e){
+  if(e.key==='Escape'&&sel){select(null,'Selection cleared');}
+});
+
+/* ================= 14. loop / lifecycle ================= */
+function updateDOM(){
+  if(!tlActive){tl.value=simT.toFixed(1);}
+  var c=fmtT(simT);
+  if(clockEl.textContent!==c){clockEl.textContent=c;}
+  if(stEl){
+    var sl=stateLine();
+    if(stEl.textContent!==sl){stEl.textContent=sl;}
+    var st=(REDUCED||mode==='pause')?'idle':'live';
+    if(stEl.getAttribute('data-st')!==st){stEl.setAttribute('data-st',st);}
+  }
+  if(logDirty){rebuildLog();}
+  refreshPanel(false);
+}
+function tick(now){
+  if(!vis||!inView){raf=0;return;}
+  /* Limit passive playback while keeping interactive camera input responsive. */
+  var interval=exploring?0:1000/60;
+  if(now-prevNow<interval-1){raf=requestAnimationFrame(tick);return;}
+  var dt=Math.max(0,Math.min(0.1,(now-prevNow)/1000));prevNow=now;
+  if(mode!=='pause')t+=dt;
+  step(dt);
+  drawFrame();
+  updateDOM();
+  frames++;cv.__uwsnFrames=frames;
+  /* quality auto-tier from a rolling frame-time average */
+  frameAcc+=interval?Math.min(dt,(performance.now()-now)/1000):dt;frameN++;
+  if(frameN>=60){
+    var avg=frameAcc/frameN;frameAcc=0;frameN=0;
+    if(avg>0.026&&qt<2){qt++;}
+    else if(avg<0.015&&qt>0&&now-qCheck>8000){qt--;qCheck=now;}
+  }
+  raf=requestAnimationFrame(tick);
+}
+function setRunning(){
+  if(REDUCED){return;}
+  if(vis&&inView&&!raf){prevNow=performance.now();raf=requestAnimationFrame(tick);}
+  if((!vis||!inView)&&raf){cancelAnimationFrame(raf);raf=0;}
+}
+function renderIfIdle(){
+  /* reduced motion / paused with no rAF: render single frames on demand */
+  if(REDUCED||!raf){
+    camYaw=camYawT;camPitch=camPitchT;camZoom=camZoomT;panX=panXT;panY=panYT;CXF=anchorT;
+    computeState();
+    cam();
+    drawFrame();
+    updateDOM();
+    frames++;cv.__uwsnFrames=frames;
+  }
+}
+function resize(){
+  var rct=host.getBoundingClientRect();
+  DPR=Math.min(window.devicePixelRatio||1,rct.width<768?1.5:2);
+  W=Math.max(1,rct.width);H=Math.max(1,rct.height);
+  portraitLayout=window.matchMedia('(max-width:63.99em) and (orientation:portrait)').matches;
+  /* the home composition keeps identity copy on the left and asks the scene to
+     sit right of centre; anywhere else the property is unset and 0.5 applies */
+  var cs=getComputedStyle(host);
+  var cxv=parseFloat(cs.getPropertyValue('--uw-cx'));
+  if(!exploring){CXF=(cxv>0.2&&cxv<0.8)?cxv:0.5;anchorT=CXF;}
+  if(homeScene&&!exploring)presentationCamera();
+  /* --uw-vh (a fraction of the viewport height) lets a canvas taller than one
+     screen keep composing the scene to the first screen; the extra height is
+     deep water behind the copy that follows. Unset, the scene fills the canvas. */
+  var vhf=parseFloat(cs.getPropertyValue('--uw-vh'));
+  /* --uw-top (px) reserves the top of the canvas for copy that sits above the
+     scene on narrow screens; the scene composes into the remaining height */
+  var topv=parseFloat(cs.getPropertyValue('--uw-top'));
+  TOPY=(topv>0&&topv<H*0.85)?topv:0;
+  HV=H-TOPY;
+  if(vhf>0){HV=Math.min(HV,Math.max(1,window.innerHeight*vhf));}
+  /* Assigning even the same dimensions clears the backing store. */
+  var pixelsW=Math.round(W*DPR),pixelsH=Math.round(H*DPR);
+  if(cv.width!==pixelsW)cv.width=pixelsW;
+  if(cv.height!==pixelsH)cv.height=pixelsH;
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+  renderIfIdle();
+}
+if(window.ResizeObserver){new ResizeObserver(resize).observe(host);}
+window.addEventListener('resize',resize);
+host.__uwsnResize=resize;   /* the page can re-run the layout after changing --uw-top */
+liveT0=performance.now()/1000;
+if(REDUCED){
+  /* static-but-scrubbable: land on an informative moment, controls re-render */
+  setMode('pause');
+  btnLive.hidden=true;btnPlay.hidden=true;btnStep.hidden=false;
+  if(btnPlqPause){btnPlqPause.hidden=true;}
+  setPlaque('reduced');
+  simT=27;prevSimT=27;
+  computeState();
+  resize();
+}else{
+  setMode('live');
+  setPlaque(homeScene?'synced':'pre');
+  computeState();
+  resize();
+
+  setRunning();
+  /* start the awakening once the page is idle; the muted pre-sync scene is
+     already complete and meaningful before this fires */
+  var kick=function(){
+    setTimeout(function(){
+      if(awPhase!=='pre'){return;}
+      awPhase='run';awT0=t;
+      setPlaque('awaken');
+      announce('Acoustic synchronization pulse transmitted from gateway BS-1.');
+    },700);
+  };
+  if('requestIdleCallback' in window){requestIdleCallback(kick,{timeout:1500});}
+  else{kick();}
+}
+document.addEventListener('visibilitychange',function(){vis=!document.hidden;setRunning();});
+if(window.IntersectionObserver)new IntersectionObserver(function(en){inView=en[0].isIntersecting;setRunning();},{threshold:0.04}).observe(host);
+host.classList.add('uw-ready');
+var motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
+if(motionPreference.addEventListener)motionPreference.addEventListener('change',function(e){
+  REDUCED=e.matches;
+  if(REDUCED){
+    if(raf)cancelAnimationFrame(raf);raf=0;
+    setMode('pause');awPhase='done';routeAlpha=1;
+    btnLive.hidden=true;btnPlay.hidden=true;btnStep.hidden=false;
+    if(btnPlqPause)btnPlqPause.hidden=true;
+    renderIfIdle();
+  }else{
+    btnLive.hidden=false;btnPlay.hidden=false;btnStep.hidden=true;
+    if(btnPlqPause)btnPlqPause.hidden=false;
+    setRunning();
+  }
+});
+syncLayerBtns();
+rebuildLog();
+})();
+</script>

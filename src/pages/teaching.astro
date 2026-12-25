@@ -1,0 +1,140 @@
+---
+import PageHeader from '../components/PageHeader.astro';
+// Teaching page: courses with names and terms from data/cv.yml
+import CourseModel from '../components/CourseModel.astro';
+import Academic from '../layouts/Academic.astro';
+import { readData } from '../lib/site';
+
+// Course names and terms come from data/cv.yml, looked up by course code
+const cv = readData('cv.yml');
+const course = (code: string) => {
+  const c = cv.courses.find((x: any) => x.code === code);
+  if (!c) throw new Error(`course ${code} missing from cv.yml`);
+  return c;
+};
+
+const groups = [
+  { id: 'undergraduate', label: 'Undergraduate', title: 'Undergraduate courses', icon: 'cap',
+    cards: [
+      { ...course('EE 205'), model: 'product', description: "A second-year undergraduate course introducing MATLAB-based software tools and computational methods for electrical engineering applications." },
+      { ...course('EE 304'), model: 'gaussian', doi: '10.5281/zenodo.25146757', slides: 'https://claude.ai/artifact/AxahEJVoR1nfQkk2Qygd4V',
+        description: "A third-year undergraduate course covering probability models, discrete and continuous random variables, joint and conditional distributions, correlation, covariance, and expectation." },
+      { ...course('EE 311'), model: 'fourier', doi: '10.5281/zenodo.25146769', slides: 'https://claude.ai/artifact/1rvM7JkBfvL8UUq2Z8o1io',
+        description: "A third-year undergraduate course covering continuous-time and discrete-time signals, linear systems, Fourier analysis, and sampling theory." },
+      { ...course('EE 312'), model: 'radio', doi: '10.5281/zenodo.25146771', slides: 'https://claude.ai/artifact/6oqmow6s48wt2a6CJZPG1i',
+        description: "A third-year undergraduate course covering communication systems, modulation techniques, and noise analysis." },
+      { ...course('EE 413'), model: 'constellation', doi: '10.5281/zenodo.25146767', slides: 'https://claude.ai/artifact/A1SU6bqohaGZ3PVU58izXb',
+        description: "A senior-level undergraduate course covering digital communication systems, sampling, quantization, digital modulation, receiver design, noise effects, and introductory information theory concepts." },
+      { code: 'EE 414', model: 'fading', name: 'Wireless Communications', terms_web: 'In development · Not yet offered',
+        website: 'https://wireless-communications.huguryildiz.com/', doi: '10.5281/zenodo.25451615',
+        slides: 'https://claude.ai/artifact/CqEGWzPSqzg99GVu1rU3L1',
+        description: "A senior-level undergraduate course covering radio propagation and the link budget, fading and multipath, diversity, equalization and OFDM, spread spectrum and multiple access, and cellular networks." },
+      { ...course('EE 462'), model: 'grid', description: "A senior-level undergraduate course covering power system modeling, load flow, fault analysis, smart grids, and renewables." },
+      { code: 'EE 491 / EE 492', model: 'prototype', name: 'Senior Design Project I & II', current: true,
+        terms_web: 'EE 491: Fall 2016 — present', secondTerm: 'EE 492: Spring 2017 — present',
+        description: "A two-semester capstone sequence focused on the design and implementation of an electrical and electronics engineering system, emphasizing engineering analysis, technical reporting, and teamwork." },
+    ] },
+  { id: 'graduate', label: 'Graduate', title: 'Graduate courses', icon: 'book',
+    cards: [
+      { ...course('EE 512'), model: 'lifetime', doi: '10.5281/zenodo.25146755', slides: 'https://claude.ai/artifact/CRVXbCgUNQRJY4dBRaChrv',
+        description: "Graduate-level course covering optimization techniques for communication networks, including linear, integer, mixed-integer programming, network flows, and wireless network applications." },
+      { name: 'Quantum Computing', model: 'grover', terms_web: 'In development · Not yet offered',
+        website: 'https://quantum-computing.huguryildiz.com/', doi: '10.5281/zenodo.25146759',
+        slides: 'https://claude.ai/artifact/2r7z23UAKmomPzCRKiYeB7',
+        description: "A graduate course covering quantum states, measurement, entanglement, gates, circuits, protocols, and quantum algorithms, with worked questions and browser-based laboratories." },
+    ] },
+];
+---
+<Academic
+  title="Courses & Teaching – Hüseyin Uğur Yıldız"
+  description="Courses taught at TED University by Hüseyin Uğur Yıldız, independent course materials, and teaching philosophy."
+  modified="2026-12-24">
+
+<div class="shell teaching-page">
+  <PageHeader art="teaching">
+    <h1 id="teaching-h1">Teaching</h1>
+    <p class="lede">I combine mathematical foundations with interactive simulations and computational experiments in electrical and electronics engineering.</p>
+  </PageHeader>
+  <nav class="course-nav" aria-label="Course sections">
+    {groups.map(group => <a href={`#${group.id}`}>{group.label}</a>)}
+  </nav>
+
+  {groups.map(group => (
+    <section aria-labelledby={group.id}>
+      <h2 class="sec" id={group.id}>
+        <svg class="hicon" aria-hidden="true"><use href={`#i-${group.icon}`}/></svg>
+        {group.title}
+      </h2>
+      <div class="course-grid">
+        {group.cards.map(card => {
+          const codes: string[] = card.code?.split(' / ') ?? [];
+          return (
+            <article class="course-card">
+              <div class="course-media">
+                <CourseModel id={card.model as any} />
+                {card.code && <span class="course-code" aria-hidden="true">{card.code}</span>}
+              </div>
+              <div class="course-body">
+                <div class="course-terms">
+                  {[card.terms_web, card.secondTerm].filter(Boolean).map(term => (
+                    <span class:list={{current: card.current}}>
+                      {codes.length > 1 ? term
+                        : card.current ? term.replace(/^(.+) — present$/, 'Since $1')
+                        : /^(Fall|Spring|Summer)/.test(term) ? `Taught ${term}` : term}
+                    </span>
+                  ))}
+                </div>
+                <h3>{card.code && <span class="sr-only">{card.code} — </span>}{card.name}</h3>
+                <p>{card.description}</p>
+                <div class="course-actions">
+                  {card.website && <a class="ext course-site" href={card.website} target="_blank" rel="noopener"
+                    aria-label={`Course website for ${card.name}`}>Course website</a>}
+                  {codes.map(code => (
+                    <a class="ext course-catalog" href={`https://www.tedu.edu.tr/${code.toLowerCase().replace(' ', '-')}`}
+                      target="_blank" rel="noopener" aria-label={`${code} catalog`}>
+                      <svg class="licon" aria-hidden="true"><use href="#i-landmark"/></svg>
+                      {codes.length > 1 ? `${code} catalog` : 'Catalog'}
+                    </a>
+                  ))}
+                  {/* Lecture slide index for the course, hosted as a public Claude artifact */}
+                  {card.slides && <a class="course-slides" href={card.slides} target="_blank" rel="noopener"
+                    aria-label={`Lecture slides for ${card.name} (opens in a new tab)`}>
+                    <svg class="licon" aria-hidden="true"><use href="#i-slides"/></svg> Lecture slides
+                  </a>}
+                  {card.doi && <a href={`https://doi.org/${card.doi}`} target="_blank" rel="noopener"
+                    aria-label={`Cite materials for ${card.name} (DOI)`}>
+                    <svg class="licon" aria-hidden="true"><use href="#i-book"/></svg> Cite materials
+                  </a>}
+                </div>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+  ))}
+
+  <h2 class="sec"><svg class="hicon" aria-hidden="true"><use href="#i-bulb"/></svg>Teaching philosophy and pedagogical approach</h2>
+  <div class="teaching-philosophy-layout">
+    <div class="teaching-philosophy-copy">
+      <p>My teaching philosophy integrates <b>theory, practice, and active learning</b> to foster
+        independent thinking and lifelong learning. I emphasize:</p>
+      <ul class="dotlist">
+        <li>Interactive classroom discussions that promote collaborative problem-solving</li>
+        <li>Two-stage collaborative quizzes combining group work with individual assessment</li>
+        <li>Use of modern computational tools (e.g., MATLAB, tablets) for live problem-solving and visualization</li>
+        <li>Connecting theoretical concepts to real-world engineering applications</li>
+        <li>Preparing students for both industry and research careers</li>
+      </ul>
+      <p style="margin-top:1em;">My goal is to create an engaging and supportive learning environment
+        that helps students develop strong analytical and problem-solving skills.</p>
+    </div>
+    <figure class="teaching-philosophy-visual">
+      <img src="/assets/images/teaching/active-learning.webp"
+        alt="Engineering students work through a technical problem together while an instructor discusses signal plots at the front of the classroom."
+        width="1400" height="700" loading="lazy" decoding="async">
+    </figure>
+  </div>
+</div>
+
+</Academic>

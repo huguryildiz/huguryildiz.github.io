@@ -1,0 +1,139 @@
+# Curated relation layer for the interactive research constellation.
+# Counts and publication targets are grounded in data/research_map.yml. A topic may map to
+# only part of a broader publication group (for example, packet size within the underwater
+# lifetime/coding/delay group), so these counts are intentionally explicit rather than inferred.
+nodes:
+  - id: core
+    type: core
+    label_lines: ["Operations Research"]
+    meta: "LP · MILP · CP · network flow"
+    aria: "Operations research and mathematical optimization, the methodological core"
+
+  - id: terrestrial
+    type: area
+    status: established
+    label_lines: ["Terrestrial ad hoc", "& sensor networks"]
+    meta: "24 publications"
+    open: ["map-terrestrial"]
+    aria: "Terrestrial ad hoc and sensor networks, 24 publications"
+
+  - id: underwater
+    type: area
+    status: established
+    label_lines: ["Underwater acoustic", "networks"]
+    meta: "15 publications"
+    open: ["map-underwater"]
+    aria: "Underwater acoustic networks, 15 publications"
+
+  - id: aerial
+    type: area
+    status: established
+    label_lines: ["Drone-assisted", "aerial networks"]
+    meta: "1 publication"
+    open: ["map-aerial"]
+    aria: "Drone-assisted aerial networks, 1 publication"
+
+  - id: ml
+    type: area
+    status: ongoing
+    label_lines: ["Machine learning &", "reinforcement learning"]
+    meta: "ongoing integration"
+    open: ["map-ml"]
+    aria: "Machine learning and reinforcement learning, ongoing integration"
+
+  - id: quantum
+    type: area
+    status: exploratory
+    label_lines: ["Quantum networks"]
+    meta: "exploratory"
+    open: ["map-quantum"]
+    aria: "Quantum networks, exploratory direction with no publications yet"
+
+  - id: molecular
+    type: area
+    status: exploratory
+    label_lines: ["Molecular communications"]
+    meta: "exploratory"
+    open: ["map-molecular"]
+    aria: "Molecular communications, exploratory direction with no publications yet"
+
+  - id: packet
+    type: topic
+    label_lines: ["packet size"]
+    meta: "6 publications"
+    open: ["map-terrestrial-packet-size-optimization", "map-underwater-lifetime-coding-delay"]
+    aria: "Packet size, 6 publications across terrestrial and underwater networks"
+
+  - id: lifetime
+    type: topic
+    label_lines: ["lifetime & energy"]
+    meta: "15 publications"
+    open: ["map-terrestrial-network-lifetime-energy", "map-underwater-lifetime-coding-delay"]
+    aria: "Network lifetime and energy, 15 publications across terrestrial and underwater networks"
+
+  - id: security
+    type: topic
+    label_lines: ["security & attacks"]
+    meta: "10 publications"
+    open: ["map-terrestrial-security-critical-nodes", "map-underwater-attacks-secure-connectivity"]
+    aria: "Security and attacks, 10 publications across terrestrial and underwater networks"
+
+  - id: kconn
+    type: topic
+    label_lines: ["k-connectivity"]
+    meta: "4 publications"
+    open: ["map-underwater-k-connectivity", "map-aerial-k-connectivity-restoration-mobility"]
+    aria: "K-connectivity, 4 publications across underwater and aerial networks"
+
+  - id: power
+    type: topic
+    label_lines: ["power control"]
+    meta: "4 publications"
+    open: ["map-terrestrial-transmission-power-control"]
+    aria: "Transmission power control, 4 publications related to terrestrial and underwater networks"
+
+  - id: voids
+    type: topic
+    label_lines: ["void regions"]
+    meta: "1 publication"
+    open: ["map-underwater-void-regions"]
+    aria: "Void regions, 1 publication in underwater networks"
+
+  - id: msink
+    type: topic
+    label_lines: ["multi-sink"]
+    meta: "1 publication"
+    open: ["map-underwater-multi-sink-architectures"]
+    aria: "Multi-sink architectures, 1 publication in underwater networks"
+
+  - id: param
+    type: topic
+    label_lines: ["parameter prediction"]
+    meta: "1 publication"
+    open: ["map-ml-optimization-learning-integration"]
+    aria: "Neural parameter prediction, 1 publication linking machine learning and terrestrial optimization"
+
+edges:
+  - {from: core, to: terrestrial, signal: true}
+  - {from: core, to: underwater, signal: true}
+  - {from: core, to: aerial}
+  - {from: core, to: ml, status: frontier, signal: true}
+  - {from: core, to: quantum, status: frontier}
+  - {from: ml, to: quantum, status: frontier, signal: true}
+  - {from: underwater, to: quantum, status: frontier}
+  - {from: core, to: molecular, status: frontier}
+  - {from: ml, to: molecular, status: frontier, signal: true}
+  - {from: terrestrial, to: packet, signal: true}
+  - {from: underwater, to: packet}
+  - {from: terrestrial, to: lifetime}
+  - {from: underwater, to: lifetime}
+  - {from: terrestrial, to: security}
+  - {from: underwater, to: security}
+  - {from: underwater, to: kconn, signal: true}
+  - {from: aerial, to: kconn}
+  - {from: terrestrial, to: power}
+  - {from: underwater, to: power}
+  - {from: underwater, to: voids}
+  - {from: underwater, to: msink}
+  - {from: terrestrial, to: param}
+  - {from: ml, to: param}

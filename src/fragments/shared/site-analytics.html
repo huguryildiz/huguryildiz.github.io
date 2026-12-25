@@ -1,0 +1,98 @@
+{% comment %}
+Single analytics path for the academic layout. GA4 sets cookies, so it loads only
+after the visitor allows it; GoatCounter sets none and always runs. GA4 is loaded directly rather than
+through Google Tag Manager; this prevents the same measurement ID from being
+configured twice and removes the dormant Universal Analytics/container payload.
+GoatCounter remains the source for the public, aggregated Site Reach report.
+Keep the two live endpoints here and nowhere else.
+{% endcomment %}
+
+<!-- Cookie choice: hidden until the script below finds that no choice is stored -->
+<section class="consent" id="consent" aria-labelledby="consentTitle" tabindex="-1" hidden>
+  <div class="consent-text">
+    <h2 id="consentTitle">Analytics cookies</h2>
+    <p>With your permission, this site uses Google Analytics cookies to measure traffic. The site works the same without them. <a href="/terms/#t-analytics">Read more</a></p>
+  </div>
+  <div class="consent-actions">
+    <button class="btn btn-quiet" type="button" data-consent="no">Decline</button>
+    <button class="btn btn-quiet" type="button" data-consent="yes">Allow</button>
+  </div>
+</section>
+
+<!-- Google Analytics 4: loaded only after the visitor allows it -->
+<script>
+(function(){
+  var ID='G-FPSF7J6F4C',KEY='hy-analytics',box=document.getElementById('consent'),opener=null,memory=null;
+  /* the choice made on this page wins over the stored one, which may be out of reach */
+  function stored(){if(memory)return memory;try{return localStorage.getItem(KEY);}catch(e){return null;}}
+  function store(v){memory=v;try{localStorage.removeItem(KEY);localStorage.setItem(KEY,v);}catch(e){}}
+  /* while the bar is open, the page keeps room for it, so it never hides the last links */
+  function show(open){
+    box.hidden=!open;
+    var room=open?box.offsetHeight+'px':'';
+    document.body.style.paddingBottom=room;document.documentElement.style.scrollPaddingBottom=room;
+  }
+  function apply(){
+    if(stored()==='yes')start();else stop();
+    show(!stored());
+  }
+  function start(){
+    window['ga-disable-'+ID]=false;
+    if(window.gtag)return; /* already loaded on this page */
+    window.dataLayer=window.dataLayer||[];
+    window.gtag=function(){window.dataLayer.push(arguments);};
+    window.gtag('js',new Date());window.gtag('config',ID,{
+      'anonymize_ip':true,'allow_google_signals':false,'allow_ad_personalization_signals':false});
+    var s=document.createElement('script');s.async=true;
+    s.src='https://www.googletagmanager.com/gtag/js?id='+ID;document.head.appendChild(s);
+  }
+  function stop(){
+    window['ga-disable-'+ID]=true;
+    /* remove the cookies of an earlier visit, on this host and on its parent domain */
+    document.cookie.split(';').forEach(function(c){
+      var n=c.split('=')[0].trim();
+      if(n!=='_ga'&&n.indexOf('_ga_')!==0)return;
+      var end=n+'=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT';
+      document.cookie=end;
+      document.cookie=end+'; domain=.'+location.hostname.replace(/^www\./,'');
+    });
+  }
+  box.addEventListener('click',function(e){
+    var b=e.target.closest('[data-consent]');if(!b)return;
+    store(b.getAttribute('data-consent'));apply();
+    if(opener){opener.focus();opener=null;}
+  });
+  /* "Cookie settings" in the footer and on the Terms page opens the choice again */
+  document.querySelectorAll('[data-consent-open]').forEach(function(b){
+    b.hidden=false;
+    b.addEventListener('click',function(){opener=b;show(true);box.focus();});
+  });
+  window.addEventListener('resize',function(){if(!box.hidden)show(true);});
+  /* follow a choice made in another tab, or before a page came back from the history */
+  window.addEventListener('storage',function(e){if(e.key===KEY||e.key===null){memory=null;apply();}});
+  window.addEventListener('pageshow',function(e){if(e.persisted){memory=null;apply();}});
+  apply();
+})();
+</script>
+
+<!-- GoatCounter: a fixed version with its hash, so a changed file does not run -->
+<script data-goatcounter="https://huguryildiz.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
+
+<!-- Outbound link clicks: one GoatCounter event and one GA4 event per click on a link to another host.
+     Only host and path are sent; query strings and fragments stay out of the analytics. -->
+<script>
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[href]');
+  if(!a||a.hasAttribute('data-goatcounter-click'))return; /* skip non-links and links GoatCounter already counts */
+  var u;try{u=new URL(a.href,location.href);}catch(err){return;}
+  if(!/^https?:$/.test(u.protocol)||u.hostname===location.hostname)return; /* external http(s) links only */
+  var target=u.hostname+u.pathname;
+  var label=(a.textContent||'').replace(/\s+/g,' ').trim();
+  if(window.goatcounter&&window.goatcounter.count){
+    window.goatcounter.count({path:'outbound/'+target,title:label+' ('+location.pathname+')',event:true});
+  }
+  if(window['ga-disable-G-FPSF7J6F4C']===false){ /* only while consent stands */
+    window.gtag('event','outbound_link',{link_url:u.origin+u.pathname,link_domain:u.hostname,link_text:label,page_path:location.pathname,transport_type:'beacon'});
+  }
+},true);
+</script>

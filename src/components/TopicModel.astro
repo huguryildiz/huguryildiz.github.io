@@ -1,0 +1,116 @@
+---
+// 3D model on the card of one research topic. It plays a short loop by itself, and the reader can turn it with the mouse, a
+// finger or the arrow keys. The loop and its caption are in src/lib/research-models/topics.js; the examples are solved
+// by scripts/build_research_models.mjs and stored in data/research_models.json.
+import models from '../../data/research_models.json';
+import { TOPICS } from '../lib/research-models/topics.js';
+
+interface Props { id: keyof typeof TOPICS; }
+const { id } = Astro.props;
+const topic: any = TOPICS[id], { cases, ...rest } = (models as any)[id], steps = topic.steps.map(([row, place]: number[]) => cases[row][place]);
+---
+<div class="tm" data-topic={id}>
+  <p class="sr-only">{topic.about} The loop shows: {steps.map((s: any) => topic.caption(s).replace(' → ', ' to ')).join('; ')}.</p>
+  <div class="tm-stage">
+    <img class="on-light" src={`/assets/images/research/models/${id}-light.webp`} alt="" width="1000" height="750" loading="lazy">
+    <img class="on-dark" src={`/assets/images/research/models/${id}-dark.webp`} alt="" width="1000" height="750" loading="lazy">
+  </div>
+  <div class="tm-line">
+    <p aria-hidden="true">{topic.caption(steps[0])}</p>
+    <button type="button" aria-pressed="false" aria-label="Pause the animation; the arrow keys turn the model" hidden>
+      <svg class="on-play" aria-hidden="true"><use href="#i-pause"/></svg><svg class="on-pause" aria-hidden="true"><use href="#i-play"/></svg>
+    </button>
+  </div>
+  <script is:inline type="application/json" set:html={JSON.stringify({ steps, rest }).replace(/</g, '\\u003c')}></script>
+</div>
+
+<script>
+  import { TOPICS } from '../lib/research-models/topics.js';
+  /* each scene is its own file and loads when its topic comes near */
+  const scenes: Record<string, () => Promise<any>> = {
+    program: () => import('../scripts/topic-scenes/program.js'), void: () => import('../scripts/topic-scenes/void.js'),
+    drones: () => import('../scripts/topic-scenes/drones.js'),
+    classifier: () => import('../scripts/topic-scenes/classifier.js'),
+    hub: () => import('../scripts/topic-scenes/hub.js'), algae: () => import('../scripts/topic-scenes/algae.js'),
+  };
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+
+  document.querySelectorAll<HTMLElement>('[data-topic]').forEach((box, place) => {
+    const id = box.dataset.topic!, { hold, event, wait, caption }: any = (TOPICS as any)[id], { steps, rest } = JSON.parse(box.querySelector('script[type="application/json"]')!.textContent!);
+    const stage = box.querySelector<HTMLElement>('.tm-stage')!, button = box.querySelector('button')!, words = box.querySelector('.tm-line p')!;
+    let scene: any = null, loading = false, near = false, inView = false, broken = false, step = 0, kept = 0, timer = 0, answer = 0;
+    const paused = () => button.getAttribute('aria-pressed') === 'true';
+    const tell = () => { clearTimeout(answer); words.textContent = caption(steps[step]); };
+
+    /* the loop runs only while the model is on the screen */
+    function run(first = hold) {
+      clearTimeout(timer);
+      if (!scene || !inView || paused() || document.hidden) return;
+      timer = window.setTimeout(() => {
+        step = (step + 1) % steps.length;
+        const now = steps[step];
+        clearTimeout(answer);
+        words.textContent = (event ?? caption)(now);
+        if (event) answer = window.setTimeout(tell, wait?.(now) ?? 1000);
+        scene.show(now);
+        run();
+      }, first);
+    }
+    async function open() {
+      if (scene || loading || broken) return;
+      loading = true;
+      try {
+        const [{ createStage }, { build }] = await Promise.all([import('../scripts/topic-scenes/kit.js'), scenes[id]()]);
+        /* the reader may have scrolled on while the files were on their way */
+        if (!near) return;
+        scene = createStage(stage, still, build, rest);
+        scene.pause(paused());
+        step = kept;
+        tell();
+        scene.show(steps[step], true);
+        scene.start();
+        box.classList.add('is-live');
+        button.hidden = false;
+        scene.see(inView);
+        /* neighbouring cards do not change at the same moment */
+        run(hold * (.6 + .2 * (place % 3)));
+      } catch (error) {
+        /* without WebGL the picture stays */
+        console.warn('The 3D model is not available.', error);
+        broken = true;
+      } finally { loading = false; }
+    }
+    /* far from the screen, the graphics memory is given back */
+    function close() {
+      clearTimeout(timer);
+      if (!scene) return;
+      scene.dispose();
+      scene = null;
+      box.classList.remove('is-live');
+      /* the picture that comes back shows the first step; a paused model opens again where it was */
+      kept = paused() ? step : 0;
+      step = 0;
+      tell();
+    }
+    function set(on: boolean) {
+      button.setAttribute('aria-pressed', String(on));
+      scene?.pause(on);
+      /* a pause ends the change at once, so the line gives the answer too */
+      if (on) tell();
+      run(hold / 2);
+    }
+    stage.addEventListener('stagelost', () => { broken = true; close(); button.hidden = true; });
+    new IntersectionObserver(e => { near = e.at(-1)!.isIntersecting; near ? open() : close(); }, { rootMargin: '70% 0px' }).observe(stage);
+    new IntersectionObserver(e => { inView = e.at(-1)!.isIntersecting; scene?.see(inView); run(); }, { threshold: .2 }).observe(stage);
+    document.addEventListener('visibilitychange', () => run());
+
+    /* with reduced motion the model waits, and the button starts it */
+    button.setAttribute('aria-pressed', String(still.matches));
+    still.addEventListener('change', () => set(still.matches));
+    button.addEventListener('click', () => set(!paused()));
+    button.addEventListener('keydown', e => {
+      const by = ({ ArrowLeft: -1, ArrowRight: 1 } as Record<string, number>)[e.key];
+      if (by) { e.preventDefault(); scene?.turn(by * Math.PI / 8); }
+    });
+  });
+</script>
