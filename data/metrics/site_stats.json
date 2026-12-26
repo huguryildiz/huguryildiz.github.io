@@ -1,10 +1,10 @@
 {
   "schema": 3,
   "report_timezone": "UTC",
-  "updated": "2026-12-25T10:01:36Z",
+  "updated": "2026-12-26T09:33:36Z",
   "range": {
     "start": "2026-02-05",
-    "end": "2026-12-25"
+    "end": "2026-12-26"
   },
   "window_order": [
     "today",
@@ -18,21 +18,254 @@
   "windows": {
     "today": {
       "label": "Today",
-      "start": "2026-12-25",
-      "end": "2026-12-25",
-      "pageviews": 12,
-      "pages_total": 10,
+      "start": "2026-12-26",
+      "end": "2026-12-26",
+      "pageviews": 7,
+      "pages_total": 6,
       "pages": [
+        {
+          "path": "/writing/tmlr-asking-authors-about-their-papers",
+          "title": "Can authors explain their own papers? TMLR asked ten of them",
+          "path_id": 139124553,
+          "event": false,
+          "count": 2
+        },
         {
           "path": "/",
           "title": "Home",
           "path_id": 80749188,
           "event": false,
-          "count": 3,
+          "count": 1
+        },
+        {
+          "path": "/publications",
+          "title": "Publications",
+          "path_id": 80750273,
+          "event": false,
+          "count": 1,
+          "refs": [
+            {
+              "name": "huguryildiz.com",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "path": "/cv",
+          "title": "Curriculum Vitae",
+          "path_id": 80749912,
+          "event": false,
+          "count": 1,
+          "refs": [
+            {
+              "name": "Google",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "path": "/students",
+          "title": "Students",
+          "path_id": 80840367,
+          "event": false,
+          "count": 1,
+          "refs": [
+            {
+              "name": "huguryildiz.com/publications",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "path": "/writing/exponential-time-hypothesis-ai-proofs",
+          "title": "OpenAI and Anthropic each claim an AI-generated proof that ETH is false",
+          "path_id": 139387171,
+          "event": false,
+          "count": 1
+        }
+      ],
+      "events_total": 0,
+      "events": [],
+      "hourly": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        3,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States",
+          "count": 4
+        },
+        {
+          "code": "NL",
+          "name": "Netherlands",
+          "count": 1
+        },
+        {
+          "code": "SG",
+          "name": "Singapore",
+          "count": 1
+        },
+        {
+          "code": "TR",
+          "name": "Turkey",
+          "count": 1
+        }
+      ],
+      "countries_total": 4,
+      "referrers": [
+        {
+          "name": "Google",
+          "count": 1
+        },
+        {
+          "name": "www.linkedin.com",
+          "count": 1
+        }
+      ],
+      "referrers_total": 2,
+      "browsers": [
+        {
+          "name": "Chrome",
+          "count": 4
+        },
+        {
+          "name": "Safari",
+          "count": 3
+        }
+      ],
+      "browsers_total": 2,
+      "systems": [
+        {
+          "name": "iOS",
+          "count": 3
+        },
+        {
+          "name": "macOS",
+          "count": 3
+        },
+        {
+          "name": "Linux",
+          "count": 1
+        }
+      ],
+      "systems_total": 3,
+      "sizes": [],
+      "sizes_total": 0,
+      "languages": [
+        {
+          "name": "English",
+          "count": 7
+        }
+      ],
+      "languages_total": 1,
+      "regions": [],
+      "regions_total": 0,
+      "regions_unmatched": []
+    },
+    "yesterday": {
+      "label": "Yesterday",
+      "start": "2026-12-25",
+      "end": "2026-12-25",
+      "pageviews": 27,
+      "pages_total": 12,
+      "pages": [
+        {
+          "path": "/writing/arxivisual-interactive-research-papers",
+          "title": "arXivisual: interactive visual explanations for research papers",
+          "path_id": 106826525,
+          "event": false,
+          "count": 8,
+          "refs": [
+            {
+              "name": "Google",
+              "count": 8
+            }
+          ]
+        },
+        {
+          "path": "/",
+          "title": "Home",
+          "path_id": 80749188,
+          "event": false,
+          "count": 6,
           "refs": [
             {
               "name": "com.linkedin.android",
+              "count": 3
+            },
+            {
+              "name": "Google",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "path": "/teaching",
+          "title": "Teaching",
+          "path_id": 80750338,
+          "event": false,
+          "count": 2,
+          "refs": [
+            {
+              "name": "huguryildiz.com",
+              "count": 1
+            },
+            {
+              "name": "huguryildiz.com/writing",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "path": "/students",
+          "title": "Students",
+          "path_id": 80840367,
+          "event": false,
+          "count": 2,
+          "refs": [
+            {
+              "name": "huguryildiz.com/teaching",
               "count": 2
+            }
+          ]
+        },
+        {
+          "path": "/software",
+          "title": "Software",
+          "path_id": 109093284,
+          "event": false,
+          "count": 2,
+          "refs": [
+            {
+              "name": "huguryildiz.com/students",
+              "count": 1
+            },
+            {
+              "name": "huguryildiz.com/publications",
+              "count": 1
             }
           ]
         },
@@ -44,23 +277,16 @@
           "count": 1
         },
         {
+          "path": "/cv",
+          "title": "Curriculum Vitae",
+          "path_id": 80749912,
+          "event": false,
+          "count": 1
+        },
+        {
           "path": "/research",
           "title": "Research",
           "path_id": 80750374,
-          "event": false,
-          "count": 1
-        },
-        {
-          "path": "/teaching",
-          "title": "Teaching",
-          "path_id": 80750338,
-          "event": false,
-          "count": 1
-        },
-        {
-          "path": "/students",
-          "title": "Students",
-          "path_id": 80840367,
           "event": false,
           "count": 1
         },
@@ -76,26 +302,7 @@
           "title": "Writing",
           "path_id": 96360100,
           "event": false,
-          "count": 1,
-          "refs": [
-            {
-              "name": "huguryildiz.com/software",
-              "count": 1
-            }
-          ]
-        },
-        {
-          "path": "/software",
-          "title": "Software",
-          "path_id": 109093284,
-          "event": false,
-          "count": 1,
-          "refs": [
-            {
-              "name": "huguryildiz.com/publications",
-              "count": 1
-            }
-          ]
+          "count": 1
         },
         {
           "path": "/writing/claude-watermark-academic-misconduct",
@@ -148,25 +355,35 @@
         2,
         2,
         0,
+        1,
+        1,
+        0,
+        2,
+        1,
+        5,
+        1,
+        2,
         0,
         0,
         0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0
+        1,
+        1
       ],
       "countries": [
         {
           "code": "TR",
           "name": "Turkey",
-          "count": 9
+          "count": 14
+        },
+        {
+          "code": "US",
+          "name": "United States",
+          "count": 4
+        },
+        {
+          "code": "IN",
+          "name": "India",
+          "count": 2
         },
         {
           "code": "CA",
@@ -174,334 +391,112 @@
           "count": 1
         },
         {
+          "code": "AE",
+          "name": "United Arab Emirates",
+          "count": 1
+        },
+        {
+          "code": "DE",
+          "name": "Germany",
+          "count": 1
+        },
+        {
+          "code": "GB",
+          "name": "United Kingdom",
+          "count": 1
+        },
+        {
+          "code": "KZ",
+          "name": "Kazakhstan",
+          "count": 1
+        },
+        {
+          "code": "VN",
+          "name": "Vietnam",
+          "count": 1
+        },
+        {
           "code": "TW",
           "name": "Taiwan",
           "count": 1
-        },
-        {
-          "code": "US",
-          "name": "United States",
-          "count": 1
         }
       ],
-      "countries_total": 4,
+      "countries_total": 10,
       "referrers": [
         {
-          "name": "com.linkedin.android",
-          "count": 2
-        }
-      ],
-      "referrers_total": 1,
-      "browsers": [
-        {
-          "name": "Safari",
-          "count": 8
+          "name": "Google",
+          "count": 9
         },
         {
+          "name": "com.linkedin.android",
+          "count": 3
+        }
+      ],
+      "referrers_total": 2,
+      "browsers": [
+        {
           "name": "Chrome",
-          "count": 4
+          "count": 16
+        },
+        {
+          "name": "Safari",
+          "count": 11
         }
       ],
       "browsers_total": 2,
       "systems": [
         {
           "name": "iOS",
-          "count": 8
+          "count": 11
         },
         {
           "name": "Android",
-          "count": 2
+          "count": 7
+        },
+        {
+          "name": "Windows",
+          "count": 4
         },
         {
           "name": "Linux",
+          "count": 3
+        },
+        {
+          "name": "macOS",
           "count": 2
         }
       ],
-      "systems_total": 3,
+      "systems_total": 5,
       "sizes": [],
       "sizes_total": 0,
       "languages": [
         {
           "name": "English",
-          "count": 9
+          "count": 18
         },
         {
           "name": "Turkish",
-          "count": 2
+          "count": 7
+        },
+        {
+          "name": "Vietnamese",
+          "count": 1
         },
         {
           "name": "Chinese",
           "count": 1
         }
       ],
-      "languages_total": 3,
-      "regions": [],
-      "regions_total": 0,
-      "regions_unmatched": []
-    },
-    "yesterday": {
-      "label": "Yesterday",
-      "start": "2026-12-24",
-      "end": "2026-12-24",
-      "pageviews": 19,
-      "pages_total": 11,
-      "pages": [
-        {
-          "path": "/",
-          "title": "Home",
-          "path_id": 80749188,
-          "event": false,
-          "count": 5,
-          "refs": [
-            {
-              "name": "www.linkedin.com",
-              "count": 1
-            }
-          ]
-        },
-        {
-          "path": "/teaching",
-          "title": "Teaching",
-          "path_id": 80750338,
-          "event": false,
-          "count": 2,
-          "refs": [
-            {
-              "name": "huguryildiz.com/writing",
-              "count": 2
-            }
-          ]
-        },
-        {
-          "path": "/writing/arxivisual-interactive-research-papers",
-          "title": "arXivisual: interactive visual explanations for research papers",
-          "path_id": 106826525,
-          "event": false,
-          "count": 2,
-          "refs": [
-            {
-              "name": "Google",
-              "count": 2
-            }
-          ]
-        },
-        {
-          "path": "/writing",
-          "title": "Writing",
-          "path_id": 96360100,
-          "event": false,
-          "count": 2,
-          "refs": [
-            {
-              "name": "huguryildiz.com/software",
-              "count": 2
-            }
-          ]
-        },
-        {
-          "path": "/software",
-          "title": "Software",
-          "path_id": 109093284,
-          "event": false,
-          "count": 2,
-          "refs": [
-            {
-              "name": "huguryildiz.com",
-              "count": 1
-            },
-            {
-              "name": "huguryildiz.com/publications",
-              "count": 1
-            }
-          ]
-        },
-        {
-          "path": "/publications",
-          "title": "Publications",
-          "path_id": 80750273,
-          "event": false,
-          "count": 1
-        },
-        {
-          "path": "/cv",
-          "title": "Curriculum Vitae",
-          "path_id": 80749912,
-          "event": false,
-          "count": 1
-        },
-        {
-          "path": "/research",
-          "title": "Research",
-          "path_id": 80750374,
-          "event": false,
-          "count": 1
-        },
-        {
-          "path": "/students",
-          "title": "Students",
-          "path_id": 80840367,
-          "event": false,
-          "count": 1
-        },
-        {
-          "path": "/service",
-          "title": "Service",
-          "path_id": 80843167,
-          "event": false,
-          "count": 1
-        },
-        {
-          "path": "/writing/internet-of-algae-lab",
-          "title": "The Internet of Algae: modelling communication across four signaling channels",
-          "path_id": 106190485,
-          "event": false,
-          "count": 1
-        }
-      ],
-      "events_total": 4,
-      "events": [
-        {
-          "path": "outbound/probability-and-random-variables.huguryildiz.com/",
-          "title": "probability-and-random-variables.huguryildiz.com",
-          "path_id": 138347429,
-          "event": true,
-          "count": 1
-        },
-        {
-          "path": "outbound/quantum-computing.huguryildiz.com/",
-          "title": "quantum-computing.huguryildiz.com",
-          "path_id": 137874392,
-          "event": true,
-          "count": 1
-        },
-        {
-          "path": "outbound/wireless-communications.huguryildiz.com/",
-          "title": "wireless-communications.huguryildiz.com",
-          "path_id": 138936565,
-          "event": true,
-          "count": 1
-        },
-        {
-          "path": "outbound/ioa-lab.algaentia.com/",
-          "title": "ioa-lab.algaentia.com",
-          "path_id": 138933122,
-          "event": true,
-          "count": 1
-        }
-      ],
-      "hourly": [
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        1,
-        5,
-        0,
-        0,
-        0,
-        2,
-        0,
-        0,
-        0,
-        0,
-        8,
-        0,
-        1,
-        0,
-        1,
-        1,
-        0,
-        0
-      ],
-      "countries": [
-        {
-          "code": "TR",
-          "name": "Turkey",
-          "count": 15
-        },
-        {
-          "code": "IE",
-          "name": "Ireland",
-          "count": 1
-        },
-        {
-          "code": "LU",
-          "name": "Luxembourg",
-          "count": 1
-        },
-        {
-          "code": "LK",
-          "name": "Sri Lanka",
-          "count": 1
-        },
-        {
-          "code": "US",
-          "name": "United States",
-          "count": 1
-        }
-      ],
-      "countries_total": 5,
-      "referrers": [
-        {
-          "name": "Google",
-          "count": 3
-        },
-        {
-          "name": "www.linkedin.com",
-          "count": 1
-        }
-      ],
-      "referrers_total": 2,
-      "browsers": [
-        {
-          "name": "Safari",
-          "count": 11
-        },
-        {
-          "name": "Chrome",
-          "count": 8
-        }
-      ],
-      "browsers_total": 2,
-      "systems": [
-        {
-          "name": "iOS",
-          "count": 11
-        },
-        {
-          "name": "Windows",
-          "count": 7
-        },
-        {
-          "name": "macOS",
-          "count": 1
-        }
-      ],
-      "systems_total": 3,
-      "sizes": [],
-      "sizes_total": 0,
-      "languages": [
-        {
-          "name": "English",
-          "count": 14
-        },
-        {
-          "name": "Turkish",
-          "count": 5
-        }
-      ],
-      "languages_total": 2,
+      "languages_total": 4,
       "regions": [],
       "regions_total": 0,
       "regions_unmatched": []
     },
     "7d": {
       "label": "Last 7 days",
-      "start": "2026-12-19",
-      "end": "2026-12-25",
-      "pageviews": 124,
+      "start": "2026-12-20",
+      "end": "2026-12-26",
+      "pageviews": 134,
       "pages_total": 19,
       "pages": [
         {
@@ -509,19 +504,19 @@
           "title": "Home",
           "path_id": 80749188,
           "event": false,
-          "count": 29,
+          "count": 32,
           "refs": [
             {
               "name": "Google",
-              "count": 6
+              "count": 7
             },
             {
               "name": "www.linkedin.com",
-              "count": 3
+              "count": 4
             },
             {
               "name": "com.linkedin.android",
-              "count": 2
+              "count": 3
             },
             {
               "name": "github.com",
@@ -538,15 +533,11 @@
           "title": "arXivisual: interactive visual explanations for research papers",
           "path_id": 106826525,
           "event": false,
-          "count": 26,
+          "count": 28,
           "refs": [
             {
               "name": "Google",
-              "count": 24
-            },
-            {
-              "name": "duckduckgo.com",
-              "count": 1
+              "count": 27
             }
           ]
         },
@@ -563,7 +554,7 @@
             },
             {
               "name": "huguryildiz.com",
-              "count": 2
+              "count": 3
             },
             {
               "name": "huguryildiz.com/service",
@@ -576,7 +567,7 @@
           "title": "Software",
           "path_id": 109093284,
           "event": false,
-          "count": 8,
+          "count": 9,
           "refs": [
             {
               "name": "huguryildiz.com",
@@ -589,22 +580,33 @@
             {
               "name": "huguryildiz.com/research",
               "count": 1
+            },
+            {
+              "name": "huguryildiz.com/students",
+              "count": 1
             }
           ]
-        },
-        {
-          "path": "/research",
-          "title": "Research",
-          "path_id": 80750374,
-          "event": false,
-          "count": 7
         },
         {
           "path": "/students",
           "title": "Students",
           "path_id": 80840367,
           "event": false,
-          "count": 7
+          "count": 8,
+          "refs": [
+            {
+              "name": "huguryildiz.com/teaching",
+              "count": 5
+            },
+            {
+              "name": "huguryildiz.com/publications",
+              "count": 2
+            },
+            {
+              "name": "huguryildiz.com/writing/internet-of-algae-lab",
+              "count": 1
+            }
+          ]
         },
         {
           "path": "/service",
@@ -618,27 +620,28 @@
           "title": "Writing",
           "path_id": 96360100,
           "event": false,
-          "count": 7,
-          "refs": [
-            {
-              "name": "huguryildiz.com/software",
-              "count": 6
-            }
-          ]
+          "count": 7
         },
         {
           "path": "/publications",
           "title": "Publications",
           "path_id": 80750273,
           "event": false,
-          "count": 5
+          "count": 6
         },
         {
           "path": "/cv",
           "title": "Curriculum Vitae",
           "path_id": 80749912,
           "event": false,
-          "count": 4
+          "count": 6
+        },
+        {
+          "path": "/research",
+          "title": "Research",
+          "path_id": 80750374,
+          "event": false,
+          "count": 6
         },
         {
           "path": "/writing/internet-of-algae-lab",
@@ -655,11 +658,11 @@
           "count": 3
         },
         {
-          "path": "/404.html",
-          "title": "Page Not Found",
-          "path_id": 80992097,
+          "path": "/writing/tmlr-asking-authors-about-their-papers",
+          "title": "Can authors explain their own papers? TMLR asked ten of them",
+          "path_id": 139124553,
           "event": false,
-          "count": 2
+          "count": 3
         },
         {
           "path": "/stats",
@@ -669,16 +672,16 @@
           "count": 2
         },
         {
-          "path": "/writing/chatgpt-pro-research-workflow",
-          "title": "Where ChatGPT Pro reasoning fits in a research workflow",
-          "path_id": 113231349,
+          "path": "/terms",
+          "title": "Terms and Privacy Policy",
+          "path_id": 96451161,
           "event": false,
           "count": 1
         },
         {
-          "path": "/terms",
-          "title": "Terms and Privacy Policy",
-          "path_id": 96451161,
+          "path": "/404.html",
+          "title": "Page Not Found",
+          "path_id": 80992097,
           "event": false,
           "count": 1
         },
@@ -697,28 +700,21 @@
           "count": 1
         },
         {
-          "path": "/writing/tmlr-asking-authors-about-their-papers",
-          "title": "Can authors explain their own papers? TMLR asked ten of them",
-          "path_id": 139124553,
+          "path": "/writing/exponential-time-hypothesis-ai-proofs",
+          "title": "OpenAI and Anthropic each claim an AI-generated proof that ETH is false",
+          "path_id": 139387171,
           "event": false,
           "count": 1
         }
       ],
-      "events_total": 20,
+      "events_total": 19,
       "events": [
         {
           "path": "outbound/www.arxivisual.org",
           "title": "www.arxivisual.org",
           "path_id": 137304125,
           "event": true,
-          "count": 12
-        },
-        {
-          "path": "outbound/github.com/rajshah6/arXivisual",
-          "title": "github.com/rajshah6/arXivisual",
-          "path_id": 137303097,
-          "event": true,
-          "count": 3
+          "count": 11
         },
         {
           "path": "outbound/probability-and-random-variables.huguryildiz.com/",
@@ -733,13 +729,6 @@
           "path_id": 137874392,
           "event": true,
           "count": 2
-        },
-        {
-          "path": "linkedin/writing/arxivisual-interactive-research-papers/",
-          "title": "LinkedIn discuss: arXivisual: interactive visual explanations for research papers",
-          "path_id": 137798701,
-          "event": true,
-          "count": 1
         },
         {
           "path": "outbound/www.linkedin.com/in/%C3%A7a%C4%9Fla-tantur-karag%C3%BCl-b834b0b5/",
@@ -773,6 +762,13 @@
           "path": "outbound/www.tedu.edu.tr",
           "title": "www.tedu.edu.tr",
           "path_id": 137874241,
+          "event": true,
+          "count": 1
+        },
+        {
+          "path": "outbound/github.com/rajshah6/arXivisual",
+          "title": "github.com/rajshah6/arXivisual",
+          "path_id": 137303097,
           "event": true,
           "count": 1
         },
@@ -853,36 +849,36 @@
         11,
         2,
         0,
-        1,
-        11,
+        2,
+        14,
         9,
         3,
-        7,
+        8,
         4,
         5,
         11,
+        3,
         4,
-        3,
-        1,
-        18,
-        3,
-        7,
-        6,
-        5,
-        6,
         2,
+        21,
+        3,
+        9,
+        6,
+        4,
+        5,
+        3,
         3
       ],
       "countries": [
         {
           "code": "TR",
           "name": "Turkey",
-          "count": 51
+          "count": 56
         },
         {
           "code": "US",
           "name": "United States",
-          "count": 17
+          "count": 24
         },
         {
           "code": "DE",
@@ -892,17 +888,22 @@
         {
           "code": "SG",
           "name": "Singapore",
-          "count": 7
-        },
-        {
-          "code": "KR",
-          "name": "South Korea",
           "count": 4
         },
         {
           "code": "PL",
           "name": "Poland",
           "count": 4
+        },
+        {
+          "code": "KR",
+          "name": "South Korea",
+          "count": 3
+        },
+        {
+          "code": "IN",
+          "name": "India",
+          "count": 3
         },
         {
           "code": "NL",
@@ -925,33 +926,8 @@
           "count": 2
         },
         {
-          "code": "AU",
-          "name": "Australia",
-          "count": 1
-        },
-        {
-          "code": "AZ",
-          "name": "Azerbaijan",
-          "count": 1
-        },
-        {
-          "code": "GB",
-          "name": "United Kingdom",
-          "count": 1
-        },
-        {
-          "code": "CN",
-          "name": "China",
-          "count": 1
-        },
-        {
           "code": "ES",
           "name": "Spain",
-          "count": 1
-        },
-        {
-          "code": "IN",
-          "name": "India",
           "count": 1
         },
         {
@@ -1020,6 +996,26 @@
           "count": 1
         },
         {
+          "code": "AE",
+          "name": "United Arab Emirates",
+          "count": 1
+        },
+        {
+          "code": "GB",
+          "name": "United Kingdom",
+          "count": 1
+        },
+        {
+          "code": "KZ",
+          "name": "Kazakhstan",
+          "count": 1
+        },
+        {
+          "code": "VN",
+          "name": "Vietnam",
+          "count": 1
+        },
+        {
           "code": "TW",
           "name": "Taiwan",
           "count": 1
@@ -1029,19 +1025,15 @@
       "referrers": [
         {
           "name": "Google",
-          "count": 36
+          "count": 40
         },
         {
           "name": "www.linkedin.com",
-          "count": 3
+          "count": 4
         },
         {
           "name": "com.linkedin.android",
-          "count": 2
-        },
-        {
-          "name": "duckduckgo.com",
-          "count": 1
+          "count": 3
         },
         {
           "name": "scholar.google.com",
@@ -1052,42 +1044,42 @@
           "count": 1
         }
       ],
-      "referrers_total": 6,
+      "referrers_total": 5,
       "browsers": [
         {
           "name": "Chrome",
-          "count": 80
+          "count": 88
         },
         {
           "name": "Safari",
-          "count": 38
+          "count": 41
         },
         {
           "name": "Firefox",
-          "count": 6
+          "count": 5
         }
       ],
       "browsers_total": 3,
       "systems": [
         {
           "name": "Windows",
-          "count": 66
+          "count": 63
         },
         {
           "name": "iOS",
-          "count": 31
+          "count": 34
         },
         {
           "name": "macOS",
-          "count": 13
+          "count": 17
         },
         {
           "name": "Android",
-          "count": 8
+          "count": 12
         },
         {
           "name": "Linux",
-          "count": 6
+          "count": 8
         }
       ],
       "systems_total": 5,
@@ -1096,19 +1088,15 @@
       "languages": [
         {
           "name": "English",
-          "count": 98
+          "count": 103
         },
         {
           "name": "Turkish",
-          "count": 11
+          "count": 16
         },
         {
           "name": "Chinese",
           "count": 4
-        },
-        {
-          "name": "Korean",
-          "count": 2
         },
         {
           "name": "(unknown)",
@@ -1117,6 +1105,10 @@
         {
           "name": "German",
           "count": 2
+        },
+        {
+          "name": "Korean",
+          "count": 1
         },
         {
           "name": "Spanish",
@@ -1137,16 +1129,20 @@
         {
           "name": "Russian",
           "count": 1
+        },
+        {
+          "name": "Vietnamese",
+          "count": 1
         }
       ],
-      "languages_total": 11,
+      "languages_total": 12,
       "regions": [
         {
           "name": "Ankara",
           "country": "Turkey",
           "country_code": "TR",
           "code": "06",
-          "count": 27
+          "count": 32
         },
         {
           "name": "Mersin",
@@ -1168,17 +1164,17 @@
     },
     "30d": {
       "label": "Last 30 days",
-      "start": "2026-11-26",
-      "end": "2026-12-25",
-      "pageviews": 358,
-      "pages_total": 35,
+      "start": "2026-11-27",
+      "end": "2026-12-26",
+      "pageviews": 372,
+      "pages_total": 36,
       "pages": [
         {
           "path": "/",
           "title": "Home",
           "path_id": 80749188,
           "event": false,
-          "count": 69,
+          "count": 71,
           "refs": [
             {
               "name": "Google",
@@ -1186,11 +1182,11 @@
             },
             {
               "name": "com.linkedin.android",
-              "count": 6
+              "count": 7
             },
             {
               "name": "www.linkedin.com",
-              "count": 4
+              "count": 5
             },
             {
               "name": "github.com",
@@ -1207,11 +1203,11 @@
           "title": "arXivisual: interactive visual explanations for research papers",
           "path_id": 106826525,
           "event": false,
-          "count": 62,
+          "count": 70,
           "refs": [
             {
               "name": "Google",
-              "count": 57
+              "count": 65
             },
             {
               "name": "duckduckgo.com",
@@ -1219,35 +1215,6 @@
             },
             {
               "name": "chatgpt.com",
-              "count": 1
-            }
-          ]
-        },
-        {
-          "path": "/writing",
-          "title": "Writing",
-          "path_id": 96360100,
-          "event": false,
-          "count": 20,
-          "refs": [
-            {
-              "name": "huguryildiz.com/software",
-              "count": 7
-            },
-            {
-              "name": "huguryildiz.com",
-              "count": 4
-            },
-            {
-              "name": "huguryildiz.com/teaching",
-              "count": 1
-            },
-            {
-              "name": "huguryildiz.com/publications",
-              "count": 1
-            },
-            {
-              "name": "huguryildiz.com/writing/ai-second-brain-can-remember-everything-and-still-be-wrong",
               "count": 1
             }
           ]
@@ -1274,14 +1241,14 @@
           "title": "Publications",
           "path_id": 80750273,
           "event": false,
-          "count": 17
+          "count": 18
         },
         {
           "path": "/teaching",
           "title": "Teaching",
           "path_id": 80750338,
           "event": false,
-          "count": 17,
+          "count": 18,
           "refs": [
             {
               "name": "huguryildiz.com/writing",
@@ -1289,7 +1256,7 @@
             },
             {
               "name": "huguryildiz.com",
-              "count": 2
+              "count": 3
             },
             {
               "name": "huguryildiz.com/students",
@@ -1302,11 +1269,47 @@
           ]
         },
         {
+          "path": "/writing",
+          "title": "Writing",
+          "path_id": 96360100,
+          "event": false,
+          "count": 18,
+          "refs": [
+            {
+              "name": "huguryildiz.com/software",
+              "count": 7
+            },
+            {
+              "name": "huguryildiz.com",
+              "count": 3
+            },
+            {
+              "name": "huguryildiz.com/teaching",
+              "count": 1
+            },
+            {
+              "name": "huguryildiz.com/publications",
+              "count": 1
+            },
+            {
+              "name": "huguryildiz.com/writing/ai-second-brain-can-remember-everything-and-still-be-wrong",
+              "count": 1
+            }
+          ]
+        },
+        {
           "path": "/software",
           "title": "Software",
           "path_id": 109093284,
           "event": false,
-          "count": 16
+          "count": 17
+        },
+        {
+          "path": "/students",
+          "title": "Students",
+          "path_id": 80840367,
+          "event": false,
+          "count": 15
         },
         {
           "path": "/research",
@@ -1316,30 +1319,23 @@
           "count": 14
         },
         {
-          "path": "/writing/iclr-2027-submission-volume-peer-review",
-          "title": "ICLR 2027 registrations and the peer-review workload",
-          "path_id": 116031638,
+          "path": "/cv",
+          "title": "Curriculum Vitae",
+          "path_id": 80749912,
           "event": false,
           "count": 13
         },
         {
-          "path": "/students",
-          "title": "Students",
-          "path_id": 80840367,
+          "path": "/writing/iclr-2027-submission-volume-peer-review",
+          "title": "ICLR 2027 registrations and the peer-review workload",
+          "path_id": 116031638,
           "event": false,
-          "count": 13
+          "count": 11
         },
         {
           "path": "/service",
           "title": "Service",
           "path_id": 80843167,
-          "event": false,
-          "count": 12
-        },
-        {
-          "path": "/cv",
-          "title": "Curriculum Vitae",
-          "path_id": 80749912,
           "event": false,
           "count": 11
         },
@@ -1386,13 +1382,6 @@
           "count": 5
         },
         {
-          "path": "/writing/riemann-hypothesis-two-unverified-claims",
-          "title": "Two claimed proofs of the Riemann Hypothesis within hours",
-          "path_id": 127715865,
-          "event": false,
-          "count": 4
-        },
-        {
           "path": "/stats",
           "title": "Site Reach",
           "path_id": 95945764,
@@ -1428,9 +1417,23 @@
           "count": 3
         },
         {
+          "path": "/writing/riemann-hypothesis-two-unverified-claims",
+          "title": "Two claimed proofs of the Riemann Hypothesis within hours",
+          "path_id": 127715865,
+          "event": false,
+          "count": 3
+        },
+        {
           "path": "/writing/internet-of-algae-lab",
           "title": "The Internet of Algae: modelling communication across four signaling channels",
           "path_id": 106190485,
+          "event": false,
+          "count": 3
+        },
+        {
+          "path": "/writing/tmlr-asking-authors-about-their-papers",
+          "title": "Can authors explain their own papers? TMLR asked ten of them",
+          "path_id": 139124553,
           "event": false,
           "count": 3
         },
@@ -1498,9 +1501,9 @@
           "count": 1
         },
         {
-          "path": "/writing/tmlr-asking-authors-about-their-papers",
-          "title": "Can authors explain their own papers? TMLR asked ten of them",
-          "path_id": 139124553,
+          "path": "/writing/exponential-time-hypothesis-ai-proofs",
+          "title": "OpenAI and Anthropic each claim an AI-generated proof that ETH is false",
+          "path_id": 139387171,
           "event": false,
           "count": 1
         }
@@ -1711,35 +1714,35 @@
         17,
         2,
         8,
-        18,
-        13,
-        11,
-        12,
+        21,
         14,
-        19,
+        11,
+        13,
+        14,
+        20,
         17,
         9,
-        8,
+        10,
         15,
-        31,
-        15,
-        18,
-        25,
+        35,
+        16,
+        20,
+        22,
         20,
         21,
-        9,
-        21
+        10,
+        22
       ],
       "countries": [
         {
           "code": "US",
           "name": "United States",
-          "count": 96
+          "count": 101
         },
         {
           "code": "TR",
           "name": "Turkey",
-          "count": 95
+          "count": 97
         },
         {
           "code": "DE",
@@ -1754,7 +1757,7 @@
         {
           "code": "IN",
           "name": "India",
-          "count": 11
+          "count": 13
         },
         {
           "code": "PL",
@@ -1769,12 +1772,12 @@
         {
           "code": "NL",
           "name": "Netherlands",
-          "count": 7
+          "count": 8
         },
         {
           "code": "GB",
           "name": "United Kingdom",
-          "count": 7
+          "count": 8
         },
         {
           "code": "ES",
@@ -1819,6 +1822,11 @@
         {
           "code": "JP",
           "name": "Japan",
+          "count": 3
+        },
+        {
+          "code": "KZ",
+          "name": "Kazakhstan",
           "count": 3
         },
         {
@@ -1869,11 +1877,6 @@
         {
           "code": "IL",
           "name": "Israel",
-          "count": 2
-        },
-        {
-          "code": "KZ",
-          "name": "Kazakhstan",
           "count": 2
         },
         {
@@ -1970,21 +1973,31 @@
           "code": "LK",
           "name": "Sri Lanka",
           "count": 1
+        },
+        {
+          "code": "AE",
+          "name": "United Arab Emirates",
+          "count": 1
+        },
+        {
+          "code": "VN",
+          "name": "Vietnam",
+          "count": 1
         }
       ],
-      "countries_total": 48,
+      "countries_total": 50,
       "referrers": [
         {
           "name": "Google",
-          "count": 126
+          "count": 133
         },
         {
           "name": "com.linkedin.android",
-          "count": 6
+          "count": 7
         },
         {
           "name": "www.linkedin.com",
-          "count": 4
+          "count": 5
         },
         {
           "name": "www.aocr.org",
@@ -2019,11 +2032,11 @@
       "browsers": [
         {
           "name": "Chrome",
-          "count": 239
+          "count": 252
         },
         {
           "name": "Safari",
-          "count": 96
+          "count": 97
         },
         {
           "name": "Firefox",
@@ -2034,23 +2047,23 @@
       "systems": [
         {
           "name": "Windows",
-          "count": 150
+          "count": 152
         },
         {
           "name": "macOS",
-          "count": 78
+          "count": 82
         },
         {
           "name": "iOS",
-          "count": 72
-        },
-        {
-          "name": "Linux",
-          "count": 29
+          "count": 74
         },
         {
           "name": "Android",
-          "count": 28
+          "count": 33
+        },
+        {
+          "name": "Linux",
+          "count": 30
         },
         {
           "name": "Chrome OS",
@@ -2063,11 +2076,11 @@
       "languages": [
         {
           "name": "English",
-          "count": 297
+          "count": 306
         },
         {
           "name": "Turkish",
-          "count": 17
+          "count": 21
         },
         {
           "name": "Korean",
@@ -2128,26 +2141,30 @@
         {
           "name": "Dutch",
           "count": 1
+        },
+        {
+          "name": "Vietnamese",
+          "count": 1
         }
       ],
-      "languages_total": 17,
+      "languages_total": 18,
       "regions": [],
       "regions_total": 0,
       "regions_unmatched": []
     },
     "90d": {
       "label": "Last 90 days",
-      "start": "2026-09-27",
-      "end": "2026-12-25",
-      "pageviews": 881,
-      "pages_total": 40,
+      "start": "2026-09-28",
+      "end": "2026-12-26",
+      "pageviews": 898,
+      "pages_total": 41,
       "pages": [
         {
           "path": "/",
           "title": "Home",
           "path_id": 80749188,
           "event": false,
-          "count": 174,
+          "count": 176,
           "refs": [
             {
               "name": "Google",
@@ -2155,15 +2172,15 @@
             },
             {
               "name": "www.linkedin.com",
-              "count": 18
+              "count": 19
+            },
+            {
+              "name": "com.linkedin.android",
+              "count": 7
             },
             {
               "name": "scholar.google.com",
               "count": 7
-            },
-            {
-              "name": "com.linkedin.android",
-              "count": 6
             },
             {
               "name": "signals-and-systems.huguryildiz.com",
@@ -2176,11 +2193,11 @@
           "title": "arXivisual: interactive visual explanations for research papers",
           "path_id": 106826525,
           "event": false,
-          "count": 118,
+          "count": 126,
           "refs": [
             {
               "name": "Google",
-              "count": 107
+              "count": 115
             },
             {
               "name": "duckduckgo.com",
@@ -2250,12 +2267,12 @@
           "count": 45,
           "refs": [
             {
-              "name": "huguryildiz.com/research",
+              "name": "huguryildiz.com",
               "count": 11
             },
             {
-              "name": "huguryildiz.com",
-              "count": 10
+              "name": "huguryildiz.com/research",
+              "count": 11
             },
             {
               "name": "huguryildiz.com/writing",
@@ -2272,6 +2289,13 @@
           ]
         },
         {
+          "path": "/students",
+          "title": "Students",
+          "path_id": 80840367,
+          "event": false,
+          "count": 41
+        },
+        {
           "path": "/writing/openai-math-release-citations-withdrawals",
           "title": "OpenAI's 722 mathematics manuscripts: citations, withdrawals, and proof dependencies",
           "path_id": 112277958,
@@ -2282,13 +2306,6 @@
           "path": "/writing",
           "title": "Writing",
           "path_id": 96360100,
-          "event": false,
-          "count": 39
-        },
-        {
-          "path": "/students",
-          "title": "Students",
-          "path_id": 80840367,
           "event": false,
           "count": 39
         },
@@ -2304,14 +2321,14 @@
           "title": "Curriculum Vitae",
           "path_id": 80749912,
           "event": false,
-          "count": 31
+          "count": 33
         },
         {
           "path": "/software",
           "title": "Software",
           "path_id": 109093284,
           "event": false,
-          "count": 30
+          "count": 31
         },
         {
           "path": "/writing/claude-watermark-academic-misconduct",
@@ -2325,7 +2342,7 @@
           "title": "Still uploading your .tex files to Overleaf's servers?",
           "path_id": 98713527,
           "event": false,
-          "count": 26
+          "count": 25
         },
         {
           "path": "/service",
@@ -2440,6 +2457,13 @@
           "count": 3
         },
         {
+          "path": "/writing/tmlr-asking-authors-about-their-papers",
+          "title": "Can authors explain their own papers? TMLR asked ten of them",
+          "path_id": 139124553,
+          "event": false,
+          "count": 3
+        },
+        {
           "path": "/writing/airport-gate-assignment-multiobjective",
           "title": "Airport gate assignment, revisited as a multi-objective mixed-integer program",
           "path_id": 104130835,
@@ -2510,9 +2534,9 @@
           "count": 1
         },
         {
-          "path": "/writing/tmlr-asking-authors-about-their-papers",
-          "title": "Can authors explain their own papers? TMLR asked ten of them",
-          "path_id": 139124553,
+          "path": "/writing/exponential-time-hypothesis-ai-proofs",
+          "title": "OpenAI and Anthropic each claim an AI-generated proof that ETH is false",
+          "path_id": 139387171,
           "event": false,
           "count": 1
         }
@@ -2726,64 +2750,64 @@
       "hourly": [
         27,
         34,
-        42,
+        43,
         27,
         10,
         31,
-        34,
-        45,
+        37,
+        43,
         33,
-        27,
+        28,
         35,
-        42,
-        55,
+        43,
+        56,
         39,
-        31,
-        39,
-        61,
-        34,
-        46,
+        33,
+        40,
+        66,
+        35,
+        47,
         41,
         43,
         34,
-        35,
-        36
+        36,
+        37
       ],
       "countries": [
         {
           "code": "US",
           "name": "United States",
-          "count": 244
+          "count": 251
         },
         {
           "code": "TR",
           "name": "Turkey",
-          "count": 208
+          "count": 211
         },
         {
           "code": "SG",
           "name": "Singapore",
-          "count": 49
+          "count": 50
         },
         {
           "code": "DE",
           "name": "Germany",
-          "count": 44
+          "count": 45
         },
         {
           "code": "IN",
           "name": "India",
-          "count": 41
+          "count": 43
         },
         {
           "code": "KR",
           "name": "South Korea",
-          "count": 30
+          "count": 29
         },
         {
           "code": "GB",
           "name": "United Kingdom",
-          "count": 28
+          "count": 29
         },
         {
           "code": "IT",
@@ -2796,6 +2820,11 @@
           "count": 15
         },
         {
+          "code": "NL",
+          "name": "Netherlands",
+          "count": 14
+        },
+        {
           "code": "HK",
           "name": "Hong Kong",
           "count": 13
@@ -2803,11 +2832,6 @@
         {
           "code": "ES",
           "name": "Spain",
-          "count": 13
-        },
-        {
-          "code": "NL",
-          "name": "Netherlands",
           "count": 13
         },
         {
@@ -2836,13 +2860,13 @@
           "count": 10
         },
         {
-          "code": "BR",
-          "name": "Brazil",
-          "count": 9
-        },
-        {
           "code": "JP",
           "name": "Japan",
+          "count": 8
+        },
+        {
+          "code": "BR",
+          "name": "Brazil",
           "count": 8
         },
         {
@@ -2861,6 +2885,11 @@
           "count": 5
         },
         {
+          "code": "KZ",
+          "name": "Kazakhstan",
+          "count": 5
+        },
+        {
           "code": "CH",
           "name": "Switzerland",
           "count": 5
@@ -2869,11 +2898,6 @@
           "code": "TZ",
           "name": "Tanzania",
           "count": 5
-        },
-        {
-          "code": "KZ",
-          "name": "Kazakhstan",
-          "count": 4
         },
         {
           "code": "CO",
@@ -2898,6 +2922,16 @@
         {
           "code": "IE",
           "name": "Ireland",
+          "count": 3
+        },
+        {
+          "code": "AE",
+          "name": "United Arab Emirates",
+          "count": 3
+        },
+        {
+          "code": "VN",
+          "name": "Vietnam",
           "count": 3
         },
         {
@@ -2928,16 +2962,6 @@
         {
           "code": "LU",
           "name": "Luxembourg",
-          "count": 2
-        },
-        {
-          "code": "AE",
-          "name": "United Arab Emirates",
-          "count": 2
-        },
-        {
-          "code": "VN",
-          "name": "Vietnam",
           "count": 2
         },
         {
@@ -3070,22 +3094,22 @@
       "referrers": [
         {
           "name": "Google",
-          "count": 323
+          "count": 331
         },
         {
           "name": "www.linkedin.com",
-          "count": 18
+          "count": 19
         },
         {
           "name": "scholar.google.com",
           "count": 7
         },
         {
-          "name": "www.bing.com",
-          "count": 6
+          "name": "com.linkedin.android",
+          "count": 7
         },
         {
-          "name": "com.linkedin.android",
+          "name": "www.bing.com",
           "count": 6
         },
         {
@@ -3137,11 +3161,11 @@
       "browsers": [
         {
           "name": "Chrome",
-          "count": 624
+          "count": 637
         },
         {
           "name": "Safari",
-          "count": 200
+          "count": 204
         },
         {
           "name": "Firefox",
@@ -3152,23 +3176,23 @@
       "systems": [
         {
           "name": "Windows",
-          "count": 389
+          "count": 391
         },
         {
           "name": "macOS",
-          "count": 223
+          "count": 228
         },
         {
           "name": "iOS",
-          "count": 130
+          "count": 134
         },
         {
           "name": "Linux",
-          "count": 74
+          "count": 76
         },
         {
           "name": "Android",
-          "count": 58
+          "count": 62
         },
         {
           "name": "Chrome OS",
@@ -3185,11 +3209,11 @@
       "languages": [
         {
           "name": "English",
-          "count": 673
+          "count": 686
         },
         {
           "name": "Turkish",
-          "count": 90
+          "count": 94
         },
         {
           "name": "Korean",
@@ -3216,12 +3240,12 @@
           "count": 9
         },
         {
-          "name": "Portuguese",
+          "name": "Russian",
           "count": 6
         },
         {
-          "name": "Russian",
-          "count": 6
+          "name": "Portuguese",
+          "count": 5
         },
         {
           "name": "Polish",
@@ -3248,6 +3272,10 @@
           "count": 2
         },
         {
+          "name": "Vietnamese",
+          "count": 2
+        },
+        {
           "name": "Hungarian",
           "count": 1
         },
@@ -3257,10 +3285,6 @@
         },
         {
           "name": "Thai",
-          "count": 1
-        },
-        {
-          "name": "Vietnamese",
           "count": 1
         },
         {
@@ -3279,29 +3303,29 @@
     },
     "12m": {
       "label": "Last 12 months",
-      "start": "2025-12-26",
-      "end": "2026-12-25",
-      "pageviews": 2070,
-      "pages_total": 48,
+      "start": "2025-12-27",
+      "end": "2026-12-26",
+      "pageviews": 2092,
+      "pages_total": 49,
       "pages": [
         {
           "path": "/",
           "title": "Home",
           "path_id": 80749188,
           "event": false,
-          "count": 635,
+          "count": 639,
           "refs": [
             {
               "name": "Google",
-              "count": 88
+              "count": 89
             },
             {
               "name": "www.linkedin.com",
-              "count": 59
+              "count": 60
             },
             {
               "name": "com.linkedin.android",
-              "count": 21
+              "count": 22
             },
             {
               "name": "avesis.tedu.edu.tr",
@@ -3318,11 +3342,11 @@
           "title": "Publications",
           "path_id": 80750273,
           "event": false,
-          "count": 183,
+          "count": 184,
           "refs": [
             {
               "name": "huguryildiz.com",
-              "count": 67
+              "count": 68
             },
             {
               "name": "huguryildiz.com/research",
@@ -3347,11 +3371,11 @@
           "title": "Curriculum Vitae",
           "path_id": 80749912,
           "event": false,
-          "count": 177,
+          "count": 179,
           "refs": [
             {
               "name": "Google",
-              "count": 66
+              "count": 67
             },
             {
               "name": "huguryildiz.com",
@@ -3368,6 +3392,35 @@
             {
               "name": "huguryildiz.com/teaching",
               "count": 4
+            }
+          ]
+        },
+        {
+          "path": "/writing/arxivisual-interactive-research-papers",
+          "title": "arXivisual: interactive visual explanations for research papers",
+          "path_id": 106826525,
+          "event": false,
+          "count": 139,
+          "refs": [
+            {
+              "name": "Google",
+              "count": 126
+            },
+            {
+              "name": "duckduckgo.com",
+              "count": 2
+            },
+            {
+              "name": "www.bing.com",
+              "count": 2
+            },
+            {
+              "name": "huguryildiz.com/writing",
+              "count": 2
+            },
+            {
+              "name": "chatgpt.com",
+              "count": 1
             }
           ]
         },
@@ -3405,43 +3458,14 @@
           "title": "Teaching",
           "path_id": 80750338,
           "event": false,
-          "count": 134,
-          "refs": [
-            {
-              "name": "huguryildiz.com/students",
-              "count": 29
-            },
-            {
-              "name": "huguryildiz.com",
-              "count": 23
-            },
-            {
-              "name": "Google",
-              "count": 19
-            },
-            {
-              "name": "huguryildiz.com/writing",
-              "count": 17
-            },
-            {
-              "name": "huguryildiz.github.io",
-              "count": 4
-            }
-          ]
-        },
-        {
-          "path": "/writing/arxivisual-interactive-research-papers",
-          "title": "arXivisual: interactive visual explanations for research papers",
-          "path_id": 106826525,
-          "event": false,
-          "count": 131
+          "count": 135
         },
         {
           "path": "/students",
           "title": "Students",
           "path_id": 80840367,
           "event": false,
-          "count": 109
+          "count": 111
         },
         {
           "path": "/service",
@@ -3486,16 +3510,16 @@
           "count": 34
         },
         {
-          "path": "/writing/claude-watermark-academic-misconduct",
-          "title": "Would you fail a student based on a Claude watermark alone?",
-          "path_id": 106047814,
-          "event": false,
-          "count": 30
-        },
-        {
           "path": "/software",
           "title": "Software",
           "path_id": 109093284,
+          "event": false,
+          "count": 31
+        },
+        {
+          "path": "/writing/claude-watermark-academic-misconduct",
+          "title": "Would you fail a student based on a Claude watermark alone?",
+          "path_id": 106047814,
           "event": false,
           "count": 30
         },
@@ -3647,6 +3671,13 @@
           "count": 3
         },
         {
+          "path": "/writing/tmlr-asking-authors-about-their-papers",
+          "title": "Can authors explain their own papers? TMLR asked ten of them",
+          "path_id": 139124553,
+          "event": false,
+          "count": 3
+        },
+        {
           "path": "/services",
           "title": "Services",
           "path_id": 80752603,
@@ -3724,9 +3755,9 @@
           "count": 1
         },
         {
-          "path": "/writing/tmlr-asking-authors-about-their-papers",
-          "title": "Can authors explain their own papers? TMLR asked ten of them",
-          "path_id": 139124553,
+          "path": "/writing/exponential-time-hypothesis-ai-proofs",
+          "title": "OpenAI and Anthropic each claim an AI-generated proof that ETH is false",
+          "path_id": 139387171,
           "event": false,
           "count": 1
         }
@@ -3954,64 +3985,64 @@
       "hourly": [
         80,
         70,
-        53,
+        54,
         35,
         33,
-        42,
-        63,
-        75,
+        43,
+        66,
+        76,
         94,
-        68,
+        69,
         111,
-        121,
-        123,
+        122,
+        124,
         119,
-        79,
-        126,
-        117,
-        80,
-        90,
+        81,
+        127,
+        122,
+        81,
+        92,
         107,
         119,
         75,
-        93,
-        97
+        94,
+        98
       ],
       "countries": [
         {
           "code": "TR",
           "name": "Turkey",
-          "count": 993
+          "count": 999
         },
         {
           "code": "US",
           "name": "United States",
-          "count": 397
+          "count": 404
         },
         {
           "code": "GB",
           "name": "United Kingdom",
-          "count": 74
+          "count": 75
         },
         {
           "code": "SG",
           "name": "Singapore",
-          "count": 68
-        },
-        {
-          "code": "DE",
-          "name": "Germany",
-          "count": 57
+          "count": 69
         },
         {
           "code": "IN",
           "name": "India",
-          "count": 57
+          "count": 59
+        },
+        {
+          "code": "DE",
+          "name": "Germany",
+          "count": 58
         },
         {
           "code": "NL",
           "name": "Netherlands",
-          "count": 46
+          "count": 47
         },
         {
           "code": "KR",
@@ -4074,6 +4105,11 @@
           "count": 11
         },
         {
+          "code": "KZ",
+          "name": "Kazakhstan",
+          "count": 10
+        },
+        {
           "code": "RU",
           "name": "Russia",
           "count": 10
@@ -4087,11 +4123,6 @@
           "code": "SE",
           "name": "Sweden",
           "count": 10
-        },
-        {
-          "code": "KZ",
-          "name": "Kazakhstan",
-          "count": 9
         },
         {
           "code": "TW",
@@ -4124,6 +4155,11 @@
           "count": 5
         },
         {
+          "code": "AE",
+          "name": "United Arab Emirates",
+          "count": 5
+        },
+        {
           "code": "CL",
           "name": "Chile",
           "count": 5
@@ -4146,11 +4182,6 @@
         {
           "code": "AT",
           "name": "Austria",
-          "count": 4
-        },
-        {
-          "code": "AE",
-          "name": "United Arab Emirates",
           "count": 4
         },
         {
@@ -4194,6 +4225,11 @@
           "count": 3
         },
         {
+          "code": "VN",
+          "name": "Vietnam",
+          "count": 3
+        },
+        {
           "code": "CZ",
           "name": "Czechia",
           "count": 3
@@ -4221,11 +4257,6 @@
         {
           "code": "LU",
           "name": "Luxembourg",
-          "count": 2
-        },
-        {
-          "code": "VN",
-          "name": "Vietnam",
           "count": 2
         },
         {
@@ -4353,15 +4384,15 @@
       "referrers": [
         {
           "name": "Google",
-          "count": 479
+          "count": 489
         },
         {
           "name": "www.linkedin.com",
-          "count": 59
+          "count": 60
         },
         {
           "name": "com.linkedin.android",
-          "count": 21
+          "count": 22
         },
         {
           "name": "avesis.tedu.edu.tr",
@@ -4432,11 +4463,11 @@
       "browsers": [
         {
           "name": "Chrome",
-          "count": 1338
+          "count": 1354
         },
         {
           "name": "Safari",
-          "count": 658
+          "count": 664
         },
         {
           "name": "Firefox",
@@ -4451,23 +4482,23 @@
       "systems": [
         {
           "name": "Windows",
-          "count": 634
+          "count": 638
         },
         {
           "name": "macOS",
-          "count": 597
+          "count": 602
         },
         {
           "name": "iOS",
-          "count": 544
+          "count": 550
         },
         {
           "name": "Linux",
-          "count": 169
+          "count": 171
         },
         {
           "name": "Android",
-          "count": 119
+          "count": 124
         },
         {
           "name": "Chrome OS",
@@ -4488,11 +4519,11 @@
         },
         {
           "name": "English",
-          "count": 872
+          "count": 888
         },
         {
           "name": "Turkish",
-          "count": 136
+          "count": 141
         },
         {
           "name": "Chinese",
@@ -4547,6 +4578,10 @@
           "count": 2
         },
         {
+          "name": "Vietnamese",
+          "count": 2
+        },
+        {
           "name": "Kazakh",
           "count": 1
         },
@@ -4560,10 +4595,6 @@
         },
         {
           "name": "Thai",
-          "count": 1
-        },
-        {
-          "name": "Vietnamese",
           "count": 1
         },
         {
@@ -4583,28 +4614,28 @@
     "all": {
       "label": "All time",
       "start": "2019-01-01",
-      "end": "2026-12-25",
-      "pageviews": 2070,
-      "pages_total": 48,
+      "end": "2026-12-26",
+      "pageviews": 2092,
+      "pages_total": 49,
       "pages": [
         {
           "path": "/",
           "title": "Home",
           "path_id": 80749188,
           "event": false,
-          "count": 635,
+          "count": 639,
           "refs": [
             {
               "name": "Google",
-              "count": 88
+              "count": 89
             },
             {
               "name": "www.linkedin.com",
-              "count": 59
+              "count": 60
             },
             {
               "name": "com.linkedin.android",
-              "count": 21
+              "count": 22
             },
             {
               "name": "avesis.tedu.edu.tr",
@@ -4621,11 +4652,11 @@
           "title": "Publications",
           "path_id": 80750273,
           "event": false,
-          "count": 183,
+          "count": 184,
           "refs": [
             {
               "name": "huguryildiz.com",
-              "count": 67
+              "count": 68
             },
             {
               "name": "huguryildiz.com/research",
@@ -4650,11 +4681,11 @@
           "title": "Curriculum Vitae",
           "path_id": 80749912,
           "event": false,
-          "count": 177,
+          "count": 179,
           "refs": [
             {
               "name": "Google",
-              "count": 66
+              "count": 67
             },
             {
               "name": "huguryildiz.com",
@@ -4671,6 +4702,35 @@
             {
               "name": "huguryildiz.com/teaching",
               "count": 4
+            }
+          ]
+        },
+        {
+          "path": "/writing/arxivisual-interactive-research-papers",
+          "title": "arXivisual: interactive visual explanations for research papers",
+          "path_id": 106826525,
+          "event": false,
+          "count": 139,
+          "refs": [
+            {
+              "name": "Google",
+              "count": 126
+            },
+            {
+              "name": "duckduckgo.com",
+              "count": 2
+            },
+            {
+              "name": "www.bing.com",
+              "count": 2
+            },
+            {
+              "name": "huguryildiz.com/writing",
+              "count": 2
+            },
+            {
+              "name": "chatgpt.com",
+              "count": 1
             }
           ]
         },
@@ -4708,43 +4768,14 @@
           "title": "Teaching",
           "path_id": 80750338,
           "event": false,
-          "count": 134,
-          "refs": [
-            {
-              "name": "huguryildiz.com/students",
-              "count": 29
-            },
-            {
-              "name": "huguryildiz.com",
-              "count": 23
-            },
-            {
-              "name": "Google",
-              "count": 19
-            },
-            {
-              "name": "huguryildiz.com/writing",
-              "count": 17
-            },
-            {
-              "name": "huguryildiz.github.io",
-              "count": 4
-            }
-          ]
-        },
-        {
-          "path": "/writing/arxivisual-interactive-research-papers",
-          "title": "arXivisual: interactive visual explanations for research papers",
-          "path_id": 106826525,
-          "event": false,
-          "count": 131
+          "count": 135
         },
         {
           "path": "/students",
           "title": "Students",
           "path_id": 80840367,
           "event": false,
-          "count": 109
+          "count": 111
         },
         {
           "path": "/service",
@@ -4789,16 +4820,16 @@
           "count": 34
         },
         {
-          "path": "/writing/claude-watermark-academic-misconduct",
-          "title": "Would you fail a student based on a Claude watermark alone?",
-          "path_id": 106047814,
-          "event": false,
-          "count": 30
-        },
-        {
           "path": "/software",
           "title": "Software",
           "path_id": 109093284,
+          "event": false,
+          "count": 31
+        },
+        {
+          "path": "/writing/claude-watermark-academic-misconduct",
+          "title": "Would you fail a student based on a Claude watermark alone?",
+          "path_id": 106047814,
           "event": false,
           "count": 30
         },
@@ -4950,6 +4981,13 @@
           "count": 3
         },
         {
+          "path": "/writing/tmlr-asking-authors-about-their-papers",
+          "title": "Can authors explain their own papers? TMLR asked ten of them",
+          "path_id": 139124553,
+          "event": false,
+          "count": 3
+        },
+        {
           "path": "/services",
           "title": "Services",
           "path_id": 80752603,
@@ -5027,9 +5065,9 @@
           "count": 1
         },
         {
-          "path": "/writing/tmlr-asking-authors-about-their-papers",
-          "title": "Can authors explain their own papers? TMLR asked ten of them",
-          "path_id": 139124553,
+          "path": "/writing/exponential-time-hypothesis-ai-proofs",
+          "title": "OpenAI and Anthropic each claim an AI-generated proof that ETH is false",
+          "path_id": 139387171,
           "event": false,
           "count": 1
         }
@@ -5257,64 +5295,64 @@
       "hourly": [
         80,
         70,
-        53,
+        54,
         35,
         33,
-        42,
-        63,
-        75,
+        43,
+        66,
+        76,
         94,
-        68,
+        69,
         111,
-        121,
-        123,
+        122,
+        124,
         119,
-        79,
-        126,
-        117,
-        80,
-        90,
+        81,
+        127,
+        122,
+        81,
+        92,
         107,
         119,
         75,
-        93,
-        97
+        94,
+        98
       ],
       "countries": [
         {
           "code": "TR",
           "name": "Turkey",
-          "count": 993
+          "count": 999
         },
         {
           "code": "US",
           "name": "United States",
-          "count": 397
+          "count": 404
         },
         {
           "code": "GB",
           "name": "United Kingdom",
-          "count": 74
+          "count": 75
         },
         {
           "code": "SG",
           "name": "Singapore",
-          "count": 68
-        },
-        {
-          "code": "DE",
-          "name": "Germany",
-          "count": 57
+          "count": 69
         },
         {
           "code": "IN",
           "name": "India",
-          "count": 57
+          "count": 59
+        },
+        {
+          "code": "DE",
+          "name": "Germany",
+          "count": 58
         },
         {
           "code": "NL",
           "name": "Netherlands",
-          "count": 46
+          "count": 47
         },
         {
           "code": "KR",
@@ -5377,6 +5415,11 @@
           "count": 11
         },
         {
+          "code": "KZ",
+          "name": "Kazakhstan",
+          "count": 10
+        },
+        {
           "code": "RU",
           "name": "Russia",
           "count": 10
@@ -5390,11 +5433,6 @@
           "code": "SE",
           "name": "Sweden",
           "count": 10
-        },
-        {
-          "code": "KZ",
-          "name": "Kazakhstan",
-          "count": 9
         },
         {
           "code": "TW",
@@ -5427,6 +5465,11 @@
           "count": 5
         },
         {
+          "code": "AE",
+          "name": "United Arab Emirates",
+          "count": 5
+        },
+        {
           "code": "CL",
           "name": "Chile",
           "count": 5
@@ -5449,11 +5492,6 @@
         {
           "code": "AT",
           "name": "Austria",
-          "count": 4
-        },
-        {
-          "code": "AE",
-          "name": "United Arab Emirates",
           "count": 4
         },
         {
@@ -5497,6 +5535,11 @@
           "count": 3
         },
         {
+          "code": "VN",
+          "name": "Vietnam",
+          "count": 3
+        },
+        {
           "code": "CZ",
           "name": "Czechia",
           "count": 3
@@ -5524,11 +5567,6 @@
         {
           "code": "LU",
           "name": "Luxembourg",
-          "count": 2
-        },
-        {
-          "code": "VN",
-          "name": "Vietnam",
           "count": 2
         },
         {
@@ -5656,15 +5694,15 @@
       "referrers": [
         {
           "name": "Google",
-          "count": 479
+          "count": 489
         },
         {
           "name": "www.linkedin.com",
-          "count": 59
+          "count": 60
         },
         {
           "name": "com.linkedin.android",
-          "count": 21
+          "count": 22
         },
         {
           "name": "avesis.tedu.edu.tr",
@@ -5735,11 +5773,11 @@
       "browsers": [
         {
           "name": "Chrome",
-          "count": 1338
+          "count": 1354
         },
         {
           "name": "Safari",
-          "count": 658
+          "count": 664
         },
         {
           "name": "Firefox",
@@ -5754,23 +5792,23 @@
       "systems": [
         {
           "name": "Windows",
-          "count": 634
+          "count": 638
         },
         {
           "name": "macOS",
-          "count": 597
+          "count": 602
         },
         {
           "name": "iOS",
-          "count": 544
+          "count": 550
         },
         {
           "name": "Linux",
-          "count": 169
+          "count": 171
         },
         {
           "name": "Android",
-          "count": 119
+          "count": 124
         },
         {
           "name": "Chrome OS",
@@ -5791,11 +5829,11 @@
         },
         {
           "name": "English",
-          "count": 872
+          "count": 888
         },
         {
           "name": "Turkish",
-          "count": 136
+          "count": 141
         },
         {
           "name": "Chinese",
@@ -5850,6 +5888,10 @@
           "count": 2
         },
         {
+          "name": "Vietnamese",
+          "count": 2
+        },
+        {
           "name": "Kazakh",
           "count": 1
         },
@@ -5863,10 +5905,6 @@
         },
         {
           "name": "Thai",
-          "count": 1
-        },
-        {
-          "name": "Vietnamese",
           "count": 1
         },
         {
@@ -7179,7 +7217,11 @@
     },
     {
       "date": "2026-12-25",
-      "views": 12
+      "views": 27
+    },
+    {
+      "date": "2026-12-26",
+      "views": 7
     }
   ],
   "daily_breakdowns": {
@@ -42254,7 +42296,7 @@
           "title": "Home",
           "path_id": 80749188,
           "event": false,
-          "count": 3
+          "count": 6
         },
         {
           "path": "/publications",
@@ -42262,6 +42304,20 @@
           "path_id": 80750273,
           "event": false,
           "count": 1
+        },
+        {
+          "path": "/cv",
+          "title": "Curriculum Vitae",
+          "path_id": 80749912,
+          "event": false,
+          "count": 1
+        },
+        {
+          "path": "/writing/arxivisual-interactive-research-papers",
+          "title": "arXivisual: interactive visual explanations for research papers",
+          "path_id": 106826525,
+          "event": false,
+          "count": 8
         },
         {
           "path": "/research",
@@ -42275,14 +42331,14 @@
           "title": "Teaching",
           "path_id": 80750338,
           "event": false,
-          "count": 1
+          "count": 2
         },
         {
           "path": "/students",
           "title": "Students",
           "path_id": 80840367,
           "event": false,
-          "count": 1
+          "count": 2
         },
         {
           "path": "/service",
@@ -42303,7 +42359,7 @@
           "title": "Software",
           "path_id": 109093284,
           "event": false,
-          "count": 1
+          "count": 2
         },
         {
           "path": "/writing/claude-watermark-academic-misconduct",
@@ -42343,7 +42399,7 @@
           "count": 1
         }
       ],
-      "pageviews": 12,
+      "pageviews": 27,
       "hourly": [
         0,
         0,
@@ -42355,6 +42411,209 @@
         0,
         2,
         2,
+        0,
+        1,
+        1,
+        0,
+        2,
+        1,
+        5,
+        1,
+        2,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "countries": [
+        {
+          "code": "TR",
+          "name": "Turkey",
+          "count": 14
+        },
+        {
+          "code": "US",
+          "name": "United States",
+          "count": 4
+        },
+        {
+          "code": "IN",
+          "name": "India",
+          "count": 2
+        },
+        {
+          "code": "CA",
+          "name": "Canada",
+          "count": 1
+        },
+        {
+          "code": "AE",
+          "name": "United Arab Emirates",
+          "count": 1
+        },
+        {
+          "code": "DE",
+          "name": "Germany",
+          "count": 1
+        },
+        {
+          "code": "GB",
+          "name": "United Kingdom",
+          "count": 1
+        },
+        {
+          "code": "KZ",
+          "name": "Kazakhstan",
+          "count": 1
+        },
+        {
+          "code": "VN",
+          "name": "Vietnam",
+          "count": 1
+        },
+        {
+          "code": "TW",
+          "name": "Taiwan",
+          "count": 1
+        }
+      ],
+      "referrers": [
+        {
+          "name": "Google",
+          "count": 9
+        },
+        {
+          "name": "com.linkedin.android",
+          "count": 3
+        }
+      ],
+      "browsers": [
+        {
+          "name": "Chrome",
+          "count": 16
+        },
+        {
+          "name": "Safari",
+          "count": 11
+        }
+      ],
+      "systems": [
+        {
+          "name": "iOS",
+          "count": 11
+        },
+        {
+          "name": "Android",
+          "count": 7
+        },
+        {
+          "name": "Windows",
+          "count": 4
+        },
+        {
+          "name": "Linux",
+          "count": 3
+        },
+        {
+          "name": "macOS",
+          "count": 2
+        }
+      ],
+      "sizes": [],
+      "languages": [
+        {
+          "name": "English",
+          "count": 18
+        },
+        {
+          "name": "Turkish",
+          "count": 7
+        },
+        {
+          "name": "Vietnamese",
+          "count": 1
+        },
+        {
+          "name": "Chinese",
+          "count": 1
+        }
+      ],
+      "regions": [
+        {
+          "name": "Ankara",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "06",
+          "count": 6
+        },
+        {
+          "name": "İstanbul",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "34",
+          "count": 1
+        }
+      ]
+    },
+    "2026-12-26": {
+      "pages": [
+        {
+          "path": "/",
+          "title": "Home",
+          "path_id": 80749188,
+          "event": false,
+          "count": 1
+        },
+        {
+          "path": "/publications",
+          "title": "Publications",
+          "path_id": 80750273,
+          "event": false,
+          "count": 1
+        },
+        {
+          "path": "/cv",
+          "title": "Curriculum Vitae",
+          "path_id": 80749912,
+          "event": false,
+          "count": 1
+        },
+        {
+          "path": "/students",
+          "title": "Students",
+          "path_id": 80840367,
+          "event": false,
+          "count": 1
+        },
+        {
+          "path": "/writing/tmlr-asking-authors-about-their-papers",
+          "title": "Can authors explain their own papers? TMLR asked ten of them",
+          "path_id": 139124553,
+          "event": false,
+          "count": 2
+        },
+        {
+          "path": "/writing/exponential-time-hypothesis-ai-proofs",
+          "title": "OpenAI and Anthropic each claim an AI-generated proof that ETH is false",
+          "path_id": 139387171,
+          "event": false,
+          "count": 1
+        }
+      ],
+      "events": [],
+      "pageviews": 7,
+      "hourly": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        3,
+        1,
+        0,
+        1,
         0,
         0,
         0,
@@ -42372,69 +42631,65 @@
       ],
       "countries": [
         {
-          "code": "TR",
-          "name": "Turkey",
-          "count": 9
-        },
-        {
-          "code": "CA",
-          "name": "Canada",
-          "count": 1
-        },
-        {
-          "code": "TW",
-          "name": "Taiwan",
-          "count": 1
-        },
-        {
           "code": "US",
           "name": "United States",
+          "count": 4
+        },
+        {
+          "code": "NL",
+          "name": "Netherlands",
+          "count": 1
+        },
+        {
+          "code": "SG",
+          "name": "Singapore",
+          "count": 1
+        },
+        {
+          "code": "TR",
+          "name": "Turkey",
           "count": 1
         }
       ],
       "referrers": [
         {
-          "name": "com.linkedin.android",
-          "count": 2
+          "name": "Google",
+          "count": 1
+        },
+        {
+          "name": "www.linkedin.com",
+          "count": 1
         }
       ],
       "browsers": [
         {
-          "name": "Safari",
-          "count": 8
-        },
-        {
           "name": "Chrome",
           "count": 4
+        },
+        {
+          "name": "Safari",
+          "count": 3
         }
       ],
       "systems": [
         {
           "name": "iOS",
-          "count": 8
+          "count": 3
         },
         {
-          "name": "Android",
-          "count": 2
+          "name": "macOS",
+          "count": 3
         },
         {
           "name": "Linux",
-          "count": 2
+          "count": 1
         }
       ],
       "sizes": [],
       "languages": [
         {
           "name": "English",
-          "count": 9
-        },
-        {
-          "name": "Turkish",
-          "count": 2
-        },
-        {
-          "name": "Chinese",
-          "count": 1
+          "count": 7
         }
       ],
       "regions": [
@@ -42443,13 +42698,6 @@
           "country": "Turkey",
           "country_code": "TR",
           "code": "06",
-          "count": 1
-        },
-        {
-          "name": "İstanbul",
-          "country": "Turkey",
-          "country_code": "TR",
-          "code": "34",
           "count": 1
         }
       ]
@@ -42461,7 +42709,7 @@
     "data_retention_days": 0
   },
   "totals": {
-    "pageviews": 2070,
+    "pageviews": 2092,
     "visitors": null
   },
   "pages": [
@@ -42470,19 +42718,19 @@
       "title": "Home",
       "path_id": 80749188,
       "event": false,
-      "count": 635,
+      "count": 639,
       "refs": [
         {
           "name": "Google",
-          "count": 88
+          "count": 89
         },
         {
           "name": "www.linkedin.com",
-          "count": 59
+          "count": 60
         },
         {
           "name": "com.linkedin.android",
-          "count": 21
+          "count": 22
         },
         {
           "name": "avesis.tedu.edu.tr",
@@ -42499,11 +42747,11 @@
       "title": "Publications",
       "path_id": 80750273,
       "event": false,
-      "count": 183,
+      "count": 184,
       "refs": [
         {
           "name": "huguryildiz.com",
-          "count": 67
+          "count": 68
         },
         {
           "name": "huguryildiz.com/research",
@@ -42528,11 +42776,11 @@
       "title": "Curriculum Vitae",
       "path_id": 80749912,
       "event": false,
-      "count": 177,
+      "count": 179,
       "refs": [
         {
           "name": "Google",
-          "count": 66
+          "count": 67
         },
         {
           "name": "huguryildiz.com",
@@ -42549,6 +42797,35 @@
         {
           "name": "huguryildiz.com/teaching",
           "count": 4
+        }
+      ]
+    },
+    {
+      "path": "/writing/arxivisual-interactive-research-papers",
+      "title": "arXivisual: interactive visual explanations for research papers",
+      "path_id": 106826525,
+      "event": false,
+      "count": 139,
+      "refs": [
+        {
+          "name": "Google",
+          "count": 126
+        },
+        {
+          "name": "duckduckgo.com",
+          "count": 2
+        },
+        {
+          "name": "www.bing.com",
+          "count": 2
+        },
+        {
+          "name": "huguryildiz.com/writing",
+          "count": 2
+        },
+        {
+          "name": "chatgpt.com",
+          "count": 1
         }
       ]
     },
@@ -42586,43 +42863,14 @@
       "title": "Teaching",
       "path_id": 80750338,
       "event": false,
-      "count": 134,
-      "refs": [
-        {
-          "name": "huguryildiz.com/students",
-          "count": 29
-        },
-        {
-          "name": "huguryildiz.com",
-          "count": 23
-        },
-        {
-          "name": "Google",
-          "count": 19
-        },
-        {
-          "name": "huguryildiz.com/writing",
-          "count": 17
-        },
-        {
-          "name": "huguryildiz.github.io",
-          "count": 4
-        }
-      ]
-    },
-    {
-      "path": "/writing/arxivisual-interactive-research-papers",
-      "title": "arXivisual: interactive visual explanations for research papers",
-      "path_id": 106826525,
-      "event": false,
-      "count": 131
+      "count": 135
     },
     {
       "path": "/students",
       "title": "Students",
       "path_id": 80840367,
       "event": false,
-      "count": 109
+      "count": 111
     },
     {
       "path": "/service",
@@ -42667,16 +42915,16 @@
       "count": 34
     },
     {
-      "path": "/writing/claude-watermark-academic-misconduct",
-      "title": "Would you fail a student based on a Claude watermark alone?",
-      "path_id": 106047814,
-      "event": false,
-      "count": 30
-    },
-    {
       "path": "/software",
       "title": "Software",
       "path_id": 109093284,
+      "event": false,
+      "count": 31
+    },
+    {
+      "path": "/writing/claude-watermark-academic-misconduct",
+      "title": "Would you fail a student based on a Claude watermark alone?",
+      "path_id": 106047814,
       "event": false,
       "count": 30
     },
@@ -42828,6 +43076,13 @@
       "count": 3
     },
     {
+      "path": "/writing/tmlr-asking-authors-about-their-papers",
+      "title": "Can authors explain their own papers? TMLR asked ten of them",
+      "path_id": 139124553,
+      "event": false,
+      "count": 3
+    },
+    {
       "path": "/services",
       "title": "Services",
       "path_id": 80752603,
@@ -42905,9 +43160,9 @@
       "count": 1
     },
     {
-      "path": "/writing/tmlr-asking-authors-about-their-papers",
-      "title": "Can authors explain their own papers? TMLR asked ten of them",
-      "path_id": 139124553,
+      "path": "/writing/exponential-time-hypothesis-ai-proofs",
+      "title": "OpenAI and Anthropic each claim an AI-generated proof that ETH is false",
+      "path_id": 139387171,
       "event": false,
       "count": 1
     }
@@ -42916,37 +43171,37 @@
     {
       "code": "TR",
       "name": "Turkey",
-      "count": 993
+      "count": 999
     },
     {
       "code": "US",
       "name": "United States",
-      "count": 397
+      "count": 404
     },
     {
       "code": "GB",
       "name": "United Kingdom",
-      "count": 74
+      "count": 75
     },
     {
       "code": "SG",
       "name": "Singapore",
-      "count": 68
-    },
-    {
-      "code": "DE",
-      "name": "Germany",
-      "count": 57
+      "count": 69
     },
     {
       "code": "IN",
       "name": "India",
-      "count": 57
+      "count": 59
+    },
+    {
+      "code": "DE",
+      "name": "Germany",
+      "count": 58
     },
     {
       "code": "NL",
       "name": "Netherlands",
-      "count": 46
+      "count": 47
     },
     {
       "code": "KR",
@@ -43009,6 +43264,11 @@
       "count": 11
     },
     {
+      "code": "KZ",
+      "name": "Kazakhstan",
+      "count": 10
+    },
+    {
       "code": "RU",
       "name": "Russia",
       "count": 10
@@ -43022,11 +43282,6 @@
       "code": "SE",
       "name": "Sweden",
       "count": 10
-    },
-    {
-      "code": "KZ",
-      "name": "Kazakhstan",
-      "count": 9
     },
     {
       "code": "TW",
@@ -43059,6 +43314,11 @@
       "count": 5
     },
     {
+      "code": "AE",
+      "name": "United Arab Emirates",
+      "count": 5
+    },
+    {
       "code": "CL",
       "name": "Chile",
       "count": 5
@@ -43081,11 +43341,6 @@
     {
       "code": "AT",
       "name": "Austria",
-      "count": 4
-    },
-    {
-      "code": "AE",
-      "name": "United Arab Emirates",
       "count": 4
     },
     {
@@ -43129,6 +43384,11 @@
       "count": 3
     },
     {
+      "code": "VN",
+      "name": "Vietnam",
+      "count": 3
+    },
+    {
       "code": "CZ",
       "name": "Czechia",
       "count": 3
@@ -43156,11 +43416,6 @@
     {
       "code": "LU",
       "name": "Luxembourg",
-      "count": 2
-    },
-    {
-      "code": "VN",
-      "name": "Vietnam",
       "count": 2
     },
     {
@@ -43287,15 +43542,15 @@
   "referrers": [
     {
       "name": "Google",
-      "count": 479
+      "count": 489
     },
     {
       "name": "www.linkedin.com",
-      "count": 59
+      "count": 60
     },
     {
       "name": "com.linkedin.android",
-      "count": 21
+      "count": 22
     },
     {
       "name": "avesis.tedu.edu.tr",
@@ -43365,11 +43620,11 @@
   "browsers": [
     {
       "name": "Chrome",
-      "count": 1338
+      "count": 1354
     },
     {
       "name": "Safari",
-      "count": 658
+      "count": 664
     },
     {
       "name": "Firefox",
@@ -43383,23 +43638,23 @@
   "systems": [
     {
       "name": "Windows",
-      "count": 634
+      "count": 638
     },
     {
       "name": "macOS",
-      "count": 597
+      "count": 602
     },
     {
       "name": "iOS",
-      "count": 544
+      "count": 550
     },
     {
       "name": "Linux",
-      "count": 169
+      "count": 171
     },
     {
       "name": "Android",
-      "count": 119
+      "count": 124
     },
     {
       "name": "Chrome OS",
