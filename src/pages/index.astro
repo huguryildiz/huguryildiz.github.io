@@ -6,7 +6,7 @@ import { livePosts, postDate, shortDate, readData, readMinutes, excerptText, xml
 import { cover, topics } from '../lib/writing';
 import Dive from '../components/Dive.astro';
 import PaperPile from '../components/PaperPile.astro';
-import ResearchProgram from '../components/ResearchProgram.astro';
+import Networks from '../components/Networks.astro';
 import diveRaw from '../scripts/dive.js?raw';
 
 import { minifySync } from 'rolldown/experimental';
@@ -19,6 +19,8 @@ const { person, appointments } = readData('cv.yml');
 const current = appointments[0];
 const sm = readData('metrics/scholar_metrics.json');
 const pubs = readData<any[]>('publications.yml');
+// Builds the first section after the dive once
+import assembleJs from '../scripts/record-assemble.js?raw';
 ---
 <Academic
   home
@@ -49,7 +51,8 @@ const pubs = readData<any[]>('publications.yml');
   <a class="obs-skip" href="#home-record">Skip the scene <span aria-hidden="true">↓</span></a>
 </Dive>
 
-<div class="shell" id="home-record" tabindex="-1">
+<div id="home-record" tabindex="-1">
+<div class="shell">
   <div class="about">
     <div class="about-main">
       <section aria-label="Research focus">
@@ -168,19 +171,30 @@ const pubs = readData<any[]>('publications.yml');
       </div>
     </aside>
   </div>
+  <script is:inline set:html={assembleJs}></script>
   <script is:inline>
   /* Count-up for the Scholar metrics. Values are already rendered server-side,
      so a page without JS (or with reduced motion) simply shows the final number. */
   (function(){
     var row = document.querySelector('.kpi-row');
     if (!row || !window.IntersectionObserver) { return; }
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { return; }
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (still.matches) { return; }
     var cells = Array.prototype.slice.call(row.querySelectorAll('[data-kpi]'));
     if (!cells.length) { return; }
     cells.forEach(function(cell){ cell.textContent = '0'; });
+    var done = false;
+    /* Reduced motion switched on, or the page printed: the final numbers at once */
+    var show = function(){
+      done = true;
+      cells.forEach(function(cell){ cell.textContent = (parseInt(cell.getAttribute('data-kpi'), 10) || 0).toLocaleString('en-US'); });
+    };
+    still.addEventListener('change', show);
+    window.addEventListener('beforeprint', show);
     var run = function(){
       var start = null, dur = 1100;
       var step = function(now){
+        if (done) { return; }
         if (start === null) { start = now; }
         var t = Math.min((now - start) / dur, 1);
         var eased = 1 - Math.pow(1 - t, 3);
@@ -194,16 +208,21 @@ const pubs = readData<any[]>('publications.yml');
     };
     var io = new IntersectionObserver(function(entries){
       entries.forEach(function(entry){
-        if (entry.isIntersecting) { io.disconnect(); run(); }
+        if (!entry.isIntersecting) { return; }
+        io.disconnect();
+        /* While the section builds itself, the numbers wait for their frames */
+        if (document.querySelector('.about.asm:not([data-counted])')) { document.addEventListener('asm:numbers', run, {once: true}); }
+        else { run(); }
       });
     }, {threshold: 0.4});
     io.observe(row);
   })();
   </script>
+</div>
 
-  <h2 class="sec" id="home-focus"><svg class="hicon" aria-hidden="true"><use href="#i-target"/></svg>Current research program</h2>
-  <ResearchProgram />
+<Networks />
 
+<div class="shell">
   <h2 class="sec" id="home-selected"><svg class="hicon" aria-hidden="true"><use href="#i-book"/></svg>Selected publications</h2>
   <PaperPile />
   <p class="more"><a href="/publications/">All {pubs.length} publications <span class="arrow" aria-hidden="true">→</span></a></p>
@@ -373,6 +392,7 @@ const pubs = readData<any[]>('publications.yml');
   </div>
   </details>
 
+</div>
 </div>
 
 <script is:inline set:html={diveJs}></script>

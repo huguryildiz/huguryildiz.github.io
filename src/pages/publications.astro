@@ -6,6 +6,8 @@ import Academic from '../layouts/Academic.astro';
 import { SITE, readData, slugify, ldJson } from '../lib/site';
 // Filtering and chart script; data is injected at build time in place of its tokens
 import pubsJsRaw from '../scripts/publications.js?raw';
+// The rows come down into their places
+import embedJs from '../scripts/row-embed.js?raw';
 
 // The list and the charts read the same files as the CV PDF and the home page
 const pubs = readData<any[]>('publications.yml');
@@ -235,4 +237,5 @@ const pubsJs = pubsJsRaw.replace(/__(PUBS|CITES|CITATIONS)__/g, (t) => tokens[t]
 <div class="sr-only" role="status" id="bib-status"></div>
 <script src="../scripts/bib-copy.js"></script>
 <script is:inline set:html={pubsJs}></script>
+<script is:inline set:html={embedJs}></script>
 </Academic>

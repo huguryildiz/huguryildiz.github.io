@@ -1,4 +1,4 @@
-/* The five networks at the end of the dive: one set of light points that takes the shape of each network.
+/* The current research areas on the home page: one set of light points that takes the shape of each network.
    A shape gives every point a place (x, y, z), a brightness and a share of cyan. */
 (function(){
 var box=document.getElementById('networks'),cv=box&&box.querySelector('canvas');

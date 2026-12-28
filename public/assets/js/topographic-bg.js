@@ -75,10 +75,14 @@
       if(!queued)queued=requestAnimationFrame(sync);
     }
     if(record&&window.IntersectionObserver){
-      new IntersectionObserver(function(entries){
-        visible=entries[0].isIntersecting;
+      /* the research areas between the two text blocks are opaque: no terrain behind them */
+      var parts=record.querySelectorAll('.shell'),inView=new Set();
+      var watch=new IntersectionObserver(function(entries){
+        entries.forEach(function(e){inView[e.isIntersecting?'add':'delete'](e.target);});
+        visible=inView.size>0;
         schedule();
-      }).observe(record);
+      });
+      parts.forEach(function(part){watch.observe(part);});
     }else{visible=true;schedule();}
     window.addEventListener('resize',schedule,{passive:true});
     /* a hidden page gets no animation frames, so pause it at once */

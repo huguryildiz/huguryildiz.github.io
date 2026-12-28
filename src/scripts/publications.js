@@ -256,6 +256,8 @@ var PUBS = __PUBS__;
     $$("#typeSeg button").forEach(function(x){x.setAttribute("aria-pressed", String(x.dataset.type === state.type));});
     paintCharts();
     render();
+    /* Not yet defined at the first call, so only a filter brings the rows down again. */
+    if (window.embedRows) window.embedRows();
   }
 
   $$("#typeSeg button").forEach(function(b){b.addEventListener("click", function(){
