@@ -41,7 +41,7 @@ hand-written layout, one stylesheet, published on GitHub Pages from `main`.
 | `src/content/writing/` | Writing entries, published at `/writing/<slug>/` |
 | `src/fragments/` | Shared HTML: SVG icons, favicon and analytics tags |
 | `data/` | CV, publications and their keywords, edited by hand; they also feed the PDF CV |
-| `data/metrics/` | Scholar, GoatCounter and research map citation snapshots, written only by scripts |
+| `data/metrics/` | Scholar and GoatCounter snapshots, written only by scripts |
 | `public/` | Published as is: `assets/` (styles, images, video), `files/` (PDFs), `robots.txt`, `CNAME` |
 | `cv/` | LaTeX template for the PDF CV |
 | `archive/` | Parts taken off the site and kept as a backup; never published |
@@ -104,7 +104,6 @@ is published and the previous site stays live.
 | Workflow | Schedule | What it does |
 | --- | --- | --- |
 | `update-scholar.yml` | Mondays, and manual | Reads Google Scholar through SerpApi, commits the snapshot, starts a deploy |
-| `update-citations.yml` | Mondays, after a change of `data/research_map.yml`, and manual | Reads the citations among the papers of the research map from OpenAlex; commits and starts a deploy only when they changed |
 | `update-goatcounter.yml` | Daily, and manual | Reads aggregated GoatCounter data, commits the snapshot, starts a deploy |
 | `check-links.yml` | Mondays, and manual | Builds the site and opens each link to another site. A broken link fails the run, so GitHub sends an e-mail; the list is on the page of the run. It never stops a deploy |
 | `site-quality.yml` | Called by `deploy.yml`, and manual | Opens each page of the build at a phone and a desktop width, in both themes, and uses its controls; also records Lighthouse measurements |

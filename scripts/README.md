@@ -22,7 +22,6 @@ The actions in the workflows are fixed by commit hash, with the version in a com
 | Script | Trigger | Writes | Requires |
 | --- | --- | --- | --- |
 | `fetch_scholar.py` | `.github/workflows/update-scholar.yml` — weekly, Mondays at 01:30 UTC, plus manual dispatch | `data/metrics/scholar_metrics.json` | `SERPAPI_KEY`, `SCHOLAR_AUTHOR_ID` (repo secrets); Python `requests` |
-| `fetch_citations.py` | `.github/workflows/update-citations.yml` — weekly, Mondays at 01:50 UTC, after a push that changes `data/research_map.yml`, plus manual dispatch | `data/metrics/research_citations.json`, the lines of the research map | Python `requests`, PyYAML; no key |
 | `fetch_goatcounter.py` | `.github/workflows/update-goatcounter.yml` — daily at 03:00 UTC, plus manual dispatch | `data/metrics/site_stats.json` | `GOATCOUNTER_API_TOKEN` (repo secret); Python `requests`, PyYAML |
 | `site_labels.py` | imported by `fetch_goatcounter.py` | nothing; gives the known page and click addresses with their labels, so that a forged hit cannot put its own text on `/stats/` | PyYAML |
 | `render_cv_tex.py` | `.github/workflows/deploy.yml` — every push to `main`, weekly, Mondays at 04:17 UTC, plus manual dispatch | `cv/build/main.tex`, compiled to `dist/files/Yildiz_HuseyinUgur_CV.pdf` | PyYAML, Jinja2; `pdflatex` (`xu-cheng/latex-action`) |
@@ -130,13 +129,6 @@ title when one of the two has no DOI. Software, theses and works older than the 
 out. The issue is the memory of the check: a paper that has an open or a closed issue is not reported again,
 so close the issue to dismiss it and leave its `Address` lines as they are. Only issues opened by the
 workflow count. More than ten new papers fail the run and open no issue, because OpenAlex has then probably merged two authors.
-
-`fetch_citations.py` notes — the script asks OpenAlex for the reference list of each paper in
-`data/research_map.yml`, by the DOI in its address or in `data/publications.yml`. A paper without a DOI
-gets no lines. OpenAlex may read the references of a new paper some weeks late, and the weekly run finds
-them then. A link that was found before stays when OpenAlex leaves it out, because a published reference
-list does not change. To drop a link that OpenAlex has
-corrected, delete the snapshot and run the script again.
 
 `fetch_scholar.py` notes — Google Scholar has no public API, so the script reads the profile
 through SerpApi's `google_scholar_author` endpoint:

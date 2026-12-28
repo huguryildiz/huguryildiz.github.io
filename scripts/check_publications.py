@@ -4,15 +4,15 @@ The script changes no data. It prints the papers; with --issues it also opens on
 An issue is opened once: a closed one means that the paper was judged, so it is not reported again.
 """
 import argparse
+import re
 import subprocess
 import sys
 import time
+import unicodedata
 from pathlib import Path
 
 import requests
 import yaml
-
-from fetch_citations import doi_of, plain
 
 ROOT = Path(__file__).resolve().parent.parent
 API = "https://api.openalex.org/works"
@@ -21,6 +21,17 @@ OWNER = "huguryildiz"    # GitHub account that gets the issues
 # Records that the Publications page does not list
 NOT_PAPERS = {"software", "dataset", "dissertation", "paratext", "erratum", "peer-review"}
 MOST = 10                # more new papers than this means a fault in the profile
+
+
+def doi_of(address):
+    """The DOI in an address, in small letters, or None."""
+    found = re.match(r"https?://(?:dx\.)?doi\.org/(10\..+)", address or "", re.I)
+    return found.group(1).lower() if found else None
+
+
+def plain(title):
+    """Letters and digits only, to compare titles."""
+    return re.sub(r"[^a-z0-9]", "", unicodedata.normalize("NFKD", title).encode("ascii", "ignore").decode().lower())
 
 
 def fetch_works():
