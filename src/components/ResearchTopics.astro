@@ -1,0 +1,67 @@
+---
+// The research as a 3D network. src/lib/research-graph.ts builds it from the keywords of the papers.
+// The drawing below is complete without scripts; src/scripts/research-graph.js replaces it with the 3D scene.
+import { EYE, GLOBE, PITCH, SIZE, VIEW, dots, list3d, nodes, plans, project, strands, total } from '../lib/research-graph';
+
+const fact = (n: number) => (n ? `${n} ${n === 1 ? 'paper' : 'papers'}` : 'exploratory');
+const shapes = (['wide', 'tall'] as const).map((shape) => {
+  const [w, h] = VIEW[shape], put = (d: number[]) => project(d.map((v) => v * GLOBE[shape]));
+  return { shape, w, h, at: [...nodes, ...dots].map((n) => put(n.at)), size: SIZE[shape] };
+});
+const data = { nodes, dots, papers: list3d, strands, plans, eye: EYE, pitch: PITCH, size: SIZE, globe: GLOBE, view: VIEW };
+const f = (v: number) => v.toFixed(3);
+---
+<section class="topics" id="research-map" aria-labelledby="topics-title">
+  <script type="application/json" id="topics-data" set:html={JSON.stringify(data).replace(/</g, '\\u003c')}></script>
+  <div class="topics-in">
+    <div class="topics-side">
+      <h2 id="topics-title">One method, five directions</h2>
+      <p class="topics-lede">My work starts from operations research and opens into five areas. Each area leads to the questions of its papers.</p>
+      <div class="topics-rest">
+        <ol class="topics-areas">
+          {nodes.map((n, i) => n.kind === 'area' && <li class={`a-${n.id}`}><button type="button" data-go={i}><span>{n.name}</span> <small>{fact(n.papers.length)}</small></button></li>)}
+        </ol>
+        <p><b>Every small dot is a keyword of one of my {total} papers.</b> A line joins two keywords of the same paper.</p>
+        <p class="topics-hint">Drag to turn the globe. Choose a topic or a dot to follow its papers.</p>
+      </div>
+      <div class="topics-card" aria-live="polite" hidden>
+        <p class="topics-name"></p><p class="topics-text"></p>
+        <div class="topics-near"><p>Most often together with</p><ul></ul></div>
+        <ul class="topics-papers"></ul>
+        <button type="button" class="topics-back">Show the whole network</button>
+      </div>
+    </div>
+    <div class="topics-stage">
+      {shapes.map(({ shape, w, h, at, size }) => (
+        <svg class={`topics-flat is-${shape}`} viewBox={`${-w / 2} ${-h / 2} ${w} ${h}`} aria-hidden="true">
+          <path class="is-web" d={strands.map((l) => `M${f(at[l.a][0])} ${f(-at[l.a][1])}L${f(at[l.b][0])} ${f(-at[l.b][1])}`).join('')}/>
+          {plans.map((n) => <line class="is-plan" x1="0" y1="0" x2={f(at[n][0])} y2={f(-at[n][1])} stroke-width=".008"/>)}
+          <path class="is-dots" d={dots.map((_, k) => `M${f(at[nodes.length + k][0])} ${f(-at[nodes.length + k][1])}h0`).join('')}/>
+          {nodes.map((n, i) => <circle class={`k-${n.kind} a-${n.id}`} cx={f(at[i][0])} cy={f(-at[i][1])} r={f(n.r * size * at[i][3])}/>)}
+        </svg>
+      ))}
+      <canvas class="topics-canvas" aria-hidden="true"></canvas>
+      <ul class="topics-names">
+        {nodes.map((n, i) => {
+          const pos = (k: 0 | 1) => { const { w, h, at, size } = shapes[k], p = at[i]; return [50 + (p[0] / w) * 100, 50 - ((p[1] - n.r * size * p[3]) / h) * 100]; };
+          const [a, b] = [pos(0), pos(1)];
+          return (
+            <li class={`k-${n.kind} a-${n.id}${shapes[0].at[i][2] < .3 && i ? ' is-far' : ''}`} style={`--x:${a[0].toFixed(2)}%;--y:${a[1].toFixed(2)}%;--tx:${b[0].toFixed(2)}%;--ty:${b[1].toFixed(2)}%`}>
+              <button type="button" data-i={i} aria-pressed="false" aria-label={`${n.name}, ${fact(n.papers.length)}`}><span class="topics-label">{n.name}</span><span class="topics-n">{n.kind === 'topic' ? n.papers.length : fact(n.papers.length)}</span></button>
+            </li>
+          );
+        })}
+      </ul>
+      <p class="topics-tip" aria-hidden="true"></p>
+      <button type="button" class="topics-pause" hidden>Pause</button>
+    </div>
+  </div>
+</section>
+<script>
+  // The 3D scene loads when the section comes near
+  const root = document.getElementById('research-map')!;
+  new IntersectionObserver((e, io) => {
+    if (!e.at(-1)!.isIntersecting) return;
+    io.disconnect(); import('../scripts/research-graph.js').then((m) => m.start(root));
+  }, { rootMargin: '700px' }).observe(root);
+</script>

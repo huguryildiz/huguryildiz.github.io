@@ -25,7 +25,7 @@ hand-written layout, one stylesheet, published on GitHub Pages from `main`.
 | Section | What it shows |
 | --- | --- |
 | [Home](https://huguryildiz.com/) | Profile, research focus, selected publications and a scroll-driven dive through the research areas |
-| [Research](https://huguryildiz.com/research/) | Research program, research map and an animated 3D model for each topic |
+| [Research](https://huguryildiz.com/research/) | Research program, topic network and an animated 3D model for each topic |
 | [Publications](https://huguryildiz.com/publications/) | Full catalogue with type, year and quartile filters, DOIs and PDFs |
 | [Software](https://huguryildiz.com/software/) | Research software projects and learning resources |
 | [Writing](https://huguryildiz.com/writing/) | Notes, announcements and longer pieces |
@@ -40,7 +40,7 @@ hand-written layout, one stylesheet, published on GitHub Pages from `main`.
 | `src/pages/`, `src/layouts/Academic.astro` | One Astro file per page and the shared layout (file map in `src/README.md`) |
 | `src/content/writing/` | Writing entries, published at `/writing/<slug>/` |
 | `src/fragments/` | Shared HTML: SVG icons, favicon and analytics tags |
-| `data/` | CV, publications and research map, edited by hand; they also feed the PDF CV |
+| `data/` | CV, publications and their keywords, edited by hand; they also feed the PDF CV |
 | `data/metrics/` | Scholar, GoatCounter and research map citation snapshots, written only by scripts |
 | `public/` | Published as is: `assets/` (styles, images, video), `files/` (PDFs), `robots.txt`, `CNAME` |
 | `cv/` | LaTeX template for the PDF CV |
@@ -77,12 +77,10 @@ uv run --with jinja2 --with pyyaml --with requests python -m unittest discover -
 - **Research topics:** edit `src/pages/research.astro`. After a change in `src/lib/research-models/`, run
   `node scripts/build_research_models.mjs` to solve the examples of the 3D models again (a few minutes).
   The loops and their captions are in `src/lib/research-models/topics.js`.
-- **Research map:** publications and their groups are in `data/research_map.yml`; names and status of the fields are in
-  `data/research_relations.yml`. A new paper finds its place on the coast by its field and year during the build.
-  The lines are the citations among the papers; a workflow reads them from OpenAlex every week and after a change of
-  `data/research_map.yml`.
-  A new group also joins a topic in `src/components/ResearchCoast.astro`, and a new field needs a place in
-  `src/lib/research-coast.js`.
+- **Topic network:** the globe on the Research page reads the keywords of each paper from `data/research_keywords.yml`.
+  Add a new paper there with its address from `data/publications.yml` and the keywords printed on its first page;
+  a paper without an entry is not on the globe. The names, texts and keyword rules of the topics are in
+  `src/lib/research-graph.ts`.
 - **Course models:** the cards on the Teaching page name their 3D model in `src/pages/teaching.astro`.
   The numbers of each model are in `src/lib/course-models/<model>.js`, its loop and captions in
   `src/lib/course-models/courses.js`, and its drawing in `src/scripts/topic-scenes/<model>.js`.

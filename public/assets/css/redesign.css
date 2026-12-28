@@ -2738,3 +2738,71 @@ html:not([data-js]) #themeToggle,html:not([data-js]) #navToggle{display:none;}
   .course-nav a{padding-inline:.12rem;}
 }
 .talk-card svg.talk-hero{display:block; width:100%; height:auto; aspect-ratio:16/9;}
+
+/* ---------- RESEARCH TOPICS ---------- */
+.topics{--gem:#B4531F; --clay:#F3EFE8; --rim:#6F8298; --thread:#6A7E94; --fiber:#3F5268; --bead:#1F3550; --a-air:#23806F; --a-land:#B07A2E; --a-water:#2C74AC; --a-quantum:#7550A6; --a-molecular:#A83E6B;
+  margin-block:.5rem 2.6rem; background:linear-gradient(transparent,var(--bg) 3.5rem calc(100% - 3.5rem),transparent);}
+[data-theme=dark] .topics{--gem:#E08A52; --clay:#EFEBE4; --rim:#23344A; --thread:#AFBCCB; --fiber:#D5DDE6; --bead:#F4F1EA; --a-air:#4FB79C; --a-land:#D9A65C; --a-water:#4F9FDB; --a-quantum:#A583D8; --a-molecular:#DB7FA5;}
+.topics .a-air{--k:var(--a-air);} .topics .a-land{--k:var(--a-land);} .topics .a-water{--k:var(--a-water);} .topics .a-quantum{--k:var(--a-quantum);} .topics .a-molecular{--k:var(--a-molecular);}
+.topics-in{display:grid; grid-template-columns:minmax(17rem,21rem) minmax(0,1fr); gap:0 clamp(1rem,2.5vw,2.75rem); align-items:start; padding:1.2rem max(1rem,calc((100% - 86rem)/2)) 1.2rem max(clamp(20px,4.5vw,48px),calc((100% - 74rem)/2));}
+.topics-side h2{margin:0; font:600 clamp(1.7rem,2.6vw,2.35rem)/1.12 var(--serif); letter-spacing:-.014em; color:var(--head); text-wrap:balance;}
+.topics-side{padding-top:clamp(0rem,3vw,2.4rem);}
+.topics-side p{margin:0;}
+.topics .topics-lede{margin:.7rem 0 1.3rem; font-size:1.08rem; line-height:1.5; color:var(--ink-soft);}
+.topics-side:has(.topics-card:not([hidden])) .topics-lede{display:none;}
+.topics-side:has(.topics-card:not([hidden])) h2{margin-bottom:1.2rem;}
+.topics-rest,.topics-card{padding-top:1.1rem; border-top:1px solid var(--hairline); line-height:1.5; color:var(--ink-soft);}
+.topics-rest b{color:var(--head);}
+.topics-areas{margin:0 0 1.1rem; padding:0; list-style:none;}
+.topics-areas li{margin:0;}
+.topics-areas button{display:flex; align-items:baseline; gap:.7rem; width:100%; padding:.46rem .1rem; font:600 1.08rem/1.3 var(--serif); color:var(--head); text-align:start; background:none; border:0; border-bottom:1px solid var(--hairline); cursor:pointer;}
+.topics-areas button::before{content:""; flex:none; align-self:center; width:.62rem; height:.62rem; border:2.5px solid var(--k); border-radius:50%;}
+.topics-areas small{margin-inline-start:auto; font:400 .92rem/1.3 var(--sans); color:var(--ink-faint); white-space:nowrap;}
+.topics-areas button:hover span{color:var(--accent);}
+.topics .topics-hint{margin-top:.5rem; font-size:.98rem; color:var(--ink-faint);}
+.topics-name{font:600 1.45rem/1.2 var(--serif); color:var(--head);}
+.topics .topics-text{margin:.3rem 0 .9rem;}
+.topics-near p{margin-bottom:.4rem; font-size:.95rem; color:var(--ink-faint);}
+.topics-near ul{display:flex; flex-wrap:wrap; gap:.4rem; margin:0 0 1rem; padding:0; list-style:none;}
+.topics-near li{margin:0;}
+.topics-near button,.topics-back,.topics-pause{padding:.28rem .7rem; font:500 .95rem/1.35 var(--sans); color:var(--ink); background:var(--surface-raise); border:1px solid var(--hairline-strong); border-radius:99px; cursor:pointer;}
+:is(.topics-near button,.topics-back,.topics-pause):hover{border-color:var(--accent);}
+.topics-near span{font-variant-numeric:tabular-nums; color:var(--ink-faint);}
+.topics-papers{margin:0 0 .9rem; padding:0; list-style:none; font-size:.98rem; line-height:1.36;}
+.topics-papers li{margin:0 0 .5rem;}
+.topics-papers span{display:block; font-size:.9rem; color:var(--ink-faint);}
+.topics-stage{--shape:wide; position:relative; aspect-ratio:4.7/3.9; max-height:min(47rem,88vh); width:100%; margin-inline:auto; touch-action:pan-y; user-select:none; -webkit-user-select:none;}
+.topics-canvas,.topics-flat{position:absolute; inset:0; width:100%; height:100%;}
+.topics-canvas{opacity:0; cursor:grab;}
+.is-live .topics-canvas{opacity:1;} .is-live .topics-flat.topics-flat{display:none;}
+.topics-stage.is-over .topics-canvas{cursor:pointer;} .topics-stage.is-held .topics-canvas{cursor:grabbing;}
+.topics-flat .is-web{fill:none; stroke:var(--thread); stroke-width:.005; opacity:.45;} .topics-flat .is-dots{fill:none; stroke:var(--head); stroke-width:.036; stroke-linecap:round;} .topics-flat .is-plan{stroke:var(--gem); stroke-dasharray:.05 .045;}
+.topics-flat circle{fill:var(--clay); stroke:var(--k,var(--rim)); stroke-width:.014;} .topics-flat :is(.k-core,.k-method){stroke:var(--gem);} .topics-flat :is(.a-quantum,.a-molecular){fill:var(--bg); stroke-dasharray:.05 .035;}
+.topics-flat.is-tall{display:none;}
+.topics-names{position:absolute; inset:0; margin:0; padding:0; list-style:none; pointer-events:none;}
+.topics-names li{position:absolute; left:var(--x); top:var(--y); margin:0; transform:translateX(-50%);}
+.is-live .topics-names li{left:0; top:0; will-change:transform;}
+.topics-names .is-far{display:none;} .is-live .topics-names .is-far{display:block;}
+.topics-names .k-topic button{display:flex; align-items:baseline; gap:.4rem;} .topics-names .k-topic .topics-label{font-size:.96rem;}
+.topics-tip{position:absolute; left:0; top:0; z-index:150; width:max-content; max-width:17rem; margin:0; padding:.5rem .7rem; font:400 .92rem/1.35 var(--sans); color:var(--ink); background:var(--surface-raise); border:1px solid var(--hairline-strong); border-radius:8px; opacity:0; pointer-events:none; transition:opacity .18s;}
+.topics-tip.is-on{opacity:1;} .topics-tip span{display:block; color:var(--ink-faint);}
+.topics-names button{display:block; padding:.12rem .4rem; background:none; border:0; border-radius:6px; text-align:center; white-space:nowrap; cursor:pointer; pointer-events:auto;
+  text-shadow:0 0 3px var(--bg),0 0 3px var(--bg),0 0 7px var(--bg),0 0 7px var(--bg);}
+.topics-names li[style*="pointer-events: none"] button{pointer-events:none;}
+.topics-label{display:block; font:600 1.02rem/1.15 var(--serif); color:var(--head);}
+.topics-n{display:block; font:400 .86rem/1.2 var(--sans); font-variant-numeric:tabular-nums; color:var(--ink-soft);}
+.topics-names .k-core .topics-label{font-size:1.32rem;}
+.topics-names button:hover .topics-label,.topics-names .is-self .topics-label{color:var(--accent);}
+.topics button:focus-visible{outline:2px solid var(--focus); outline-offset:2px;}
+.topics-pause{position:absolute; right:0; bottom:0; z-index:200;}
+.topics-pause[hidden]{display:none;}
+@media(max-width:1300px){.topics-label{font-size:.88rem;} .topics-n{font-size:.78rem;} .topics-names .k-core .topics-label{font-size:1.1rem;}}
+@media(max-width:1100px){
+  .topics-in{grid-template-columns:minmax(0,1fr); padding-inline:1rem;}
+  .topics-side{display:contents;} .topics-side h2{order:1;} .topics .topics-lede{order:2; margin-bottom:.4rem;} .topics-stage{order:3;} .topics-rest,.topics-card{order:4; margin-top:.8rem;}
+  .topics-stage{--shape:tall; aspect-ratio:3.3/3.6; max-height:none; max-width:32rem;}
+  .topics-flat.is-wide{display:none;} .topics-flat.is-tall{display:block;}
+  .topics-names li{left:var(--tx); top:var(--ty);}
+  .topics-names :is(.a-water,.a-molecular) .topics-label{width:8.2rem; white-space:normal;}
+  .topics-label{font-size:.9rem;} .topics-n{font-size:.8rem;} .topics-names .k-core .topics-label{font-size:1.1rem;}
+}
