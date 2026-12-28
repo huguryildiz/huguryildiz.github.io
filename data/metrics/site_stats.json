@@ -1,10 +1,10 @@
 {
   "schema": 3,
   "report_timezone": "UTC",
-  "updated": "2026-12-27T09:56:21Z",
+  "updated": "2026-12-28T10:59:58Z",
   "range": {
     "start": "2026-02-05",
-    "end": "2026-12-27"
+    "end": "2026-12-28"
   },
   "window_order": [
     "today",
@@ -18,10 +18,10 @@
   "windows": {
     "today": {
       "label": "Today",
-      "start": "2026-12-27",
-      "end": "2026-12-27",
-      "pageviews": 12,
-      "pages_total": 4,
+      "start": "2026-12-28",
+      "end": "2026-12-28",
+      "pageviews": 13,
+      "pages_total": 5,
       "pages": [
         {
           "path": "/writing/arxivisual-interactive-research-papers",
@@ -32,27 +32,35 @@
           "refs": [
             {
               "name": "Google",
-              "count": 8
+              "count": 7
             }
           ]
+        },
+        {
+          "path": "/writing/ai-assisted-proof-derivative-free-optimization",
+          "title": "A 30-year gap in derivative-free convex optimization, closed with AI assistance and verified in Lean 4",
+          "path_id": 97138454,
+          "event": false,
+          "count": 2
         },
         {
           "path": "/",
           "title": "Home",
           "path_id": 80749188,
           "event": false,
-          "count": 2,
-          "refs": [
-            {
-              "name": "huguryildiz.com/software",
-              "count": 1
-            }
-          ]
+          "count": 1
         },
         {
-          "path": "/writing",
-          "title": "Writing",
-          "path_id": 96360100,
+          "path": "/cv",
+          "title": "Curriculum Vitae",
+          "path_id": 80749912,
+          "event": false,
+          "count": 1
+        },
+        {
+          "path": "/stats",
+          "title": "Site Reach",
+          "path_id": 95945764,
           "event": false,
           "count": 1,
           "refs": [
@@ -61,34 +69,21 @@
               "count": 1
             }
           ]
-        },
-        {
-          "path": "/software",
-          "title": "Software",
-          "path_id": 109093284,
-          "event": false,
-          "count": 1,
-          "refs": [
-            {
-              "name": "huguryildiz.com/writing/arxivisual-interactive-research-papers",
-              "count": 1
-            }
-          ]
         }
       ],
       "events_total": 0,
       "events": [],
       "hourly": [
-        0,
-        0,
-        0,
-        0,
-        0,
+        2,
         1,
-        4,
+        3,
+        2,
         1,
-        5,
+        2,
         1,
+        1,
+        0,
+        0,
         0,
         0,
         0,
@@ -106,23 +101,18 @@
       ],
       "countries": [
         {
-          "code": "IR",
-          "name": "Iran",
+          "code": "US",
+          "name": "United States",
           "count": 4
         },
         {
-          "code": "US",
-          "name": "United States",
+          "code": "TR",
+          "name": "Turkey",
           "count": 2
         },
         {
-          "code": "AT",
-          "name": "Austria",
-          "count": 1
-        },
-        {
-          "code": "CA",
-          "name": "Canada",
+          "code": "FR",
+          "name": "France",
           "count": 1
         },
         {
@@ -141,46 +131,56 @@
           "count": 1
         },
         {
-          "code": "MX",
-          "name": "Mexico",
+          "code": "NL",
+          "name": "Netherlands",
+          "count": 1
+        },
+        {
+          "code": "PT",
+          "name": "Portugal",
+          "count": 1
+        },
+        {
+          "code": "TW",
+          "name": "Taiwan",
           "count": 1
         }
       ],
-      "countries_total": 8,
+      "countries_total": 9,
       "referrers": [
         {
           "name": "Google",
-          "count": 8
+          "count": 7
         }
       ],
       "referrers_total": 1,
       "browsers": [
         {
           "name": "Chrome",
-          "count": 11
+          "count": 9
         },
         {
           "name": "Safari",
-          "count": 1
+          "count": 4
         }
       ],
       "browsers_total": 2,
       "systems": [
         {
-          "name": "Windows",
-          "count": 6
+          "name": "macOS",
+          "count": 5
         },
         {
-          "name": "Android",
+          "name": "Windows",
           "count": 4
         },
         {
-          "name": "iOS",
-          "count": 1
+          "name": "Android",
+          "count": 2
         },
         {
-          "name": "macOS",
-          "count": 1
+          "name": "iOS",
+          "count": 2
         }
       ],
       "systems_total": 4,
@@ -189,10 +189,10 @@
       "languages": [
         {
           "name": "English",
-          "count": 11
+          "count": 12
         },
         {
-          "name": "Chinese",
+          "name": "Portuguese",
           "count": 1
         }
       ],
@@ -203,56 +203,75 @@
     },
     "yesterday": {
       "label": "Yesterday",
-      "start": "2026-12-26",
-      "end": "2026-12-26",
-      "pageviews": 13,
-      "pages_total": 10,
+      "start": "2026-12-27",
+      "end": "2026-12-27",
+      "pageviews": 42,
+      "pages_total": 9,
       "pages": [
         {
           "path": "/writing/arxivisual-interactive-research-papers",
           "title": "arXivisual: interactive visual explanations for research papers",
           "path_id": 106826525,
           "event": false,
-          "count": 2,
+          "count": 28,
           "refs": [
             {
               "name": "Google",
-              "count": 2
+              "count": 26
             }
           ]
-        },
-        {
-          "path": "/writing/tmlr-asking-authors-about-their-papers",
-          "title": "Can authors explain their own papers? TMLR asked ten of them",
-          "path_id": 139124553,
-          "event": false,
-          "count": 2
-        },
-        {
-          "path": "/writing/blacklight-random-numbers-reported-as-data",
-          "title": "Hundreds of papers report seeded random numbers as measured data",
-          "path_id": 138821541,
-          "event": false,
-          "count": 2
         },
         {
           "path": "/",
           "title": "Home",
           "path_id": 80749188,
           "event": false,
-          "count": 1
+          "count": 5,
+          "refs": [
+            {
+              "name": "huguryildiz.com/software",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "path": "/writing",
+          "title": "Writing",
+          "path_id": 96360100,
+          "event": false,
+          "count": 2,
+          "refs": [
+            {
+              "name": "huguryildiz.com",
+              "count": 1
+            },
+            {
+              "name": "huguryildiz.com/software",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "path": "/software",
+          "title": "Software",
+          "path_id": 109093284,
+          "event": false,
+          "count": 2,
+          "refs": [
+            {
+              "name": "huguryildiz.com/research",
+              "count": 1
+            },
+            {
+              "name": "huguryildiz.com/writing/arxivisual-interactive-research-papers",
+              "count": 1
+            }
+          ]
         },
         {
           "path": "/publications",
           "title": "Publications",
           "path_id": 80750273,
-          "event": false,
-          "count": 1
-        },
-        {
-          "path": "/cv",
-          "title": "Curriculum Vitae",
-          "path_id": 80749912,
           "event": false,
           "count": 1
         },
@@ -264,71 +283,166 @@
           "count": 1
         },
         {
-          "path": "/students",
-          "title": "Students",
-          "path_id": 80840367,
+          "path": "/teaching",
+          "title": "Teaching",
+          "path_id": 80750338,
           "event": false,
           "count": 1
         },
         {
-          "path": "/software",
-          "title": "Software",
-          "path_id": 109093284,
+          "path": "/writing/claude-watermark-academic-misconduct",
+          "title": "Would you fail a student based on a Claude watermark alone?",
+          "path_id": 106047814,
           "event": false,
           "count": 1,
           "refs": [
             {
-              "name": "huguryildiz.com/writing/arxivisual-interactive-research-papers",
+              "name": "Google",
               "count": 1
             }
           ]
         },
         {
-          "path": "/writing/exponential-time-hypothesis-ai-proofs",
-          "title": "OpenAI and Anthropic each claim an AI-generated proof that ETH is false",
-          "path_id": 139387171,
+          "path": "/writing/ai-assisted-proof-derivative-free-optimization",
+          "title": "A 30-year gap in derivative-free convex optimization, closed with AI assistance and verified in Lean 4",
+          "path_id": 97138454,
           "event": false,
           "count": 1
         }
       ],
-      "events_total": 0,
-      "events": [],
+      "events_total": 2,
+      "events": [
+        {
+          "path": "doi/tantur2025mitigating",
+          "title": "Mitigating energy cost of connection reliability in UWSNs through non-uniform k-connectivity",
+          "path_id": 108177093,
+          "event": true,
+          "count": 1
+        },
+        {
+          "path": "outbound/digital-communications.huguryildiz.com/",
+          "title": "digital-communications.huguryildiz.com",
+          "path_id": 137874259,
+          "event": true,
+          "count": 1
+        }
+      ],
       "hourly": [
         0,
         0,
-        1,
         0,
         0,
+        0,
         1,
+        4,
+        1,
+        5,
+        1,
+        1,
+        2,
+        3,
         3,
         1,
+        5,
+        3,
+        2,
+        5,
         0,
+        2,
         1,
-        0,
-        0,
-        0,
-        0,
-        3,
-        0,
-        0,
-        0,
-        3,
-        0,
-        0,
-        0,
-        0,
-        0
+        1,
+        1
       ],
       "countries": [
         {
           "code": "US",
           "name": "United States",
+          "count": 8
+        },
+        {
+          "code": "TR",
+          "name": "Turkey",
           "count": 7
         },
         {
-          "code": "NL",
-          "name": "Netherlands",
+          "code": "IR",
+          "name": "Iran",
           "count": 4
+        },
+        {
+          "code": "IT",
+          "name": "Italy",
+          "count": 4
+        },
+        {
+          "code": "DK",
+          "name": "Denmark",
+          "count": 2
+        },
+        {
+          "code": "GB",
+          "name": "United Kingdom",
+          "count": 2
+        },
+        {
+          "code": "AT",
+          "name": "Austria",
+          "count": 1
+        },
+        {
+          "code": "BO",
+          "name": "Bolivia",
+          "count": 1
+        },
+        {
+          "code": "CA",
+          "name": "Canada",
+          "count": 1
+        },
+        {
+          "code": "CH",
+          "name": "Switzerland",
+          "count": 1
+        },
+        {
+          "code": "DE",
+          "name": "Germany",
+          "count": 1
+        },
+        {
+          "code": "ES",
+          "name": "Spain",
+          "count": 1
+        },
+        {
+          "code": "HK",
+          "name": "Hong Kong",
+          "count": 1
+        },
+        {
+          "code": "IN",
+          "name": "India",
+          "count": 1
+        },
+        {
+          "code": "KR",
+          "name": "South Korea",
+          "count": 1
+        },
+        {
+          "code": "MX",
+          "name": "Mexico",
+          "count": 1
+        },
+        {
+          "code": "NO",
+          "name": "Norway",
+          "count": 1
+        },
+        {
+          "code": "PE",
+          "name": "Peru",
+          "count": 1
         },
         {
           "code": "SG",
@@ -336,71 +450,104 @@
           "count": 1
         },
         {
-          "code": "TR",
-          "name": "Turkey",
+          "code": "UA",
+          "name": "Ukraine",
+          "count": 1
+        },
+        {
+          "code": "AL",
+          "name": "Albania",
           "count": 1
         }
       ],
-      "countries_total": 4,
+      "countries_total": 21,
       "referrers": [
         {
           "name": "Google",
-          "count": 3
-        },
-        {
-          "name": "www.linkedin.com",
-          "count": 1
+          "count": 27
         }
       ],
-      "referrers_total": 2,
+      "referrers_total": 1,
       "browsers": [
         {
           "name": "Chrome",
-          "count": 5
+          "count": 29
         },
         {
           "name": "Safari",
-          "count": 5
+          "count": 12
         },
         {
           "name": "Firefox",
-          "count": 3
+          "count": 1
         }
       ],
       "browsers_total": 3,
       "systems": [
         {
-          "name": "iOS",
-          "count": 5
+          "name": "Windows",
+          "count": 18
         },
         {
-          "name": "Linux",
-          "count": 4
+          "name": "iOS",
+          "count": 8
         },
         {
           "name": "macOS",
-          "count": 4
+          "count": 8
+        },
+        {
+          "name": "Android",
+          "count": 6
+        },
+        {
+          "name": "Linux",
+          "count": 2
         }
       ],
-      "systems_total": 3,
+      "systems_total": 5,
       "sizes": [],
       "sizes_total": 0,
       "languages": [
         {
           "name": "English",
-          "count": 13
+          "count": 31
+        },
+        {
+          "name": "Turkish",
+          "count": 5
+        },
+        {
+          "name": "Italian",
+          "count": 2
+        },
+        {
+          "name": "German",
+          "count": 1
+        },
+        {
+          "name": "Norwegian Bokmål",
+          "count": 1
+        },
+        {
+          "name": "Spanish",
+          "count": 1
+        },
+        {
+          "name": "Chinese",
+          "count": 1
         }
       ],
-      "languages_total": 1,
+      "languages_total": 7,
       "regions": [],
       "regions_total": 0,
       "regions_unmatched": []
     },
     "7d": {
       "label": "Last 7 days",
-      "start": "2026-12-21",
-      "end": "2026-12-27",
-      "pageviews": 124,
+      "start": "2026-12-22",
+      "end": "2026-12-28",
+      "pageviews": 152,
       "pages_total": 18,
       "pages": [
         {
@@ -408,11 +555,11 @@
           "title": "arXivisual: interactive visual explanations for research papers",
           "path_id": 106826525,
           "event": false,
-          "count": 33,
+          "count": 59,
           "refs": [
             {
               "name": "Google",
-              "count": 33
+              "count": 56
             }
           ]
         },
@@ -421,18 +568,18 @@
           "title": "Home",
           "path_id": 80749188,
           "event": false,
-          "count": 30,
+          "count": 28,
           "refs": [
             {
               "name": "Google",
-              "count": 5
-            },
-            {
-              "name": "www.linkedin.com",
               "count": 4
             },
             {
               "name": "com.linkedin.android",
+              "count": 3
+            },
+            {
+              "name": "www.linkedin.com",
               "count": 3
             },
             {
@@ -450,7 +597,7 @@
           "title": "Software",
           "path_id": 109093284,
           "event": false,
-          "count": 9,
+          "count": 10,
           "refs": [
             {
               "name": "huguryildiz.com",
@@ -465,28 +612,11 @@
               "count": 2
             },
             {
-              "name": "huguryildiz.com/students",
-              "count": 1
-            }
-          ]
-        },
-        {
-          "path": "/research",
-          "title": "Research",
-          "path_id": 80750374,
-          "event": false,
-          "count": 6,
-          "refs": [
-            {
-              "name": "huguryildiz.com",
-              "count": 3
-            },
-            {
-              "name": "huguryildiz.com/students",
+              "name": "huguryildiz.com/research",
               "count": 1
             },
             {
-              "name": "huguryildiz.com/software",
+              "name": "huguryildiz.com/students",
               "count": 1
             }
           ]
@@ -496,24 +626,41 @@
           "title": "Teaching",
           "path_id": 80750338,
           "event": false,
-          "count": 6
+          "count": 7,
+          "refs": [
+            {
+              "name": "huguryildiz.com/writing",
+              "count": 5
+            },
+            {
+              "name": "huguryildiz.com",
+              "count": 2
+            }
+          ]
         },
         {
           "path": "/writing",
           "title": "Writing",
           "path_id": 96360100,
           "event": false,
-          "count": 6,
+          "count": 7,
           "refs": [
             {
               "name": "huguryildiz.com/software",
-              "count": 5
+              "count": 6
             },
             {
               "name": "huguryildiz.com",
               "count": 1
             }
           ]
+        },
+        {
+          "path": "/cv",
+          "title": "Curriculum Vitae",
+          "path_id": 80749912,
+          "event": false,
+          "count": 6
         },
         {
           "path": "/publications",
@@ -523,9 +670,9 @@
           "count": 5
         },
         {
-          "path": "/cv",
-          "title": "Curriculum Vitae",
-          "path_id": 80749912,
+          "path": "/research",
+          "title": "Research",
+          "path_id": 80750374,
           "event": false,
           "count": 5
         },
@@ -540,13 +687,6 @@
           "path": "/service",
           "title": "Service",
           "path_id": 80843167,
-          "event": false,
-          "count": 4
-        },
-        {
-          "path": "/writing/claude-watermark-academic-misconduct",
-          "title": "Would you fail a student based on a Claude watermark alone?",
-          "path_id": 106047814,
           "event": false,
           "count": 3
         },
@@ -565,6 +705,13 @@
           "count": 3
         },
         {
+          "path": "/writing/ai-assisted-proof-derivative-free-optimization",
+          "title": "A 30-year gap in derivative-free convex optimization, closed with AI assistance and verified in Lean 4",
+          "path_id": 97138454,
+          "event": false,
+          "count": 3
+        },
+        {
           "path": "/writing/internet-of-algae-lab",
           "title": "The Internet of Algae: modelling communication across four signaling channels",
           "path_id": 106190485,
@@ -572,23 +719,23 @@
           "count": 2
         },
         {
-          "path": "/404.html",
-          "title": "Page Not Found",
-          "path_id": 80992097,
+          "path": "/stats",
+          "title": "Site Reach",
+          "path_id": 95945764,
           "event": false,
-          "count": 1
+          "count": 2
+        },
+        {
+          "path": "/writing/claude-watermark-academic-misconduct",
+          "title": "Would you fail a student based on a Claude watermark alone?",
+          "path_id": 106047814,
+          "event": false,
+          "count": 2
         },
         {
           "path": "/software/wsn",
           "title": "Wireless sensor network simulator",
           "path_id": 135481753,
-          "event": false,
-          "count": 1
-        },
-        {
-          "path": "/stats",
-          "title": "Site Reach",
-          "path_id": 95945764,
           "event": false,
           "count": 1
         },
@@ -600,14 +747,14 @@
           "count": 1
         }
       ],
-      "events_total": 14,
+      "events_total": 15,
       "events": [
         {
           "path": "outbound/www.arxivisual.org",
           "title": "www.arxivisual.org",
           "path_id": 137304125,
           "event": true,
-          "count": 9
+          "count": 8
         },
         {
           "path": "outbound/probability-and-random-variables.huguryildiz.com/",
@@ -617,16 +764,16 @@
           "count": 3
         },
         {
-          "path": "outbound/github.com/rajshah6/arXivisual",
-          "title": "github.com/rajshah6/arXivisual",
-          "path_id": 137303097,
-          "event": true,
-          "count": 1
-        },
-        {
           "path": "doi/tantur2025mitigating",
           "title": "Mitigating energy cost of connection reliability in UWSNs through non-uniform k-connectivity",
           "path_id": 108177093,
+          "event": true,
+          "count": 2
+        },
+        {
+          "path": "outbound/github.com/rajshah6/arXivisual",
+          "title": "github.com/rajshah6/arXivisual",
+          "path_id": 137303097,
           "event": true,
           "count": 1
         },
@@ -699,44 +846,51 @@
           "path_id": 139119938,
           "event": true,
           "count": 1
+        },
+        {
+          "path": "outbound/digital-communications.huguryildiz.com/",
+          "title": "digital-communications.huguryildiz.com",
+          "path_id": 137874259,
+          "event": true,
+          "count": 1
         }
       ],
       "hourly": [
+        3,
         1,
-        0,
+        13,
+        3,
+        1,
+        4,
         11,
-        2,
-        0,
-        2,
         10,
+        7,
+        4,
+        4,
+        7,
         9,
-        8,
+        5,
         6,
-        3,
-        5,
-        9,
-        3,
         6,
-        1,
-        15,
-        2,
-        12,
+        17,
+        4,
+        17,
+        5,
+        5,
         5,
         3,
-        5,
-        3,
-        3
+        2
       ],
       "countries": [
         {
           "code": "TR",
           "name": "Turkey",
-          "count": 37
+          "count": 43
         },
         {
           "code": "US",
           "name": "United States",
-          "count": 25
+          "count": 33
         },
         {
           "code": "DE",
@@ -744,13 +898,23 @@
           "count": 12
         },
         {
+          "code": "IT",
+          "name": "Italy",
+          "count": 5
+        },
+        {
           "code": "NL",
           "name": "Netherlands",
           "count": 5
         },
         {
-          "code": "PL",
-          "name": "Poland",
+          "code": "SG",
+          "name": "Singapore",
+          "count": 4
+        },
+        {
+          "code": "HK",
+          "name": "Hong Kong",
           "count": 4
         },
         {
@@ -759,24 +923,19 @@
           "count": 4
         },
         {
+          "code": "GB",
+          "name": "United Kingdom",
+          "count": 4
+        },
+        {
           "code": "IR",
           "name": "Iran",
           "count": 4
         },
         {
-          "code": "SG",
-          "name": "Singapore",
-          "count": 3
-        },
-        {
-          "code": "HK",
-          "name": "Hong Kong",
-          "count": 3
-        },
-        {
           "code": "FR",
           "name": "France",
-          "count": 2
+          "count": 3
         },
         {
           "code": "TZ",
@@ -789,43 +948,28 @@
           "count": 2
         },
         {
+          "code": "KR",
+          "name": "South Korea",
+          "count": 2
+        },
+        {
           "code": "CA",
           "name": "Canada",
           "count": 2
         },
         {
-          "code": "GB",
-          "name": "United Kingdom",
+          "code": "TW",
+          "name": "Taiwan",
           "count": 2
         },
         {
-          "code": "ZA",
-          "name": "South Africa",
-          "count": 1
-        },
-        {
-          "code": "JP",
-          "name": "Japan",
-          "count": 1
-        },
-        {
-          "code": "BD",
-          "name": "Bangladesh",
-          "count": 1
-        },
-        {
-          "code": "IL",
-          "name": "Israel",
-          "count": 1
+          "code": "DK",
+          "name": "Denmark",
+          "count": 2
         },
         {
           "code": "CL",
           "name": "Chile",
-          "count": 1
-        },
-        {
-          "code": "IT",
-          "name": "Italy",
           "count": 1
         },
         {
@@ -834,13 +978,13 @@
           "count": 1
         },
         {
-          "code": "IS",
-          "name": "Iceland",
+          "code": "PL",
+          "name": "Poland",
           "count": 1
         },
         {
-          "code": "KR",
-          "name": "South Korea",
+          "code": "IS",
+          "name": "Iceland",
           "count": 1
         },
         {
@@ -874,25 +1018,60 @@
           "count": 1
         },
         {
-          "code": "TW",
-          "name": "Taiwan",
+          "code": "BO",
+          "name": "Bolivia",
+          "count": 1
+        },
+        {
+          "code": "CH",
+          "name": "Switzerland",
+          "count": 1
+        },
+        {
+          "code": "ES",
+          "name": "Spain",
           "count": 1
         },
         {
           "code": "MX",
           "name": "Mexico",
           "count": 1
+        },
+        {
+          "code": "NO",
+          "name": "Norway",
+          "count": 1
+        },
+        {
+          "code": "PE",
+          "name": "Peru",
+          "count": 1
+        },
+        {
+          "code": "UA",
+          "name": "Ukraine",
+          "count": 1
+        },
+        {
+          "code": "AL",
+          "name": "Albania",
+          "count": 1
+        },
+        {
+          "code": "PT",
+          "name": "Portugal",
+          "count": 1
         }
       ],
-      "countries_total": 31,
+      "countries_total": 36,
       "referrers": [
         {
           "name": "Google",
-          "count": 43
+          "count": 64
         },
         {
           "name": "www.linkedin.com",
-          "count": 4
+          "count": 3
         },
         {
           "name": "com.linkedin.android",
@@ -911,38 +1090,38 @@
       "browsers": [
         {
           "name": "Chrome",
-          "count": 77
+          "count": 94
         },
         {
           "name": "Safari",
-          "count": 39
+          "count": 49
         },
         {
           "name": "Firefox",
-          "count": 8
+          "count": 9
         }
       ],
       "browsers_total": 3,
       "systems": [
         {
           "name": "Windows",
-          "count": 51
+          "count": 60
         },
         {
           "name": "iOS",
-          "count": 36
+          "count": 40
         },
         {
           "name": "macOS",
-          "count": 14
+          "count": 24
         },
         {
           "name": "Android",
-          "count": 13
+          "count": 16
         },
         {
           "name": "Linux",
-          "count": 10
+          "count": 12
         }
       ],
       "systems_total": 5,
@@ -951,26 +1130,26 @@
       "languages": [
         {
           "name": "English",
-          "count": 97
+          "count": 118
         },
         {
           "name": "Turkish",
-          "count": 13
+          "count": 18
         },
         {
           "name": "Chinese",
-          "count": 5
-        },
-        {
-          "name": "(unknown)",
-          "count": 2
+          "count": 4
         },
         {
           "name": "German",
           "count": 2
         },
         {
-          "name": "Dutch",
+          "name": "Italian",
+          "count": 2
+        },
+        {
+          "name": "(unknown)",
           "count": 1
         },
         {
@@ -988,16 +1167,28 @@
         {
           "name": "Vietnamese",
           "count": 1
+        },
+        {
+          "name": "Norwegian Bokmål",
+          "count": 1
+        },
+        {
+          "name": "Spanish",
+          "count": 1
+        },
+        {
+          "name": "Portuguese",
+          "count": 1
         }
       ],
-      "languages_total": 10,
+      "languages_total": 13,
       "regions": [
         {
           "name": "Ankara",
           "country": "Turkey",
           "country_code": "TR",
           "code": "06",
-          "count": 16
+          "count": 24
         },
         {
           "name": "İstanbul",
@@ -1012,9 +1203,9 @@
     },
     "30d": {
       "label": "Last 30 days",
-      "start": "2026-11-28",
-      "end": "2026-12-27",
-      "pageviews": 385,
+      "start": "2026-11-29",
+      "end": "2026-12-28",
+      "pageviews": 426,
       "pages_total": 36,
       "pages": [
         {
@@ -1022,11 +1213,11 @@
           "title": "arXivisual: interactive visual explanations for research papers",
           "path_id": 106826525,
           "event": false,
-          "count": 80,
+          "count": 107,
           "refs": [
             {
               "name": "Google",
-              "count": 75
+              "count": 99
             },
             {
               "name": "duckduckgo.com",
@@ -1043,7 +1234,7 @@
           "title": "Home",
           "path_id": 80749188,
           "event": false,
-          "count": 73,
+          "count": 76,
           "refs": [
             {
               "name": "Google",
@@ -1072,7 +1263,7 @@
           "title": "Software",
           "path_id": 109093284,
           "event": false,
-          "count": 19,
+          "count": 20,
           "refs": [
             {
               "name": "huguryildiz.com",
@@ -1083,15 +1274,15 @@
               "count": 4
             },
             {
+              "name": "huguryildiz.com/research",
+              "count": 2
+            },
+            {
               "name": "huguryildiz.com/writing/arxivisual-interactive-research-papers",
               "count": 2
             },
             {
               "name": "Google",
-              "count": 1
-            },
-            {
-              "name": "huguryildiz.com/research",
               "count": 1
             }
           ]
@@ -1101,11 +1292,11 @@
           "title": "Writing",
           "path_id": 96360100,
           "event": false,
-          "count": 19,
+          "count": 20,
           "refs": [
             {
               "name": "huguryildiz.com/software",
-              "count": 7
+              "count": 8
             },
             {
               "name": "huguryildiz.com",
@@ -1130,18 +1321,18 @@
           "title": "Publications",
           "path_id": 80750273,
           "event": false,
-          "count": 18
+          "count": 19
         },
         {
           "path": "/teaching",
           "title": "Teaching",
           "path_id": 80750338,
           "event": false,
-          "count": 18,
+          "count": 19,
           "refs": [
             {
               "name": "huguryildiz.com/writing",
-              "count": 8
+              "count": 9
             },
             {
               "name": "huguryildiz.com",
@@ -1162,7 +1353,14 @@
           "title": "Would you fail a student based on a Claude watermark alone?",
           "path_id": 106047814,
           "event": false,
-          "count": 17
+          "count": 18
+        },
+        {
+          "path": "/research",
+          "title": "Research",
+          "path_id": 80750374,
+          "event": false,
+          "count": 16
         },
         {
           "path": "/students",
@@ -1172,18 +1370,11 @@
           "count": 15
         },
         {
-          "path": "/research",
-          "title": "Research",
-          "path_id": 80750374,
-          "event": false,
-          "count": 15
-        },
-        {
           "path": "/cv",
           "title": "Curriculum Vitae",
           "path_id": 80749912,
           "event": false,
-          "count": 13
+          "count": 14
         },
         {
           "path": "/service",
@@ -1235,16 +1426,23 @@
           "count": 5
         },
         {
-          "path": "/404.html",
-          "title": "Page Not Found",
-          "path_id": 80992097,
+          "path": "/writing/ai-assisted-proof-derivative-free-optimization",
+          "title": "A 30-year gap in derivative-free convex optimization, closed with AI assistance and verified in Lean 4",
+          "path_id": 97138454,
           "event": false,
-          "count": 4
+          "count": 5
         },
         {
           "path": "/stats",
           "title": "Site Reach",
           "path_id": 95945764,
+          "event": false,
+          "count": 5
+        },
+        {
+          "path": "/404.html",
+          "title": "Page Not Found",
+          "path_id": 80992097,
           "event": false,
           "count": 4
         },
@@ -1308,13 +1506,6 @@
           "path": "/writing/ai-second-brain-can-remember-everything-and-still-be-wrong",
           "title": "An AI second brain can remember everything and still be wrong",
           "path_id": 99994300,
-          "event": false,
-          "count": 2
-        },
-        {
-          "path": "/writing/ai-assisted-proof-derivative-free-optimization",
-          "title": "A 30-year gap in derivative-free convex optimization, closed with AI assistance and verified in Lean 4",
-          "path_id": 97138454,
           "event": false,
           "count": 2
         },
@@ -1385,18 +1576,18 @@
           "count": 4
         },
         {
+          "path": "doi/tantur2025mitigating",
+          "title": "Mitigating energy cost of connection reliability in UWSNs through non-uniform k-connectivity",
+          "path_id": 108177093,
+          "event": true,
+          "count": 3
+        },
+        {
           "path": "outbound/probability-and-random-variables.huguryildiz.com/",
           "title": "probability-and-random-variables.huguryildiz.com",
           "path_id": 138347429,
           "event": true,
           "count": 3
-        },
-        {
-          "path": "doi/tantur2025mitigating",
-          "title": "Mitigating energy cost of connection reliability in UWSNs through non-uniform k-connectivity",
-          "path_id": 108177093,
-          "event": true,
-          "count": 2
         },
         {
           "path": "cv-pdf",
@@ -1409,6 +1600,13 @@
           "path": "outbound/quantum-computing.huguryildiz.com/",
           "title": "quantum-computing.huguryildiz.com",
           "path_id": 137874392,
+          "event": true,
+          "count": 2
+        },
+        {
+          "path": "outbound/digital-communications.huguryildiz.com/",
+          "title": "digital-communications.huguryildiz.com",
+          "path_id": 137874259,
           "event": true,
           "count": 2
         },
@@ -1497,13 +1695,6 @@
           "count": 1
         },
         {
-          "path": "outbound/digital-communications.huguryildiz.com/",
-          "title": "digital-communications.huguryildiz.com",
-          "path_id": 137874259,
-          "event": true,
-          "count": 1
-        },
-        {
           "path": "outbound/www.tedu.edu.tr",
           "title": "www.tedu.edu.tr",
           "path_id": 137874241,
@@ -1568,61 +1759,71 @@
         }
       ],
       "hourly": [
-        14,
-        3,
-        18,
-        17,
-        1,
-        9,
-        25,
-        15,
         16,
-        14,
-        14,
-        20,
-        17,
-        9,
-        13,
-        15,
-        34,
-        16,
-        22,
+        4,
         21,
         19,
+        2,
+        11,
+        26,
+        16,
+        16,
+        14,
+        15,
+        22,
+        20,
+        11,
+        14,
+        20,
+        37,
+        18,
+        27,
         21,
-        10,
-        22
+        21,
+        21,
+        11,
+        23
       ],
       "countries": [
         {
           "code": "US",
           "name": "United States",
-          "count": 104
+          "count": 112
         },
         {
           "code": "TR",
           "name": "Turkey",
-          "count": 97
+          "count": 106
         },
         {
           "code": "DE",
           "name": "Germany",
-          "count": 22
+          "count": 23
         },
         {
           "code": "SG",
           "name": "Singapore",
-          "count": 18
+          "count": 19
         },
         {
           "code": "IN",
           "name": "India",
-          "count": 13
+          "count": 14
         },
         {
           "code": "NL",
           "name": "Netherlands",
+          "count": 12
+        },
+        {
+          "code": "GB",
+          "name": "United Kingdom",
           "count": 11
+        },
+        {
+          "code": "KR",
+          "name": "South Korea",
+          "count": 10
         },
         {
           "code": "PL",
@@ -1635,18 +1836,18 @@
           "count": 9
         },
         {
-          "code": "KR",
-          "name": "South Korea",
-          "count": 9
-        },
-        {
-          "code": "GB",
-          "name": "United Kingdom",
-          "count": 9
-        },
-        {
           "code": "ES",
           "name": "Spain",
+          "count": 7
+        },
+        {
+          "code": "HK",
+          "name": "Hong Kong",
+          "count": 7
+        },
+        {
+          "code": "CH",
+          "name": "Switzerland",
           "count": 6
         },
         {
@@ -1655,13 +1856,13 @@
           "count": 6
         },
         {
-          "code": "HK",
-          "name": "Hong Kong",
+          "code": "IT",
+          "name": "Italy",
           "count": 6
         },
         {
-          "code": "CH",
-          "name": "Switzerland",
+          "code": "FR",
+          "name": "France",
           "count": 5
         },
         {
@@ -1670,13 +1871,13 @@
           "count": 5
         },
         {
-          "code": "FR",
-          "name": "France",
-          "count": 4
-        },
-        {
           "code": "JP",
           "name": "Japan",
+          "count": 3
+        },
+        {
+          "code": "TW",
+          "name": "Taiwan",
           "count": 3
         },
         {
@@ -1695,13 +1896,13 @@
           "count": 3
         },
         {
-          "code": "EC",
-          "name": "Ecuador",
+          "code": "NO",
+          "name": "Norway",
           "count": 2
         },
         {
-          "code": "IT",
-          "name": "Italy",
+          "code": "EC",
+          "name": "Ecuador",
           "count": 2
         },
         {
@@ -1720,13 +1921,13 @@
           "count": 2
         },
         {
-          "code": "CN",
-          "name": "China",
+          "code": "BO",
+          "name": "Bolivia",
           "count": 2
         },
         {
-          "code": "TW",
-          "name": "Taiwan",
+          "code": "CN",
+          "name": "China",
           "count": 2
         },
         {
@@ -1750,6 +1951,11 @@
           "count": 2
         },
         {
+          "code": "DK",
+          "name": "Denmark",
+          "count": 2
+        },
+        {
           "code": "CO",
           "name": "Colombia",
           "count": 1
@@ -1760,18 +1966,8 @@
           "count": 1
         },
         {
-          "code": "NO",
-          "name": "Norway",
-          "count": 1
-        },
-        {
           "code": "CZ",
           "name": "Czechia",
-          "count": 1
-        },
-        {
-          "code": "BO",
-          "name": "Bolivia",
           "count": 1
         },
         {
@@ -1838,13 +2034,33 @@
           "code": "VN",
           "name": "Vietnam",
           "count": 1
+        },
+        {
+          "code": "PE",
+          "name": "Peru",
+          "count": 1
+        },
+        {
+          "code": "UA",
+          "name": "Ukraine",
+          "count": 1
+        },
+        {
+          "code": "AL",
+          "name": "Albania",
+          "count": 1
+        },
+        {
+          "code": "PT",
+          "name": "Portugal",
+          "count": 1
         }
       ],
-      "countries_total": 49,
+      "countries_total": 54,
       "referrers": [
         {
           "name": "Google",
-          "count": 139
+          "count": 164
         },
         {
           "name": "com.linkedin.android",
@@ -1887,38 +2103,38 @@
       "browsers": [
         {
           "name": "Chrome",
-          "count": 262
+          "count": 287
         },
         {
           "name": "Safari",
-          "count": 98
+          "count": 113
         },
         {
           "name": "Firefox",
-          "count": 25
+          "count": 26
         }
       ],
       "browsers_total": 3,
       "systems": [
         {
           "name": "Windows",
-          "count": 156
+          "count": 171
         },
         {
           "name": "macOS",
-          "count": 82
+          "count": 93
         },
         {
           "name": "iOS",
-          "count": 76
+          "count": 85
         },
         {
           "name": "Android",
-          "count": 37
+          "count": 41
         },
         {
           "name": "Linux",
-          "count": 33
+          "count": 35
         },
         {
           "name": "Chrome OS",
@@ -1931,11 +2147,15 @@
       "languages": [
         {
           "name": "English",
-          "count": 319
+          "count": 349
         },
         {
           "name": "Turkish",
-          "count": 21
+          "count": 26
+        },
+        {
+          "name": "German",
+          "count": 7
         },
         {
           "name": "Korean",
@@ -1946,19 +2166,19 @@
           "count": 6
         },
         {
-          "name": "German",
-          "count": 6
+          "name": "Spanish",
+          "count": 5
         },
         {
           "name": "French",
           "count": 5
         },
         {
-          "name": "Spanish",
+          "name": "Polish",
           "count": 4
         },
         {
-          "name": "Polish",
+          "name": "Italian",
           "count": 4
         },
         {
@@ -1966,7 +2186,7 @@
           "count": 4
         },
         {
-          "name": "Italian",
+          "name": "Norwegian Bokmål",
           "count": 2
         },
         {
@@ -1975,10 +2195,6 @@
         },
         {
           "name": "Japanese",
-          "count": 1
-        },
-        {
-          "name": "Norwegian Bokmål",
           "count": 1
         },
         {
@@ -1996,18 +2212,22 @@
         {
           "name": "Vietnamese",
           "count": 1
+        },
+        {
+          "name": "Portuguese",
+          "count": 1
         }
       ],
-      "languages_total": 17,
+      "languages_total": 18,
       "regions": [],
       "regions_total": 0,
       "regions_unmatched": []
     },
     "90d": {
       "label": "Last 90 days",
-      "start": "2026-09-29",
-      "end": "2026-12-27",
-      "pageviews": 913,
+      "start": "2026-09-30",
+      "end": "2026-12-28",
+      "pageviews": 950,
       "pages_total": 41,
       "pages": [
         {
@@ -2015,11 +2235,11 @@
           "title": "Home",
           "path_id": 80749188,
           "event": false,
-          "count": 178,
+          "count": 179,
           "refs": [
             {
               "name": "Google",
-              "count": 29
+              "count": 27
             },
             {
               "name": "www.linkedin.com",
@@ -2044,11 +2264,11 @@
           "title": "arXivisual: interactive visual explanations for research papers",
           "path_id": 106826525,
           "event": false,
-          "count": 136,
+          "count": 164,
           "refs": [
             {
               "name": "Google",
-              "count": 125
+              "count": 150
             },
             {
               "name": "duckduckgo.com",
@@ -2094,11 +2314,11 @@
             },
             {
               "name": "huguryildiz.com/writing",
-              "count": 12
+              "count": 13
             },
             {
               "name": "huguryildiz.com",
-              "count": 9
+              "count": 8
             },
             {
               "name": "huguryildiz.com/students",
@@ -2115,7 +2335,7 @@
           "title": "Publications",
           "path_id": 80750273,
           "event": false,
-          "count": 45,
+          "count": 46,
           "refs": [
             {
               "name": "huguryildiz.com",
@@ -2144,7 +2364,14 @@
           "title": "Students",
           "path_id": 80840367,
           "event": false,
-          "count": 41
+          "count": 40
+        },
+        {
+          "path": "/writing",
+          "title": "Writing",
+          "path_id": 96360100,
+          "event": false,
+          "count": 40
         },
         {
           "path": "/writing/openai-math-release-citations-withdrawals",
@@ -2154,46 +2381,39 @@
           "count": 40
         },
         {
-          "path": "/writing",
-          "title": "Writing",
-          "path_id": 96360100,
-          "event": false,
-          "count": 39
-        },
-        {
           "path": "/research",
           "title": "Research",
           "path_id": 80750374,
           "event": false,
-          "count": 37
+          "count": 38
         },
         {
           "path": "/software",
           "title": "Software",
           "path_id": 109093284,
           "event": false,
-          "count": 33
+          "count": 34
         },
         {
           "path": "/cv",
           "title": "Curriculum Vitae",
           "path_id": 80749912,
           "event": false,
-          "count": 32
+          "count": 33
         },
         {
           "path": "/writing/claude-watermark-academic-misconduct",
           "title": "Would you fail a student based on a Claude watermark alone?",
           "path_id": 106047814,
           "event": false,
-          "count": 29
+          "count": 30
         },
         {
           "path": "/service",
           "title": "Service",
           "path_id": 80843167,
           "event": false,
-          "count": 25
+          "count": 24
         },
         {
           "path": "/writing/local-first-latex-workflow",
@@ -2231,18 +2451,18 @@
           "count": 10
         },
         {
+          "path": "/stats",
+          "title": "Site Reach",
+          "path_id": 95945764,
+          "event": false,
+          "count": 9
+        },
+        {
           "path": "/writing/perplexity-as-ai-safety-threshold",
           "title": "Perplexity as an AI safety threshold: a good thermometer, not yet a thermostat",
           "path_id": 130737928,
           "event": false,
           "count": 9
-        },
-        {
-          "path": "/stats",
-          "title": "Site Reach",
-          "path_id": 95945764,
-          "event": false,
-          "count": 8
         },
         {
           "path": "/writing/asd-ste100-controlled-english-for-llms",
@@ -2276,6 +2496,13 @@
           "path": "/writing/google-antigravity-science-program",
           "title": "Selected for the Google Antigravity science program",
           "path_id": 115424872,
+          "event": false,
+          "count": 5
+        },
+        {
+          "path": "/writing/ai-assisted-proof-derivative-free-optimization",
+          "title": "A 30-year gap in derivative-free convex optimization, closed with AI assistance and verified in Lean 4",
+          "path_id": 97138454,
           "event": false,
           "count": 5
         },
@@ -2332,13 +2559,6 @@
           "path": "/terms",
           "title": "Terms and Privacy Policy",
           "path_id": 96451161,
-          "event": false,
-          "count": 2
-        },
-        {
-          "path": "/writing/ai-assisted-proof-derivative-free-optimization",
-          "title": "A 30-year gap in derivative-free convex optimization, closed with AI assistance and verified in Lean 4",
-          "path_id": 97138454,
           "event": false,
           "count": 2
         },
@@ -2416,6 +2636,13 @@
           "count": 4
         },
         {
+          "path": "doi/tantur2025mitigating",
+          "title": "Mitigating energy cost of connection reliability in UWSNs through non-uniform k-connectivity",
+          "path_id": 108177093,
+          "event": true,
+          "count": 3
+        },
+        {
           "path": "outbound/probability-and-random-variables.huguryildiz.com/",
           "title": "probability-and-random-variables.huguryildiz.com",
           "path_id": 138347429,
@@ -2423,16 +2650,16 @@
           "count": 3
         },
         {
-          "path": "doi/tantur2025mitigating",
-          "title": "Mitigating energy cost of connection reliability in UWSNs through non-uniform k-connectivity",
-          "path_id": 108177093,
+          "path": "outbound/quantum-computing.huguryildiz.com/",
+          "title": "quantum-computing.huguryildiz.com",
+          "path_id": 137874392,
           "event": true,
           "count": 2
         },
         {
-          "path": "outbound/quantum-computing.huguryildiz.com/",
-          "title": "quantum-computing.huguryildiz.com",
-          "path_id": 137874392,
+          "path": "outbound/digital-communications.huguryildiz.com/",
+          "title": "digital-communications.huguryildiz.com",
+          "path_id": 137874259,
           "event": true,
           "count": 2
         },
@@ -2528,13 +2755,6 @@
           "count": 1
         },
         {
-          "path": "outbound/digital-communications.huguryildiz.com/",
-          "title": "digital-communications.huguryildiz.com",
-          "path_id": 137874259,
-          "event": true,
-          "count": 1
-        },
-        {
           "path": "outbound/www.tedu.edu.tr",
           "title": "www.tedu.edu.tr",
           "path_id": 137874241,
@@ -2599,41 +2819,41 @@
         }
       ],
       "hourly": [
-        27,
-        34,
-        42,
-        27,
-        10,
-        32,
-        41,
-        44,
-        38,
         29,
         35,
-        42,
-        56,
-        39,
-        36,
-        40,
-        66,
-        35,
-        49,
-        41,
-        43,
+        45,
+        29,
+        11,
         34,
+        42,
+        45,
+        38,
+        29,
         36,
-        37
+        44,
+        59,
+        42,
+        36,
+        42,
+        69,
+        36,
+        54,
+        41,
+        44,
+        35,
+        37,
+        38
       ],
       "countries": [
         {
           "code": "US",
           "name": "United States",
-          "count": 256
+          "count": 265
         },
         {
           "code": "TR",
           "name": "Turkey",
-          "count": 211
+          "count": 216
         },
         {
           "code": "SG",
@@ -2643,32 +2863,32 @@
         {
           "code": "IN",
           "name": "India",
-          "count": 44
+          "count": 45
         },
         {
           "code": "DE",
           "name": "Germany",
-          "count": 44
+          "count": 45
         },
         {
           "code": "GB",
           "name": "United Kingdom",
-          "count": 30
+          "count": 32
         },
         {
           "code": "KR",
           "name": "South Korea",
-          "count": 28
-        },
-        {
-          "code": "NL",
-          "name": "Netherlands",
-          "count": 17
+          "count": 29
         },
         {
           "code": "IT",
           "name": "Italy",
-          "count": 15
+          "count": 19
+        },
+        {
+          "code": "NL",
+          "name": "Netherlands",
+          "count": 18
         },
         {
           "code": "IL",
@@ -2678,12 +2898,12 @@
         {
           "code": "ES",
           "name": "Spain",
-          "count": 13
+          "count": 14
         },
         {
           "code": "HK",
           "name": "Hong Kong",
-          "count": 13
+          "count": 14
         },
         {
           "code": "CA",
@@ -2691,14 +2911,14 @@
           "count": 13
         },
         {
-          "code": "PL",
-          "name": "Poland",
+          "code": "FR",
+          "name": "France",
           "count": 12
         },
         {
-          "code": "FR",
-          "name": "France",
-          "count": 11
+          "code": "PL",
+          "name": "Poland",
+          "count": 12
         },
         {
           "code": "SE",
@@ -2731,6 +2951,11 @@
           "count": 7
         },
         {
+          "code": "CH",
+          "name": "Switzerland",
+          "count": 6
+        },
+        {
           "code": "CL",
           "name": "Chile",
           "count": 5
@@ -2741,8 +2966,8 @@
           "count": 5
         },
         {
-          "code": "CH",
-          "name": "Switzerland",
+          "code": "TW",
+          "name": "Taiwan",
           "count": 5
         },
         {
@@ -2751,13 +2976,13 @@
           "count": 5
         },
         {
-          "code": "CO",
-          "name": "Colombia",
+          "code": "DK",
+          "name": "Denmark",
           "count": 4
         },
         {
-          "code": "TW",
-          "name": "Taiwan",
+          "code": "CO",
+          "name": "Colombia",
           "count": 4
         },
         {
@@ -2796,6 +3021,11 @@
           "count": 3
         },
         {
+          "code": "NO",
+          "name": "Norway",
+          "count": 3
+        },
+        {
           "code": "CZ",
           "name": "Czechia",
           "count": 3
@@ -2811,23 +3041,33 @@
           "count": 2
         },
         {
-          "code": "DK",
-          "name": "Denmark",
-          "count": 2
-        },
-        {
           "code": "LU",
           "name": "Luxembourg",
           "count": 2
         },
         {
-          "code": "NO",
-          "name": "Norway",
+          "code": "PE",
+          "name": "Peru",
+          "count": 2
+        },
+        {
+          "code": "PT",
+          "name": "Portugal",
+          "count": 2
+        },
+        {
+          "code": "UA",
+          "name": "Ukraine",
           "count": 2
         },
         {
           "code": "AR",
           "name": "Argentina",
+          "count": 2
+        },
+        {
+          "code": "BO",
+          "name": "Bolivia",
           "count": 2
         },
         {
@@ -2861,11 +3101,6 @@
           "count": 1
         },
         {
-          "code": "PE",
-          "name": "Peru",
-          "count": 1
-        },
-        {
           "code": "FI",
           "name": "Finland",
           "count": 1
@@ -2873,16 +3108,6 @@
         {
           "code": "SN",
           "name": "Senegal",
-          "count": 1
-        },
-        {
-          "code": "PT",
-          "name": "Portugal",
-          "count": 1
-        },
-        {
-          "code": "UA",
-          "name": "Ukraine",
           "count": 1
         },
         {
@@ -2898,11 +3123,6 @@
         {
           "code": "ID",
           "name": "Indonesia",
-          "count": 1
-        },
-        {
-          "code": "BO",
-          "name": "Bolivia",
           "count": 1
         },
         {
@@ -2939,13 +3159,18 @@
           "code": "LK",
           "name": "Sri Lanka",
           "count": 1
+        },
+        {
+          "code": "AL",
+          "name": "Albania",
+          "count": 1
         }
       ],
-      "countries_total": 63,
+      "countries_total": 64,
       "referrers": [
         {
           "name": "Google",
-          "count": 340
+          "count": 364
         },
         {
           "name": "www.linkedin.com",
@@ -3012,38 +3237,38 @@
       "browsers": [
         {
           "name": "Chrome",
-          "count": 646
+          "count": 670
         },
         {
           "name": "Safari",
-          "count": 207
+          "count": 219
         },
         {
           "name": "Firefox",
-          "count": 54
+          "count": 55
         }
       ],
       "browsers_total": 3,
       "systems": [
         {
           "name": "Windows",
-          "count": 394
+          "count": 409
         },
         {
           "name": "macOS",
-          "count": 230
+          "count": 242
         },
         {
           "name": "iOS",
-          "count": 137
+          "count": 143
         },
         {
           "name": "Linux",
-          "count": 79
+          "count": 80
         },
         {
           "name": "Android",
-          "count": 66
+          "count": 69
         },
         {
           "name": "Chrome OS",
@@ -3060,11 +3285,11 @@
       "languages": [
         {
           "name": "English",
-          "count": 700
+          "count": 730
         },
         {
           "name": "Turkish",
-          "count": 94
+          "count": 95
         },
         {
           "name": "Korean",
@@ -3076,11 +3301,11 @@
         },
         {
           "name": "Italian",
-          "count": 13
+          "count": 15
         },
         {
           "name": "German",
-          "count": 12
+          "count": 13
         },
         {
           "name": "French",
@@ -3088,7 +3313,7 @@
         },
         {
           "name": "Spanish",
-          "count": 9
+          "count": 10
         },
         {
           "name": "Russian",
@@ -3096,7 +3321,7 @@
         },
         {
           "name": "Portuguese",
-          "count": 5
+          "count": 6
         },
         {
           "name": "Polish",
@@ -3127,6 +3352,10 @@
           "count": 2
         },
         {
+          "name": "Norwegian Bokmål",
+          "count": 2
+        },
+        {
           "name": "Hungarian",
           "count": 1
         },
@@ -3136,10 +3365,6 @@
         },
         {
           "name": "Thai",
-          "count": 1
-        },
-        {
-          "name": "Norwegian Bokmål",
           "count": 1
         },
         {
@@ -3154,9 +3379,9 @@
     },
     "12m": {
       "label": "Last 12 months",
-      "start": "2025-12-28",
-      "end": "2026-12-27",
-      "pageviews": 2110,
+      "start": "2025-12-29",
+      "end": "2026-12-28",
+      "pageviews": 2153,
       "pages_total": 49,
       "pages": [
         {
@@ -3164,7 +3389,7 @@
           "title": "Home",
           "path_id": 80749188,
           "event": false,
-          "count": 641,
+          "count": 645,
           "refs": [
             {
               "name": "Google",
@@ -3193,7 +3418,7 @@
           "title": "Publications",
           "path_id": 80750273,
           "event": false,
-          "count": 184,
+          "count": 185,
           "refs": [
             {
               "name": "huguryildiz.com",
@@ -3222,7 +3447,7 @@
           "title": "Curriculum Vitae",
           "path_id": 80749912,
           "event": false,
-          "count": 179,
+          "count": 180,
           "refs": [
             {
               "name": "Google",
@@ -3251,11 +3476,11 @@
           "title": "arXivisual: interactive visual explanations for research papers",
           "path_id": 106826525,
           "event": false,
-          "count": 149,
+          "count": 177,
           "refs": [
             {
               "name": "Google",
-              "count": 136
+              "count": 161
             },
             {
               "name": "duckduckgo.com",
@@ -3280,11 +3505,11 @@
           "title": "Research",
           "path_id": 80750374,
           "event": false,
-          "count": 138,
+          "count": 139,
           "refs": [
             {
               "name": "huguryildiz.com",
-              "count": 46
+              "count": 47
             },
             {
               "name": "huguryildiz.com/publications",
@@ -3309,7 +3534,7 @@
           "title": "Teaching",
           "path_id": 80750338,
           "event": false,
-          "count": 135
+          "count": 136
         },
         {
           "path": "/students",
@@ -3337,7 +3562,7 @@
           "title": "Writing",
           "path_id": 96360100,
           "event": false,
-          "count": 53
+          "count": 54
         },
         {
           "path": "/writing/openai-math-release-citations-withdrawals",
@@ -3365,14 +3590,14 @@
           "title": "Software",
           "path_id": 109093284,
           "event": false,
-          "count": 33
+          "count": 34
         },
         {
           "path": "/writing/claude-watermark-academic-misconduct",
           "title": "Would you fail a student based on a Claude watermark alone?",
           "path_id": 106047814,
           "event": false,
-          "count": 30
+          "count": 31
         },
         {
           "path": "/writing/chatgpt-pro-research-workflow",
@@ -3393,7 +3618,7 @@
           "title": "Site Reach",
           "path_id": 95945764,
           "event": false,
-          "count": 15
+          "count": 16
         },
         {
           "path": "/experience",
@@ -3415,6 +3640,13 @@
           "path_id": 110093766,
           "event": false,
           "count": 10
+        },
+        {
+          "path": "/writing/ai-assisted-proof-derivative-free-optimization",
+          "title": "A 30-year gap in derivative-free convex optimization, closed with AI assistance and verified in Lean 4",
+          "path_id": 97138454,
+          "event": false,
+          "count": 9
         },
         {
           "path": "/writing/perplexity-as-ai-safety-threshold",
@@ -3448,13 +3680,6 @@
           "path": "/terms",
           "title": "Terms and Privacy Policy",
           "path_id": 96451161,
-          "event": false,
-          "count": 6
-        },
-        {
-          "path": "/writing/ai-assisted-proof-derivative-free-optimization",
-          "title": "A 30-year gap in derivative-free convex optimization, closed with AI assistance and verified in Lean 4",
-          "path_id": 97138454,
           "event": false,
           "count": 6
         },
@@ -3630,18 +3855,18 @@
           "count": 14
         },
         {
+          "path": "doi/tantur2025mitigating",
+          "title": "Mitigating energy cost of connection reliability in UWSNs through non-uniform k-connectivity",
+          "path_id": 108177093,
+          "event": true,
+          "count": 4
+        },
+        {
           "path": "outbound/github.com/rajshah6/arXivisual",
           "title": "github.com/rajshah6/arXivisual",
           "path_id": 137303097,
           "event": true,
           "count": 4
-        },
-        {
-          "path": "doi/tantur2025mitigating",
-          "title": "Mitigating energy cost of connection reliability in UWSNs through non-uniform k-connectivity",
-          "path_id": 108177093,
-          "event": true,
-          "count": 3
         },
         {
           "path": "outbound/probability-and-random-variables.huguryildiz.com/",
@@ -3661,6 +3886,13 @@
           "path": "outbound/quantum-computing.huguryildiz.com/",
           "title": "quantum-computing.huguryildiz.com",
           "path_id": 137874392,
+          "event": true,
+          "count": 2
+        },
+        {
+          "path": "outbound/digital-communications.huguryildiz.com/",
+          "title": "digital-communications.huguryildiz.com",
+          "path_id": 137874259,
           "event": true,
           "count": 2
         },
@@ -3763,13 +3995,6 @@
           "count": 1
         },
         {
-          "path": "outbound/digital-communications.huguryildiz.com/",
-          "title": "digital-communications.huguryildiz.com",
-          "path_id": 137874259,
-          "event": true,
-          "count": 1
-        },
-        {
           "path": "outbound/www.tedu.edu.tr",
           "title": "www.tedu.edu.tr",
           "path_id": 137874241,
@@ -3834,71 +4059,71 @@
         }
       ],
       "hourly": [
-        80,
-        70,
-        54,
-        35,
-        33,
-        44,
-        70,
-        77,
+        82,
+        71,
+        57,
+        37,
+        34,
+        46,
+        71,
+        78,
         99,
         70,
-        111,
-        122,
+        112,
         124,
-        119,
-        84,
         127,
         122,
-        81,
-        95,
+        85,
+        132,
+        125,
+        83,
+        100,
         107,
-        119,
-        75,
-        94,
-        98
+        121,
+        76,
+        95,
+        99
       ],
       "countries": [
         {
           "code": "TR",
           "name": "Turkey",
-          "count": 999
+          "count": 1008
         },
         {
           "code": "US",
           "name": "United States",
-          "count": 409
+          "count": 419
         },
         {
           "code": "GB",
           "name": "United Kingdom",
-          "count": 76
+          "count": 78
         },
         {
           "code": "SG",
           "name": "Singapore",
-          "count": 69
+          "count": 70
         },
         {
           "code": "IN",
           "name": "India",
-          "count": 60
+          "count": 61
         },
         {
           "code": "DE",
           "name": "Germany",
-          "count": 58
+          "count": 59
         },
         {
           "code": "NL",
           "name": "Netherlands",
-          "count": 50
+          "count": 51
         },
         {
           "code": "KR",
           "name": "South Korea",
-          "count": 35
+          "count": 36
         },
         {
           "code": "CA",
@@ -3906,14 +4131,14 @@
           "count": 23
         },
         {
-          "code": "FR",
-          "name": "France",
-          "count": 21
-        },
-        {
           "code": "IT",
           "name": "Italy",
-          "count": 19
+          "count": 23
+        },
+        {
+          "code": "FR",
+          "name": "France",
+          "count": 22
         },
         {
           "code": "AU",
@@ -3938,16 +4163,16 @@
         {
           "code": "HK",
           "name": "Hong Kong",
-          "count": 15
-        },
-        {
-          "code": "JP",
-          "name": "Japan",
-          "count": 13
+          "count": 16
         },
         {
           "code": "ES",
           "name": "Spain",
+          "count": 14
+        },
+        {
+          "code": "JP",
+          "name": "Japan",
           "count": 13
         },
         {
@@ -3983,16 +4208,16 @@
         {
           "code": "TW",
           "name": "Taiwan",
-          "count": 8
-        },
-        {
-          "code": "BD",
-          "name": "Bangladesh",
-          "count": 6
+          "count": 9
         },
         {
           "code": "CH",
           "name": "Switzerland",
+          "count": 7
+        },
+        {
+          "code": "BD",
+          "name": "Bangladesh",
           "count": 6
         },
         {
@@ -4003,6 +4228,11 @@
         {
           "code": "AT",
           "name": "Austria",
+          "count": 5
+        },
+        {
+          "code": "DK",
+          "name": "Denmark",
           "count": 5
         },
         {
@@ -4036,9 +4266,19 @@
           "count": 4
         },
         {
+          "code": "NO",
+          "name": "Norway",
+          "count": 4
+        },
+        {
           "code": "CO",
           "name": "Colombia",
           "count": 4
+        },
+        {
+          "code": "UA",
+          "name": "Ukraine",
+          "count": 3
         },
         {
           "code": "ID",
@@ -4051,18 +4291,18 @@
           "count": 3
         },
         {
-          "code": "DK",
-          "name": "Denmark",
-          "count": 3
-        },
-        {
           "code": "ZA",
           "name": "South Africa",
           "count": 3
         },
         {
-          "code": "NO",
-          "name": "Norway",
+          "code": "PT",
+          "name": "Portugal",
+          "count": 3
+        },
+        {
+          "code": "PE",
+          "name": "Peru",
           "count": 3
         },
         {
@@ -4086,23 +4326,13 @@
           "count": 3
         },
         {
-          "code": "UA",
-          "name": "Ukraine",
+          "code": "AL",
+          "name": "Albania",
           "count": 2
         },
         {
           "code": "MY",
           "name": "Malaysia",
-          "count": 2
-        },
-        {
-          "code": "PT",
-          "name": "Portugal",
-          "count": 2
-        },
-        {
-          "code": "PE",
-          "name": "Peru",
           "count": 2
         },
         {
@@ -4113,6 +4343,11 @@
         {
           "code": "AR",
           "name": "Argentina",
+          "count": 2
+        },
+        {
+          "code": "BO",
+          "name": "Bolivia",
           "count": 2
         },
         {
@@ -4128,11 +4363,6 @@
         {
           "code": "SC",
           "name": "Seychelles",
-          "count": 1
-        },
-        {
-          "code": "AL",
-          "name": "Albania",
           "count": 1
         },
         {
@@ -4201,11 +4431,6 @@
           "count": 1
         },
         {
-          "code": "BO",
-          "name": "Bolivia",
-          "count": 1
-        },
-        {
           "code": "OM",
           "name": "Oman",
           "count": 1
@@ -4235,7 +4460,7 @@
       "referrers": [
         {
           "name": "Google",
-          "count": 499
+          "count": 525
         },
         {
           "name": "www.linkedin.com",
@@ -4314,15 +4539,15 @@
       "browsers": [
         {
           "name": "Chrome",
-          "count": 1366
+          "count": 1393
         },
         {
           "name": "Safari",
-          "count": 667
+          "count": 682
         },
         {
           "name": "Firefox",
-          "count": 67
+          "count": 68
         },
         {
           "name": "Edge",
@@ -4333,23 +4558,23 @@
       "systems": [
         {
           "name": "Windows",
-          "count": 644
+          "count": 660
         },
         {
           "name": "macOS",
-          "count": 604
+          "count": 616
         },
         {
           "name": "iOS",
-          "count": 553
+          "count": 562
         },
         {
           "name": "Linux",
-          "count": 174
+          "count": 176
         },
         {
           "name": "Android",
-          "count": 128
+          "count": 132
         },
         {
           "name": "Chrome OS",
@@ -4365,16 +4590,16 @@
       "sizes_total": 0,
       "languages": [
         {
+          "name": "English",
+          "count": 937
+        },
+        {
           "name": "(unknown)",
           "count": 921
         },
         {
-          "name": "English",
-          "count": 905
-        },
-        {
           "name": "Turkish",
-          "count": 141
+          "count": 146
         },
         {
           "name": "Chinese",
@@ -4390,23 +4615,23 @@
         },
         {
           "name": "Italian",
-          "count": 14
+          "count": 16
         },
         {
           "name": "German",
-          "count": 13
+          "count": 14
+        },
+        {
+          "name": "Spanish",
+          "count": 11
         },
         {
           "name": "Russian",
           "count": 10
         },
         {
-          "name": "Spanish",
-          "count": 10
-        },
-        {
           "name": "Portuguese",
-          "count": 7
+          "count": 8
         },
         {
           "name": "Polish",
@@ -4433,6 +4658,10 @@
           "count": 2
         },
         {
+          "name": "Norwegian Bokmål",
+          "count": 2
+        },
+        {
           "name": "Kazakh",
           "count": 1
         },
@@ -4446,10 +4675,6 @@
         },
         {
           "name": "Thai",
-          "count": 1
-        },
-        {
-          "name": "Norwegian Bokmål",
           "count": 1
         },
         {
@@ -4465,8 +4690,8 @@
     "all": {
       "label": "All time",
       "start": "2019-01-01",
-      "end": "2026-12-27",
-      "pageviews": 2110,
+      "end": "2026-12-28",
+      "pageviews": 2153,
       "pages_total": 49,
       "pages": [
         {
@@ -4474,7 +4699,7 @@
           "title": "Home",
           "path_id": 80749188,
           "event": false,
-          "count": 641,
+          "count": 645,
           "refs": [
             {
               "name": "Google",
@@ -4503,7 +4728,7 @@
           "title": "Publications",
           "path_id": 80750273,
           "event": false,
-          "count": 184,
+          "count": 185,
           "refs": [
             {
               "name": "huguryildiz.com",
@@ -4532,7 +4757,7 @@
           "title": "Curriculum Vitae",
           "path_id": 80749912,
           "event": false,
-          "count": 179,
+          "count": 180,
           "refs": [
             {
               "name": "Google",
@@ -4561,11 +4786,11 @@
           "title": "arXivisual: interactive visual explanations for research papers",
           "path_id": 106826525,
           "event": false,
-          "count": 149,
+          "count": 177,
           "refs": [
             {
               "name": "Google",
-              "count": 136
+              "count": 161
             },
             {
               "name": "duckduckgo.com",
@@ -4590,11 +4815,11 @@
           "title": "Research",
           "path_id": 80750374,
           "event": false,
-          "count": 138,
+          "count": 139,
           "refs": [
             {
               "name": "huguryildiz.com",
-              "count": 46
+              "count": 47
             },
             {
               "name": "huguryildiz.com/publications",
@@ -4619,7 +4844,7 @@
           "title": "Teaching",
           "path_id": 80750338,
           "event": false,
-          "count": 135
+          "count": 136
         },
         {
           "path": "/students",
@@ -4647,7 +4872,7 @@
           "title": "Writing",
           "path_id": 96360100,
           "event": false,
-          "count": 53
+          "count": 54
         },
         {
           "path": "/writing/openai-math-release-citations-withdrawals",
@@ -4675,14 +4900,14 @@
           "title": "Software",
           "path_id": 109093284,
           "event": false,
-          "count": 33
+          "count": 34
         },
         {
           "path": "/writing/claude-watermark-academic-misconduct",
           "title": "Would you fail a student based on a Claude watermark alone?",
           "path_id": 106047814,
           "event": false,
-          "count": 30
+          "count": 31
         },
         {
           "path": "/writing/chatgpt-pro-research-workflow",
@@ -4703,7 +4928,7 @@
           "title": "Site Reach",
           "path_id": 95945764,
           "event": false,
-          "count": 15
+          "count": 16
         },
         {
           "path": "/experience",
@@ -4725,6 +4950,13 @@
           "path_id": 110093766,
           "event": false,
           "count": 10
+        },
+        {
+          "path": "/writing/ai-assisted-proof-derivative-free-optimization",
+          "title": "A 30-year gap in derivative-free convex optimization, closed with AI assistance and verified in Lean 4",
+          "path_id": 97138454,
+          "event": false,
+          "count": 9
         },
         {
           "path": "/writing/perplexity-as-ai-safety-threshold",
@@ -4758,13 +4990,6 @@
           "path": "/terms",
           "title": "Terms and Privacy Policy",
           "path_id": 96451161,
-          "event": false,
-          "count": 6
-        },
-        {
-          "path": "/writing/ai-assisted-proof-derivative-free-optimization",
-          "title": "A 30-year gap in derivative-free convex optimization, closed with AI assistance and verified in Lean 4",
-          "path_id": 97138454,
           "event": false,
           "count": 6
         },
@@ -4940,18 +5165,18 @@
           "count": 14
         },
         {
+          "path": "doi/tantur2025mitigating",
+          "title": "Mitigating energy cost of connection reliability in UWSNs through non-uniform k-connectivity",
+          "path_id": 108177093,
+          "event": true,
+          "count": 4
+        },
+        {
           "path": "outbound/github.com/rajshah6/arXivisual",
           "title": "github.com/rajshah6/arXivisual",
           "path_id": 137303097,
           "event": true,
           "count": 4
-        },
-        {
-          "path": "doi/tantur2025mitigating",
-          "title": "Mitigating energy cost of connection reliability in UWSNs through non-uniform k-connectivity",
-          "path_id": 108177093,
-          "event": true,
-          "count": 3
         },
         {
           "path": "outbound/probability-and-random-variables.huguryildiz.com/",
@@ -4971,6 +5196,13 @@
           "path": "outbound/quantum-computing.huguryildiz.com/",
           "title": "quantum-computing.huguryildiz.com",
           "path_id": 137874392,
+          "event": true,
+          "count": 2
+        },
+        {
+          "path": "outbound/digital-communications.huguryildiz.com/",
+          "title": "digital-communications.huguryildiz.com",
+          "path_id": 137874259,
           "event": true,
           "count": 2
         },
@@ -5073,13 +5305,6 @@
           "count": 1
         },
         {
-          "path": "outbound/digital-communications.huguryildiz.com/",
-          "title": "digital-communications.huguryildiz.com",
-          "path_id": 137874259,
-          "event": true,
-          "count": 1
-        },
-        {
           "path": "outbound/www.tedu.edu.tr",
           "title": "www.tedu.edu.tr",
           "path_id": 137874241,
@@ -5144,71 +5369,71 @@
         }
       ],
       "hourly": [
-        80,
-        70,
-        54,
-        35,
-        33,
-        44,
-        70,
-        77,
+        82,
+        71,
+        57,
+        37,
+        34,
+        46,
+        71,
+        78,
         99,
         70,
-        111,
-        122,
+        112,
         124,
-        119,
-        84,
         127,
         122,
-        81,
-        95,
+        85,
+        132,
+        125,
+        83,
+        100,
         107,
-        119,
-        75,
-        94,
-        98
+        121,
+        76,
+        95,
+        99
       ],
       "countries": [
         {
           "code": "TR",
           "name": "Turkey",
-          "count": 999
+          "count": 1008
         },
         {
           "code": "US",
           "name": "United States",
-          "count": 409
+          "count": 419
         },
         {
           "code": "GB",
           "name": "United Kingdom",
-          "count": 76
+          "count": 78
         },
         {
           "code": "SG",
           "name": "Singapore",
-          "count": 69
+          "count": 70
         },
         {
           "code": "IN",
           "name": "India",
-          "count": 60
+          "count": 61
         },
         {
           "code": "DE",
           "name": "Germany",
-          "count": 58
+          "count": 59
         },
         {
           "code": "NL",
           "name": "Netherlands",
-          "count": 50
+          "count": 51
         },
         {
           "code": "KR",
           "name": "South Korea",
-          "count": 35
+          "count": 36
         },
         {
           "code": "CA",
@@ -5216,14 +5441,14 @@
           "count": 23
         },
         {
-          "code": "FR",
-          "name": "France",
-          "count": 21
-        },
-        {
           "code": "IT",
           "name": "Italy",
-          "count": 19
+          "count": 23
+        },
+        {
+          "code": "FR",
+          "name": "France",
+          "count": 22
         },
         {
           "code": "AU",
@@ -5248,16 +5473,16 @@
         {
           "code": "HK",
           "name": "Hong Kong",
-          "count": 15
-        },
-        {
-          "code": "JP",
-          "name": "Japan",
-          "count": 13
+          "count": 16
         },
         {
           "code": "ES",
           "name": "Spain",
+          "count": 14
+        },
+        {
+          "code": "JP",
+          "name": "Japan",
           "count": 13
         },
         {
@@ -5293,16 +5518,16 @@
         {
           "code": "TW",
           "name": "Taiwan",
-          "count": 8
-        },
-        {
-          "code": "BD",
-          "name": "Bangladesh",
-          "count": 6
+          "count": 9
         },
         {
           "code": "CH",
           "name": "Switzerland",
+          "count": 7
+        },
+        {
+          "code": "BD",
+          "name": "Bangladesh",
           "count": 6
         },
         {
@@ -5313,6 +5538,11 @@
         {
           "code": "AT",
           "name": "Austria",
+          "count": 5
+        },
+        {
+          "code": "DK",
+          "name": "Denmark",
           "count": 5
         },
         {
@@ -5346,9 +5576,19 @@
           "count": 4
         },
         {
+          "code": "NO",
+          "name": "Norway",
+          "count": 4
+        },
+        {
           "code": "CO",
           "name": "Colombia",
           "count": 4
+        },
+        {
+          "code": "UA",
+          "name": "Ukraine",
+          "count": 3
         },
         {
           "code": "ID",
@@ -5361,18 +5601,18 @@
           "count": 3
         },
         {
-          "code": "DK",
-          "name": "Denmark",
-          "count": 3
-        },
-        {
           "code": "ZA",
           "name": "South Africa",
           "count": 3
         },
         {
-          "code": "NO",
-          "name": "Norway",
+          "code": "PT",
+          "name": "Portugal",
+          "count": 3
+        },
+        {
+          "code": "PE",
+          "name": "Peru",
           "count": 3
         },
         {
@@ -5396,23 +5636,13 @@
           "count": 3
         },
         {
-          "code": "UA",
-          "name": "Ukraine",
+          "code": "AL",
+          "name": "Albania",
           "count": 2
         },
         {
           "code": "MY",
           "name": "Malaysia",
-          "count": 2
-        },
-        {
-          "code": "PT",
-          "name": "Portugal",
-          "count": 2
-        },
-        {
-          "code": "PE",
-          "name": "Peru",
           "count": 2
         },
         {
@@ -5423,6 +5653,11 @@
         {
           "code": "AR",
           "name": "Argentina",
+          "count": 2
+        },
+        {
+          "code": "BO",
+          "name": "Bolivia",
           "count": 2
         },
         {
@@ -5438,11 +5673,6 @@
         {
           "code": "SC",
           "name": "Seychelles",
-          "count": 1
-        },
-        {
-          "code": "AL",
-          "name": "Albania",
           "count": 1
         },
         {
@@ -5511,11 +5741,6 @@
           "count": 1
         },
         {
-          "code": "BO",
-          "name": "Bolivia",
-          "count": 1
-        },
-        {
           "code": "OM",
           "name": "Oman",
           "count": 1
@@ -5545,7 +5770,7 @@
       "referrers": [
         {
           "name": "Google",
-          "count": 499
+          "count": 525
         },
         {
           "name": "www.linkedin.com",
@@ -5624,15 +5849,15 @@
       "browsers": [
         {
           "name": "Chrome",
-          "count": 1366
+          "count": 1393
         },
         {
           "name": "Safari",
-          "count": 667
+          "count": 682
         },
         {
           "name": "Firefox",
-          "count": 67
+          "count": 68
         },
         {
           "name": "Edge",
@@ -5643,23 +5868,23 @@
       "systems": [
         {
           "name": "Windows",
-          "count": 644
+          "count": 660
         },
         {
           "name": "macOS",
-          "count": 604
+          "count": 616
         },
         {
           "name": "iOS",
-          "count": 553
+          "count": 562
         },
         {
           "name": "Linux",
-          "count": 174
+          "count": 176
         },
         {
           "name": "Android",
-          "count": 128
+          "count": 132
         },
         {
           "name": "Chrome OS",
@@ -5675,16 +5900,16 @@
       "sizes_total": 0,
       "languages": [
         {
+          "name": "English",
+          "count": 937
+        },
+        {
           "name": "(unknown)",
           "count": 921
         },
         {
-          "name": "English",
-          "count": 905
-        },
-        {
           "name": "Turkish",
-          "count": 141
+          "count": 146
         },
         {
           "name": "Chinese",
@@ -5700,23 +5925,23 @@
         },
         {
           "name": "Italian",
-          "count": 14
+          "count": 16
         },
         {
           "name": "German",
-          "count": 13
+          "count": 14
+        },
+        {
+          "name": "Spanish",
+          "count": 11
         },
         {
           "name": "Russian",
           "count": 10
         },
         {
-          "name": "Spanish",
-          "count": 10
-        },
-        {
           "name": "Portuguese",
-          "count": 7
+          "count": 8
         },
         {
           "name": "Polish",
@@ -5743,6 +5968,10 @@
           "count": 2
         },
         {
+          "name": "Norwegian Bokmål",
+          "count": 2
+        },
+        {
           "name": "Kazakh",
           "count": 1
         },
@@ -5756,10 +5985,6 @@
         },
         {
           "name": "Thai",
-          "count": 1
-        },
-        {
-          "name": "Norwegian Bokmål",
           "count": 1
         },
         {
@@ -7076,7 +7301,11 @@
     },
     {
       "date": "2026-12-27",
-      "views": 12
+      "views": 42
+    },
+    {
+      "date": "2026-12-28",
+      "views": 13
     }
   ],
   "daily_breakdowns": {
@@ -42596,32 +42825,82 @@
           "title": "Home",
           "path_id": 80749188,
           "event": false,
-          "count": 2
+          "count": 5
+        },
+        {
+          "path": "/publications",
+          "title": "Publications",
+          "path_id": 80750273,
+          "event": false,
+          "count": 1
         },
         {
           "path": "/writing/arxivisual-interactive-research-papers",
           "title": "arXivisual: interactive visual explanations for research papers",
           "path_id": 106826525,
           "event": false,
-          "count": 8
+          "count": 28
+        },
+        {
+          "path": "/research",
+          "title": "Research",
+          "path_id": 80750374,
+          "event": false,
+          "count": 1
+        },
+        {
+          "path": "/teaching",
+          "title": "Teaching",
+          "path_id": 80750338,
+          "event": false,
+          "count": 1
         },
         {
           "path": "/writing",
           "title": "Writing",
           "path_id": 96360100,
           "event": false,
-          "count": 1
+          "count": 2
         },
         {
           "path": "/software",
           "title": "Software",
           "path_id": 109093284,
           "event": false,
+          "count": 2
+        },
+        {
+          "path": "/writing/claude-watermark-academic-misconduct",
+          "title": "Would you fail a student based on a Claude watermark alone?",
+          "path_id": 106047814,
+          "event": false,
+          "count": 1
+        },
+        {
+          "path": "/writing/ai-assisted-proof-derivative-free-optimization",
+          "title": "A 30-year gap in derivative-free convex optimization, closed with AI assistance and verified in Lean 4",
+          "path_id": 97138454,
+          "event": false,
           "count": 1
         }
       ],
-      "events": [],
-      "pageviews": 12,
+      "events": [
+        {
+          "path": "doi/tantur2025mitigating",
+          "title": "Mitigating energy cost of connection reliability in UWSNs through non-uniform k-connectivity",
+          "path_id": 108177093,
+          "event": true,
+          "count": 1
+        },
+        {
+          "path": "outbound/digital-communications.huguryildiz.com/",
+          "title": "digital-communications.huguryildiz.com",
+          "path_id": 137874259,
+          "event": true,
+          "count": 1
+        }
+      ],
+      "pageviews": 42,
       "hourly": [
         0,
         0,
@@ -42633,6 +42912,262 @@
         1,
         5,
         1,
+        1,
+        2,
+        3,
+        3,
+        1,
+        5,
+        3,
+        2,
+        5,
+        0,
+        2,
+        1,
+        1,
+        1
+      ],
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States",
+          "count": 8
+        },
+        {
+          "code": "TR",
+          "name": "Turkey",
+          "count": 7
+        },
+        {
+          "code": "IR",
+          "name": "Iran",
+          "count": 4
+        },
+        {
+          "code": "IT",
+          "name": "Italy",
+          "count": 4
+        },
+        {
+          "code": "DK",
+          "name": "Denmark",
+          "count": 2
+        },
+        {
+          "code": "GB",
+          "name": "United Kingdom",
+          "count": 2
+        },
+        {
+          "code": "AT",
+          "name": "Austria",
+          "count": 1
+        },
+        {
+          "code": "BO",
+          "name": "Bolivia",
+          "count": 1
+        },
+        {
+          "code": "CA",
+          "name": "Canada",
+          "count": 1
+        },
+        {
+          "code": "CH",
+          "name": "Switzerland",
+          "count": 1
+        },
+        {
+          "code": "DE",
+          "name": "Germany",
+          "count": 1
+        },
+        {
+          "code": "ES",
+          "name": "Spain",
+          "count": 1
+        },
+        {
+          "code": "HK",
+          "name": "Hong Kong",
+          "count": 1
+        },
+        {
+          "code": "IN",
+          "name": "India",
+          "count": 1
+        },
+        {
+          "code": "KR",
+          "name": "South Korea",
+          "count": 1
+        },
+        {
+          "code": "MX",
+          "name": "Mexico",
+          "count": 1
+        },
+        {
+          "code": "NO",
+          "name": "Norway",
+          "count": 1
+        },
+        {
+          "code": "PE",
+          "name": "Peru",
+          "count": 1
+        },
+        {
+          "code": "SG",
+          "name": "Singapore",
+          "count": 1
+        },
+        {
+          "code": "UA",
+          "name": "Ukraine",
+          "count": 1
+        },
+        {
+          "code": "AL",
+          "name": "Albania",
+          "count": 1
+        }
+      ],
+      "referrers": [
+        {
+          "name": "Google",
+          "count": 27
+        }
+      ],
+      "browsers": [
+        {
+          "name": "Chrome",
+          "count": 29
+        },
+        {
+          "name": "Safari",
+          "count": 12
+        },
+        {
+          "name": "Firefox",
+          "count": 1
+        }
+      ],
+      "systems": [
+        {
+          "name": "Windows",
+          "count": 18
+        },
+        {
+          "name": "iOS",
+          "count": 8
+        },
+        {
+          "name": "macOS",
+          "count": 8
+        },
+        {
+          "name": "Android",
+          "count": 6
+        },
+        {
+          "name": "Linux",
+          "count": 2
+        }
+      ],
+      "sizes": [],
+      "languages": [
+        {
+          "name": "English",
+          "count": 31
+        },
+        {
+          "name": "Turkish",
+          "count": 5
+        },
+        {
+          "name": "Italian",
+          "count": 2
+        },
+        {
+          "name": "German",
+          "count": 1
+        },
+        {
+          "name": "Norwegian Bokmål",
+          "count": 1
+        },
+        {
+          "name": "Spanish",
+          "count": 1
+        },
+        {
+          "name": "Chinese",
+          "count": 1
+        }
+      ],
+      "regions": [
+        {
+          "name": "Ankara",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "06",
+          "count": 7
+        }
+      ]
+    },
+    "2026-12-28": {
+      "pages": [
+        {
+          "path": "/",
+          "title": "Home",
+          "path_id": 80749188,
+          "event": false,
+          "count": 1
+        },
+        {
+          "path": "/cv",
+          "title": "Curriculum Vitae",
+          "path_id": 80749912,
+          "event": false,
+          "count": 1
+        },
+        {
+          "path": "/writing/arxivisual-interactive-research-papers",
+          "title": "arXivisual: interactive visual explanations for research papers",
+          "path_id": 106826525,
+          "event": false,
+          "count": 8
+        },
+        {
+          "path": "/stats",
+          "title": "Site Reach",
+          "path_id": 95945764,
+          "event": false,
+          "count": 1
+        },
+        {
+          "path": "/writing/ai-assisted-proof-derivative-free-optimization",
+          "title": "A 30-year gap in derivative-free convex optimization, closed with AI assistance and verified in Lean 4",
+          "path_id": 97138454,
+          "event": false,
+          "count": 2
+        }
+      ],
+      "events": [],
+      "pageviews": 13,
+      "hourly": [
+        2,
+        1,
+        3,
+        2,
+        1,
+        2,
+        1,
+        1,
+        0,
+        0,
         0,
         0,
         0,
@@ -42650,23 +43185,18 @@
       ],
       "countries": [
         {
-          "code": "IR",
-          "name": "Iran",
+          "code": "US",
+          "name": "United States",
           "count": 4
         },
         {
-          "code": "US",
-          "name": "United States",
+          "code": "TR",
+          "name": "Turkey",
           "count": 2
         },
         {
-          "code": "AT",
-          "name": "Austria",
-          "count": 1
-        },
-        {
-          "code": "CA",
-          "name": "Canada",
+          "code": "FR",
+          "name": "France",
           "count": 1
         },
         {
@@ -42685,57 +43215,75 @@
           "count": 1
         },
         {
-          "code": "MX",
-          "name": "Mexico",
+          "code": "NL",
+          "name": "Netherlands",
+          "count": 1
+        },
+        {
+          "code": "PT",
+          "name": "Portugal",
+          "count": 1
+        },
+        {
+          "code": "TW",
+          "name": "Taiwan",
           "count": 1
         }
       ],
       "referrers": [
         {
           "name": "Google",
-          "count": 8
+          "count": 7
         }
       ],
       "browsers": [
         {
           "name": "Chrome",
-          "count": 11
+          "count": 9
         },
         {
           "name": "Safari",
-          "count": 1
+          "count": 4
         }
       ],
       "systems": [
         {
-          "name": "Windows",
-          "count": 6
+          "name": "macOS",
+          "count": 5
         },
         {
-          "name": "Android",
+          "name": "Windows",
           "count": 4
         },
         {
-          "name": "iOS",
-          "count": 1
+          "name": "Android",
+          "count": 2
         },
         {
-          "name": "macOS",
-          "count": 1
+          "name": "iOS",
+          "count": 2
         }
       ],
       "sizes": [],
       "languages": [
         {
           "name": "English",
-          "count": 11
+          "count": 12
         },
         {
-          "name": "Chinese",
+          "name": "Portuguese",
           "count": 1
         }
       ],
-      "regions": []
+      "regions": [
+        {
+          "name": "Ankara",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "06",
+          "count": 2
+        }
+      ]
     }
   },
   "site": {
@@ -42744,7 +43292,7 @@
     "data_retention_days": 0
   },
   "totals": {
-    "pageviews": 2110,
+    "pageviews": 2153,
     "visitors": null
   },
   "pages": [
@@ -42753,7 +43301,7 @@
       "title": "Home",
       "path_id": 80749188,
       "event": false,
-      "count": 641,
+      "count": 645,
       "refs": [
         {
           "name": "Google",
@@ -42782,7 +43330,7 @@
       "title": "Publications",
       "path_id": 80750273,
       "event": false,
-      "count": 184,
+      "count": 185,
       "refs": [
         {
           "name": "huguryildiz.com",
@@ -42811,7 +43359,7 @@
       "title": "Curriculum Vitae",
       "path_id": 80749912,
       "event": false,
-      "count": 179,
+      "count": 180,
       "refs": [
         {
           "name": "Google",
@@ -42840,11 +43388,11 @@
       "title": "arXivisual: interactive visual explanations for research papers",
       "path_id": 106826525,
       "event": false,
-      "count": 149,
+      "count": 177,
       "refs": [
         {
           "name": "Google",
-          "count": 136
+          "count": 161
         },
         {
           "name": "duckduckgo.com",
@@ -42869,11 +43417,11 @@
       "title": "Research",
       "path_id": 80750374,
       "event": false,
-      "count": 138,
+      "count": 139,
       "refs": [
         {
           "name": "huguryildiz.com",
-          "count": 46
+          "count": 47
         },
         {
           "name": "huguryildiz.com/publications",
@@ -42898,7 +43446,7 @@
       "title": "Teaching",
       "path_id": 80750338,
       "event": false,
-      "count": 135
+      "count": 136
     },
     {
       "path": "/students",
@@ -42926,7 +43474,7 @@
       "title": "Writing",
       "path_id": 96360100,
       "event": false,
-      "count": 53
+      "count": 54
     },
     {
       "path": "/writing/openai-math-release-citations-withdrawals",
@@ -42954,14 +43502,14 @@
       "title": "Software",
       "path_id": 109093284,
       "event": false,
-      "count": 33
+      "count": 34
     },
     {
       "path": "/writing/claude-watermark-academic-misconduct",
       "title": "Would you fail a student based on a Claude watermark alone?",
       "path_id": 106047814,
       "event": false,
-      "count": 30
+      "count": 31
     },
     {
       "path": "/writing/chatgpt-pro-research-workflow",
@@ -42982,7 +43530,7 @@
       "title": "Site Reach",
       "path_id": 95945764,
       "event": false,
-      "count": 15
+      "count": 16
     },
     {
       "path": "/experience",
@@ -43004,6 +43552,13 @@
       "path_id": 110093766,
       "event": false,
       "count": 10
+    },
+    {
+      "path": "/writing/ai-assisted-proof-derivative-free-optimization",
+      "title": "A 30-year gap in derivative-free convex optimization, closed with AI assistance and verified in Lean 4",
+      "path_id": 97138454,
+      "event": false,
+      "count": 9
     },
     {
       "path": "/writing/perplexity-as-ai-safety-threshold",
@@ -43037,13 +43592,6 @@
       "path": "/terms",
       "title": "Terms and Privacy Policy",
       "path_id": 96451161,
-      "event": false,
-      "count": 6
-    },
-    {
-      "path": "/writing/ai-assisted-proof-derivative-free-optimization",
-      "title": "A 30-year gap in derivative-free convex optimization, closed with AI assistance and verified in Lean 4",
-      "path_id": 97138454,
       "event": false,
       "count": 6
     },
@@ -43206,42 +43754,42 @@
     {
       "code": "TR",
       "name": "Turkey",
-      "count": 999
+      "count": 1008
     },
     {
       "code": "US",
       "name": "United States",
-      "count": 409
+      "count": 419
     },
     {
       "code": "GB",
       "name": "United Kingdom",
-      "count": 76
+      "count": 78
     },
     {
       "code": "SG",
       "name": "Singapore",
-      "count": 69
+      "count": 70
     },
     {
       "code": "IN",
       "name": "India",
-      "count": 60
+      "count": 61
     },
     {
       "code": "DE",
       "name": "Germany",
-      "count": 58
+      "count": 59
     },
     {
       "code": "NL",
       "name": "Netherlands",
-      "count": 50
+      "count": 51
     },
     {
       "code": "KR",
       "name": "South Korea",
-      "count": 35
+      "count": 36
     },
     {
       "code": "CA",
@@ -43249,14 +43797,14 @@
       "count": 23
     },
     {
-      "code": "FR",
-      "name": "France",
-      "count": 21
-    },
-    {
       "code": "IT",
       "name": "Italy",
-      "count": 19
+      "count": 23
+    },
+    {
+      "code": "FR",
+      "name": "France",
+      "count": 22
     },
     {
       "code": "AU",
@@ -43281,16 +43829,16 @@
     {
       "code": "HK",
       "name": "Hong Kong",
-      "count": 15
-    },
-    {
-      "code": "JP",
-      "name": "Japan",
-      "count": 13
+      "count": 16
     },
     {
       "code": "ES",
       "name": "Spain",
+      "count": 14
+    },
+    {
+      "code": "JP",
+      "name": "Japan",
       "count": 13
     },
     {
@@ -43326,16 +43874,16 @@
     {
       "code": "TW",
       "name": "Taiwan",
-      "count": 8
-    },
-    {
-      "code": "BD",
-      "name": "Bangladesh",
-      "count": 6
+      "count": 9
     },
     {
       "code": "CH",
       "name": "Switzerland",
+      "count": 7
+    },
+    {
+      "code": "BD",
+      "name": "Bangladesh",
       "count": 6
     },
     {
@@ -43346,6 +43894,11 @@
     {
       "code": "AT",
       "name": "Austria",
+      "count": 5
+    },
+    {
+      "code": "DK",
+      "name": "Denmark",
       "count": 5
     },
     {
@@ -43379,9 +43932,19 @@
       "count": 4
     },
     {
+      "code": "NO",
+      "name": "Norway",
+      "count": 4
+    },
+    {
       "code": "CO",
       "name": "Colombia",
       "count": 4
+    },
+    {
+      "code": "UA",
+      "name": "Ukraine",
+      "count": 3
     },
     {
       "code": "ID",
@@ -43394,18 +43957,18 @@
       "count": 3
     },
     {
-      "code": "DK",
-      "name": "Denmark",
-      "count": 3
-    },
-    {
       "code": "ZA",
       "name": "South Africa",
       "count": 3
     },
     {
-      "code": "NO",
-      "name": "Norway",
+      "code": "PT",
+      "name": "Portugal",
+      "count": 3
+    },
+    {
+      "code": "PE",
+      "name": "Peru",
       "count": 3
     },
     {
@@ -43429,23 +43992,13 @@
       "count": 3
     },
     {
-      "code": "UA",
-      "name": "Ukraine",
+      "code": "AL",
+      "name": "Albania",
       "count": 2
     },
     {
       "code": "MY",
       "name": "Malaysia",
-      "count": 2
-    },
-    {
-      "code": "PT",
-      "name": "Portugal",
-      "count": 2
-    },
-    {
-      "code": "PE",
-      "name": "Peru",
       "count": 2
     },
     {
@@ -43456,6 +44009,11 @@
     {
       "code": "AR",
       "name": "Argentina",
+      "count": 2
+    },
+    {
+      "code": "BO",
+      "name": "Bolivia",
       "count": 2
     },
     {
@@ -43471,11 +44029,6 @@
     {
       "code": "SC",
       "name": "Seychelles",
-      "count": 1
-    },
-    {
-      "code": "AL",
-      "name": "Albania",
       "count": 1
     },
     {
@@ -43544,11 +44097,6 @@
       "count": 1
     },
     {
-      "code": "BO",
-      "name": "Bolivia",
-      "count": 1
-    },
-    {
       "code": "OM",
       "name": "Oman",
       "count": 1
@@ -43577,7 +44125,7 @@
   "referrers": [
     {
       "name": "Google",
-      "count": 499
+      "count": 525
     },
     {
       "name": "www.linkedin.com",
@@ -43655,15 +44203,15 @@
   "browsers": [
     {
       "name": "Chrome",
-      "count": 1366
+      "count": 1393
     },
     {
       "name": "Safari",
-      "count": 667
+      "count": 682
     },
     {
       "name": "Firefox",
-      "count": 67
+      "count": 68
     },
     {
       "name": "Edge",
@@ -43673,23 +44221,23 @@
   "systems": [
     {
       "name": "Windows",
-      "count": 644
+      "count": 660
     },
     {
       "name": "macOS",
-      "count": 604
+      "count": 616
     },
     {
       "name": "iOS",
-      "count": 553
+      "count": 562
     },
     {
       "name": "Linux",
-      "count": 174
+      "count": 176
     },
     {
       "name": "Android",
-      "count": 128
+      "count": 132
     },
     {
       "name": "Chrome OS",
