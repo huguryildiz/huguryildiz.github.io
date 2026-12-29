@@ -157,14 +157,29 @@ SHAPE.acoustic=(function(){
     }};
 })();
 
-/* a hub on the seabed with two memories, and three users; bubbles rise in the path to the far one */
+/* a hub on the seabed with two memories, and three users; bubbles rise in the path to the far one.
+   The hub links one near user, then the far one, and joins the two links: fine twisted threads mark every entangled pair */
 SHAPE.hub=(function(){
   function bed(x,z){var y=-.78+.05*sin(x*2.2+.3)*cos(z*2.4)+.025*sin(x*6+z*4);return[y,.26+max(0,y+.78)*4]}
-  var CELL=[[-.27,.16,.05],[.27,.16,.05]],USER=[[-.98,-.30,.42],[-.86,-.02,-.78],[1.24,-.16,-.42]],FULL=[1,1],R=.225,now=0;
+  var CELL=[[-.27,.16,.05],[.27,.16,.05]],USER=[[-.98,-.30,.42],[-.86,-.02,-.78],[1.24,-.16,-.42]],FULL=[0,0],GLOW=[0,0,0],R=.225,ROUND=11.5,JOIN=5.8;
+  /* seconds of a round at which the try for each memory starts and ends */
+  var TRY=[[0,1.5],[1.7,3.4]],near=0,c=0,grow=[0,0],hold=1,pair=0,rest=0;
+  /* a point of the bundle of threads from p to q: wide at both ends, thin in the middle, raised by `up` */
+  function thread(i,t,p,q,up,grown,b){
+    var z=A[i],open=abs(2*z-1);if(open<1-grown)return put(p[0],p[1],p[2],0,1);
+    var n=(i>>1)%7,dx=q[0]-p[0],dz=q[2]-p[2],l=sqrt(dx*dx+dz*dz),way=n&1?-1:1,h=n*2.399+way*(z*(8+n)+t*(.8+.12*n));
+    /* thread 0 is the straight core; the others turn around it, half of them the other way */
+    var o=n?.078*(.16+.84*Math.pow(open,1.5))*min(1,.2+6*min(z,1-z))*(.7+.3*sin(n*1.7+z*8-t*1.3)):0,s=o*cos(h);
+    var lit=n?.50+.50*Math.pow(.5+.5*sin(z*22+n*2.1-way*t*4),2):.95;
+    put(p[0]+dx*z-dz/l*s,mix(p[1],q[1],z)+up*sin(z*Math.PI)+o*sin(h),p[2]+dz*z+dx/l*s,b*lit,n?.85:.25);
+  }
   return{
-    prep:function(t){now=t;
-      /* a memory is filled, its link ages, and then it is used */
-      [0,1].forEach(function(k){var c=(t/7+k*.45)%1;FULL[k]=ramp(c,0,.06)*(1-.62*ramp(c,.06,.86))*(1-ramp(c,.88,.95))});
+    prep:function(t){
+      c=t%ROUND;near=floor(t/ROUND)%2;hold=1-ramp(c,JOIN,JOIN+.6);
+      /* a stored link lights its memory and ages until the hub joins it with the other one */
+      [0,1].forEach(function(k){var e=TRY[k][1];grow[k]=ramp(c,e,e+.7);FULL[k]=ramp(c,e,e+.3)*(1-.35*ramp(c,e,JOIN))*hold});
+      pair=ramp(c,JOIN+.6,JOIN+1.5);rest=1-ramp(c,ROUND-1.2,ROUND-.3);
+      GLOW[0]=GLOW[1]=0;GLOW[near]=max(FULL[0],pair*rest);GLOW[2]=max(FULL[1],pair*rest);
     },
     at:function(i,t){
       var u=i/N,k,p,q,r,e=E[i],y;
@@ -183,14 +198,20 @@ SHAPE.hub=(function(){
       if(u<.76){
         /* a user: a dome on three legs */
         k=i%3;p=USER[k];
-        if(e<.62){ball(i,p[0],p[1],p[2],.105,.105,.105,1,.12);if(O[1]<p[1]-.02)O[1]=p[1]-.02;return}
+        if(e<.62){ball(i,p[0],p[1],p[2],.105,.105,.105,1+.5*GLOW[k],.12+.5*GLOW[k]);if(O[1]<p[1]-.02)O[1]=p[1]-.02;return}
         q=(i%9/3|0)/3*TAU+.5;var v=A[i];return put(p[0]+mix(.07,.15,v)*cos(q),mix(p[1]-.02,bed(p[0],p[2])[0],v),p[2]+mix(.07,.15,v)*sin(q),.45,.3);
       }
       if(u<.93){
-        /* pairs of photons leave the hub: two strands turn around the line of sight; fewer arrive at C */
-        k=i%3;p=USER[k];var a=CELL[k<2?0:1],s=(B[i]*.10+floor(A[i]*6)/6+t*(k<2?.16:.10))%1,dx=p[0]-a[0],dy=p[1]-a[1],dz=p[2]-a[2],l=sqrt(dx*dx+dz*dz),o=.026*sin(s*Math.PI),h=s*26+(i>>3&1)*Math.PI;
-        var from=R/sqrt(dx*dx+dy*dy+dz*dz),z=mix(from,.93,s),lost=k===2&&z>.55&&C[i]>.45?.12:1;
-        return put(a[0]+dx*z-dz/l*o*cos(h),a[1]+dy*z+o*sin(h),a[2]+dz*z+dx/l*o*cos(h),(.30+.75*(1-B[i]))*lost,.95);
+        /* after the join all threads run between the two users, over the hub */
+        if(c>JOIN+.6)return thread(i,t,USER[near],USER[2],.95,pair,rest);
+        k=i&1;p=USER[k?2:near];var a=CELL[k];
+        if(c>TRY[k][1])return thread(i,t,a,p,0,grow[k],FULL[k]);
+        /* a try: photons leave the hub in two strands that turn around the line of sight; fewer arrive at the far user */
+        var f=(c-TRY[k][0])/(TRY[k][1]-TRY[k][0]),s=(B[i]*.12+floor(A[i]*4)/4+c*.45)%1;
+        if(f<0)return put(a[0],a[1],a[2],0,1);
+        var dx=p[0]-a[0],dy=p[1]-a[1],dz=p[2]-a[2],l=sqrt(dx*dx+dz*dz),o=.026*sin(s*Math.PI),h=s*26+(i>>3&1)*Math.PI;
+        var from=R/sqrt(dx*dx+dy*dy+dz*dz),z=mix(from,.93,s),lost=k&&z>.55&&C[i]>.45?.12:1;
+        return put(a[0]+dx*z-dz/l*o*cos(h),a[1]+dy*z+o*sin(h),a[2]+dz*z+dx/l*o*cos(h),(.30+.75*(1-B[i]))*lost*min(1,f*6)*min(1,(1-f)*6),.95);
       }
       /* air bubbles between the hub and C */
       k=i%26;var m=(k*.618+t*(.07+(k%5)*.012))%1,b=.012+.020*((k*.37)%1);
