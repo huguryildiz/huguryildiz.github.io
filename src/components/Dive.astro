@@ -18,20 +18,20 @@
     <div class="dive-layer" id="air-layer" data-stop="drones" role="group" aria-label="In the air: drone network">
     <p class="sr-only">The view comes down from the evening sky to ten drones above the sea near a rocky coast. Radio waves pass between drones that are within range of each other. One drone falls away, and two others move one step each to close the gap.</p>
     <section class="dive-say">
-      <h2>Networks under disturbance</h2>
-      <p>Four networks are disturbed, and each adapts its decisions. The first is an aerial network of ten drones above the sea.</p>
+      <h2>A network is disturbed. It decides again.</h2>
+      <p>The first of four cases is an aerial network of ten drones above the sea.</p>
     </section>
     <section class="dive-say">
-      <h2>The network tolerates any single failure.</h2>
+      <h2>Any one drone can be lost.</h2>
       <p>Drones within 180 m of each other share a radio link. The network is 2-connected: it remains connected after the loss of any one drone.</p>
     </section>
     <section class="dive-say">
-      <h2>A failure removes the redundancy.</h2>
+      <h2>One drone fails.</h2>
       <p>The remaining nine drones are still connected, but three of them are now critical. The failure of any critical drone would partition the network.</p>
     </section>
     <section class="dive-say">
-      <h2>Two relocations restore 2-connectivity.</h2>
-      <p>The plan with the least total movement relocates two drones by 100 m each. Relocating a single drone instead would require more than 220 m.</p>
+      <h2>Two short moves repair it.</h2>
+      <p>The plan with the least total movement restores 2-connectivity by relocating two drones by 100 m each. Relocating a single drone instead would require more than 220 m.</p>
       <p class="dive-status">Illustrative instance, solved to optimality. Problem formulation from <a href="https://doi.org/10.1016/j.csi.2024.103941" target="_blank" rel="noopener">Asci et al., 2025<span class="sr-only"> (external)</span></a>.</p>
     </section>
     <div class="dive-now" id="air-now">
@@ -45,15 +45,15 @@
       <p>An underwater acoustic network of twelve sensors reports to a single surface buoy.</p>
     </section>
     <section class="dive-say">
-      <h2>Underwater links are acoustic.</h2>
+      <h2>Under water, sensors talk by sound.</h2>
       <p>Radio waves attenuate rapidly in sea water, so the sensors transmit by sound. Each packet carries 3000 bytes and reaches the buoy either directly or through other sensors.</p>
     </section>
     <section class="dive-say">
-      <h2>Wind noise degrades the links.</h2>
+      <h2>The wind rises.</h2>
       <p>A single bit error corrupts an entire packet. On the two longest links, most packets are lost and retransmitted. Network lifetime, the time until the first battery is depleted, falls to 41% of its calm-water value.</p>
     </section>
     <section class="dive-say">
-      <h2>Shorter packets recover the lifetime.</h2>
+      <h2>The packets get shorter.</h2>
       <p>Shorter packets are more likely to arrive without error. With 750 bytes per packet and unchanged routes, the lifetime returns to 95%. At smaller sizes, the overhead of headers, replies and waiting dominates.</p>
       <p class="dive-status">Illustrative instance<span class="dive-more">, constructed for this scene</span>. Model adapted from <a href="https://doi.org/10.1109/TII.2018.2841830" target="_blank" rel="noopener">Yildiz et al., 2019<span class="sr-only"> (external)</span></a>.</p>
     </section>
@@ -68,16 +68,16 @@
       <p>A quantum hub distributes entanglement to three users.</p>
     </section>
     <section class="dive-say">
-      <h2>Two memories serve three users.</h2>
+      <h2>Two memories, three users.</h2>
       <p>The hub stores entangled links with users A, B and C. Connecting a pair of users requires two stored links at the same time, and each link ages while it is held in memory.</p>
       <p class="dive-status">Exploratory work, no publications yet</p>
     </section>
     <section class="dive-say">
-      <h2>Air bubbles attenuate the path to C.</h2>
+      <h2>Bubbles fade the path to C.</h2>
       <p>In the model, the success probability of an attempt on C falls to less than half of its previous value. Links already in memory continue to age.</p>
     </section>
     <section class="dive-say">
-      <h2>The scheduling policy adapts.</h2>
+      <h2>The hub decides again.</h2>
       <p>When two stored links can be joined, the hub joins them. Otherwise, it weighs the time since each pair’s last delivery against the probability of success and attempts the better option.</p>
     </section>
     <div class="dive-now" id="seabed-now">
@@ -91,15 +91,15 @@
       <p>Beside the reef, free-swimming algae communicate through signal molecules.</p>
     </section>
     <section class="dive-say">
-      <h2>Signal strength follows colony size.</h2>
+      <h2>The signal grows with the colony.</h2>
       <p>Every cell releases signal molecules, so a larger colony produces a higher concentration. Above a threshold, the cells swim faster. This mechanism is known as quorum sensing.</p>
     </section>
     <section class="dive-say">
-      <h2>A current dilutes the colony.</h2>
+      <h2>A current thins the colony.</h2>
       <p>An inflow of clear water removes half of the cells and half of the signal molecules. The signal falls below the threshold, and the remaining cells slow down.</p>
     </section>
     <section class="dive-say">
-      <h2>Regrowth restores the response.</h2>
+      <h2>The colony grows back and responds again.</h2>
       <p>The cells divide and the signal accumulates. In this example, it exceeds the threshold again after about six hours. The response is collective, without central control.</p>
       <p class="dive-status">Exploratory work, no publications yet. The disturbance and its magnitude are hypothetical. Model adapted from <a href="https://doi.org/10.1109/TMBMC.2026.3711050" target="_blank" rel="noopener">Akyildiz et al., 2026<span class="sr-only"> (external)</span></a>. Explore the full model in the <a href="https://ioa-lab.algaentia.com" target="_blank" rel="noopener">Internet of Algae Lab<span class="sr-only"> (external)</span></a>.</p>
     </section>
