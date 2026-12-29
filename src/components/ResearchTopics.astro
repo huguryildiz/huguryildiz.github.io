@@ -15,14 +15,14 @@ const f = (v: number) => v.toFixed(3);
   <script type="application/json" id="topics-data" set:html={JSON.stringify(data).replace(/</g, '\\u003c')}></script>
   <div class="topics-in">
     <div class="topics-side">
-      <h2 id="topics-title">One method, five directions</h2>
-      <p class="topics-lede">My work starts from operations research and opens into five areas. Each area leads to the questions of its papers.</p>
+      <h2 id="topics-title">Research landscape</h2>
+      <p class="topics-lede">Operations research is the common method across five network domains.</p>
       <div class="topics-rest">
         <ol class="topics-areas">
           {nodes.map((n, i) => n.kind === 'area' && <li class={`a-${n.id}`}><button type="button" data-go={i}><span>{n.name}</span> <small>{fact(n.papers.length)}</small></button></li>)}
         </ol>
-        <p><b>Every small dot is a keyword of one of my {total} papers.</b> A line joins two keywords of the same paper.</p>
-        <p class="topics-hint">Drag to turn the globe. Choose an area or a dot to follow its papers.</p>
+        <p>Dots are keywords from {total} papers; lines join keywords of the same paper.</p>
+        <p class="topics-hint">Drag to rotate; select an area or a dot.</p>
       </div>
       <div class="topics-card" aria-live="polite" hidden>
         <p class="topics-name"></p><p class="topics-text"></p>

@@ -1,17 +1,17 @@
 /* The topic globe of the Research page in 3D. Places and links come from src/lib/research-graph.ts: every small dot is a keyword
-   printed on one paper, a fibre joins two keywords of the same paper, and the porcelain balls are the areas around the method.
+   printed on one paper, a fibre joins two keywords of the same paper, and the larger coloured nodes are the areas around the method.
    The topics are buttons in the text beside the globe. The names are HTML buttons that follow the balls, so they work with the keyboard and screen readers. */
 import {
   BufferAttribute, BufferGeometry, Color, CustomBlending, DirectionalLight, DynamicDrawUsage, Fog, Group, InstancedMesh, Line,
   LineDashedMaterial, LineSegments, Matrix4, Mesh, MeshPhysicalMaterial, NeutralToneMapping, PMREMGenerator, PerspectiveCamera, Quaternion, Scene, ShaderMaterial,
-  SphereGeometry, TorusGeometry, Vector3, WebGLRenderer
+  SphereGeometry, Vector3, WebGLRenderer
 } from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), mix = (a, b, t) => a + (b - a) * t;
 const ease = (t) => 1 - (1 - clamp(t)) ** 3;
 const AREAS = ['air', 'land', 'water', 'quantum', 'molecular'];
-const REST = { link: .5, spoke: .24 };          /* strength of the fibres when nothing is chosen */
+const REST = { link: .5, spoke: .4 };           /* strength of the fibres when nothing is chosen */
 const DONE = 5;                                 /* end of the opening in seconds */
 const SPIN = .09, LIMIT = .75, DRIFT = .035;     /* turn in radians a second, largest tilt, how far a dot wanders */
 
@@ -100,7 +100,7 @@ export function start(root) {
   /* Glazed porcelain. The glaze gathers a little of the page's ink at the edge, so a white ball stands out on a light page too */
   const rim = { uRim: { value: new Color() }, uRimPower: { value: .4 } };
   const porcelain = (ghost) => {
-    const m = new MeshPhysicalMaterial({ roughness: .34, clearcoat: 1, clearcoatRoughness: .1, transparent: ghost, opacity: ghost ? .42 : 1, depthWrite: !ghost });
+    const m = new MeshPhysicalMaterial({ roughness: .52, clearcoat: .35, clearcoatRoughness: .3, transparent: ghost, opacity: ghost ? .42 : 1, depthWrite: !ghost });
     m.onBeforeCompile = (s) => {
       Object.assign(s.uniforms, rim);
       s.fragmentShader = s.fragmentShader.replace('void main() {', 'uniform vec3 uRim; uniform float uRimPower;\nvoid main() {')
@@ -108,14 +108,10 @@ export function start(root) {
     };
     return m;
   };
-  /* Every area wears a fine painted ring in its own colour; the rings of the two methods are copper */
-  const sphere = new SphereGeometry(1, 64, 44), ring = new TorusGeometry(1.004, .03, 18, 110);
-  const balls = nodes.map((n, i) => {
-    const m = new Mesh(sphere, porcelain(n.kind === 'area' && !n.papers.length));
-    const o = new Mesh(ring, new MeshPhysicalMaterial({ roughness: .3, clearcoat: 1, clearcoatRoughness: .1 })); o.rotation.set(1.2 + (i % 3) * .1, .28 * (i % 2 ? 1 : -1), 0); m.add(o);
-    return m;
-  });
-  balls[0].material.fog = balls[0].children[0].material.fog = false;
+  /* A node has the colour of its area; the two methods have the ink of the page */
+  const sphere = new SphereGeometry(1, 40, 28);
+  const balls = nodes.map((n) => new Mesh(sphere, porcelain(n.kind === 'area' && !n.papers.length)));
+  balls[0].material.fog = false;
   turn.add(...balls);
   /* The keywords: small beads */
   const beads = new InstancedMesh(new SphereGeometry(1, 14, 10), new MeshPhysicalMaterial({ roughness: .4, clearcoat: .6 }), dots.length);
@@ -203,10 +199,7 @@ export function start(root) {
   function dress() {
     const css = getComputedStyle(root), read = (k) => css.getPropertyValue(k).trim(), dark = new Color(read('--bg')).getHSL({}).l < .4;
     ground.set(read('--bg')); copper.set(read('--gem')); fibre.set(read('--fiber')); bead.set(read('--bead')); AREAS.forEach((k, i) => hues[i].set(read(`--a-${k}`))); rim.uRim.value.set(read('--rim'));
-    nodes.forEach((n, i) => {
-      inks[i].set(read('--clay'));
-      balls[i].children[0].material.color.copy(n.kind === 'area' ? hues[AREAS.indexOf(n.id)] : copper);
-    });
+    nodes.forEach((n, i) => inks[i].copy(n.kind === 'area' ? hues[AREAS.indexOf(n.id)] : tint.set(read('--core'))));
     dots.forEach((d, k) => { const area = papers[d.p].area; beadHue[k].copy(area < 0 ? copper : hues[AREAS.indexOf(nodes[area].id)]); });
     dashes.forEach((d) => d.material.color.copy(copper)); glass.material.uniforms.uInk.value.copy(fibre); glass.material.uniforms.uPower.value = dark ? .2 : .26; look.uStrong.value = dark ? 1 : 1.15;
     rim.uRimPower.value = dark ? .5 : .62; scene.environmentIntensity = dark ? .42 : .72; key.intensity = dark ? 2 : 2.1; painted = false; wake();
@@ -298,7 +291,7 @@ export function start(root) {
   /* ---- hand ---- */
   const hit = (e) => {
     const b = stage.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top, touch = e.pointerType === 'touch'; let best = -1, close = 1;
-    screen.forEach((s, i) => { const d = Math.hypot(s.x - x, s.y - y) / (s.r + (i < N ? (touch ? 10 : 4) : touch ? 9 : 6)) - (i < N ? 0 : .15); if (d < close && (s.z > -R * .05 || !i)) { best = i; close = d; } });
+    screen.forEach((s, i) => { const d = Math.hypot(s.x - x, s.y - y) / (s.r + (i < N ? (touch ? 16 : 10) : touch ? 9 : 6)) - (i < N ? 0 : .15); if (d < close && (s.z > -R * .05 || !i)) { best = i; close = d; } });
     return best;
   };
   stage.addEventListener('pointerdown', (e) => {

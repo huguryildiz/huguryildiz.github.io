@@ -75,8 +75,8 @@ export function project([x, y, z]: number[]) {
   return [x * k, Y * k, Z, k];
 }
 
-// The volume of a ball grows with its papers
-const radius = (r: Rule, i: number) => (r.kind === 'core' ? .3 : r.kind === 'area' ? (own[i].length ? .06 + .036 * Math.cbrt(own[i].length) : .085) : .07);
+// The areas and the method are nodes of the web, only a little larger than the keywords; a node grows with its papers
+const radius = (r: Rule, i: number) => (r.kind === 'core' ? .078 : r.kind === 'area' && own[i].length ? .03 + .009 * Math.cbrt(own[i].length) : .036);
 
 // Places on the sphere. The balls are fixed; the keywords settle where their links pull them, and push each other apart
 const FIXED: Record<string, number[]> = { air: [.1, .93, .36], land: [-.62, .2, .76], water: [.7, -.14, .7], quantum: [-.42, -.84, .34], molecular: [.36, -.9, -.24], ml: [.25, .3, -.92] };
