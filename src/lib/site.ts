@@ -7,7 +7,7 @@ export const SITE = {
   name: 'Huseyin Ugur Yildiz',
   locale: 'en_US',
   ogImage: '/assets/images/og-default.jpg',
-  // Fallback for the footer date when the CI stamp file is absent
+  // Fallback for the last-modified meta when the CI stamp file is absent
   contentLastUpdated: '2026-12-12',
   // Profiles that resolve to the same person; each is linked from /cv/
   sameAs: [
@@ -73,11 +73,6 @@ export function xmlschema(d: Date | string): string {
   const [y, m, day, hh, mm, ss] = local(d);
   const p = (n: number) => String(n).padStart(2, '0');
   return `${y}-${p(m)}-${p(day)}T${p(hh)}:${p(mm)}:${p(ss)}+03:00`;
-}
-
-// ISO calendar day, YYYY-MM-DD
-export function isoDay(d: Date | string): string {
-  return xmlschema(d).slice(0, 10);
 }
 
 // "%B %-d, %Y", e.g. November 23, 2026

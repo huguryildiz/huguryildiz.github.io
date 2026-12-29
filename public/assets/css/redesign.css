@@ -1426,8 +1426,6 @@ footer.site .fcol a::after{content:""; flex:none; width:.62em; height:.62em; mar
 footer.site .fcol a:hover::after{background:currentColor; transform:translate(2px,-2px);}
 footer.site .footer-base{display:flex; flex-wrap:wrap; align-items:center; gap:.4rem 1.8rem; margin-top:clamp(1.6rem,3vw,2.2rem);
   padding-top:1rem; border-top:1px solid var(--hairline-strong); font-size:.86rem; font-variant-numeric:tabular-nums;}
-footer.site .fupdated{display:inline-flex; align-items:center; gap:.45rem;}
-footer.site .fupdated .licon{flex:none; color:var(--accent);}
 footer.site .fstats{display:inline-flex; gap:1.4rem; margin-left:auto;}
 footer.site .fstats a{gap:.4rem;}
 footer.site .fstats button:not([hidden]){display:inline-flex; align-items:center; gap:.4rem; min-height:24px; padding:0; border:0; background:none;
