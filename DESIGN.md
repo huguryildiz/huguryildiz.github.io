@@ -204,7 +204,7 @@ The Students page follows the same index. Three cards carry the supervision numb
 
 The dive goes from drones above the sea to an underwater acoustic network, a quantum hub on the seabed, and algae in the light beside a reef. Every stop tells one story: a network is disturbed, and it decides again. The rules below keep the story honest.
 
-- The pictures and the moving sea are rendered decoration. The networks, numbers and decisions drawn on them come from solved or simulated example cases, and each stop says so.
+- The pictures and the moving sea are rendered decoration. The sky and the coast of the first stop come from an AI-made picture and show no real place. The networks, numbers and decisions drawn on them come from solved or simulated example cases, and each stop says so.
 - Correct meaning comes before spectacle, and realism never makes a network or its state hard to read.
 - Enlarged objects are declared not to scale. A topic without publications is called exploratory.
 - The light-point shapes at the end are illustrations, not simulations or data, and the text beside them says so.
