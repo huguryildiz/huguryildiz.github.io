@@ -89,8 +89,8 @@ function scene(){
 }
 /* the state of the network in words, from the check above */
 function tell(){
-  var n=alive.length,s=!joined?'The network is split.':weak.length?n+' drones, connected. '+weak.length+' weak point'+(weak.length>1?'s.':'.'):n+' drones, connected. No weak point.';
-  if(go>0)s=(go<1?'Moving. ':'Moved 200 m in total. ')+s;
+  var n=alive.length,s=!joined?'The network is partitioned.':weak.length?n+' drones, connected. '+weak.length+' critical drone'+(weak.length>1?'s.':'.'):n+' drones, connected. No critical drone.';
+  if(go>0)s=(go<1?'Relocating. ':'Total movement 200 m. ')+s;
   if($('line').textContent!==s)$('line').textContent=s;
 }
 
