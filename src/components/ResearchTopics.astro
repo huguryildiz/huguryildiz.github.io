@@ -1,14 +1,14 @@
 ---
 // The research as a 3D network. src/lib/research-graph.ts builds it from the keywords of the papers.
 // The drawing below is complete without scripts; src/scripts/research-graph.js replaces it with the 3D scene.
-import { EYE, GLOBE, PITCH, SIZE, VIEW, dots, list3d, nodes, plans, project, strands, total } from '../lib/research-graph';
+import { EYE, GLOBE, PITCH, SIZE, VIEW, dots, list3d, nodes, plans, project, strands, topics, total } from '../lib/research-graph';
 
 const fact = (n: number) => (n ? `${n} ${n === 1 ? 'paper' : 'papers'}` : 'exploratory');
 const shapes = (['wide', 'tall'] as const).map((shape) => {
   const [w, h] = VIEW[shape], put = (d: number[]) => project(d.map((v) => v * GLOBE[shape]));
   return { shape, w, h, at: [...nodes, ...dots].map((n) => put(n.at)), size: SIZE[shape] };
 });
-const data = { nodes, dots, papers: list3d, strands, plans, eye: EYE, pitch: PITCH, size: SIZE, globe: GLOBE, view: VIEW };
+const data = { nodes, topics, dots, papers: list3d, strands, plans, eye: EYE, pitch: PITCH, size: SIZE, globe: GLOBE, view: VIEW };
 const f = (v: number) => v.toFixed(3);
 ---
 <section class="topics" id="research-map" aria-labelledby="topics-title">
@@ -22,11 +22,12 @@ const f = (v: number) => v.toFixed(3);
           {nodes.map((n, i) => n.kind === 'area' && <li class={`a-${n.id}`}><button type="button" data-go={i}><span>{n.name}</span> <small>{fact(n.papers.length)}</small></button></li>)}
         </ol>
         <p><b>Every small dot is a keyword of one of my {total} papers.</b> A line joins two keywords of the same paper.</p>
-        <p class="topics-hint">Drag to turn the globe. Choose a topic or a dot to follow its papers.</p>
+        <p class="topics-hint">Drag to turn the globe. Choose an area or a dot to follow its papers.</p>
       </div>
       <div class="topics-card" aria-live="polite" hidden>
         <p class="topics-name"></p><p class="topics-text"></p>
-        <div class="topics-near"><p>Most often together with</p><ul></ul></div>
+        <div class="topics-near"><p></p><ul></ul></div>
+        <p class="topics-ask" hidden></p>
         <ul class="topics-papers"></ul>
         <button type="button" class="topics-back">Show the whole network</button>
       </div>
@@ -47,7 +48,7 @@ const f = (v: number) => v.toFixed(3);
           const [a, b] = [pos(0), pos(1)];
           return (
             <li class={`k-${n.kind} a-${n.id}${shapes[0].at[i][2] < .3 && i ? ' is-far' : ''}`} style={`--x:${a[0].toFixed(2)}%;--y:${a[1].toFixed(2)}%;--tx:${b[0].toFixed(2)}%;--ty:${b[1].toFixed(2)}%`}>
-              <button type="button" data-i={i} aria-pressed="false" aria-label={`${n.name}, ${fact(n.papers.length)}`}><span class="topics-label">{n.name}</span><span class="topics-n">{n.kind === 'topic' ? n.papers.length : fact(n.papers.length)}</span></button>
+              <button type="button" data-i={i} aria-pressed="false" aria-label={`${n.name}, ${fact(n.papers.length)}`}><span class="topics-label">{n.name}</span><span class="topics-n">{fact(n.papers.length)}</span></button>
             </li>
           );
         })}

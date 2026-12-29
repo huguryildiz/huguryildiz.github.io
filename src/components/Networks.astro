@@ -1,6 +1,6 @@
 ---
 // Current research areas on the home page: five areas by name, and one field of light points that takes the shape of each.
-// Without scripting or WebGL it is a plain list. The script is src/scripts/networks.js.
+// Without scripting or WebGL it is a plain list, and the names become buttons only when the light points run. The script is src/scripts/networks.js.
 import { minifySync } from 'rolldown/experimental';
 import networksRaw from '../scripts/networks.js?raw';
 
@@ -47,10 +47,10 @@ const networks = [
     <ul class="nets-list">
       {networks.map((n, i) => (
         <li class:list={['nets-row', { on: i === 0 }]} data-shape={n.shape}>
-          <h3><button type="button" aria-controls={`net-${n.shape}`}>
+          <h3><span class="nets-label">
             <span class="nets-place">{n.place}</span>
             <span class="nets-name"><b>{n.name}</b>{' '}{n.exploratory && <small>exploratory</small>}</span>
-          </button></h3>
+          </span></h3>
           <div class="nets-text" id={`net-${n.shape}`}>
             <p>{n.text}</p>
             <p class="nets-more">{n.exploratory && 'Exploratory work, no publications yet. '}<a href={n.href}>{n.link} <span aria-hidden="true">{n.arrow}</span></a></p>

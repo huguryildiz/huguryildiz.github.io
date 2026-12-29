@@ -1398,10 +1398,10 @@ footer.site::before,footer.site::after{content:""; position:absolute; inset:auto
 footer.site::before{--relief-mask:url(/assets/images/footer/relief-land.svg); background:var(--surface);}
 footer.site::after{--relief-mask:url(/assets/images/footer/relief-lines.svg);
   background:var(--cc-net); opacity:.75;}
-/* the moving relief takes the place of the masks; its canvas leaves room for higher crests */
+/* the drawn relief takes the place of the masks; its canvas leaves room for higher crests */
 footer.site .frelief{position:absolute; inset:auto 0 calc(100% - 1px); width:100%; height:calc(var(--relief)*1.25); pointer-events:none;}
-footer.site.is-moving::before,footer.site.is-moving::after{display:none;}
-footer.site:not(.is-moving) .frelief{visibility:hidden;}
+footer.site.is-drawn::before,footer.site.is-drawn::after{display:none;}
+footer.site:not(.is-drawn) .frelief{visibility:hidden;}
 footer.site .footer-main{display:grid; grid-template-columns:minmax(0,1fr) minmax(11rem,14rem) minmax(9rem,11rem);
   gap:2rem clamp(2rem,5vw,4.5rem); align-items:start;}
 footer.site .fid{display:flex; gap:1.15rem; align-items:flex-start;}
@@ -2163,7 +2163,7 @@ html.dive-on .masthead:not(:focus-within):not(:has(nav.primary.open)){transform:
 .nets-list{list-style:none; margin:2.5rem 0 0; padding:0;}
 .nets-row{margin:0; padding:1.1rem 0;}
 .nets h3{margin:0; font:inherit;}
-.nets h3 button{display:grid; grid-template-columns:7.2rem minmax(0,1fr); align-items:baseline; width:100%; padding:0; border:0; background:none; color:inherit; font:inherit; text-align:left;}
+.nets h3 .nets-label{display:grid; grid-template-columns:7.2rem minmax(0,1fr); align-items:baseline; width:100%; padding:0; border:0; background:none; color:inherit; font:inherit; text-align:left;}
 .nets-place{font-size:.92rem; color:var(--obs-ink-soft);}
 .nets-name b{font:500 clamp(min(1.45rem,8.5vw),2.1vw,1.95rem)/1.2 var(--serif); letter-spacing:-.01em; color:var(--obs-ink);}
 .nets-name small{margin-left:.45rem; font-size:.92rem; color:var(--obs-ink-soft); white-space:nowrap;}
@@ -2209,7 +2209,7 @@ html.dive-on .masthead:not(:focus-within):not(:has(nav.primary.open)){transform:
   .nets.live .on .nets-place{color:#7FDCEC;}
 }
 @media (max-width:640px){
-  .nets h3 button{display:block;}
+  .nets h3 .nets-label{display:block;}
   .nets-place{display:block; margin-bottom:.15rem;}
   .nets-text{padding-left:0;}
 }
@@ -2650,7 +2650,9 @@ html:not([data-js]) #themeToggle,html:not([data-js]) #navToggle{display:none;}
 .topics-near li{margin:0;}
 .topics-near button,.topics-back,.topics-pause{padding:.28rem .7rem; font:500 .95rem/1.35 var(--sans); color:var(--ink); background:var(--surface-raise); border:1px solid var(--hairline-strong); border-radius:99px; cursor:pointer;}
 :is(.topics-near button,.topics-back,.topics-pause):hover{border-color:var(--accent);}
+.topics-near button[aria-pressed=true]{color:var(--bg); background:var(--head); border-color:var(--head);} .topics .topics-ask{margin:-.2rem 0 .8rem; color:var(--ink);}
 .topics-near span{font-variant-numeric:tabular-nums; color:var(--ink-faint);}
+.topics-near [aria-pressed=true] span{color:inherit;}
 .topics-papers{margin:0 0 .9rem; padding:0; list-style:none; font-size:.98rem; line-height:1.36;}
 .topics-papers li{margin:0 0 .5rem;}
 .topics-papers span{display:block; font-size:.9rem; color:var(--ink-faint);}
@@ -2666,7 +2668,6 @@ html:not([data-js]) #themeToggle,html:not([data-js]) #navToggle{display:none;}
 .topics-names li{position:absolute; left:var(--x); top:var(--y); margin:0; transform:translateX(-50%);}
 .is-live .topics-names li{left:0; top:0; will-change:transform;}
 .topics-names .is-far{display:none;} .is-live .topics-names .is-far{display:block;}
-.topics-names .k-topic button{display:flex; align-items:baseline; gap:.4rem;} .topics-names .k-topic .topics-label{font-size:.96rem;}
 .topics-tip{position:absolute; left:0; top:0; z-index:150; width:max-content; max-width:17rem; margin:0; padding:.5rem .7rem; font:400 .92rem/1.35 var(--sans); color:var(--ink); background:var(--surface-raise); border:1px solid var(--hairline-strong); border-radius:8px; opacity:0; pointer-events:none; transition:opacity .18s;}
 .topics-tip.is-on{opacity:1;} .topics-tip span{display:block; color:var(--ink-faint);}
 .topics-names button{display:block; padding:.12rem .4rem; background:none; border:0; border-radius:6px; text-align:center; white-space:nowrap; cursor:pointer; pointer-events:auto;

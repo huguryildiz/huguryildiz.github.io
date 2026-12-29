@@ -255,7 +255,16 @@ function open(){
   if(!gl||!setup()){gl=null;failed=true;mode()}
 }
 
-var rows=[].slice.call(box.querySelectorAll('.nets-row')),names=rows.map(function(r){return r.querySelector('button')}),pause=document.getElementById('networks-pause');
+var rows=[].slice.call(box.querySelectorAll('.nets-row')),pause=document.getElementById('networks-pause');
+/* the names are plain text in the page; each one has a button that stands in for it while the light points run */
+var plain=rows.map(function(r){return r.querySelector('.nets-label')}),names=rows.map(function(r){
+  var b=document.createElement('button');b.type='button';b.className='nets-label';b.setAttribute('aria-controls',r.querySelector('.nets-text').id);return b;
+});
+function swap(old,next){
+  if(!old.parentNode)return;
+  while(old.firstChild)next.appendChild(old.firstChild);
+  old.parentNode.replaceChild(next,old);
+}
 var LONG=1.8,CALM=4.2,MORPH=.55;                           /* seconds from one shape to the next; the moment shown in a still picture */
 var now=0,clock=0,age=CALM,sway=0,seen=false,running=false,playing=!still.matches,last=0,shown=false;
 /* before the first view the points are scattered */
@@ -300,7 +309,7 @@ function choose(k){
 function mode(){
   var rem=parseFloat(getComputedStyle(document.documentElement).fontSize)||16,live=!failed&&!lost&&innerWidth>=17*rem&&innerHeight>=17*rem;
   box.classList.toggle('live',live);
-  names.forEach(function(b,n){if(live&&wide.matches)b.setAttribute('aria-expanded',n===now);else b.removeAttribute('aria-expanded')});
+  names.forEach(function(b,n){if(live)swap(plain[n],b);else swap(b,plain[n]);if(live&&wide.matches)b.setAttribute('aria-expanded',n===now);else b.removeAttribute('aria-expanded')});
   wake();
 }
 var wait=0;

@@ -1,6 +1,6 @@
 /* The topic globe of the Research page in 3D. Places and links come from src/lib/research-graph.ts: every small dot is a keyword
-   printed on one paper, a fibre joins two keywords of the same paper, and the porcelain balls are the topics around the method. The names are HTML
-   buttons that follow the balls, so they work with the keyboard and screen readers. */
+   printed on one paper, a fibre joins two keywords of the same paper, and the porcelain balls are the areas around the method.
+   The topics are buttons in the text beside the globe. The names are HTML buttons that follow the balls, so they work with the keyboard and screen readers. */
 import {
   BufferAttribute, BufferGeometry, Color, CustomBlending, DirectionalLight, DynamicDrawUsage, Fog, Group, InstancedMesh, Line,
   LineDashedMaterial, LineSegments, Matrix4, Mesh, MeshPhysicalMaterial, NeutralToneMapping, PMREMGenerator, PerspectiveCamera, Quaternion, Scene, ShaderMaterial,
@@ -16,39 +16,52 @@ const DONE = 5;                                 /* end of the opening in seconds
 const SPIN = .09, LIMIT = .75, DRIFT = .035;     /* turn in radians a second, largest tilt, how far a dot wanders */
 
 export function start(root) {
-  const data = JSON.parse(root.querySelector('#topics-data').textContent), { nodes, dots, papers, strands, plans } = data, N = nodes.length;
+  const data = JSON.parse(root.querySelector('#topics-data').textContent), { nodes, topics, dots, papers, strands, plans } = data, N = nodes.length;
   const stage = root.querySelector('.topics-stage'), canvas = root.querySelector('.topics-canvas'), pause = root.querySelector('.topics-pause'), tip = root.querySelector('.topics-tip');
   const items = [...root.querySelectorAll('.topics-names li')], buttons = items.map((li) => li.firstElementChild);
   const card = root.querySelector('.topics-card'), rest = root.querySelector('.topics-rest');
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   /* chosen and over: a ball is its number, a dot is N plus its number, nothing is -1 */
-  let chosen = -1, over = -1, wake = () => {}, face = () => {};
+  let chosen = -1, over = -1, topic = -1, wake = () => {}, face = () => {};
   const papersOf = (i) => (i < 0 ? [] : i >= N ? [dots[i - N].p] : nodes[i].papers);
+  /* the papers that light up: those of the chosen topic only, when there is one */
+  const lit = (i) => papersOf(i).filter((k) => topic < 0 || topics[topic].papers.includes(k));
 
   /* ---- words: they work without the 3D scene too ---- */
   const make = (tag, text) => { const e = document.createElement(tag); if (text) e.textContent = text; return e; };
-  /* the balls that share papers with a ball, or the topics of the paper of a dot */
-  const near = (i) => nodes.map((n, j) => ({ i: j, n: j === i || (i < N && nodes[i].kind !== 'area' && !j) ? 0 : n.papers.filter((k) => papersOf(i).includes(k)).length })).filter((o) => o.n).sort((a, b) => b.n - a.n);
+  /* the balls or the topics that share papers with a ball or with the paper of a dot, the most common first */
+  const near = (i, list) => list.map((n, j) => ({ i: j, n: n.papers.filter((k) => papersOf(i).includes(k)).length })).filter((o) => o.n).sort((a, b) => b.n - a.n);
+  const link = (text, href) => Object.assign(make('a', text), { href }), out = (p) => Object.assign(link(p.title, p.url), { target: '_blank', rel: 'noopener' });
   function tell(i) {
     card.hidden = i < 0; rest.hidden = i >= 0;
     if (i < 0) return;
-    const paper = i >= N && papers[dots[i - N].p], close = near(i).slice(0, paper ? 9 : 4), box = card.querySelector('.topics-near'), name = card.querySelector('.topics-name');
-    name.replaceChildren(paper ? Object.assign(make('a', paper.title), { href: paper.url, target: '_blank', rel: 'noopener' }) : nodes[i].name); name.classList.toggle('is-paper', !!paper);
+    const paper = i >= N && papers[dots[i - N].p], box = card.querySelector('.topics-near'), name = card.querySelector('.topics-name'), themes = near(i, topics);
+    name.replaceChildren(paper ? out(paper) : nodes[i].name); name.classList.toggle('is-paper', !!paper);
     card.querySelector('.topics-text').textContent = paper ? `${paper.venue}, ${paper.year}` : nodes[i].text;
-    box.hidden = !close.length; box.firstElementChild.textContent = paper ? 'Its topics' : 'Most often together with';
-    box.lastElementChild.replaceChildren(...close.map((o) => {
-      const li = make('li'), b = make('button', nodes[o.i].name); b.type = 'button'; if (!paper) b.append(' ', make('span', o.n)); b.addEventListener('click', () => pick(o.i)); li.append(b); return li;
+    const chip = (text, act) => { const li = make('li'), b = make('button', text); b.type = 'button'; b.addEventListener('click', act); li.append(b); return li; };
+    box.hidden = !themes.length && !paper; box.firstElementChild.textContent = paper ? 'Its areas and topics' : 'Topics of its papers';
+    /* a topic of a paper opens the area of the paper with that topic */
+    box.lastElementChild.replaceChildren(...(paper ? near(i, nodes).map((o) => chip(nodes[o.i].name, () => pick(o.i))) : []), ...themes.map((o) => {
+      const li = chip(topics[o.i].name, () => (paper ? pick(Math.max(0, paper.area), o.i) : ask(o.i === topic ? -1 : o.i)));
+      if (!paper) { li.firstChild.dataset.topic = o.i; li.firstChild.append(' ', make('span', o.n)); }
+      return li;
     }));
-    const all = paper ? [] : papersOf(i).map((k) => papers[k]).sort((a, b) => b.year - a.year), rows = all.slice(0, 3).map((p) => {
-      const li = make('li'); li.append(Object.assign(make('a', p.title), { href: p.url, target: '_blank', rel: 'noopener' }), make('span', `${p.venue}, ${p.year}`)); return li;
-    });
-    if (all.length > 3) { const li = make('li'); li.append(Object.assign(make('a', 'See the publications page for the rest'), { href: '/publications/' })); rows.push(li); }
-    card.querySelector('.topics-papers').replaceChildren(...rows);
   }
-  function pick(i) {
-    chosen = i === chosen ? -1 : i;
+  /* one topic of the chosen ball, or -1 for the whole ball: its papers in the text and its dots on the globe */
+  function ask(t) {
+    topic = t;
+    card.querySelectorAll('[data-topic]').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.topic === t)));
+    const line = card.querySelector('.topics-ask'); line.hidden = t < 0; line.textContent = t < 0 ? '' : topics[t].text;
+    const all = chosen < 0 || chosen >= N ? [] : lit(chosen).map((k) => papers[k]).sort((a, b) => b.year - a.year), rows = all.slice(0, 2).map((p) => {
+      const li = make('li'); li.append(out(p), make('span', `${p.venue}, ${p.year}`)); return li;
+    });
+    if (all.length > 2) { const li = make('li'); li.append(link('See the publications page for the rest', '/publications/')); rows.push(li); }
+    card.querySelector('.topics-papers').replaceChildren(...rows); light();
+  }
+  function pick(i, t = -1) {
+    chosen = i === chosen && t < 0 ? -1 : i;
     buttons.forEach((b, k) => b.setAttribute('aria-pressed', String(k === chosen)));
-    tell(chosen); face(chosen); light();
+    tell(chosen); face(chosen); ask(t);
   }
   const point = (b, i) => {
     b.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { over = i; light(); } });
@@ -62,16 +75,17 @@ export function start(root) {
   /* What is lit, from 1 for the chosen ball and the lines of its papers to -1 for the rest; 0 when nothing is chosen */
   const zeros = (n) => Array(n).fill(0), goalN = zeros(N + dots.length), nowN = zeros(N + dots.length), goalS = zeros(strands.length), nowS = zeros(strands.length), shares = zeros(N);
   function light() {
-    const at = over >= 0 && chosen < 0 ? over : chosen, mine = new Set(papersOf(at)), friends = new Set([at]);
+    const at = over >= 0 && chosen < 0 ? over : chosen, mine = new Set(lit(at)), friends = new Set([at]);
+    const hot = (i) => i >= N && topic >= 0 && dots[i - N].t === topic;
     strands.forEach((s, j) => {
-      const ours = (i) => i === at || (i >= N && dots[i - N].n === at), direct = at >= N || ours(s.a) || ours(s.b);
-      goalS[j] = at < 0 ? 0 : mine.has(s.p) ? (direct ? 1 : .22) : -1;
+      const ours = (i) => i === at || (i >= N && dots[i - N].n === at), direct = topic >= 0 ? hot(s.a) || hot(s.b) : at >= N || ours(s.a) || ours(s.b);
+      goalS[j] = at < 0 ? 0 : mine.has(s.p) ? (direct ? (topic < 0 ? 1 : .5) : .22) : -1;
       if (goalS[j] > 0) friends.add(s.a).add(s.b);
     });
-    plans.forEach((n) => { if (n === at || !at) friends.add(n).add(0); });
-    goalN.forEach((_, i) => { goalN[i] = at < 0 ? 0 : friends.has(i) ? 1 : -1; });
+    plans.forEach((n) => { if (n === at || (!at && topic < 0)) friends.add(n).add(0); });
+    goalN.forEach((_, i) => { goalN[i] = at < 0 ? 0 : !friends.has(i) ? -1 : topic < 0 || i < N || hot(i) ? 1 : -.5; }); /* with a topic, the other keywords of its papers stay dim */
     items.forEach((li, i) => li.classList.toggle('is-self', i === at));
-    shares.fill(0); if (at >= 0) near(at).forEach((o) => { shares[o.i] = o.n; });
+    shares.fill(0); if (at >= 0) near(at, nodes).forEach((o) => { shares[o.i] = o.n; });
     wake();
   }
 
@@ -94,11 +108,11 @@ export function start(root) {
     };
     return m;
   };
-  /* Every area wears a fine painted ring in its own colour; the ring of the method is copper */
+  /* Every area wears a fine painted ring in its own colour; the rings of the two methods are copper */
   const sphere = new SphereGeometry(1, 64, 44), ring = new TorusGeometry(1.004, .03, 18, 110);
   const balls = nodes.map((n, i) => {
     const m = new Mesh(sphere, porcelain(n.kind === 'area' && !n.papers.length));
-    if (n.kind !== 'topic') { const o = new Mesh(ring, new MeshPhysicalMaterial({ roughness: .3, clearcoat: 1, clearcoatRoughness: .1 })); o.rotation.set(1.2 + (i % 3) * .1, .28 * (i % 2 ? 1 : -1), 0); m.add(o); }
+    const o = new Mesh(ring, new MeshPhysicalMaterial({ roughness: .3, clearcoat: 1, clearcoatRoughness: .1 })); o.rotation.set(1.2 + (i % 3) * .1, .28 * (i % 2 ? 1 : -1), 0); m.add(o);
     return m;
   });
   balls[0].material.fog = balls[0].children[0].material.fog = false;
@@ -191,7 +205,7 @@ export function start(root) {
     ground.set(read('--bg')); copper.set(read('--gem')); fibre.set(read('--fiber')); bead.set(read('--bead')); AREAS.forEach((k, i) => hues[i].set(read(`--a-${k}`))); rim.uRim.value.set(read('--rim'));
     nodes.forEach((n, i) => {
       inks[i].set(read('--clay'));
-      if (n.kind !== 'topic') balls[i].children[0].material.color.copy(n.kind === 'area' ? hues[AREAS.indexOf(n.id)] : copper);
+      balls[i].children[0].material.color.copy(n.kind === 'area' ? hues[AREAS.indexOf(n.id)] : copper);
     });
     dots.forEach((d, k) => { const area = papers[d.p].area; beadHue[k].copy(area < 0 ? copper : hues[AREAS.indexOf(nodes[area].id)]); });
     dashes.forEach((d) => d.material.color.copy(copper)); glass.material.uniforms.uInk.value.copy(fibre); glass.material.uniforms.uPower.value = dark ? .2 : .26; look.uStrong.value = dark ? 1 : 1.15;
@@ -205,7 +219,7 @@ export function start(root) {
     const { x, y, z } = spot(i), front = Math.atan2(-x, z) + .62; /* beside the method, not in front of it */
     goal = { yaw: yaw + Math.atan2(Math.sin(front - yaw), Math.cos(front - yaw)), pitch: clamp(Math.asin(clamp(y / R, -1, 1)) * .8, -LIMIT, LIMIT) }; spin = 0;
   };
-  const born = (i) => (nodes[i].kind === 'area' ? 1.5 + i * .16 : 1.5 + far(i) * 2), shown = zeros(N), turnTo = new Quaternion(), put = new Matrix4();
+  const born = (i) => 1.5 + i * .16, shown = zeros(N), turnTo = new Quaternion(), put = new Matrix4();
   function draw(now) {
     frameId = 0;
     const dt = Math.min(.05, last ? (now - last) / 1000 : .016); last = now;
@@ -248,9 +262,9 @@ export function start(root) {
   }
 
   /* The names follow the balls on the near side. A name sits below its ball, or above it when that place is taken;
-     where two of them still meet, the one in front stays */
+     where two of them still meet, the one in front stays. The name of the method always keeps its place */
   const side = zeros(N), lean = zeros(N), screen = nodes.concat(dots).map(() => ({ x: 0, y: 0, r: 0, z: 0 }));
-  const score = (i) => (buttons[i] === document.activeElement ? 90 : 0) + (i === chosen || i === over ? 60 : 0) + (goalN[i] > 0 ? 20 + shares[i] : 0) + (i ? 0 : 30) + (nodes[i].kind === 'area' ? 6 : 0) + screen[i].z + nodes[i].r * 4;
+  const score = (i) => (buttons[i] === document.activeElement ? 90 : 0) + (i === chosen || i === over ? 60 : 0) + (goalN[i] > 0 ? 20 + shares[i] : 0) + (i ? 0 : 200) + (nodes[i].kind === 'area' ? 6 : 0) + screen[i].z + nodes[i].r * 4;
   function names(quick) {
     let busy = false;
     const scale = height / data.view[shape][1];
@@ -262,7 +276,7 @@ export function start(root) {
     for (const i of nodes.map((_, i) => i).sort((a, b) => score(b) - score(a))) {
       const s = screen[i], [w, h] = boxes[i], x = clamp(s.x, w / 2 + 2, width - w / 2 - 2), low = Math.min(s.y + s.r + 2, height - h), high = Math.max(0, s.y - s.r - h - 2);
       const box = (up) => { const y = up ? high : low; return [x - w / 2 + 5, y + 3, x + w / 2 - 5, y + h - 3]; }, clear = (b) => !taken.some((t) => b[0] < t[2] && b[2] > t[0] && b[1] < t[3] && b[3] > t[1]);
-      const mine = i === over || buttons[i] === document.activeElement || i === chosen, quiet = !mine && (goalN[i] < 0 || (i && s.z < R * (nodes[i].kind === 'area' ? 0 : shape === 'tall' ? .45 : .2)));
+      const mine = i === over || buttons[i] === document.activeElement || i === chosen, quiet = !mine && (goalN[i] < 0 || (i && s.z < 0));
       const covers = (b) => screen.some((o, j) => j < N && j !== i && o.z > -.2 && Math.abs(o.x - clamp(o.x, b[0], b[2])) < o.r - 2 && Math.abs(o.y - clamp(o.y, b[1], b[3])) < o.r - 2);
       let free = !quiet && clear(box(side[i]));
       /* under the pointer a name does not jump */

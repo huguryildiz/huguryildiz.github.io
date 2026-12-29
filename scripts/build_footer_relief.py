@@ -6,6 +6,7 @@ and the same profiles into footer-relief.js, which moves them.
 """
 import base64
 import json
+import math
 import re
 import struct
 from pathlib import Path
@@ -16,9 +17,11 @@ OUT = ROOT / "public/assets/images/footer"
 SCRIPT = ROOT / "public/assets/js/footer-relief.js"
 SIDE = 81  # height samples per side, as in the source
 WIDTH, HEIGHT, STEP = 2400, 180, 12  # picture size and sample distance in pixels
-ROWS = 24  # profiles from the horizon to the front
-FAR, NEAR = 112.0, 179.0  # baseline of the farthest and the nearest profile
-RISE_FAR, RISE_NEAR = 108.0, 62.0  # height of the relief at those two baselines
+ROWS = 12  # profiles from the horizon to the front
+FIRST, LAST = 16.0, 44.0  # rows of the terrain that the farthest and the nearest profile follow
+SOFT_ALONG, SOFT_ACROSS = 2.4, 5.0  # smoothing of the heights, in samples
+FAR, NEAR = 96.0, 190.0  # baseline of the farthest and the nearest profile
+RISE_FAR, RISE_NEAR = 94.0, 60.0  # height of the relief at those two baselines
 
 
 def load():
@@ -32,21 +35,33 @@ def curve(a, b, c, d, t):
     return b + 0.5 * t * (c - a + t * (2 * a - 5 * b + 4 * c - d + t * (3 * (b - c) + d - a)))
 
 
+def blur(values, at, sigma):
+    """Gaussian mean of a list around one position."""
+    weights = [math.exp(-0.5 * ((n - at) / sigma) ** 2) for n in range(len(values))]
+    return sum(w * v for w, v in zip(weights, values)) / sum(weights)
+
+
+def soften(z):
+    """Pick the profiles from the terrain, smooth so that neighbours run together, scaled to 0..1."""
+    rows = []
+    for k in range(ROWS):
+        at = FIRST + (LAST - FIRST) * k / (ROWS - 1)
+        across = [blur(z[i::SIDE], at, SOFT_ACROSS) for i in range(SIDE)]
+        rows.append([blur(across, i, SOFT_ALONG) for i in range(SIDE)])
+    low, high = min(map(min, rows)), max(map(max, rows))
+    return [(v - low) / (high - low) for row in rows for v in row]
+
+
 def profile(z, row, x):
-    """Terrain height at one point of one row of samples."""
+    """Height of one profile at one point."""
     u = x / WIDTH * (SIDE - 1)
     i, near = int(u), lambda k: z[row * SIDE + min(max(k, 0), SIDE - 1)]
     return curve(near(i - 1), near(i), near(i + 1), near(i + 2), u - i)
 
 
-def source_row(k):
-    """Row of the terrain that profile k follows."""
-    return 6 + 2 * k
-
-
 def store_profiles(z):
     """Write the profiles, one byte per height, and the shape of the picture into the script."""
-    rows = bytes(round(255 * v) for k in range(ROWS) for v in z[source_row(k) * SIDE:(source_row(k) + 1) * SIDE])
+    rows = bytes(round(255 * v) for v in z)
     shape = {"rows": ROWS, "side": SIDE, "width": WIDTH, "height": HEIGHT,
              "base": [FAR, NEAR], "rise": [RISE_FAR, RISE_NEAR]}
     text = SCRIPT.read_text()
@@ -56,7 +71,7 @@ def store_profiles(z):
 
 
 def main():
-    z = load()
+    z = soften(load())
     store_profiles(z)
     xs = range(0, WIDTH + 1, STEP)
     skyline = [float(HEIGHT)] * len(xs)
@@ -64,9 +79,9 @@ def main():
     # draw from the front to the back, so that near land hides what is behind it
     for k in reversed(range(ROWS)):
         t = k / (ROWS - 1)
-        base = FAR + (NEAR - FAR) * t**1.35
+        base = FAR + (NEAR - FAR) * t
         rise = RISE_FAR + (RISE_NEAR - RISE_FAR) * t
-        ys = [base - rise * profile(z, source_row(k), x) for x in xs]
+        ys = [base - rise * profile(z, k, x) for x in xs]
         parts, drawing = [], False
         for n, (x, y) in enumerate(zip(xs, ys)):
             seen = y < skyline[n]
@@ -81,7 +96,7 @@ def main():
             drawing = seen
         skyline = [min(a, b) for a, b in zip(skyline, ys)]
         # the ridge is the strongest line; the front fades into the footer
-        lines.append(f'<path opacity="{0.95 - 0.8 * t:.2f}" d="{"".join(parts)}"/>')
+        lines.append(f'<path opacity="{0.9 * (1 - t) ** 1.5 + 0.1:.2f}" d="{"".join(parts)}"/>')
 
     head = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {WIDTH} {HEIGHT}" preserveAspectRatio="none">'
     land = "L".join(f"{x} {y:.1f}" for x, y in zip(xs, skyline))
