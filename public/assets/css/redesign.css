@@ -2237,6 +2237,39 @@ html.dive-on .masthead:not(:focus-within):not(:has(nav.primary.open)){transform:
   .dive-identity .portrait{width:84px;}
   .dive-identity .obs-cta{margin-top:.8rem;}
   .dive-cue{display:none;}
+  /* the name never goes up behind the masthead */
+  .dive-identity{justify-content:flex-start; justify-content:safe center; padding-top:calc(var(--masthead-height,4rem) + .5rem); padding-bottom:.5rem;}
+}
+/* a phone on its side: the fields become two running lines, so both buttons stay on the first screen */
+@media (max-height:26.875em) and (orientation:landscape){
+  .dive-identity .obs-idrow{margin-bottom:0;}
+  .dive-identity .obs-role{margin-top:.2rem;}
+  .dive-identity .obs-place{padding-top:.1rem;}
+  .dive-identity .obs-fields{grid-template-columns:1fr; gap:.15rem; margin-top:.5rem; padding-top:.5rem;}
+  .dive-identity .obs-fields li{max-width:none; margin:0; padding:0; border:0;}
+  .dive-identity .obs-fields :is(b,span){display:inline; font-size:.95rem; line-height:1.4;}
+  .dive-identity .obs-cta{margin-top:.7rem;}
+  .dive-identity .obs-cta .btn{min-height:44px;}
+  /* the link past the scene stands beside the two buttons, where it is still on the screen */
+  html[data-js]:not(.dive-plain) .dive-identity .obs-skip{margin:-2.05rem 0 .7rem 22.5rem; white-space:nowrap;}
+  /* the lines of text reach the bright part of the sky here, so the dark ground goes with them */
+  .dive-identity::before{background:linear-gradient(90deg,rgba(4,13,22,.88) 0%,rgba(4,13,22,.78) 60%,rgba(4,13,22,.5) 80%,transparent 98%);}
+  /* wider and so shorter text; the notes on scale and simulation stay, in smaller type */
+  .dive [data-stop=algae] .dive-say{max-width:48vw;}
+  .dive-layer[data-stop=algae]::before{background:linear-gradient(90deg,rgba(2,20,24,.9) 34%,transparent 68%);}
+  .dive-now b{font-size:.95rem;}
+  .dive-now small{font-size:.82rem; line-height:1.35;}
+}
+/* a small phone on its side */
+@media (max-width:48em) and (max-height:26.875em) and (orientation:landscape){
+  .dive-identity .portrait{width:72px;}
+  .dive-identity .obs-post{font-size:.98rem;}
+  .dive-identity .obs-fields li{line-height:1.4;}
+  .dive-identity::before{background:linear-gradient(90deg,rgba(4,13,22,.88) 0%,rgba(4,13,22,.78) 88%,rgba(4,13,22,.6));}
+  .dive [data-stop=acoustic] .dive-say,.dive [data-stop=algae] .dive-say{max-width:66vw;}
+  .dive-say p{font-size:.9rem; line-height:1.35;}
+  .dive-say .dive-status{font-size:.86rem;}
+  .dive-layer[data-stop][data-stop]::before{background:linear-gradient(90deg,rgba(5,17,27,.9) 44%,transparent 86%); -webkit-mask:linear-gradient(#000 50%,transparent 72%); mask:linear-gradient(#000 50%,transparent 72%);}
 }
 @media (max-aspect-ratio:3/2){
   [data-stop=algae] .dive-say{max-width:44vw;}
@@ -2691,4 +2724,12 @@ html:not([data-js]) #themeToggle,html:not([data-js]) #navToggle{display:none;}
   .topics-names li{left:var(--tx); top:var(--ty);}
   .topics-names :is(.a-water,.a-molecular) .topics-label{width:8.2rem; white-space:normal;}
   .topics-label{font-size:.9rem;} .topics-n{font-size:.8rem;} .topics-names .k-core .topics-label{font-size:1.1rem;}
+}
+/* a phone on its side: the wide drawing, low enough to be seen whole below the masthead */
+@media(max-width:1100px) and (max-height:26.875em) and (orientation:landscape){
+  .topics-stage{--shape:wide; aspect-ratio:4.7/3.9; width:auto; height:max(17rem,calc(100svh - var(--masthead-height,4rem) - .75rem)); max-width:100%; scroll-margin-top:calc(var(--masthead-height,4rem) + .5rem);}
+  .topics-names li{left:var(--x); top:var(--y);}
+  /* the still drawing is small here, so it shows the names alone; the list below gives the numbers */
+  .topics:not(.is-live) .topics-n{display:none;}
+  .topics-flat.is-wide{display:block;} .topics-flat.is-tall{display:none;}
 }

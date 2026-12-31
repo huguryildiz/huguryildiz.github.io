@@ -83,9 +83,9 @@ function scene(){
   if(marks>0)weak.forEach(function(d){var q=A[DR.indexOf(d)],r=d.r*.47;[1,1.13].forEach(function(k){x.globalAlpha=marks*.95;x.beginPath();x.ellipse(q[0],q[1],r*k,r*k*.66,0,0,7);x.lineWidth=1.8*u;x.strokeStyle='#EBB289';x.stroke()});x.globalAlpha=1});
   DR.forEach(function(d,i){
     if(d.lost&&fail>0&&fail<1)label('lost',[A[i][0],A[i][1]-d.r*.6],Math.sin(Math.PI*clamp(fail)));
-    /* the length of a move stands beside the middle of its way */
+    /* the length of a move stands beside the middle of its way, and on a low screen above the line about the network */
     if(d.move&&plan>0){var a=at(S.grid[d.from[0]][d.from[1]]),b=at(S.grid[d.to[0]][d.to[1]]),v=[b[1]-a[1],a[0]-b[0]],l=Math.hypot(v[0],v[1]),s=v[1]<0?-1:1;
-      label(CASE.step_m+' m',[(a[0]+b[0])/2+s*v[0]/l*34,(a[1]+b[1])/2+s*v[1]/l*20+6],plan)}});
+      label(CASE.step_m+' m',[(a[0]+b[0])/2+s*v[0]/l*34,Math.min(Ht-(Ht<430?72:0),(a[1]+b[1])/2+s*v[1]/l*20+6)],plan)}});
 }
 /* the state of the network in words, from the check above */
 function tell(){
@@ -190,7 +190,7 @@ function scene(){
   });
   /* sensors that must send most packets again carry a ring */
   NET.links.forEach(function(l,k){var q=clamp((tries[k]-1.8)/1.2)*links,i=l[0];if(q<.05)return;var h=at(S.at[i]),R=S.half[i]*box[3]*1.18;x.globalAlpha=q*.95;x.beginPath();x.ellipse(h[0],h[1],R*.68,R,0,0,7);x.lineWidth=1.8*u;x.strokeStyle='#EBB289';x.stroke();x.globalAlpha=1});
-  var b=at(S.buoy);if(W>=600||Ht>680)label('Buoy',W<600?[b[0]+38,b[1]+.1*box[3]]:[b[0]+58,b[1]+5*u],links);   /* on a phone, beside the foot of the buoy and below the text; a small phone has no free place for it */
+  var b=at(S.buoy);if(W>=600?b[1]+5*u>20:Ht>680)label('Buoy',W<600?[b[0]+38,b[1]+.1*box[3]]:[b[0]+58,b[1]+5*u],links);   /* on a phone, beside the foot of the buoy and below the text; a small phone has no free place for it, and on a low screen the place can be above the picture */
 }
 /* the state of the network in words and in the bars, from the numbers above */
 var bars=SIZES.map(function(L){var i=document.createElement('i');i.style.height=100*NET.storm[L]+'%';$('bars').appendChild(i);return i});
@@ -208,7 +208,7 @@ function place(m,n){
   size_=SHOW[m?(n>2?SHOW.length-1:0):Math.round(clamp((p-.775)/.07)*(SHOW.length-1))];plan();tell();
 }
 FULL=lifetime(NET.calm_bytes,NET.wind_mps);if(!sure())console.error('acoustic: the numbers differ from the solver');
-return{key:KEY,fall:190,leave:105,lap:30,dip:0,title:0,N:{way:80,out:48},SCENE:SCENE,KEYS:[],pics:pics,SPAN:[[-1,-1,.02,.12],[.43,.48,.58,.62],[.62,.66,.77,.81],[.81,.85,2,3]],left:function(w){return cam==='wide'?Math.max(W-w,Math.min(0,W-20-.84*w)):(W-w)*.45},high:function(){return .5},
+return{key:KEY,fall:190,leave:105,lap:30,dip:0,title:0,N:{way:80,out:48},SCENE:SCENE,KEYS:[],pics:pics,SPAN:[[-1,-1,.02,.12],[.43,.48,.58,.62],[.62,.66,.77,.81],[.81,.85,2,3]],left:function(w){return cam==='wide'?Math.max(W-w,Math.min(0,W-20-.84*w)):(W-w)*.45},high:function(){return cam==='wide'&&Ht<430?.15:.5},   /* a low screen keeps the buoy at the top in view */
   place:function(q,a,d,m,n){p=q;arrive=a;down=d;place(m,n)},step:function(dt){tm+=dt},scene:function(){scene()}};
 })());
 /* ---- stop: seabed ---- */
@@ -877,7 +877,8 @@ function tick(t){
   if(dirty)draw();
 }
 /* the pictures are at most 2560 wide, so a larger canvas would only cost time */
-function size(){var rem=parseFloat(getComputedStyle(page).fontSize)||16;plain=innerWidth<17*rem||innerHeight<17*rem;page.classList.toggle('dive-plain',plain);page.style.setProperty('--masthead-height',mast.offsetHeight+'px');W=cv.clientWidth;Ht=cv.clientHeight;dpr=Math.min(devicePixelRatio||1,2,Math.max(1,2560/Math.max(W,Ht)));cv.width=W*dpr;cv.height=Ht*dpr;var c=W/Ht<1.1?'tall':'wide';if(c!==cam){STOPS.forEach(free);cam=c}anchors()}
+/* where the words of a stop cannot fit, the page shows the opening alone, without the scenes */
+function size(){var rem=parseFloat(getComputedStyle(page).fontSize)||16;plain=innerWidth<17*rem||innerHeight<17*rem||innerWidth>innerHeight&&(innerWidth<35*rem||innerHeight<18*rem);page.classList.toggle('dive-plain',plain);page.style.setProperty('--masthead-height',mast.offsetHeight+'px');W=cv.clientWidth;Ht=cv.clientHeight;dpr=Math.min(devicePixelRatio||1,2,Math.max(1,2560/Math.max(W,Ht)));cv.width=W*dpr;cv.height=Ht*dpr;var c=W/Ht<1.1?'tall':'wide';if(c!==cam){STOPS.forEach(free);cam=c}anchors()}
 function button(){play.textContent=playing?'Pause':'Play'}
 function start(){size();aim();pos=want;place();button();draw()}
 /* the reader stays at the same place of the story when the window or the kind of motion changes */
