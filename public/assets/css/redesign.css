@@ -2733,3 +2733,47 @@ html:not([data-js]) #themeToggle,html:not([data-js]) #navToggle{display:none;}
   .topics:not(.is-live) .topics-n{display:none;}
   .topics-flat.is-wide{display:block;} .topics-flat.is-tall{display:none;}
 }
+
+/* ---------- TOUCH TARGETS, LAST ---------- */
+/* On a touch screen the controls that stand alone are 44px high. Links inside a running text keep the height of their line.
+   The rules stand at the end of the file, because the parts above set their own heights. */
+@media (pointer:coarse){
+  .btn,.publink,.wordmark,footer.site .fmail,footer.site .fcol a,.nets h3 button.nets-label,.post-cite .post-cite-cta,.reach-picker-btn,.sw-nav a,.sw-links a,.course-actions a,#svc-views button,
+  .invite-actions a,.chartseg button,.qrow,.wsn select,.wsn #wsn-reset,#wsn-view button,.wsn .wsn-camera button,.is-3d .wsn-camera button,.topics-pause,.topics-back,.topics-near button{min-height:44px;}
+  /* these are lines of text, so they also need a box to be high in */
+  .writing-feed a,.home-contact a,.nets-text .nets-more a,.more > a,.homepub .links a,.cvrow .what .links a,.pagehead a:has(+ h1),#pubToc a,.invite-actions a:last-child,footer.site .fstats :is(a,button:not([hidden])){display:inline-flex; align-items:center; min-height:44px;}
+  .topic-card summary,.cv-timeline summary,.pub-source summary,.reach-trails > summary{min-height:44px; align-content:center;}
+  #pubToc{align-items:center;}
+  .pagehead a:has(+ h1){margin-block:-.6rem;}
+  .topics-areas button{align-items:center; min-height:44px;}
+  .chartseg button,.reach-toggle button,.publink,.homepub .links a,#wsn-view button,.wsn-camera button{min-width:44px;}
+  .wsn input[type=range]{height:44px; margin-block:-.55rem;}
+  .dive-identity .obs-skip{min-height:44px; margin-top:.5rem;}
+  /* the dots keep their place at the edge; the area around each grows to the left, away from it */
+  .dive-stops a{width:44px; height:44px;}
+  .dive-stops a::before{left:28px; top:18px;}
+  .dive-stops span{right:44px; top:8px;}
+}
+@media (pointer:coarse) and (max-height:26.875em) and (orientation:landscape){
+  html[data-js]:not(.dive-plain) .dive-identity .obs-skip{margin:-44px 0 0 22.5rem;}
+}
+/* ---------- COOKIE BAR ON A LOW SCREEN ---------- */
+/* a phone on its side: one low row, with the title for screen readers only */
+@media (max-height:26.875em) and (orientation:landscape){
+  .consent:not([hidden]){flex-direction:row; align-items:center; gap:.5rem 1rem; padding-block:.5rem calc(.5rem + env(safe-area-inset-bottom));}
+  .consent h2{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap;}
+  .consent p{margin:0; font-size:.86rem; line-height:1.35;}
+  .consent-actions .btn{flex:none; min-width:4.6rem; padding-inline:.7rem;}
+  /* the opening moves up above the bar */
+  .consent-open .dive-identity{padding-bottom:calc(var(--consent-room,0px) + .5rem);}
+}
+/* a small phone held upright: the same without the title, so the bar stays below the buttons */
+@media (max-width:37.5em) and (max-height:42.5em) and (orientation:portrait){
+  .consent:not([hidden]){gap:.5rem; padding-block:.6rem calc(.6rem + env(safe-area-inset-bottom));}
+  .consent h2{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap;}
+  .consent p{margin:0; font-size:.86rem; line-height:1.35;}
+}
+/* where both do not fit, the two lines of fields wait until the choice is made, so the buttons stay in reach */
+@media (max-height:23em) and (orientation:landscape){
+  .consent-open .dive-identity .obs-fields{display:none;}
+}

@@ -31,6 +31,8 @@ Keep the two live endpoints here and nowhere else.
     box.hidden=!open;
     var room=open?box.offsetHeight+'px':'';
     document.body.style.paddingBottom=room;document.documentElement.style.scrollPaddingBottom=room;
+    /* the opening of the home page moves its buttons above the bar on a low screen */
+    document.documentElement.classList.toggle('consent-open',open);document.documentElement.style.setProperty('--consent-room',room||'0px');
   }
   function apply(){
     if(stored()==='yes')start();else stop();
