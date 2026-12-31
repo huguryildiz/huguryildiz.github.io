@@ -1266,7 +1266,7 @@ ol.publist{list-style:none; margin:0; padding:0;}
 }
 @media(max-width:640px){
   .cv-timeline .cvrow{padding-left:.35rem;}
-  .cv-timeline .when{padding-left:1.35rem;}
+  .cv-timeline .cvrow .when{padding-left:1.35rem;}
   .cv-timeline .cvrow::before,.cv-timeline .cvrow::after{left:.35rem;}
 }
 .cvrow{display:grid; grid-template-columns:10rem minmax(0,1fr); gap:.2rem 1.6rem;
@@ -1804,7 +1804,7 @@ footer.site .fstats button:hover{color:var(--accent);}
   .reach-section-head{align-items:flex-start; flex-wrap:wrap; gap:.65rem;}
   .reach-panel{padding:.9rem;}
   .reach-toggle button{min-height:36px; padding:.25rem .45rem;}
-  .reach-metrics dt{font-size:.63rem; letter-spacing:.02em;}
+  .reach-metrics dt{letter-spacing:.02em;}
   .reach-metrics dt svg{width:13px;}
   .reach-unit{white-space:normal; text-align:right;}
   .reach-bars li{grid-template-columns:1.4rem minmax(0,1fr) auto; gap:.55rem; padding:.45rem 0;}
@@ -2071,6 +2071,7 @@ footer.site .fstats button:hover{color:var(--accent);}
    practice minimum without inflating them for precise mouse pointers. */
 @media (pointer:coarse){
   .pub .publink, .selectwrap select, #resetBtn, .seg button, .reach-toggle button{min-height:44px;}
+  .post-back a, .cv-publications, .svc-slides, .reach-ref-detail summary{display:inline-flex; align-items:center; gap:.3em; min-height:44px;}
   /* iOS zooms the page when a field with text below 16px takes focus */
   .selectwrap select, .wsn select[id]{font-size:16px;}
 }
@@ -2222,6 +2223,10 @@ html.dive-on .masthead:not(:focus-within):not(:has(nav.primary.open)){transform:
   .dive-identity .obs-cta{gap:.6rem; margin-top:1rem;}
   .dive-identity .obs-skip{margin-top:.7rem;}
   .dive-cue{display:none;}
+  /* the text of a stop is long here: smaller type, and no bar chart under it (the line below gives the value) */
+  .dive h2{font-size:1.45rem; margin-bottom:.35rem;}
+  .dive-say p{font-size:.95rem; line-height:1.4;}
+  .dive-now .sizes{display:none;}
 }
 @media (max-height:539px){
   .dive-stage{min-height:0;}
@@ -2513,7 +2518,7 @@ html:not([data-js]) #themeToggle,html:not([data-js]) #navToggle{display:none;}
 .svc-ed-pub{font-size:.88rem;color:var(--ink-soft);}
 .svc-edcards p{margin:.5rem 0 0;padding-top:.55rem;border-top:1px solid var(--hairline);font-size:.86rem;line-height:1.45;color:var(--ink);}
 .svc-edcards p span{display:block;margin-bottom:.15rem;font:650 .68rem/1.2 var(--sans);text-transform:uppercase;letter-spacing:.09em;color:var(--ink-faint);}
-#svc-list li,.svc-chair li{grid-template-columns:1fr 3fr 10rem;}
+#svc-list li,.svc-chair li{grid-template-columns:minmax(10.5rem,1fr) 3fr 10rem;}
 .svc-chair i{color:var(--ink);}
 .svc-inst li{grid-template-columns:1.3fr 2fr 10rem;}
 .svc-inst li>span:nth-child(2){color:var(--ink-soft);}
@@ -2572,6 +2577,7 @@ html:not([data-js]) #themeToggle,html:not([data-js]) #navToggle{display:none;}
 }
 @media(max-width:540px){
   .svc-rows .tnum{font-size:.79rem;padding-inline:.4rem;}
+  .svc-edcards li.is-current .svc-ed-role::before{display:none;}
 }
 
 /* Teaching */
@@ -2614,7 +2620,6 @@ html:not([data-js]) #themeToggle,html:not([data-js]) #navToggle{display:none;}
   border:1px solid color-mix(in srgb,var(--accent) 55%,transparent); border-radius:7px; background:var(--accent-wash); color:var(--accent-strong);}
 .course-actions .course-site:hover{background:var(--accent); border-color:var(--accent); color:var(--btn-ink); text-decoration:none;}
 @media(max-width:52rem){
-  .course-grid{grid-template-columns:minmax(0,1fr);}
   .course-nav{gap:.25rem .6rem; font-size:.9rem;}
   .course-nav a{padding-inline:.12rem;}
 }
@@ -2679,7 +2684,7 @@ html:not([data-js]) #themeToggle,html:not([data-js]) #navToggle{display:none;}
 .topics-pause[hidden]{display:none;}
 @media(max-width:1300px){.topics-label{font-size:.88rem;} .topics-n{font-size:.78rem;} .topics-names .k-core .topics-label{font-size:1.1rem;}}
 @media(max-width:1100px){
-  .topics-in{grid-template-columns:minmax(0,1fr); padding-inline:1rem;}
+  .topics-in{grid-template-columns:minmax(0,1fr); padding-inline:clamp(20px,4.5vw,48px);}
   .topics-side{display:contents;} .topics-side h2{order:1;} .topics .topics-lede{order:2; margin-bottom:.4rem;} .topics-stage{order:3;} .topics-rest,.topics-card{order:4; margin-top:.8rem;}
   .topics-stage{--shape:tall; aspect-ratio:3.3/3.6; max-height:none; max-width:32rem;}
   .topics-flat.is-wide{display:none;} .topics-flat.is-tall{display:block;}

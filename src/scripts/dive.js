@@ -190,7 +190,7 @@ function scene(){
   });
   /* sensors that must send most packets again carry a ring */
   NET.links.forEach(function(l,k){var q=clamp((tries[k]-1.8)/1.2)*links,i=l[0];if(q<.05)return;var h=at(S.at[i]),R=S.half[i]*box[3]*1.18;x.globalAlpha=q*.95;x.beginPath();x.ellipse(h[0],h[1],R*.68,R,0,0,7);x.lineWidth=1.8*u;x.strokeStyle='#EBB289';x.stroke();x.globalAlpha=1});
-  var b=at(S.buoy);label('Buoy',[b[0]+(W<600?44:58),b[1]+5*u],links);
+  var b=at(S.buoy);if(W>=600||Ht>680)label('Buoy',W<600?[b[0]+38,b[1]+.1*box[3]]:[b[0]+58,b[1]+5*u],links);   /* on a phone, beside the foot of the buoy and below the text; a small phone has no free place for it */
 }
 /* the state of the network in words and in the bars, from the numbers above */
 var bars=SIZES.map(function(L){var i=document.createElement('i');i.style.height=100*NET.storm[L]+'%';$('bars').appendChild(i);return i});
