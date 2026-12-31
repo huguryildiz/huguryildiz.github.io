@@ -27,7 +27,7 @@ hand-written layout, one stylesheet, published on GitHub Pages from `main`.
 | [Home](https://huguryildiz.com/) | Profile, research focus, selected publications and a scroll-driven dive through the research areas |
 | [Research](https://huguryildiz.com/research/) | Research program, topic network and an animated 3D model for each topic |
 | [Publications](https://huguryildiz.com/publications/) | Full catalogue with type, year and quartile filters, DOIs and PDFs |
-| [Software](https://huguryildiz.com/software/) | Research software projects and learning resources |
+| [Software](https://huguryildiz.com/software/) | Research software projects, learning resources and an interactive [wireless sensor network simulator](https://huguryildiz.com/software/wsn/) |
 | [Writing](https://huguryildiz.com/writing/) | Notes, announcements and longer pieces |
 | [Teaching](https://huguryildiz.com/teaching/) · [Students](https://huguryildiz.com/students/) · [Service](https://huguryildiz.com/service/) | Courses, graduate supervision, editorial and committee work |
 | [CV](https://huguryildiz.com/cv/) | Web CV and the downloadable PDF |
@@ -38,9 +38,10 @@ hand-written layout, one stylesheet, published on GitHub Pages from `main`.
 | Path | Contents |
 | --- | --- |
 | `src/pages/`, `src/layouts/Academic.astro` | One Astro file per page and the shared layout (file map in `src/README.md`) |
+| `src/components/`, `src/lib/`, `src/scripts/` | Larger page sections, shared helpers and model code, browser scripts |
 | `src/content/writing/` | Writing entries, published at `/writing/<slug>/` |
 | `src/fragments/` | Shared HTML: SVG icons, favicon and analytics tags |
-| `data/` | CV, publications and their keywords, edited by hand; they also feed the PDF CV |
+| `data/` | CV, publications, software and research keywords, edited by hand; the first three also feed the PDF CV. `research_models.json` and `wsn.json` are written by scripts |
 | `data/metrics/` | Scholar and GoatCounter snapshots, written only by scripts |
 | `public/` | Published as is: `assets/` (styles, images, video), `files/` (PDFs), `robots.txt`, `CNAME` |
 | `cv/` | LaTeX template for the PDF CV |
@@ -61,6 +62,8 @@ npm ci
 npx astro dev      # live preview at http://localhost:4321
 npx astro build    # production build into dist/
 uv run --with jinja2 --with pyyaml --with requests python -m unittest discover -s scripts
+node --test scripts/test-wsn.mjs                    # tests of the simulator's routing solver
+uv run --with pyyaml python scripts/check_site.py   # after a build: links, metadata, BibTeX
 ```
 
 ## Updating content
@@ -98,8 +101,8 @@ and `site.webmanifest`.
 ## Deployment
 
 `.github/workflows/deploy.yml` builds the site and the PDF CV on every push to `main`, weekly and
-on demand, then deploys to GitHub Pages. If the PDF, a unit test or a browser check fails, nothing
-is published and the previous site stays live.
+on demand, then deploys to GitHub Pages. If the PDF, a unit test, the check of links and
+metadata or a browser check fails, nothing is published and the previous site stays live.
 
 | Workflow | Schedule | What it does |
 | --- | --- | --- |

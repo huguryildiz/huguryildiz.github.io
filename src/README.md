@@ -18,6 +18,8 @@ Every page of the site, at the address it has always had:
 | `/cv/`, `/service/`, `/students/` | `src/pages/*.astro`, data from `data/cv.yml` |
 | `/teaching/` | `src/pages/teaching.astro`, data from `data/cv.yml`; the 3D model on a course card is `src/components/CourseModel.astro` with a scene from `src/scripts/topic-scenes/`; its numbers and captions are in `src/lib/course-models/` |
 | `/software/` | `src/pages/software.astro` and `data/software.yml` (also used by the PDF CV) |
+| `/software/wsn/` | `src/pages/software/wsn.astro`, page script `src/scripts/wsn.js` with its helpers `wsn-*.js` (3D view, routing, and the optimization model, solved in a Web Worker); sample networks in `data/wsn.json`, written by `scripts/build_wsn.py` |
+| `/assets/highs/` | `src/pages/assets/highs/[file].ts`; the HiGHS solver files of the simulator, copied from the `highs` package |
 | `/terms/`, `/404.html` | `src/pages/*.astro` |
 | `/stats/` | `src/pages/stats.astro`, script in `src/scripts/stats.js` |
 | `/writing/`, `/writing/<slug>/` | `src/pages/writing/`, one page per `src/content/writing/*.md` |
