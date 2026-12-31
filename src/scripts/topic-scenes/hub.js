@@ -1,7 +1,7 @@
 /* A hub on the seabed with two quantum memories and three users. The run was computed when the page was made:
    in each slot the hub tries one link, or joins two stored links for a pair of users. Nothing is to scale. */
 import { CapsuleGeometry, CylinderGeometry, Group, InstancedMesh, Matrix4, Mesh, MeshBasicMaterial, SphereGeometry, TorusGeometry, Vector3 } from 'three';
-import { clamp, mix, part, random, segments, smooth } from './kit.js';
+import { clamp, mix, part, random, segments, smooth, swell } from './kit.js';
 import { photons } from './photons.js';
 
 const TOP = 1.35, SLOT = .95, LONG = 3.2;                    /* water surface, seconds of a slot, and of a slot that joins two links */
@@ -87,7 +87,7 @@ export function build(kit, data) {
     for (let i = 0; i < n; i++) {
       const [t, off, y, v, r] = seeds[i], h = (y + rise * .11 * v) % 1, x = c.x * t - c.z * off * .45, z = c.z * t + c.x * off * .45, ground = relief(x, z);
       const s = r * Math.min(1, h * 8, (1 - h) * 10);
-      bubbles.setMatrixAt(i, matrix.makeScale(s, s, s).setPosition(x + .04 * Math.sin(h * 14 + i), mix(ground, TOP - .04, h), z));
+      bubbles.setMatrixAt(i, matrix.makeScale(s, s, s).setPosition(x + .04 * Math.sin(h * 14 + i), mix(ground, TOP + swell(x, z, kit.shared.uTime.value) - .03, h), z));
     }
     bubbles.instanceMatrix.needsUpdate = true;
   }

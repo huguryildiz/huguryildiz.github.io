@@ -4,7 +4,7 @@ import {
   SphereGeometry, TorusGeometry, Vector2, Vector3
 } from 'three';
 import { displace, sinkGrid } from '../../lib/research-models/void.js';
-import { HALF, OUT, mix, part, segments, smooth } from './kit.js';
+import { HALF, OUT, mix, part, segments, smooth, swell } from './kit.js';
 
 const place = ([x, y, z]) => new Vector3(x / 100 - HALF, z / 100 + HALF, y / 100 - HALF);
 /* relief of the seabed, always below the cube */
@@ -100,9 +100,17 @@ export function build(kit, data) {
     buoys.forEach(q => {
       q.group.visible = q.size > .01;
       q.group.scale.setScalar(Math.max(q.size, .001));
-      q.group.position.copy(q.at);
     });
+    ride();
     kit.shadows();
+  }
+  /* the buoys rise, fall and lean with the water */
+  function ride() {
+    const t = kit.shared.uTime.value, d = .25, lean = (from, to) => .55 * (to - from) / (2 * d);
+    buoys.forEach(({group, at: {x, y, z}}) => {
+      group.position.set(x, y + swell(x, z, t), z);
+      group.rotation.set(lean(swell(x, z + d, t), swell(x, z - d, t)), 0, lean(swell(x - d, z, t), swell(x + d, z, t)));
+    });
   }
   /* routes of the current case, between the places the instruments have now */
   function connect() {
@@ -138,6 +146,7 @@ export function build(kit, data) {
         links.show.value = smooth(part(p, .68, 1));
       }
     },
+    tick() { ride(); },
     dress(p) {
       light.set(p.dark ? '#6f93b5' : '#dbe5ec');
       deep.set(p.dark ? '#f2f7fb' : '#3a76a8');

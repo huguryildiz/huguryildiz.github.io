@@ -55,6 +55,14 @@ function blockShape(relief, floor) {
 }
 
 const FLAT = 'varying vec2 vAt; void main(){ vAt = AT; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }';
+/* the sea: long waves that run one way, crossed by shorter ones. Each row: direction x and z, speed, height */
+const WAVES = [[2.3, 1.1, 1.1, .05], [3.7, .7, 1.5, .026], [3.1, 3.3, 1.7, .018], [6.4, 1.2, 2.3, .008]];
+export const swell = (x, z, t) => WAVES.reduce((sum, [a, b, v, h]) => sum + h * Math.sin(a * x + b * z - v * t), 0);
+/* the same sum for the graphics card, and its slope along x and z */
+const digits = n => n.toFixed(4);
+const SEA = `
+  float swell(vec2 p, float t){ return ${WAVES.map(([a, b, v, h]) => `${digits(h)} * sin(dot(p, vec2(${digits(a)}, ${digits(b)})) - ${digits(v)} * t)`).join(' + ')}; }
+  vec2 slope(vec2 p, float t){ return ${WAVES.map(([a, b, v, h]) => `vec2(${digits(a * h)}, ${digits(b * h)}) * cos(dot(p, vec2(${digits(a)}, ${digits(b)})) - ${digits(v)} * t)`).join(' + ')}; }`;
 const CLEAR = `uniform float uNear, uFar;
   float clear(float depth){ return 1. - .72 * smoothstep(uNear, uFar, depth); }`;
 
@@ -183,18 +191,36 @@ export function createStage(host, still, build, data) {
 
     /* the edges of a box, and water in it: the far walls carry the tint, so the near side stays clear */
     box(low, high, {water = true, surface = water} = {}) {
-      const tall = high - low, middle = (high + low) / 2, h = HALF, corner = [];
+      const tall = high - low, middle = (high + low) / 2, h = HALF, n = 64, corner = [];
       for (const a of [-h, h]) for (const b of [-h, h]) corner.push(a, low, b, a, high, b);
-      for (const y of [low, high]) for (const a of [-h, h]) corner.push(-h, y, a, h, y, a, a, y, -h, a, y, h);
-      const edges = new LineSegments(new BufferGeometry().setAttribute('position', new BufferAttribute(new Float32Array(corner), 3)), new LineBasicMaterial({transparent: true, opacity: .5}));
+      /* the upper edge has many pieces, so it can follow the waves */
+      for (const [y, count] of [[low, 1], [high, surface ? n : 1]]) for (const a of [-h, h]) for (let k = 0; k < count; k++) {
+        const from = mix(-h, h, k / count), to = mix(-h, h, (k + 1) / count);
+        corner.push(from, y, a, to, y, a, a, y, from, a, y, to);
+      }
+      const lines = new LineBasicMaterial({transparent: true, opacity: .5});
+      /* a point at the height of the water moves with it */
+      if (surface) lines.onBeforeCompile = shader => {
+        shader.uniforms.uTime = shared.uTime;
+        shader.vertexShader = shader.vertexShader.replace('#include <common>', `#include <common>\nuniform float uTime;${SEA}`)
+          .replace('#include <begin_vertex>', `#include <begin_vertex>\nif (position.y > ${digits(high - .001)}) transformed.y += swell(position.xz, uTime);`);
+      };
+      const edges = new LineSegments(new BufferGeometry().setAttribute('position', new BufferAttribute(new Float32Array(corner), 3)), lines);
+      edges.frustumCulled = false;
       kit.paint(p => edges.material.color.set(p.net));
       scene.add(edges);
       if (!water) return;
       const uColor = kit.colour(p => p.net), uTint = {value: .2}, walls = new Group();
       kit.paint(p => { uTint.value = p.dark ? .17 : .22; });
       for (let k = 0; k < 4; k++) {
-        const wall = new Mesh(new PlaneGeometry(2 * h, tall), new ShaderMaterial({
-          uniforms: {uColor, uTint}, transparent: true, depthWrite: false, vertexShader: FLAT.replace('AT', 'uv'),
+        const wall = new Mesh(new PlaneGeometry(2 * h, tall, surface ? n : 1, 1), new ShaderMaterial({
+          uniforms: {...shared, uColor, uTint}, transparent: true, depthWrite: false,
+          vertexShader: `varying vec2 vAt; uniform float uTime; ${SEA}
+            void main(){
+              vAt = uv; vec4 at = modelMatrix * vec4(position, 1.);
+              ${surface ? 'at.y += uv.y * swell(at.xz, uTime);' : ''}
+              gl_Position = projectionMatrix * viewMatrix * at;
+            }`,
           fragmentShader: `varying vec2 vAt; uniform vec3 uColor; uniform float uTint; void main(){ gl_FragColor = vec4(uColor, uTint * mix(1., .28, vAt.y)); ${OUT} }`
         }));
         wall.rotation.y = k * Math.PI / 2;
@@ -204,14 +230,19 @@ export function createStage(host, still, build, data) {
       scene.add(walls);
       kit.walls = walls;
       if (!surface) return;
-      const top = new Mesh(new PlaneGeometry(2 * h, 2 * h).rotateX(-Math.PI / 2), new ShaderMaterial({
-        uniforms: {...shared, uColor}, transparent: true, depthWrite: false, side: DoubleSide, vertexShader: FLAT.replace('AT', 'position.xz'),
-        fragmentShader: `varying vec2 vAt; uniform vec3 uColor; uniform float uTime;
+      /* the sea: its slopes catch the light, and a thin line runs along each crest */
+      const uLight = kit.colour(p => p.dark ? '#c4def2' : '#ffffff'), uDeep = {value: .2};
+      kit.paint(p => { uDeep.value = p.dark ? .2 : .26; });
+      const top = new Mesh(new PlaneGeometry(2 * h, 2 * h, n, n).rotateX(-Math.PI / 2), new ShaderMaterial({
+        uniforms: {...shared, uColor, uLight, uDeep}, transparent: true, depthWrite: false, side: DoubleSide,
+        vertexShader: `varying vec2 vAt; varying float vHigh; uniform float uTime; ${SEA}
+          void main(){ vAt = position.xz; vHigh = swell(vAt, uTime); gl_Position = projectionMatrix * modelViewMatrix * vec4(position + vec3(0., vHigh, 0.), 1.); }`,
+        fragmentShader: `varying vec2 vAt; varying float vHigh; uniform vec3 uColor, uLight; uniform float uTime, uDeep; ${SEA}
           void main(){
-            /* thin lines of equal height on small waves */
-            float h = sin(vAt.x * 2.3 + uTime * .5) + sin(vAt.y * 2.9 - uTime * .4 + vAt.x) + .6 * sin((vAt.x - vAt.y) * 4.1 + uTime * .6);
-            float level = h * 1.6, w = fwidth(level);
-            gl_FragColor = vec4(uColor, .1 + .17 * (1. - smoothstep(w * .5, w * 1.6, abs(fract(level) - .5)))); ${OUT}
+            /* the front of a wave is light and its back is deep; the slope along the way it runs is zero on the crest */
+            float way = dot(slope(vAt, uTime), vec2(.92, .39)), w = fwidth(way), high = smoothstep(-.09, .09, vHigh);
+            float lit = smoothstep(-.16, .2, -way), line = (1. - smoothstep(w * .6, w * 1.8, abs(way))) * smoothstep(0., .06, vHigh);
+            gl_FragColor = vec4(mix(uColor, uLight, .7 * lit * high + .2 * line), uDeep * (1.25 - .5 * high) + .24 * lit * high + .16 * line); ${OUT}
           }`
       }));
       top.position.y = high;
