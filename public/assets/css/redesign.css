@@ -1269,6 +1269,66 @@ ol.publist{list-style:none; margin:0; padding:0;}
   .cv-timeline .cvrow .when{padding-left:1.35rem;}
   .cv-timeline .cvrow::before,.cv-timeline .cvrow::after{left:.35rem;}
 }
+/* ---------- CV AS A BOOK ---------- */
+/* wider than the text column, so that two pages stay readable */
+.cvbook{position:relative; width:min(100vw - 3rem,1500px); margin:1.4rem 0 2.2rem 50%; transform:translateX(-50%);}
+.cvbook[hidden]{display:none;}
+.cvbook-stage{overflow-x:clip; padding:.4rem 0 1.4rem; border-radius:6px;}
+.cvbook-sheets{position:relative; margin-inline:auto; aspect-ratio:1224/792; max-width:1500px; transition:transform .72s cubic-bezier(.45,.05,.3,1);}
+/* a blank sheet holds the place until the first page is drawn */
+.cvbook:not(.loaded) .cvbook-sheets::before{content:""; position:absolute; inset:0 25%; border-radius:3px; background:#fffefb; box-shadow:0 10px 26px rgba(var(--shadow-ink),.22);}
+.cvbook-page{position:absolute; top:0; right:0; width:50%; height:100%; background:#fffefb; color-scheme:only light;
+  transform-origin:left center; backface-visibility:hidden; border-radius:0 3px 3px 0; box-shadow:0 10px 26px rgba(var(--shadow-ink),.22);}
+.cvbook-page[hidden]{display:none;}
+.cvbook-page.left{right:auto; left:0; transform-origin:right center; border-radius:3px 0 0 3px;}
+.cvbook.one .cvbook-page{width:100%; border-radius:3px;}
+.cvbook-page.turning{z-index:3;}
+.cvbook-page canvas{position:absolute; inset:0; width:100%; height:100%; border-radius:inherit;}
+/* the fold in the middle; it lets clicks through */
+.cvbook-page::after{content:""; position:absolute; inset:0; pointer-events:none; border-radius:inherit;}
+.cvbook-sheets.open .cvbook-page::after{background:linear-gradient(90deg,rgba(35,30,20,.16),rgba(35,30,20,.04) 3%,transparent 8%);}
+.cvbook-sheets.open .cvbook-page.left::after{background:linear-gradient(270deg,rgba(35,30,20,.16),rgba(35,30,20,.04) 3%,transparent 8%);}
+/* invisible text over the print, for selection and screen readers; the sizes come from pdf.js */
+.cvbook-text{position:absolute; inset:0; overflow:clip; line-height:1; text-align:initial; letter-spacing:normal; word-spacing:normal;
+  -webkit-text-size-adjust:none; text-size-adjust:none; forced-color-adjust:none; transform-origin:0 0;
+  --min-font-size:1; --text-scale-factor:calc(var(--total-scale-factor)*var(--min-font-size)); --min-font-size-inv:calc(1/var(--min-font-size));}
+.cvbook-text :is(span,br){position:absolute; color:transparent; white-space:pre; cursor:text; transform-origin:0 0;}
+.cvbook-text > :not(.markedContent),.cvbook-text .markedContent span:not(.markedContent){--font-height:0; --scale-x:1; --rotate:0deg;
+  font-size:calc(var(--text-scale-factor)*var(--font-height)); transform:rotate(var(--rotate)) scaleX(var(--scale-x)) scale(var(--min-font-size-inv));}
+.cvbook-text .markedContent{display:contents;}
+.cvbook-text ::selection{background:rgba(40,86,126,.28); color:transparent;}
+.cvbook-link{position:absolute; z-index:2; border-radius:2px;}
+.cvbook-link:hover{background:rgba(160,69,28,.12);}
+.cvbook-link:focus-visible{outline:2px solid #A0451C; outline-offset:1px;}
+/* the controls stay in reach at the bottom of the window while the book is in view */
+.cvbook-bar{position:sticky; bottom:calc(var(--consent-room,0px) + .7rem); z-index:5; display:flex; align-items:center; justify-content:center; gap:.6rem;
+  width:fit-content; margin-inline:auto; padding:.4rem; border:1px solid var(--hairline-strong); border-radius:12px; background:var(--surface-raise);
+  box-shadow:var(--edge),0 8px 22px rgba(var(--shadow-ink),.24);}
+.cvbook-bar .iconbtn svg{width:1.2rem; height:1.2rem;}
+.cvbook-bar .iconbtn:disabled{opacity:.4; cursor:default;}
+.cvbook-bar .btn{min-height:44px;}
+.cvbook-bar .btn[hidden]{display:none;}
+.cvbook-bar [aria-pressed="true"]{border-color:var(--accent); color:var(--accent);}
+.cvbook-status{min-width:9.5rem; margin:0; text-align:center; font:600 1rem/1.4 var(--serif); color:var(--head);}
+.cvbook.failed .cvbook-stage,.cvbook.failed .cvbook-bar button{display:none;}
+.cvbook.large .cvbook-stage{overflow-x:auto;}
+.cvbook:fullscreen{display:flex; flex-direction:column; width:100%; margin:0; padding:1rem 1.5rem; transform:none; background:var(--bg);}
+.cvbook:fullscreen .cvbook-stage{flex:1; min-height:0; padding:0; margin-bottom:.8rem;}
+.cvbook.large:fullscreen .cvbook-stage{overflow:auto;}
+@media(max-width:907px){
+  .cvbook{width:calc(100vw - 1.5rem);}
+  .cvbook:not(.loaded) .cvbook-sheets{aspect-ratio:612/792;}
+  .cvbook:not(.loaded) .cvbook-sheets::before{inset:0;}
+}
+@media(max-width:560px){
+  .cvbook-status{min-width:6.4rem; font-size:.92rem;} .cvbook-bar{gap:.35rem;}
+  .cvbook-bar .btn{font-size:.86rem; padding-inline:.7rem; white-space:nowrap;} .cvbook-bar .btn svg{display:none;}
+  /* one page already fills a phone, so the full-screen button gives way */
+  .cvbook-bar [data-full]{display:none;}
+  .cvbook-page{box-shadow:0 2px 8px rgba(var(--shadow-ink),.18);}
+}
+@media(prefers-reduced-motion:reduce){.cvbook-sheets{transition:none;}}
+@media print{.cvbook{display:none;}}
 .cvrow{display:grid; grid-template-columns:10rem minmax(0,1fr); gap:.2rem 1.6rem;
   padding:.85rem 0; border-bottom:1px solid var(--hairline);}
 .cvrow:last-child{border-bottom:0;}
