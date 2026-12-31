@@ -70,20 +70,6 @@ const LANG_SEP = ' \u00a0·\u00a0 ';
     </div>
   </PageHeader>
 
-  {/* The published PDF as a book; src/scripts/cv-book.js draws the pages. Hidden without JavaScript */}
-  <section class="cvbook" aria-label="CV pages" data-pdf="/files/Yildiz_HuseyinUgur_CV.pdf" hidden>
-    <div class="cvbook-stage" data-stage tabindex="0" role="group" aria-label="Open pages; the arrow keys turn them">
-      <div class="cvbook-sheets" data-sheets></div>
-    </div>
-    <div class="cvbook-bar">
-      <button class="iconbtn" type="button" data-prev disabled aria-label="Previous page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
-      <p class="cvbook-status tnum" data-status role="status">Opening the CV…</p>
-      <button class="iconbtn" type="button" data-next disabled aria-label="Next page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
-      <button class="btn btn-quiet" type="button" data-zoom aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M10.5 7.5v6M7.5 10.5h6"/></svg>Larger text</button>
-      <button class="btn btn-quiet" type="button" data-full aria-pressed="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Full screen</span></button>
-    </div>
-  </section>
-
   <dl class="pub-cards" aria-label="At a glance">
     {metrics.map(([icon, value, label, href]) => (
       <div class="pub-card">
@@ -239,4 +225,3 @@ const LANG_SEP = ' \u00a0·\u00a0 ';
   </div>
 </div>
 </Academic>
-<script src="../scripts/cv-book.js"></script>

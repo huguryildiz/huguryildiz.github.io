@@ -15,7 +15,7 @@ Every page of the site, at the address it has always had:
 | `/publications/` | `src/pages/publications.astro`, filters in `src/scripts/publications.js`, entrance of the rows in `src/scripts/row-embed.js` and copy controls in `src/scripts/bib-copy.js` |
 | `/publications/<key>.bib`, `/publications/all.bib` | `src/pages/publications/[key].bib.ts` and `src/lib/publications.ts` |
 | `/assets/css/redesign.min.css` | Minified from `public/assets/css/redesign.css` at build time |
-| `/cv/`, `/service/`, `/students/` | `src/pages/*.astro`, data from `data/cv.yml`; the book on `/cv/` is `src/scripts/cv-book.js`, which draws the pages of the published CV PDF with `pdfjs-dist` |
+| `/cv/`, `/service/`, `/students/` | `src/pages/*.astro`, data from `data/cv.yml` |
 | `/teaching/` | `src/pages/teaching.astro`, data from `data/cv.yml`; the 3D model on a course card is `src/components/CourseModel.astro` with a scene from `src/scripts/topic-scenes/`; its numbers and captions are in `src/lib/course-models/` |
 | `/software/` | `src/pages/software.astro` and `data/software.yml` (also used by the PDF CV) |
 | `/software/wsn/` | `src/pages/software/wsn.astro`, page script `src/scripts/wsn.js` with its helpers `wsn-*.js` (3D view, routing, and the optimization model, solved in a Web Worker); sample networks in `data/wsn.json`, written by `scripts/build_wsn.py` |

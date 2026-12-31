@@ -192,10 +192,6 @@ The serif wordmark, animated favicon, and existing navigation icons remain. Acti
 
 The page ends on its own background terrain, seen from the side: `scripts/build_footer_relief.py` smooths the stored heights into a few long profiles and draws them as two masks, and the theme colors them. The land goes from the page color at the horizon to `surface` at the footer, and its lines use the network blue, brightest on the crests. A script (`public/assets/js/footer-relief.js`) moves it like a slow swell while it is on screen; with reduced motion it draws one picture at rest, and without scripting the two masks stay. It is decoration, not data. Below it stand the name, the position and the e-mail address, then the academic profiles and the playlists as ruled rows, and one closing line with the date of the last update.
 
-### CV book
-
-The CV page opens the published LaTeX PDF as a book (`src/scripts/cv-book.js`). The first page stands alone like a cover, then two pages lie side by side; a narrow screen shows one page. A page turns as one sheet around the fold, and changes at once under reduced motion. The paper stays light in both themes. The controls keep to the bottom of the window while the book is in view, and Larger text shows one page at reading size.
-
 ### Filters and records
 
 Publication filters use outlined pill buttons with a filled heading-ink selected state and native select fields. Preserve `aria-pressed` and text labels. Selected publications retain their title-then-metadata arrangement, thin row dividers, compact spacing, and inline classification tags. The Publications, Students, Service and CV pages share one kind of metric card; on the CV page each card is a link. On the home page the metrics remain in their typographic strip. Do not redesign these components as a side effect of other work.
