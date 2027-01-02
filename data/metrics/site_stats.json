@@ -1,10 +1,10 @@
 {
   "schema": 3,
   "report_timezone": "UTC",
-  "updated": "2027-01-01T10:50:07Z",
+  "updated": "2027-01-02T10:00:31Z",
   "range": {
     "start": "2026-02-05",
-    "end": "2027-01-01"
+    "end": "2027-01-02"
   },
   "window_order": [
     "today",
@@ -18,11 +18,154 @@
   "windows": {
     "today": {
       "label": "Today",
+      "start": "2027-01-02",
+      "end": "2027-01-02",
+      "pageviews": 3,
+      "pages_total": 3,
+      "pages": [
+        {
+          "path": "/",
+          "title": "Home",
+          "path_id": 80749188,
+          "event": false,
+          "count": 1,
+          "refs": [
+            {
+              "name": "scholar.google.com",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "path": "/research",
+          "title": "Research",
+          "path_id": 80750374,
+          "event": false,
+          "count": 1,
+          "refs": [
+            {
+              "name": "huguryildiz.com",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "path": "/writing/blacklight-random-numbers-reported-as-data",
+          "title": "Hundreds of papers report seeded random numbers as measured data",
+          "path_id": 138821541,
+          "event": false,
+          "count": 1,
+          "refs": [
+            {
+              "name": "Google",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "events_total": 0,
+      "events": [],
+      "hourly": [
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "countries": [
+        {
+          "code": "IN",
+          "name": "India",
+          "count": 2
+        },
+        {
+          "code": "US",
+          "name": "United States",
+          "count": 1
+        }
+      ],
+      "countries_total": 2,
+      "referrers": [
+        {
+          "name": "Google",
+          "count": 1
+        },
+        {
+          "name": "scholar.google.com",
+          "count": 1
+        }
+      ],
+      "referrers_total": 2,
+      "browsers": [
+        {
+          "name": "Chrome",
+          "count": 3
+        }
+      ],
+      "browsers_total": 1,
+      "systems": [
+        {
+          "name": "Android",
+          "count": 2
+        },
+        {
+          "name": "Linux",
+          "count": 1
+        }
+      ],
+      "systems_total": 2,
+      "sizes": [],
+      "sizes_total": 0,
+      "languages": [
+        {
+          "name": "English",
+          "count": 3
+        }
+      ],
+      "languages_total": 1,
+      "regions": [],
+      "regions_total": 0,
+      "regions_unmatched": []
+    },
+    "yesterday": {
+      "label": "Yesterday",
       "start": "2027-01-01",
       "end": "2027-01-01",
-      "pageviews": 4,
-      "pages_total": 2,
+      "pageviews": 8,
+      "pages_total": 4,
       "pages": [
+        {
+          "path": "/writing/blacklight-random-numbers-reported-as-data",
+          "title": "Hundreds of papers report seeded random numbers as measured data",
+          "path_id": 138821541,
+          "event": false,
+          "count": 4,
+          "refs": [
+            {
+              "name": "Google",
+              "count": 1
+            }
+          ]
+        },
         {
           "path": "/",
           "title": "Home",
@@ -41,17 +184,18 @@
           ]
         },
         {
-          "path": "/writing/blacklight-random-numbers-reported-as-data",
-          "title": "Hundreds of papers report seeded random numbers as measured data",
-          "path_id": 138821541,
+          "path": "/research",
+          "title": "Research",
+          "path_id": 80750374,
           "event": false,
-          "count": 2,
-          "refs": [
-            {
-              "name": "Google",
-              "count": 1
-            }
-          ]
+          "count": 1
+        },
+        {
+          "path": "/404.html",
+          "title": "Page Not Found",
+          "path_id": 80992097,
+          "event": false,
+          "count": 1
         }
       ],
       "events_total": 2,
@@ -85,31 +229,41 @@
         0,
         0,
         0,
+        1,
         0,
         0,
         0,
         0,
         0,
         0,
-        0,
-        0,
-        0,
-        0,
+        1,
+        1,
+        1,
         0
       ],
       "countries": [
         {
           "code": "US",
           "name": "United States",
-          "count": 3
+          "count": 4
         },
         {
           "code": "TR",
           "name": "Turkey",
+          "count": 2
+        },
+        {
+          "code": "SG",
+          "name": "Singapore",
+          "count": 1
+        },
+        {
+          "code": "NL",
+          "name": "Netherlands",
           "count": 1
         }
       ],
-      "countries_total": 2,
+      "countries_total": 4,
       "referrers": [
         {
           "name": "Google",
@@ -124,7 +278,7 @@
       "browsers": [
         {
           "name": "Chrome",
-          "count": 3
+          "count": 7
         },
         {
           "name": "Safari",
@@ -134,16 +288,16 @@
       "browsers_total": 2,
       "systems": [
         {
-          "name": "Linux",
-          "count": 2
+          "name": "macOS",
+          "count": 3
         },
         {
-          "name": "macOS",
-          "count": 1
+          "name": "Linux",
+          "count": 3
         },
         {
           "name": "Windows",
-          "count": 1
+          "count": 2
         }
       ],
       "systems_total": 3,
@@ -152,249 +306,35 @@
       "languages": [
         {
           "name": "English",
-          "count": 4
-        }
-      ],
-      "languages_total": 1,
-      "regions": [],
-      "regions_total": 0,
-      "regions_unmatched": []
-    },
-    "yesterday": {
-      "label": "Yesterday",
-      "start": "2026-12-31",
-      "end": "2026-12-31",
-      "pageviews": 20,
-      "pages_total": 7,
-      "pages": [
-        {
-          "path": "/",
-          "title": "Home",
-          "path_id": 80749188,
-          "event": false,
-          "count": 7,
-          "refs": [
-            {
-              "name": "Google",
-              "count": 2
-            }
-          ]
-        },
-        {
-          "path": "/cv",
-          "title": "Curriculum Vitae",
-          "path_id": 80749912,
-          "event": false,
-          "count": 4
-        },
-        {
-          "path": "/research",
-          "title": "Research",
-          "path_id": 80750374,
-          "event": false,
-          "count": 2,
-          "refs": [
-            {
-              "name": "huguryildiz.com",
-              "count": 1
-            },
-            {
-              "name": "huguryildiz.com/writing",
-              "count": 1
-            }
-          ]
-        },
-        {
-          "path": "/teaching",
-          "title": "Teaching",
-          "path_id": 80750338,
-          "event": false,
-          "count": 2
-        },
-        {
-          "path": "/writing",
-          "title": "Writing",
-          "path_id": 96360100,
-          "event": false,
-          "count": 2,
-          "refs": [
-            {
-              "name": "huguryildiz.com/software",
-              "count": 1
-            }
-          ]
-        },
-        {
-          "path": "/software",
-          "title": "Software",
-          "path_id": 109093284,
-          "event": false,
-          "count": 2,
-          "refs": [
-            {
-              "name": "huguryildiz.com/teaching",
-              "count": 1
-            }
-          ]
-        },
-        {
-          "path": "/writing/arxivisual-interactive-research-papers",
-          "title": "arXivisual: interactive visual explanations for research papers",
-          "path_id": 106826525,
-          "event": false,
-          "count": 1
-        }
-      ],
-      "events_total": 2,
-      "events": [
-        {
-          "path": "outbound/open.spotify.com",
-          "title": "open.spotify.com",
-          "path_id": 140704631,
-          "event": true,
-          "count": 4
-        },
-        {
-          "path": "pdf/akbas2019neural",
-          "title": "Neural network–based instant parameter prediction for wireless sensor network optimization models",
-          "path_id": 140705002,
-          "event": true,
-          "count": 1
-        }
-      ],
-      "hourly": [
-        1,
-        0,
-        2,
-        0,
-        0,
-        0,
-        0,
-        0,
-        3,
-        1,
-        0,
-        1,
-        1,
-        0,
-        0,
-        1,
-        2,
-        2,
-        5,
-        0,
-        0,
-        1,
-        0,
-        0
-      ],
-      "countries": [
-        {
-          "code": "TR",
-          "name": "Turkey",
-          "count": 13
-        },
-        {
-          "code": "MX",
-          "name": "Mexico",
-          "count": 2
-        },
-        {
-          "code": "US",
-          "name": "United States",
-          "count": 2
-        },
-        {
-          "code": "SG",
-          "name": "Singapore",
-          "count": 2
-        },
-        {
-          "code": "VN",
-          "name": "Vietnam",
-          "count": 1
-        }
-      ],
-      "countries_total": 5,
-      "referrers": [
-        {
-          "name": "Google",
-          "count": 2
-        }
-      ],
-      "referrers_total": 1,
-      "browsers": [
-        {
-          "name": "Chrome",
-          "count": 11
-        },
-        {
-          "name": "Safari",
-          "count": 9
-        }
-      ],
-      "browsers_total": 2,
-      "systems": [
-        {
-          "name": "iOS",
-          "count": 9
-        },
-        {
-          "name": "Windows",
-          "count": 6
-        },
-        {
-          "name": "Android",
-          "count": 2
-        },
-        {
-          "name": "macOS",
-          "count": 2
-        },
-        {
-          "name": "Linux",
-          "count": 1
-        }
-      ],
-      "systems_total": 5,
-      "sizes": [],
-      "sizes_total": 0,
-      "languages": [
-        {
-          "name": "English",
-          "count": 16
+          "count": 7
         },
         {
           "name": "Turkish",
-          "count": 3
-        },
-        {
-          "name": "Vietnamese",
           "count": 1
         }
       ],
-      "languages_total": 3,
+      "languages_total": 2,
       "regions": [],
       "regions_total": 0,
       "regions_unmatched": []
     },
     "7d": {
       "label": "Last 7 days",
-      "start": "2026-12-26",
-      "end": "2027-01-01",
-      "pageviews": 113,
-      "pages_total": 15,
+      "start": "2026-12-27",
+      "end": "2027-01-02",
+      "pageviews": 107,
+      "pages_total": 13,
       "pages": [
         {
           "path": "/writing/arxivisual-interactive-research-papers",
           "title": "arXivisual: interactive visual explanations for research papers",
           "path_id": 106826525,
           "event": false,
-          "count": 48,
+          "count": 46,
           "refs": [
             {
               "name": "Google",
-              "count": 42
+              "count": 40
             }
           ]
         },
@@ -410,11 +350,11 @@
               "count": 3
             },
             {
-              "name": "www.linkedin.com",
+              "name": "scholar.google.com",
               "count": 2
             },
             {
-              "name": "scholar.google.com",
+              "name": "www.linkedin.com",
               "count": 1
             },
             {
@@ -428,16 +368,25 @@
           ]
         },
         {
-          "path": "/cv",
-          "title": "Curriculum Vitae",
-          "path_id": 80749912,
+          "path": "/writing/blacklight-random-numbers-reported-as-data",
+          "title": "Hundreds of papers report seeded random numbers as measured data",
+          "path_id": 138821541,
           "event": false,
           "count": 7,
           "refs": [
             {
               "name": "Google",
-              "count": 1
-            },
+              "count": 4
+            }
+          ]
+        },
+        {
+          "path": "/cv",
+          "title": "Curriculum Vitae",
+          "path_id": 80749912,
+          "event": false,
+          "count": 6,
+          "refs": [
             {
               "name": "huguryildiz.com",
               "count": 1
@@ -445,52 +394,21 @@
           ]
         },
         {
-          "path": "/writing/blacklight-random-numbers-reported-as-data",
-          "title": "Hundreds of papers report seeded random numbers as measured data",
-          "path_id": 138821541,
-          "event": false,
-          "count": 6,
-          "refs": [
-            {
-              "name": "Google",
-              "count": 3
-            }
-          ]
-        },
-        {
-          "path": "/software",
-          "title": "Software",
-          "path_id": 109093284,
-          "event": false,
-          "count": 5,
-          "refs": [
-            {
-              "name": "huguryildiz.com/writing/arxivisual-interactive-research-papers",
-              "count": 2
-            },
-            {
-              "name": "huguryildiz.com/research",
-              "count": 1
-            },
-            {
-              "name": "huguryildiz.com/teaching",
-              "count": 1
-            }
-          ]
-        },
-        {
-          "path": "/publications",
-          "title": "Publications",
-          "path_id": 80750273,
-          "event": false,
-          "count": 4
-        },
-        {
           "path": "/research",
           "title": "Research",
           "path_id": 80750374,
           "event": false,
-          "count": 4
+          "count": 5,
+          "refs": [
+            {
+              "name": "huguryildiz.com",
+              "count": 3
+            },
+            {
+              "name": "huguryildiz.com/writing",
+              "count": 1
+            }
+          ]
         },
         {
           "path": "/teaching",
@@ -507,32 +425,25 @@
           "count": 4
         },
         {
+          "path": "/software",
+          "title": "Software",
+          "path_id": 109093284,
+          "event": false,
+          "count": 4
+        },
+        {
+          "path": "/publications",
+          "title": "Publications",
+          "path_id": 80750273,
+          "event": false,
+          "count": 3
+        },
+        {
           "path": "/writing/ai-assisted-proof-derivative-free-optimization",
           "title": "A 30-year gap in derivative-free convex optimization, closed with AI assistance and verified in Lean 4",
           "path_id": 97138454,
           "event": false,
           "count": 3
-        },
-        {
-          "path": "/writing/tmlr-asking-authors-about-their-papers",
-          "title": "Can authors explain their own papers? TMLR asked ten of them",
-          "path_id": 139124553,
-          "event": false,
-          "count": 2
-        },
-        {
-          "path": "/students",
-          "title": "Students",
-          "path_id": 80840367,
-          "event": false,
-          "count": 1
-        },
-        {
-          "path": "/writing/exponential-time-hypothesis-ai-proofs",
-          "title": "OpenAI and Anthropic each claim an AI-generated proof that ETH is false",
-          "path_id": 139387171,
-          "event": false,
-          "count": 1
         },
         {
           "path": "/writing/claude-watermark-academic-misconduct",
@@ -545,6 +456,13 @@
           "path": "/stats",
           "title": "Site Reach",
           "path_id": 95945764,
+          "event": false,
+          "count": 1
+        },
+        {
+          "path": "/404.html",
+          "title": "Page Not Found",
+          "path_id": 80992097,
           "event": false,
           "count": 1
         }
@@ -604,27 +522,27 @@
       "hourly": [
         3,
         2,
-        6,
+        5,
+        4,
+        7,
         4,
         5,
-        5,
-        8,
+        3,
+        12,
         4,
-        11,
-        5,
         2,
         4,
         4,
-        3,
         4,
+        1,
         7,
         9,
         6,
-        13,
+        10,
         0,
+        4,
         3,
-        2,
-        2,
+        3,
         1
       ],
       "countries": [
@@ -636,22 +554,17 @@
         {
           "code": "US",
           "name": "United States",
-          "count": 25
+          "count": 20
         },
         {
-          "code": "NL",
-          "name": "Netherlands",
-          "count": 5
+          "code": "IN",
+          "name": "India",
+          "count": 6
         },
         {
           "code": "MX",
           "name": "Mexico",
           "count": 5
-        },
-        {
-          "code": "SG",
-          "name": "Singapore",
-          "count": 4
         },
         {
           "code": "IR",
@@ -664,8 +577,8 @@
           "count": 4
         },
         {
-          "code": "IN",
-          "name": "India",
+          "code": "SG",
+          "name": "Singapore",
           "count": 4
         },
         {
@@ -686,6 +599,11 @@
         {
           "code": "DK",
           "name": "Denmark",
+          "count": 2
+        },
+        {
+          "code": "NL",
+          "name": "Netherlands",
           "count": 2
         },
         {
@@ -793,14 +711,14 @@
       "referrers": [
         {
           "name": "Google",
-          "count": 50
-        },
-        {
-          "name": "www.linkedin.com",
-          "count": 2
+          "count": 48
         },
         {
           "name": "scholar.google.com",
+          "count": 2
+        },
+        {
+          "name": "www.linkedin.com",
           "count": 1
         },
         {
@@ -812,38 +730,38 @@
       "browsers": [
         {
           "name": "Chrome",
-          "count": 71
+          "count": 73
         },
         {
           "name": "Safari",
-          "count": 38
+          "count": 33
         },
         {
           "name": "Firefox",
-          "count": 4
+          "count": 1
         }
       ],
       "browsers_total": 3,
       "systems": [
         {
           "name": "Windows",
-          "count": 38
+          "count": 39
         },
         {
           "name": "iOS",
-          "count": 31
+          "count": 26
         },
         {
           "name": "macOS",
-          "count": 23
+          "count": 21
         },
         {
           "name": "Android",
-          "count": 11
+          "count": 13
         },
         {
           "name": "Linux",
-          "count": 10
+          "count": 8
         }
       ],
       "systems_total": 5,
@@ -852,11 +770,11 @@
       "languages": [
         {
           "name": "English",
-          "count": 90
+          "count": 83
         },
         {
           "name": "Turkish",
-          "count": 12
+          "count": 13
         },
         {
           "name": "Italian",
@@ -898,14 +816,14 @@
           "country": "Turkey",
           "country_code": "TR",
           "code": "06",
-          "count": 28
+          "count": 27
         },
         {
           "name": "İstanbul",
           "country": "Turkey",
           "country_code": "TR",
           "code": "34",
-          "count": 2
+          "count": 3
         }
       ],
       "regions_total": 2,
@@ -913,9 +831,9 @@
     },
     "30d": {
       "label": "Last 30 days",
-      "start": "2026-12-03",
-      "end": "2027-01-01",
-      "pageviews": 423,
+      "start": "2026-12-04",
+      "end": "2027-01-02",
+      "pageviews": 416,
       "pages_total": 34,
       "pages": [
         {
@@ -923,11 +841,11 @@
           "title": "arXivisual: interactive visual explanations for research papers",
           "path_id": 106826525,
           "event": false,
-          "count": 105,
+          "count": 100,
           "refs": [
             {
               "name": "Google",
-              "count": 95
+              "count": 90
             },
             {
               "name": "duckduckgo.com",
@@ -944,7 +862,7 @@
           "title": "Home",
           "path_id": 80749188,
           "event": false,
-          "count": 84,
+          "count": 85,
           "refs": [
             {
               "name": "Google",
@@ -959,11 +877,11 @@
               "count": 6
             },
             {
-              "name": "github.com",
-              "count": 2
+              "name": "scholar.google.com",
+              "count": 3
             },
             {
-              "name": "scholar.google.com",
+              "name": "github.com",
               "count": 2
             }
           ]
@@ -1052,11 +970,11 @@
           ]
         },
         {
-          "path": "/cv",
-          "title": "Curriculum Vitae",
-          "path_id": 80749912,
+          "path": "/research",
+          "title": "Research",
+          "path_id": 80750374,
           "event": false,
-          "count": 18
+          "count": 19
         },
         {
           "path": "/publications",
@@ -1066,9 +984,9 @@
           "count": 18
         },
         {
-          "path": "/research",
-          "title": "Research",
-          "path_id": 80750374,
+          "path": "/cv",
+          "title": "Curriculum Vitae",
+          "path_id": 80749912,
           "event": false,
           "count": 17
         },
@@ -1077,7 +995,7 @@
           "title": "Would you fail a student based on a Claude watermark alone?",
           "path_id": 106047814,
           "event": false,
-          "count": 16
+          "count": 15
         },
         {
           "path": "/students",
@@ -1094,25 +1012,11 @@
           "count": 11
         },
         {
-          "path": "/writing/perplexity-as-ai-safety-threshold",
-          "title": "Perplexity as an AI safety threshold: a good thermometer, not yet a thermostat",
-          "path_id": 130737928,
-          "event": false,
-          "count": 8
-        },
-        {
           "path": "/writing/blacklight-random-numbers-reported-as-data",
           "title": "Hundreds of papers report seeded random numbers as measured data",
           "path_id": 138821541,
           "event": false,
-          "count": 7
-        },
-        {
-          "path": "/writing/iclr-2027-submission-volume-peer-review",
-          "title": "ICLR 2027 registrations and the peer-review workload",
-          "path_id": 116031638,
-          "event": false,
-          "count": 6
+          "count": 10
         },
         {
           "path": "/writing/frontierphysics-ai-agents-physics-research",
@@ -1136,6 +1040,13 @@
           "count": 5
         },
         {
+          "path": "/404.html",
+          "title": "Page Not Found",
+          "path_id": 80992097,
+          "event": false,
+          "count": 5
+        },
+        {
           "path": "/stats",
           "title": "Site Reach",
           "path_id": 95945764,
@@ -1143,16 +1054,23 @@
           "count": 5
         },
         {
-          "path": "/writing/openai-math-release-citations-withdrawals",
-          "title": "OpenAI's 722 mathematics manuscripts: citations, withdrawals, and proof dependencies",
-          "path_id": 112277958,
+          "path": "/writing/perplexity-as-ai-safety-threshold",
+          "title": "Perplexity as an AI safety threshold: a good thermometer, not yet a thermostat",
+          "path_id": 130737928,
           "event": false,
           "count": 4
         },
         {
-          "path": "/404.html",
-          "title": "Page Not Found",
-          "path_id": 80992097,
+          "path": "/writing/iclr-2027-submission-volume-peer-review",
+          "title": "ICLR 2027 registrations and the peer-review workload",
+          "path_id": 116031638,
+          "event": false,
+          "count": 4
+        },
+        {
+          "path": "/writing/openai-math-release-citations-withdrawals",
+          "title": "OpenAI's 722 mathematics manuscripts: citations, withdrawals, and proof dependencies",
+          "path_id": 112277958,
           "event": false,
           "count": 4
         },
@@ -1183,13 +1101,6 @@
           "path_id": 139124553,
           "event": false,
           "count": 3
-        },
-        {
-          "path": "/writing/google-antigravity-science-program",
-          "title": "Selected for the Google Antigravity science program",
-          "path_id": 115424872,
-          "event": false,
-          "count": 2
         },
         {
           "path": "/writing/asd-ste100-controlled-english-for-llms",
@@ -1237,6 +1148,13 @@
           "path": "/writing/ai-second-brain-can-remember-everything-and-still-be-wrong",
           "title": "An AI second brain can remember everything and still be wrong",
           "path_id": 99994300,
+          "event": false,
+          "count": 1
+        },
+        {
+          "path": "/writing/google-antigravity-science-program",
+          "title": "Selected for the Google Antigravity science program",
+          "path_id": 115424872,
           "event": false,
           "count": 1
         },
@@ -1476,41 +1394,41 @@
         }
       ],
       "hourly": [
-        17,
+        16,
         5,
         23,
         15,
-        6,
-        11,
-        26,
+        8,
+        9,
+        25,
         17,
-        19,
+        18,
         16,
         14,
-        22,
-        20,
-        11,
-        12,
         21,
-        38,
-        18,
-        29,
-        15,
+        19,
+        12,
+        12,
         20,
-        17,
-        8,
-        23
+        38,
+        16,
+        28,
+        15,
+        21,
+        18,
+        9,
+        21
       ],
       "countries": [
         {
           "code": "TR",
           "name": "Turkey",
-          "count": 118
+          "count": 119
         },
         {
           "code": "US",
           "name": "United States",
-          "count": 108
+          "count": 107
         },
         {
           "code": "DE",
@@ -1525,12 +1443,7 @@
         {
           "code": "IN",
           "name": "India",
-          "count": 15
-        },
-        {
-          "code": "NL",
-          "name": "Netherlands",
-          "count": 11
+          "count": 16
         },
         {
           "code": "GB",
@@ -1538,34 +1451,29 @@
           "count": 10
         },
         {
-          "code": "KR",
-          "name": "South Korea",
-          "count": 9
-        },
-        {
-          "code": "HK",
-          "name": "Hong Kong",
-          "count": 8
+          "code": "NL",
+          "name": "Netherlands",
+          "count": 10
         },
         {
           "code": "PL",
           "name": "Poland",
-          "count": 8
+          "count": 7
+        },
+        {
+          "code": "KR",
+          "name": "South Korea",
+          "count": 7
+        },
+        {
+          "code": "HK",
+          "name": "Hong Kong",
+          "count": 7
         },
         {
           "code": "MX",
           "name": "Mexico",
           "count": 6
-        },
-        {
-          "code": "FR",
-          "name": "France",
-          "count": 5
-        },
-        {
-          "code": "IR",
-          "name": "Iran",
-          "count": 5
         },
         {
           "code": "TZ",
@@ -1578,13 +1486,18 @@
           "count": 5
         },
         {
-          "code": "CA",
-          "name": "Canada",
+          "code": "ES",
+          "name": "Spain",
           "count": 4
         },
         {
-          "code": "ES",
-          "name": "Spain",
+          "code": "FR",
+          "name": "France",
+          "count": 4
+        },
+        {
+          "code": "IR",
+          "name": "Iran",
           "count": 4
         },
         {
@@ -1595,6 +1508,11 @@
         {
           "code": "BR",
           "name": "Brazil",
+          "count": 3
+        },
+        {
+          "code": "CA",
+          "name": "Canada",
           "count": 3
         },
         {
@@ -1772,7 +1690,7 @@
       "referrers": [
         {
           "name": "Google",
-          "count": 155
+          "count": 147
         },
         {
           "name": "com.linkedin.android",
@@ -1787,15 +1705,15 @@
           "count": 3
         },
         {
+          "name": "scholar.google.com",
+          "count": 3
+        },
+        {
           "name": "github.com",
           "count": 2
         },
         {
           "name": "duckduckgo.com",
-          "count": 2
-        },
-        {
-          "name": "scholar.google.com",
           "count": 2
         },
         {
@@ -1815,7 +1733,7 @@
       "browsers": [
         {
           "name": "Chrome",
-          "count": 282
+          "count": 275
         },
         {
           "name": "Safari",
@@ -1830,7 +1748,7 @@
       "systems": [
         {
           "name": "Windows",
-          "count": 166
+          "count": 163
         },
         {
           "name": "iOS",
@@ -1838,7 +1756,7 @@
         },
         {
           "name": "macOS",
-          "count": 86
+          "count": 82
         },
         {
           "name": "Android",
@@ -1859,11 +1777,11 @@
       "languages": [
         {
           "name": "English",
-          "count": 344
+          "count": 340
         },
         {
           "name": "Turkish",
-          "count": 33
+          "count": 34
         },
         {
           "name": "German",
@@ -1871,15 +1789,11 @@
         },
         {
           "name": "Chinese",
-          "count": 6
-        },
-        {
-          "name": "Korean",
           "count": 5
         },
         {
           "name": "French",
-          "count": 5
+          "count": 4
         },
         {
           "name": "(unknown)",
@@ -1891,6 +1805,10 @@
         },
         {
           "name": "Polish",
+          "count": 3
+        },
+        {
+          "name": "Korean",
           "count": 3
         },
         {
@@ -1929,9 +1847,9 @@
     },
     "90d": {
       "label": "Last 90 days",
-      "start": "2026-10-04",
-      "end": "2027-01-01",
-      "pageviews": 970,
+      "start": "2026-10-05",
+      "end": "2027-01-02",
+      "pageviews": 975,
       "pages_total": 41,
       "pages": [
         {
@@ -1939,7 +1857,7 @@
           "title": "Home",
           "path_id": 80749188,
           "event": false,
-          "count": 184,
+          "count": 185,
           "refs": [
             {
               "name": "Google",
@@ -1958,7 +1876,7 @@
               "count": 6
             },
             {
-              "name": "github.com",
+              "name": "scholar.google.com",
               "count": 5
             }
           ]
@@ -2064,6 +1982,13 @@
           ]
         },
         {
+          "path": "/research",
+          "title": "Research",
+          "path_id": 80750374,
+          "event": false,
+          "count": 41
+        },
+        {
           "path": "/writing",
           "title": "Writing",
           "path_id": 96360100,
@@ -2076,13 +2001,6 @@
           "path_id": 112277958,
           "event": false,
           "count": 40
-        },
-        {
-          "path": "/research",
-          "title": "Research",
-          "path_id": 80750374,
-          "event": false,
-          "count": 39
         },
         {
           "path": "/students",
@@ -2145,12 +2063,19 @@
           "title": "Page Not Found",
           "path_id": 80992097,
           "event": false,
-          "count": 12
+          "count": 13
         },
         {
           "path": "/writing/ai-layoff-trap",
           "title": "The AI Layoff Trap",
           "path_id": 110093766,
+          "event": false,
+          "count": 10
+        },
+        {
+          "path": "/writing/blacklight-random-numbers-reported-as-data",
+          "title": "Hundreds of papers report seeded random numbers as measured data",
+          "path_id": 138821541,
           "event": false,
           "count": 10
         },
@@ -2176,13 +2101,6 @@
           "count": 7
         },
         {
-          "path": "/writing/blacklight-random-numbers-reported-as-data",
-          "title": "Hundreds of papers report seeded random numbers as measured data",
-          "path_id": 138821541,
-          "event": false,
-          "count": 7
-        },
-        {
           "path": "/writing/ieee-twc-submission-cap",
           "title": "An academic rate limiter: IEEE TWC now caps authors at 36 new manuscripts a year",
           "path_id": 96633631,
@@ -2195,13 +2113,6 @@
           "path_id": 132527602,
           "event": false,
           "count": 6
-        },
-        {
-          "path": "/writing/internet-of-algae-lab",
-          "title": "The Internet of Algae: modelling communication across four signaling channels",
-          "path_id": 106190485,
-          "event": false,
-          "count": 5
         },
         {
           "path": "/writing/google-antigravity-science-program",
@@ -2225,18 +2136,18 @@
           "count": 4
         },
         {
+          "path": "/writing/internet-of-algae-lab",
+          "title": "The Internet of Algae: modelling communication across four signaling channels",
+          "path_id": 106190485,
+          "event": false,
+          "count": 4
+        },
+        {
           "path": "/writing/riemann-hypothesis-two-unverified-claims",
           "title": "Two claimed proofs of the Riemann Hypothesis within hours",
           "path_id": 127715865,
           "event": false,
           "count": 4
-        },
-        {
-          "path": "/writing/second-brain-for-ai-assisted-work",
-          "title": "A second brain for AI-assisted work does not require Obsidian",
-          "path_id": 109489555,
-          "event": false,
-          "count": 3
         },
         {
           "path": "/writing/submission-caps-ieee-twc-iclr-arxiv",
@@ -2256,6 +2167,13 @@
           "path": "/writing/airport-gate-assignment-multiobjective",
           "title": "Airport gate assignment, revisited as a multi-objective mixed-integer program",
           "path_id": 104130835,
+          "event": false,
+          "count": 2
+        },
+        {
+          "path": "/writing/second-brain-for-ai-assisted-work",
+          "title": "A second brain for AI-assisted work does not require Obsidian",
+          "path_id": 109489555,
           "event": false,
           "count": 2
         },
@@ -2548,16 +2466,16 @@
         33,
         47,
         31,
-        15,
-        35,
+        17,
+        34,
         42,
         42,
-        43,
+        44,
         31,
         30,
         46,
         58,
-        42,
+        43,
         34,
         43,
         75,
@@ -2565,34 +2483,34 @@
         55,
         41,
         45,
-        36,
-        38,
+        37,
+        39,
         38
       ],
       "countries": [
         {
           "code": "US",
           "name": "United States",
-          "count": 270
+          "count": 272
         },
         {
           "code": "TR",
           "name": "Turkey",
-          "count": 224
+          "count": 225
         },
         {
           "code": "SG",
           "name": "Singapore",
-          "count": 49
-        },
-        {
-          "code": "DE",
-          "name": "Germany",
-          "count": 44
+          "count": 50
         },
         {
           "code": "IN",
           "name": "India",
+          "count": 46
+        },
+        {
+          "code": "DE",
+          "name": "Germany",
           "count": 44
         },
         {
@@ -2606,14 +2524,14 @@
           "count": 29
         },
         {
-          "code": "IT",
-          "name": "Italy",
+          "code": "NL",
+          "name": "Netherlands",
           "count": 19
         },
         {
-          "code": "NL",
-          "name": "Netherlands",
-          "count": 18
+          "code": "IT",
+          "name": "Italy",
+          "count": 19
         },
         {
           "code": "HK",
@@ -2626,13 +2544,13 @@
           "count": 15
         },
         {
-          "code": "ES",
-          "name": "Spain",
-          "count": 14
-        },
-        {
           "code": "CA",
           "name": "Canada",
+          "count": 13
+        },
+        {
+          "code": "ES",
+          "name": "Spain",
           "count": 13
         },
         {
@@ -2686,11 +2604,6 @@
           "count": 6
         },
         {
-          "code": "CL",
-          "name": "Chile",
-          "count": 5
-        },
-        {
           "code": "KZ",
           "name": "Kazakhstan",
           "count": 5
@@ -2714,6 +2627,11 @@
           "code": "TZ",
           "name": "Tanzania",
           "count": 5
+        },
+        {
+          "code": "CL",
+          "name": "Chile",
+          "count": 4
         },
         {
           "code": "DK",
@@ -2906,19 +2824,19 @@
           "count": 7
         },
         {
-          "name": "www.bing.com",
-          "count": 6
-        },
-        {
           "name": "github.com",
           "count": 5
         },
         {
-          "name": "bing.com",
-          "count": 4
+          "name": "www.bing.com",
+          "count": 5
         },
         {
           "name": "scholar.google.com",
+          "count": 5
+        },
+        {
+          "name": "bing.com",
           "count": 4
         },
         {
@@ -2966,7 +2884,7 @@
       "browsers": [
         {
           "name": "Chrome",
-          "count": 681
+          "count": 686
         },
         {
           "name": "Safari",
@@ -2985,7 +2903,7 @@
         },
         {
           "name": "macOS",
-          "count": 245
+          "count": 247
         },
         {
           "name": "iOS",
@@ -2993,11 +2911,11 @@
         },
         {
           "name": "Linux",
-          "count": 83
+          "count": 85
         },
         {
           "name": "Android",
-          "count": 69
+          "count": 70
         },
         {
           "name": "Chrome OS",
@@ -3014,11 +2932,11 @@
       "languages": [
         {
           "name": "English",
-          "count": 755
+          "count": 760
         },
         {
           "name": "Turkish",
-          "count": 91
+          "count": 92
         },
         {
           "name": "Korean",
@@ -3042,7 +2960,7 @@
         },
         {
           "name": "Spanish",
-          "count": 11
+          "count": 10
         },
         {
           "name": "Portuguese",
@@ -3108,9 +3026,9 @@
     },
     "12m": {
       "label": "Last 12 months",
-      "start": "2026-01-02",
-      "end": "2027-01-01",
-      "pageviews": 2198,
+      "start": "2026-01-03",
+      "end": "2027-01-02",
+      "pageviews": 2205,
       "pages_total": 49,
       "pages": [
         {
@@ -3118,7 +3036,7 @@
           "title": "Home",
           "path_id": 80749188,
           "event": false,
-          "count": 660,
+          "count": 661,
           "refs": [
             {
               "name": "Google",
@@ -3138,7 +3056,7 @@
             },
             {
               "name": "scholar.google.com",
-              "count": 10
+              "count": 11
             }
           ]
         },
@@ -3234,11 +3152,11 @@
           "title": "Research",
           "path_id": 80750374,
           "event": false,
-          "count": 141,
+          "count": 143,
           "refs": [
             {
               "name": "huguryildiz.com",
-              "count": 48
+              "count": 49
             },
             {
               "name": "huguryildiz.com/publications",
@@ -3312,7 +3230,7 @@
           "title": "Page Not Found",
           "path_id": 80992097,
           "event": false,
-          "count": 34
+          "count": 35
         },
         {
           "path": "/writing/local-first-latex-workflow",
@@ -3371,6 +3289,13 @@
           "count": 10
         },
         {
+          "path": "/writing/blacklight-random-numbers-reported-as-data",
+          "title": "Hundreds of papers report seeded random numbers as measured data",
+          "path_id": 138821541,
+          "event": false,
+          "count": 10
+        },
+        {
           "path": "/writing/ai-assisted-proof-derivative-free-optimization",
           "title": "A 30-year gap in derivative-free convex optimization, closed with AI assistance and verified in Lean 4",
           "path_id": 97138454,
@@ -3402,13 +3327,6 @@
           "path": "/writing/asd-ste100-controlled-english-for-llms",
           "title": "Andrej Karpathy on LLMs and ASD-STE100 controlled English",
           "path_id": 110726689,
-          "event": false,
-          "count": 7
-        },
-        {
-          "path": "/writing/blacklight-random-numbers-reported-as-data",
-          "title": "Hundreds of papers report seeded random numbers as measured data",
-          "path_id": 138821541,
           "event": false,
           "count": 7
         },
@@ -3813,37 +3731,37 @@
         72,
         59,
         39,
-        38,
+        40,
         47,
         71,
         79,
-        105,
+        106,
         73,
         113,
         126,
         128,
-        122,
+        123,
         85,
         134,
         131,
         87,
         105,
         107,
-        122,
-        77,
-        96,
+        123,
+        78,
+        97,
         99
       ],
       "countries": [
         {
           "code": "TR",
           "name": "Turkey",
-          "count": 1028
+          "count": 1029
         },
         {
           "code": "US",
           "name": "United States",
-          "count": 425
+          "count": 427
         },
         {
           "code": "GB",
@@ -3853,12 +3771,12 @@
         {
           "code": "SG",
           "name": "Singapore",
-          "count": 72
+          "count": 73
         },
         {
           "code": "IN",
           "name": "India",
-          "count": 63
+          "count": 65
         },
         {
           "code": "DE",
@@ -3868,7 +3786,7 @@
         {
           "code": "NL",
           "name": "Netherlands",
-          "count": 51
+          "count": 52
         },
         {
           "code": "KR",
@@ -4215,7 +4133,7 @@
       "referrers": [
         {
           "name": "Google",
-          "count": 538
+          "count": 539
         },
         {
           "name": "www.linkedin.com",
@@ -4230,11 +4148,11 @@
           "count": 17
         },
         {
-          "name": "chatgpt.com",
-          "count": 10
+          "name": "scholar.google.com",
+          "count": 11
         },
         {
-          "name": "scholar.google.com",
+          "name": "chatgpt.com",
           "count": 10
         },
         {
@@ -4298,7 +4216,7 @@
       "browsers": [
         {
           "name": "Chrome",
-          "count": 1421
+          "count": 1428
         },
         {
           "name": "Safari",
@@ -4317,11 +4235,11 @@
       "systems": [
         {
           "name": "Windows",
-          "count": 676
+          "count": 677
         },
         {
           "name": "macOS",
-          "count": 622
+          "count": 624
         },
         {
           "name": "iOS",
@@ -4329,11 +4247,11 @@
         },
         {
           "name": "Linux",
-          "count": 180
+          "count": 182
         },
         {
           "name": "Android",
-          "count": 135
+          "count": 137
         },
         {
           "name": "Chrome OS",
@@ -4350,7 +4268,7 @@
       "languages": [
         {
           "name": "English",
-          "count": 971
+          "count": 977
         },
         {
           "name": "(unknown)",
@@ -4358,7 +4276,7 @@
         },
         {
           "name": "Turkish",
-          "count": 153
+          "count": 154
         },
         {
           "name": "Chinese",
@@ -4449,8 +4367,8 @@
     "all": {
       "label": "All time",
       "start": "2019-01-01",
-      "end": "2027-01-01",
-      "pageviews": 2198,
+      "end": "2027-01-02",
+      "pageviews": 2205,
       "pages_total": 49,
       "pages": [
         {
@@ -4458,7 +4376,7 @@
           "title": "Home",
           "path_id": 80749188,
           "event": false,
-          "count": 660,
+          "count": 661,
           "refs": [
             {
               "name": "Google",
@@ -4478,7 +4396,7 @@
             },
             {
               "name": "scholar.google.com",
-              "count": 10
+              "count": 11
             }
           ]
         },
@@ -4574,11 +4492,11 @@
           "title": "Research",
           "path_id": 80750374,
           "event": false,
-          "count": 141,
+          "count": 143,
           "refs": [
             {
               "name": "huguryildiz.com",
-              "count": 48
+              "count": 49
             },
             {
               "name": "huguryildiz.com/publications",
@@ -4652,7 +4570,7 @@
           "title": "Page Not Found",
           "path_id": 80992097,
           "event": false,
-          "count": 34
+          "count": 35
         },
         {
           "path": "/writing/local-first-latex-workflow",
@@ -4711,6 +4629,13 @@
           "count": 10
         },
         {
+          "path": "/writing/blacklight-random-numbers-reported-as-data",
+          "title": "Hundreds of papers report seeded random numbers as measured data",
+          "path_id": 138821541,
+          "event": false,
+          "count": 10
+        },
+        {
           "path": "/writing/ai-assisted-proof-derivative-free-optimization",
           "title": "A 30-year gap in derivative-free convex optimization, closed with AI assistance and verified in Lean 4",
           "path_id": 97138454,
@@ -4742,13 +4667,6 @@
           "path": "/writing/asd-ste100-controlled-english-for-llms",
           "title": "Andrej Karpathy on LLMs and ASD-STE100 controlled English",
           "path_id": 110726689,
-          "event": false,
-          "count": 7
-        },
-        {
-          "path": "/writing/blacklight-random-numbers-reported-as-data",
-          "title": "Hundreds of papers report seeded random numbers as measured data",
-          "path_id": 138821541,
           "event": false,
           "count": 7
         },
@@ -5153,37 +5071,37 @@
         72,
         59,
         39,
-        38,
+        40,
         47,
         71,
         79,
-        105,
+        106,
         73,
         113,
         126,
         128,
-        122,
+        123,
         85,
         134,
         131,
         87,
         105,
         107,
-        122,
-        77,
-        96,
+        123,
+        78,
+        97,
         99
       ],
       "countries": [
         {
           "code": "TR",
           "name": "Turkey",
-          "count": 1028
+          "count": 1029
         },
         {
           "code": "US",
           "name": "United States",
-          "count": 425
+          "count": 427
         },
         {
           "code": "GB",
@@ -5193,12 +5111,12 @@
         {
           "code": "SG",
           "name": "Singapore",
-          "count": 72
+          "count": 73
         },
         {
           "code": "IN",
           "name": "India",
-          "count": 63
+          "count": 65
         },
         {
           "code": "DE",
@@ -5208,7 +5126,7 @@
         {
           "code": "NL",
           "name": "Netherlands",
-          "count": 51
+          "count": 52
         },
         {
           "code": "KR",
@@ -5555,7 +5473,7 @@
       "referrers": [
         {
           "name": "Google",
-          "count": 538
+          "count": 539
         },
         {
           "name": "www.linkedin.com",
@@ -5570,11 +5488,11 @@
           "count": 17
         },
         {
-          "name": "chatgpt.com",
-          "count": 10
+          "name": "scholar.google.com",
+          "count": 11
         },
         {
-          "name": "scholar.google.com",
+          "name": "chatgpt.com",
           "count": 10
         },
         {
@@ -5638,7 +5556,7 @@
       "browsers": [
         {
           "name": "Chrome",
-          "count": 1421
+          "count": 1428
         },
         {
           "name": "Safari",
@@ -5657,11 +5575,11 @@
       "systems": [
         {
           "name": "Windows",
-          "count": 676
+          "count": 677
         },
         {
           "name": "macOS",
-          "count": 622
+          "count": 624
         },
         {
           "name": "iOS",
@@ -5669,11 +5587,11 @@
         },
         {
           "name": "Linux",
-          "count": 180
+          "count": 182
         },
         {
           "name": "Android",
-          "count": 135
+          "count": 137
         },
         {
           "name": "Chrome OS",
@@ -5690,7 +5608,7 @@
       "languages": [
         {
           "name": "English",
-          "count": 971
+          "count": 977
         },
         {
           "name": "(unknown)",
@@ -5698,7 +5616,7 @@
         },
         {
           "name": "Turkish",
-          "count": 153
+          "count": 154
         },
         {
           "name": "Chinese",
@@ -7110,7 +7028,11 @@
     },
     {
       "date": "2027-01-01",
-      "views": 4
+      "views": 8
+    },
+    {
+      "date": "2027-01-02",
+      "views": 3
     }
   ],
   "daily_breakdowns": {
@@ -43659,11 +43581,25 @@
           "count": 2
         },
         {
+          "path": "/research",
+          "title": "Research",
+          "path_id": 80750374,
+          "event": false,
+          "count": 1
+        },
+        {
+          "path": "/404.html",
+          "title": "Page Not Found",
+          "path_id": 80992097,
+          "event": false,
+          "count": 1
+        },
+        {
           "path": "/writing/blacklight-random-numbers-reported-as-data",
           "title": "Hundreds of papers report seeded random numbers as measured data",
           "path_id": 138821541,
           "event": false,
-          "count": 2
+          "count": 4
         }
       ],
       "events": [
@@ -43682,7 +43618,7 @@
           "count": 1
         }
       ],
-      "pageviews": 4,
+      "pageviews": 8,
       "hourly": [
         0,
         0,
@@ -43694,6 +43630,142 @@
         1,
         1,
         1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0
+      ],
+      "countries": [
+        {
+          "code": "US",
+          "name": "United States",
+          "count": 4
+        },
+        {
+          "code": "TR",
+          "name": "Turkey",
+          "count": 2
+        },
+        {
+          "code": "SG",
+          "name": "Singapore",
+          "count": 1
+        },
+        {
+          "code": "NL",
+          "name": "Netherlands",
+          "count": 1
+        }
+      ],
+      "referrers": [
+        {
+          "name": "Google",
+          "count": 2
+        },
+        {
+          "name": "ianakyildiz.vercel.app",
+          "count": 1
+        }
+      ],
+      "browsers": [
+        {
+          "name": "Chrome",
+          "count": 7
+        },
+        {
+          "name": "Safari",
+          "count": 1
+        }
+      ],
+      "systems": [
+        {
+          "name": "macOS",
+          "count": 3
+        },
+        {
+          "name": "Linux",
+          "count": 3
+        },
+        {
+          "name": "Windows",
+          "count": 2
+        }
+      ],
+      "sizes": [],
+      "languages": [
+        {
+          "name": "English",
+          "count": 7
+        },
+        {
+          "name": "Turkish",
+          "count": 1
+        }
+      ],
+      "regions": [
+        {
+          "name": "Ankara",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "06",
+          "count": 1
+        },
+        {
+          "name": "İstanbul",
+          "country": "Turkey",
+          "country_code": "TR",
+          "code": "34",
+          "count": 1
+        }
+      ]
+    },
+    "2027-01-02": {
+      "pages": [
+        {
+          "path": "/",
+          "title": "Home",
+          "path_id": 80749188,
+          "event": false,
+          "count": 1
+        },
+        {
+          "path": "/research",
+          "title": "Research",
+          "path_id": 80750374,
+          "event": false,
+          "count": 1
+        },
+        {
+          "path": "/writing/blacklight-random-numbers-reported-as-data",
+          "title": "Hundreds of papers report seeded random numbers as measured data",
+          "path_id": 138821541,
+          "event": false,
+          "count": 1
+        }
+      ],
+      "events": [],
+      "pageviews": 3,
+      "hourly": [
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        1,
+        0,
         0,
         0,
         0,
@@ -43711,23 +43783,23 @@
       ],
       "countries": [
         {
-          "code": "US",
-          "name": "United States",
-          "count": 3
+          "code": "IN",
+          "name": "India",
+          "count": 2
         },
         {
-          "code": "TR",
-          "name": "Turkey",
+          "code": "US",
+          "name": "United States",
           "count": 1
         }
       ],
       "referrers": [
         {
           "name": "Google",
-          "count": 2
+          "count": 1
         },
         {
-          "name": "ianakyildiz.vercel.app",
+          "name": "scholar.google.com",
           "count": 1
         }
       ],
@@ -43735,23 +43807,15 @@
         {
           "name": "Chrome",
           "count": 3
-        },
-        {
-          "name": "Safari",
-          "count": 1
         }
       ],
       "systems": [
         {
-          "name": "Linux",
+          "name": "Android",
           "count": 2
         },
         {
-          "name": "macOS",
-          "count": 1
-        },
-        {
-          "name": "Windows",
+          "name": "Linux",
           "count": 1
         }
       ],
@@ -43759,18 +43823,10 @@
       "languages": [
         {
           "name": "English",
-          "count": 4
+          "count": 3
         }
       ],
-      "regions": [
-        {
-          "name": "Ankara",
-          "country": "Turkey",
-          "country_code": "TR",
-          "code": "06",
-          "count": 1
-        }
-      ]
+      "regions": []
     }
   },
   "site": {
@@ -43779,7 +43835,7 @@
     "data_retention_days": 0
   },
   "totals": {
-    "pageviews": 2198,
+    "pageviews": 2205,
     "visitors": null
   },
   "pages": [
@@ -43788,7 +43844,7 @@
       "title": "Home",
       "path_id": 80749188,
       "event": false,
-      "count": 660,
+      "count": 661,
       "refs": [
         {
           "name": "Google",
@@ -43808,7 +43864,7 @@
         },
         {
           "name": "scholar.google.com",
-          "count": 10
+          "count": 11
         }
       ]
     },
@@ -43904,11 +43960,11 @@
       "title": "Research",
       "path_id": 80750374,
       "event": false,
-      "count": 141,
+      "count": 143,
       "refs": [
         {
           "name": "huguryildiz.com",
-          "count": 48
+          "count": 49
         },
         {
           "name": "huguryildiz.com/publications",
@@ -43982,7 +44038,7 @@
       "title": "Page Not Found",
       "path_id": 80992097,
       "event": false,
-      "count": 34
+      "count": 35
     },
     {
       "path": "/writing/local-first-latex-workflow",
@@ -44041,6 +44097,13 @@
       "count": 10
     },
     {
+      "path": "/writing/blacklight-random-numbers-reported-as-data",
+      "title": "Hundreds of papers report seeded random numbers as measured data",
+      "path_id": 138821541,
+      "event": false,
+      "count": 10
+    },
+    {
       "path": "/writing/ai-assisted-proof-derivative-free-optimization",
       "title": "A 30-year gap in derivative-free convex optimization, closed with AI assistance and verified in Lean 4",
       "path_id": 97138454,
@@ -44072,13 +44135,6 @@
       "path": "/writing/asd-ste100-controlled-english-for-llms",
       "title": "Andrej Karpathy on LLMs and ASD-STE100 controlled English",
       "path_id": 110726689,
-      "event": false,
-      "count": 7
-    },
-    {
-      "path": "/writing/blacklight-random-numbers-reported-as-data",
-      "title": "Hundreds of papers report seeded random numbers as measured data",
-      "path_id": 138821541,
       "event": false,
       "count": 7
     },
@@ -44241,12 +44297,12 @@
     {
       "code": "TR",
       "name": "Turkey",
-      "count": 1028
+      "count": 1029
     },
     {
       "code": "US",
       "name": "United States",
-      "count": 425
+      "count": 427
     },
     {
       "code": "GB",
@@ -44256,12 +44312,12 @@
     {
       "code": "SG",
       "name": "Singapore",
-      "count": 72
+      "count": 73
     },
     {
       "code": "IN",
       "name": "India",
-      "count": 63
+      "count": 65
     },
     {
       "code": "DE",
@@ -44271,7 +44327,7 @@
     {
       "code": "NL",
       "name": "Netherlands",
-      "count": 51
+      "count": 52
     },
     {
       "code": "KR",
@@ -44617,7 +44673,7 @@
   "referrers": [
     {
       "name": "Google",
-      "count": 538
+      "count": 539
     },
     {
       "name": "www.linkedin.com",
@@ -44632,11 +44688,11 @@
       "count": 17
     },
     {
-      "name": "chatgpt.com",
-      "count": 10
+      "name": "scholar.google.com",
+      "count": 11
     },
     {
-      "name": "scholar.google.com",
+      "name": "chatgpt.com",
       "count": 10
     },
     {
@@ -44699,7 +44755,7 @@
   "browsers": [
     {
       "name": "Chrome",
-      "count": 1421
+      "count": 1428
     },
     {
       "name": "Safari",
@@ -44717,11 +44773,11 @@
   "systems": [
     {
       "name": "Windows",
-      "count": 676
+      "count": 677
     },
     {
       "name": "macOS",
-      "count": 622
+      "count": 624
     },
     {
       "name": "iOS",
@@ -44729,11 +44785,11 @@
     },
     {
       "name": "Linux",
-      "count": 180
+      "count": 182
     },
     {
       "name": "Android",
-      "count": 135
+      "count": 137
     },
     {
       "name": "Chrome OS",
